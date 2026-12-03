@@ -1,0 +1,248 @@
+--- notes/rephase-1-stage-validation-scaling-repair-20261123/execution-harness-20261125T113314Z/operation-harness-v8.py	2026-12-01 22:23:22.428582601 +0900
++++ notes/rephase-1-stage-validation-scaling-repair-20261123/execution-harness-20261125T113314Z/operation-harness-v9.py	2026-12-01 22:58:07.155373084 +0900
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Packet-local one-shot forward-operation harness v8 (advance/report; validation retained for compat).
++"""Packet-local one-shot forward-operation harness v9 (advance/report; validation retained for compat).
+ 
+ Scope / authority (read this first):
+ - External operation evidence only. NOT a public shipping module/schema/framework. No generic framework/performance code; reuse v3/v4 Popen/deadline/owned-group/marker/gate mechanics (timer code unchanged from v4).
+@@ -30,7 +30,7 @@
+ from pathlib import Path
+ 
+ 
+-HARNESS_VERSION = "20261125T113314Z-harness-v8"
++HARNESS_VERSION = "20261125T113314Z-harness-v9"
+ ALLOWED_VALIDATION_MODULES = ["scripts.survey_stage_validation_v2"]
+ ALLOWED_AGENT_MODULES = ["scripts.survey_agent_control_v2"]
+ # Fixed forward allowlist (v5; v3 remains for stage-validation-report-only).
+@@ -878,9 +878,15 @@
+     - new checkpoint basename must be EVIDENCE_REVIEWED.json (FROM-state file;
+       SELECTION_COMPLETE.json is created only by future Architecture advance).
+     - No other top-level State field changes; no Human flags/provenance changes.
+-    ArchitectureAdvance keeps generic bindings (lifecycle_state field corrected,
+-    only architecture subkey may change, history append-only, no Human); exact
+-    after lifecycle/next_action values are NOT fabricated here.
++    ArchitectureAdvance exact bindings (v9, §29/§30): BEFORE lifecycle_state
++    SELECTION_COMPLETE, machine_checkpoints.architecture pending,
++    checkpoint_provenance.architecture None; AFTER lifecycle_state
++    ARCHITECTURE_ESTABLISHED, machine pending→passed, provenance null→{path:
++    expected SELECTION_COMPLETE.json repo-relative, sha256: ACTUAL new CP sha};
++    history exact prefix + one {from SELECTION_COMPLETE, to
++    ARCHITECTURE_ESTABLISHED, recorded_at == new CP recorded_at,
++    repository_commit_sha == expected_head}; next_action ARCHITECTURE_REVIEW;
++    terminal_reason HUMAN_GATE_REACHED; no other State/Human changes.
+     Report op must never call this function (no State change).
+     Observe checkpoint/report/review refs/diff only; never implement core
+     semantic validator. On parse fail preserve raw bytes/hash, STOP, no rollback.
+@@ -940,13 +946,11 @@
+         if before_doc.get("lifecycle_state") != "EVIDENCE_REVIEWED" or after_doc.get("lifecycle_state") != "SELECTION_COMPLETE":
+             raise fail_closed(f"SelectionAdvance lifecycle_state must be EVIDENCE_REVIEWED→SELECTION_COMPLETE, got {before_doc.get('lifecycle_state')}→{after_doc.get('lifecycle_state')}")
+     elif op_kind == "normalArchitectureAdvance":
+-        if before_doc.get("lifecycle_state") != "SELECTION_COMPLETE":
+-            raise fail_closed(f"ArchitectureAdvance lifecycle_state before must be SELECTION_COMPLETE, got {before_doc.get('lifecycle_state')}")
+-        if not str(after_doc.get("lifecycle_state", "")).startswith("ARCHITECTURE"):
+-            raise fail_closed(f"ArchitectureAdvance lifecycle_state must go SELECTION_COMPLETE→ARCHITECTURE*, got {before_doc.get('lifecycle_state')}→{after_doc.get('lifecycle_state')}")
++        if before_doc.get("lifecycle_state") != "SELECTION_COMPLETE" or after_doc.get("lifecycle_state") != "ARCHITECTURE_ESTABLISHED":
++            raise fail_closed(f"ArchitectureAdvance lifecycle_state must be SELECTION_COMPLETE→ARCHITECTURE_ESTABLISHED, got {before_doc.get('lifecycle_state')}→{after_doc.get('lifecycle_state')}")
+     else:
+         raise fail_closed(f"check_advance_post unknown op_kind {op_kind!r} (only Selection/ArchitectureAdvance, not Report)")
+-    # History: exact prefix + exactly one new record for SelectionAdvance.
++    # History: exact prefix + exactly one new record for each advance kind.
+     bh, ah = before_doc.get("history", []), after_doc.get("history", [])
+     if not isinstance(bh, list) or not isinstance(ah, list):
+         raise fail_closed("advance post: history must be list (before and after)")
+@@ -967,13 +971,22 @@
+         if rec.get("repository_commit_sha") != expected_head:
+             raise fail_closed(f"SelectionAdvance history repository_commit_sha must equal expected_head {expected_head}, got {rec.get('repository_commit_sha')}")
+         # recorded_at equality vs new checkpoint is enforced below after reading CP.
++    elif op_kind == "normalArchitectureAdvance":
++        if len(ah) != len(bh) + 1:
++            raise fail_closed(f"ArchitectureAdvance history must append exactly one record, got {len(bh)}→{len(ah)}")
++        rec = ah[len(bh)]
++        if not isinstance(rec, dict):
++            raise fail_closed(f"advance post: new history record must be object: {rec!r}")
++        if rec.get("from") != "SELECTION_COMPLETE" or rec.get("to") != "ARCHITECTURE_ESTABLISHED":
++            raise fail_closed(f"ArchitectureAdvance history new record from/to must be SELECTION_COMPLETE→ARCHITECTURE_ESTABLISHED, got {rec!r}")
++        if not expected_head or not is_hex(str(expected_head), 40):
++            raise fail_closed("ArchitectureAdvance post requires expected_head 40-hex (deaa) to bind history repository_commit_sha; no fabricated after SHA")
++        if rec.get("repository_commit_sha") != expected_head:
++            raise fail_closed(f"ArchitectureAdvance history repository_commit_sha must equal expected_head {expected_head}, got {rec.get('repository_commit_sha')}")
++        # recorded_at equality vs new checkpoint is enforced below after reading CP.
+     else:
+-        for rec in ah[len(bh) :]:
+-            if not isinstance(rec, dict):
+-                raise fail_closed(f"advance post: new history record must be object: {rec!r}")
+-            if "recorded_at" not in rec:
+-                raise fail_closed(f"advance post: new history record missing recorded_at: {rec!r}")
+-    # machine_checkpoints / checkpoint_provenance exact for SelectionAdvance.
++        raise fail_closed(f"check_advance_post unknown op_kind {op_kind!r} (only Selection/ArchitectureAdvance, not Report)")
++    # machine_checkpoints / checkpoint_provenance exact per advance kind.
+     bmc, amc = before_doc.get("machine_checkpoints", {}), after_doc.get("machine_checkpoints", {})
+     bcp, acp = before_doc.get("checkpoint_provenance", {}), after_doc.get("checkpoint_provenance", {})
+     if not isinstance(bmc, dict) or not isinstance(amc, dict):
+@@ -996,21 +1009,36 @@
+         if bcp.get("selection") is not None:
+             raise fail_closed(f"SelectionAdvance checkpoint_provenance.selection before must be null, got {bcp.get('selection')!r}")
+         # After provenance exact is enforced below once ACTUAL new CP sha is known.
+-    else:
+-        if not changed_mc <= {"architecture"} or changed_mc == set():
++    elif op_kind == "normalArchitectureAdvance":
++        if changed_mc != {"architecture"}:
+             raise fail_closed(f"ArchitectureAdvance machine_checkpoints must change exactly {{architecture}}, got {sorted(changed_mc)}")
++        if bmc.get("architecture") != "pending" or amc.get("architecture") != "passed":
++            raise fail_closed(f"ArchitectureAdvance machine_checkpoints.architecture must be pending→passed, got {bmc.get('architecture')!r}→{amc.get('architecture')!r}")
+         for k in bcp:
++            if k == "architecture":
++                continue  # allowed null→exact transition, enforced below
+             if json.dumps(bcp[k], sort_keys=True) != json.dumps(acp.get(k), sort_keys=True):
+-                raise fail_closed(f"advance post: checkpoint_provenance existing key changed: {k!r}")
+-        for k in set(acp.keys()) - set(bcp.keys()):
+-            if "human" in json.dumps(acp[k]).lower():
+-                raise fail_closed(f"advance post: new provenance entry Human flag forbidden: {k!r}")
+-    # next_action / terminal_reason exact for SelectionAdvance.
++                raise fail_closed(f"advance post: checkpoint_provenance existing key changed (no provenance rewrites): {k!r}")
++        if set(acp.keys()) - set(bcp.keys()) != set():
++            raise fail_closed(f"ArchitectureAdvance checkpoint_provenance must not add new keys, got new {sorted(set(acp.keys()) - set(bcp.keys()))}")
++        if bcp.get("architecture") is not None:
++            raise fail_closed(f"ArchitectureAdvance checkpoint_provenance.architecture before must be null, got {bcp.get('architecture')!r}")
++        # After provenance exact is enforced below once ACTUAL new CP sha is known.
++    else:
++        raise fail_closed(f"check_advance_post unknown op_kind {op_kind!r} (only Selection/ArchitectureAdvance, not Report)")
++    # next_action / terminal_reason exact per advance kind.
+     if op_kind == "normalSelectionAdvance":
+         if after_doc.get("next_action") != "stage:architecture":
+             raise fail_closed(f"SelectionAdvance next_action must be stage:architecture, got {after_doc.get('next_action')!r}")
+         if after_doc.get("terminal_reason") is not None:
+             raise fail_closed(f"SelectionAdvance terminal_reason must be null, got {after_doc.get('terminal_reason')!r}")
++    elif op_kind == "normalArchitectureAdvance":
++        if after_doc.get("next_action") != "ARCHITECTURE_REVIEW":
++            raise fail_closed(f"ArchitectureAdvance next_action must be ARCHITECTURE_REVIEW, got {after_doc.get('next_action')!r}")
++        if after_doc.get("terminal_reason") != "HUMAN_GATE_REACHED":
++            raise fail_closed(f"ArchitectureAdvance terminal_reason must be HUMAN_GATE_REACHED, got {after_doc.get('terminal_reason')!r}")
++    else:
++        raise fail_closed(f"check_advance_post unknown op_kind {op_kind!r} (only Selection/ArchitectureAdvance, not Report)")
+     # New checkpoint: canonical FROM-state file; must exist post, regular, no symlink.
+     if not new_checkpoint_abs:
+         raise fail_closed("advance post: new_checkpoint_abs required (canonical new checkpoint path from plan)")
+@@ -1042,6 +1070,21 @@
+         want_prov = {"path": expected_rel, "sha256": inv_new.get("sha256")}
+         if acp.get("selection") != want_prov:
+             raise fail_closed(f"SelectionAdvance checkpoint_provenance.selection must equal EXACT expected CP path+ACTUAL sha {want_prov}, got {acp.get('selection')!r}")
++    elif op_kind == "normalArchitectureAdvance":
++        if cp_doc.get("from_state") != "SELECTION_COMPLETE" or cp_doc.get("to_state") != "ARCHITECTURE_ESTABLISHED":
++            raise fail_closed(f"ArchitectureAdvance new checkpoint from/to must be SELECTION_COMPLETE→ARCHITECTURE_ESTABLISHED, got {cp_doc.get('from_state')}→{cp_doc.get('to_state')}")
++        cp_recorded = cp_doc.get("recorded_at")
++        if not cp_recorded or rec.get("recorded_at") != cp_recorded:
++            raise fail_closed(f"ArchitectureAdvance history recorded_at must equal new CP recorded_at {cp_recorded!r}, got {rec.get('recorded_at')!r}")
++        # Provenance EXACT: path repo-relative + ACTUAL new CP sha (observed post, never fabricated pre).
++        if not os.path.isabs(new_checkpoint_abs) or not repo_path or not new_checkpoint_abs.startswith(repo_path.rstrip("/") + "/"):
++            raise fail_closed(f"advance post: new checkpoint must be ABS under repo_path: {new_checkpoint_abs!r} vs {repo_path!r}")
++        expected_rel = new_checkpoint_abs[len(repo_path.rstrip("/")) + 1:]
++        want_prov = {"path": expected_rel, "sha256": inv_new.get("sha256")}
++        if acp.get("architecture") != want_prov:
++            raise fail_closed(f"ArchitectureAdvance checkpoint_provenance.architecture must equal EXACT expected CP path+ACTUAL sha {want_prov}, got {acp.get('architecture')!r}")
++    else:
++        raise fail_closed(f"check_advance_post unknown op_kind {op_kind!r} (only Selection/ArchitectureAdvance, not Report)")
+     # Other absent_targets still absent is verified by caller post-inventory
+     # (new checkpoint excluded since it is expected to exist post).
+     return {"before_sha": sha256_bytes(before_raw), "after_sha": sha256_bytes(after_raw), "new_checkpoint": new_checkpoint_abs, "new_checkpoint_sha": inv_new.get("sha256"), "new_checkpoint_bytes": inv_new.get("size"), "new_checkpoint_recorded_at": cp_doc.get("recorded_at"), "changed_top_keys": sorted(list(changed_keys))}
+@@ -2789,6 +2832,98 @@
+     summaries.append(s11)
+     print(f"SELFTEST T11 {'PASS' if s11['ok'] else 'FAIL'} {s11['notes']} (execute post sequence, real do_real_step, scratch stdlib children only)")
+ 
++    # T12 v9: exact Architecture transition on the REAL check_advance_post
++    # (not mirror logic), real before-State SHAPE (prov.architecture None
++    # present — no bypass of the null→ref check). Fixture DATA only, scratch,
++    # no project/Git/child; checkpoint fixtures explicit, NOT a CORE PASS.
++    t12_dir = scratch_run / "t12-arch-exact"
++    t12_dir.mkdir(parents=False, exist_ok=False)
++    try:
++        _t12_head = "deaa75b0e10189334eb30583b5fcc3878ff3b701"
++        _t12_rec = "2026-12-01T00:00:00Z"
++        _t12_repo = scratch_run / "t12-repo"
++        _t12_repo.mkdir(parents=False, exist_ok=False)
++        _t12_live = _t12_repo / "live-state.json"
++        _t12_before = {"lifecycle_state": "SELECTION_COMPLETE", "machine_checkpoints": {"selection": "passed", "architecture": "pending"}, "checkpoint_provenance": {"selection": {"path": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/EVIDENCE_REVIEWED.json", "sha256": "636e2c6c10e400fa4d26895c66b02bcefa174d91b24dc85ad7c898e73cf178c5"}, "architecture": None}, "history": [{"from": "CANDIDATES_NORMALIZED", "to": "EVIDENCE_REVIEWED", "recorded_at": "2026-11-29T15:59:40Z", "repository_commit_sha": _t12_head}, {"from": "EVIDENCE_REVIEWED", "to": "SELECTION_COMPLETE", "recorded_at": "2026-11-29T15:59:40Z", "repository_commit_sha": _t12_head}], "next_action": "stage:architecture", "terminal_reason": None, "other_field": "keep"}
++        _t12_live.write_bytes((json.dumps(_t12_before, sort_keys=True) + "\n").encode())
++        _t12_braw = _t12_live.read_bytes()
++        _t12_bsha, _t12_bn = sha256_bytes(_t12_braw), len(_t12_braw)
++        _t12_log = t12_dir / "capture-log"
++        _t12_log.mkdir(parents=False, exist_ok=False)
++        _t12_snap = _t12_log / "mutable-before-state.json"
++        _t12_pin = capture_mutable_before_state(str(_t12_live), _t12_bsha, _t12_bn, _t12_snap)
++        t12_notes: list[str] = []
++        t12_pin_ok = bool(_t12_pin.get("sha256") == _t12_bsha and _t12_snap.read_bytes() == _t12_braw)
++        if not t12_pin_ok:
++            t12_notes.append("capture pin/snapshot mismatch")
++        _t12_cpv = _t12_repo / "cp"
++        _t12_cpv.mkdir(parents=False, exist_ok=False)
++        _t12_cp = str(_t12_cpv / "SELECTION_COMPLETE.json")
++        Path(_t12_cp).write_text(json.dumps({"from_state": "SELECTION_COMPLETE", "to_state": "ARCHITECTURE_ESTABLISHED", "recorded_at": _t12_rec}, sort_keys=True), encoding="utf-8")
++        _t12_cpsha = sha256_file(Path(_t12_cp))[1]
++        _t12_rel = os.path.relpath(_t12_cp, str(_t12_repo))
++
++        def _t12_after(**kw: object) -> dict:
++            a = json.loads(json.dumps(_t12_before))
++            a["lifecycle_state"] = "ARCHITECTURE_ESTABLISHED"
++            a["machine_checkpoints"] = {"selection": "passed", "architecture": "passed"}
++            a["checkpoint_provenance"] = {"selection": dict(_t12_before["checkpoint_provenance"]["selection"]), "architecture": {"path": _t12_rel, "sha256": _t12_cpsha}}
++            a["history"] = list(_t12_before["history"]) + [{"from": "SELECTION_COMPLETE", "to": "ARCHITECTURE_ESTABLISHED", "recorded_at": _t12_rec, "repository_commit_sha": _t12_head}]
++            a["next_action"] = "ARCHITECTURE_REVIEW"
++            a["terminal_reason"] = "HUMAN_GATE_REACHED"
++            for k, v in kw.items():
++                a[k] = v
++            return a
++
++        def _t12_check(doc: dict, cp: str, snap: str, bsha: str, bn: int) -> bool:
++            """True if postcheck PASSES (used to assert exact passes, negatives fail)."""
++            p = t12_dir / f"after-{abs(hash(json.dumps(doc, sort_keys=True))) % 100000000:08d}.json"
++            p.write_bytes((json.dumps(doc, sort_keys=True) + "\n").encode())
++            try:
++                check_advance_post(str(_t12_repo), snap, str(p), cp, "normalArchitectureAdvance", _t12_head, bsha, bn)
++                return True
++            except ValueError:
++                return False
++
++        # Exact transition: overwrite LIVE pre-postcheck (proves snapshot use), must PASS.
++        _t12_live.write_bytes((json.dumps(_t12_after(), sort_keys=True) + "\n").encode())
++        t12_exact = _t12_check(json.loads(_t12_live.read_bytes().decode()), _t12_cp, str(_t12_snap), _t12_bsha, _t12_bn)
++        if not t12_exact:
++            t12_notes.append("exact §29 transition unexpectedly failed")
++        _t12_neg: dict[str, bool] = {}
++        _t12_neg["wrong-next"] = not _t12_check(_t12_after(next_action="stage:architecture"), _t12_cp, str(_t12_snap), _t12_bsha, _t12_bn)
++        _t12_neg["wrong-terminal"] = not _t12_check(_t12_after(terminal_reason=None), _t12_cp, str(_t12_snap), _t12_bsha, _t12_bn)
++        _t12_neg["wrong-lifecycle"] = not _t12_check(dict(_t12_after(), lifecycle_state="ARCHITECTURE_FOO"), _t12_cp, str(_t12_snap), _t12_bsha, _t12_bn)
++        _bad = _t12_after()
++        _bad["checkpoint_provenance"] = {"selection": dict(_t12_before["checkpoint_provenance"]["selection"]), "architecture": {"path": _t12_rel, "sha256": "f" * 64}}
++        _t12_neg["wrong-prov-sha"] = not _t12_check(_bad, _t12_cp, str(_t12_snap), _t12_bsha, _t12_bn)
++        _bad2 = _t12_after()
++        _bad2["history"] = list(_t12_before["history"]) + [{"from": "SELECTION_COMPLETE", "to": "ARCHITECTURE_ESTABLISHED", "recorded_at": _t12_rec, "repository_commit_sha": "b" * 40}]
++        _t12_neg["wrong-history-sha"] = not _t12_check(_bad2, _t12_cp, str(_t12_snap), _t12_bsha, _t12_bn)
++        _bad3 = _t12_after()
++        _bad3["history"] = list(_t12_before["history"]) + [{"from": "SELECTION_COMPLETE", "to": "ARCHITECTURE_ESTABLISHED", "recorded_at": _t12_rec, "repository_commit_sha": _t12_head}, {"from": "ARCHITECTURE_ESTABLISHED", "to": "ARCHITECTURE_ESTABLISHED", "recorded_at": _t12_rec, "repository_commit_sha": _t12_head}]
++        _t12_neg["double-history"] = not _t12_check(_bad3, _t12_cp, str(_t12_snap), _t12_bsha, _t12_bn)
++        _bad4 = _t12_after()
++        _bad4["human_gates"] = {"architecture_review": "approved", "publication_preview": "pending"}
++        _t12_neg["human-change"] = not _t12_check(_bad4, _t12_cp, str(_t12_snap), _t12_bsha, _t12_bn)
++        _bad5 = _t12_after()
++        _bad5["other_field"] = "CHANGED"
++        _t12_neg["extra-other-field"] = not _t12_check(_bad5, _t12_cp, str(_t12_snap), _t12_bsha, _t12_bn)
++        _t12_badcp = str(_t12_cpv / "EVIDENCE_REVIEWED.json")
++        Path(_t12_badcp).write_bytes(Path(_t12_cp).read_bytes())
++        _t12_neg["wrong-cp-filename"] = not _t12_check(_t12_after(), _t12_badcp, str(_t12_snap), _t12_bsha, _t12_bn)
++        _t12_neg["snapshot-deleted"] = not _t12_check(_t12_after(), _t12_cp, str(t12_dir / "gone-snap.json"), _t12_bsha, _t12_bn)
++        for k, v in _t12_neg.items():
++            if not v:
++                t12_notes.append(f"negative {k} unexpectedly passed (must refuse)")
++        t12_ok = bool(t12_pin_ok and t12_exact and all(_t12_neg.values()))
++        s12 = {"trial": "T12-arch-exact-transition", "ok": t12_ok, "notes": t12_notes, "pin_stored": t12_pin_ok, "exact_pass": t12_exact, "negatives_refused": _t12_neg, "script_sha256": script_h, "harness_version": HARNESS_VERSION, "note": "REAL check_advance_post (not mirror), real before shape with prov None present, scratch DATA only, no project/Git/child; fixtures explicit, NOT a CORE PASS."}
++    except Exception as e:
++        s12 = {"trial": "T12-arch-exact-transition", "ok": False, "notes": [f"exception: {e!r}"], "script_sha256": script_h, "harness_version": HARNESS_VERSION}
++    (t12_dir / "trial-summary.json").write_text(json.dumps(s12, indent=2, sort_keys=True) + "\n", encoding="utf-8")
++    summaries.append(s12)
++    print(f"SELFTEST T12 {'PASS' if s12['ok'] else 'FAIL'} {s12['notes']} (arch exact transition, real postcheck, scratch DATA only)")
++
+     all_ok = all(bool(s.get("ok")) for s in summaries)
+     overall = {
+         "selftest": True,

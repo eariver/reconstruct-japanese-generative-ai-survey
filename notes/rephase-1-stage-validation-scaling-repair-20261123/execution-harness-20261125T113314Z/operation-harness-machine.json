@@ -1,0 +1,93 @@
+{
+  "harness_dir": "notes/rephase-1-stage-validation-scaling-repair-20261123/execution-harness-20261125T113314Z",
+  "harness_version": "20261125T113314Z-harness-v3",
+  "status": "HARNESS-V3_FULL776_FULL31_EXACT-ARGV__SELFTESTED-6-6__COMPLETE-PREFLIGHT-GO__NO-EXECUTE",
+  "mandatory": "astra-repair-resolution.md §§9-12 FULL (esp §12 FULL776 + full material + sequential + exact argv) + independent-harness-review B1B2",
+  "files_v1_snapshot": "snapshot-v1-20261125T113314Z/operation-harness-v1-55106-d8f417.py (v1 1229/55106/d8f417 preserved)",
+  "harness_source_counts_v3_current": {
+    "operation-harness.py": {
+      "lines": 1790,
+      "bytes": 88665,
+      "sha256": "a29ba856906bc91152c48cb3574904472e54a316b3f67510f0c4c6272fa4a891"
+    },
+    "operation-plan-TEMPLATE.json": {
+      "lines": 122,
+      "bytes": 7435,
+      "sha256": "9caeb09ff2f06c9f3c67624bddd6630322c6d52e922ac164d1e6d04549ade22a"
+    },
+    "preflight-setup-build-scripts": {
+      "build-full776-manifest.py": "derives FULL776 from frozen baseline 775 aa549.../187642B + stage c417/test b354",
+      "build-preflight-plans.py": "v2 (file_pins + sized_prefix + argv_template TBD) — superseded, preserved as history",
+      "build-v3-preflight-plans.py": "v3 (FULL776 + full 31 + exact argv + sequential) — current authority"
+    }
+  },
+  "template_executable": false,
+  "template_reason": "plan_kind missing + authorized false + FUTURE_PIN_TBD; validate_real_plan (v3 requires plan_kind EXECUTE + source_full776 776 + preserved_exact 31 + exact argv, no TBD) MUST refuse (T5 proves in v3 run 122807Z 6/6)",
+  "root_s12_FULL776": {
+    "baseline_775_manifest": "notes/rephase-1-prior-artifact-reader-repair-20261117/source-packaging/final-20261122T114000Z/complete-prior-artifact-reader-manifest.json (187642B aa54944ff032450fc4cb5701668c6b5ad01a53b3000c73b078292ac27bcbdb15, 775 entries, stage 1e4c.../51927)",
+    "FULL776_expected_manifest": "preflight-setup/full776-expected-manifest-20261125T121223Z.json (195898B b0cc3104a34abdefc7317634e32699cc525da37b0b8111b23d10ce26ae036289, 776 unique paths, stage c417.../111759 + test b354.../60784, git_mode 100644/physical 0o664)",
+    "derivation": "baseline 775 (stage 1e4c updated to c417) + new test b354 = 776, no duplicates, exact sha64/bytes/modes (no prefix)",
+    "new_copy_verified": ".rephase-1-editorial-runtime/stage-validation-scaling-real-20261125T120751Z/candidate-work: FULL776 working (776 sha/bytes/modes match) + committed (non-sources clean + ls-files batch modes + stage 2ecf.../test cd6dec... blobs) + HEAD deaa/parent e59/tree 7aa/toplevel/diff 2 files — FULL776-GO (build-full776-manifest.py)",
+    "thin_manifest_note": "source776manifest.json (deaa/e59/7aa + 2 updates) is BASE+DELTA summary NOT full enumeration; gate uses EXPECTED FULL776 (not only parent diff)"
+  },
+  "root_s12_full_material_31": {
+    "preserved_exact_31": "9 (States 2 + Profiles 2 + CPs 2 + completions 2 + old SP e59 report 1704 e42455...) + 8 refs (research candidate evidence/views/ledger/profile-completeness full) + 14 outputs (candidate-matrix/selection/architecture/summary/attention/input/audit full) = 31, all full sha64 (no prefix, no sized_prefix branch — removed)",
+    "expected_sources": "States/Profiles/CPs/completions/8 refs/14 outputs full from entry-binding-r2-machine.json full actual rows (correct 64-char; SP-Profile uses entry-binding correct, NOT malformed 67-char R1 prose); old SP report full from independent-real-validation-review-machine (e42455.../1704, 64-char correct)",
+    "derivation_label": "Parse actual new copy ONLY AFTER parent expected full verified (State hash → profile/CP refs; PREARCH → 4 refs; audit self hash → 5 outputs+input; archive == frozen input); label derivation not rebaseline. All files repo-relative translated to new copy. No regular Data modification (working==expected, no State/ref writes).",
+    "sequential_absences": "SP plan: guards 2 + forward CPs 4 + own SP new target (7 total, must absent); W34 plan: guards 2 + forward CPs 4 + own W34 new target (7 total, must absent). W34 must NOT require SP new target absent (SP may have succeeded; each separate dispatch). Both forward CPs+guards remain absent, all before-State unchanged report-only. No auto W34/advance.",
+    "old_v2_partial_note": "v2 preflight GO 121223Z (preserved as history) checked ONLY 2 source pins (stage/test) + prefix14 (sizes+prefix), NOT FULL776 + full 31 — annotated partial, NOT full entry PASS (root §12 NOT ACCEPTED). v3 123110Z is COMPLETE authority."
+  },
+  "root_s12_exact_argv": {
+    "argv": "[sys.executable, -m, scripts.survey_stage_validation_v2, --repo-root ABS, --state REL, --artifact candidate-matrix=REL, --artifact candidate-selection=REL, --output REL]",
+    "cfg": "default actual (omit --config, use CLI default); no --recorded-at (use CLI UTC default). No --help/import probe (prior argv pattern minus --config/--recorded-at, not from project import).",
+    "SP": "--repo-root <ABS-real> --state sources/SP-efficient-llm-2026/production-state.json --artifact candidate-matrix=sources/SP-efficient-llm-2026/candidate-matrix-v2.json --artifact candidate-selection=sources/SP-efficient-llm-2026/candidate-selection-v2.json --output sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json",
+    "W34": "--repo-root <ABS-real> --state sources/2026-W34/production-state.json --artifact candidate-matrix=sources/2026-W34/candidate-matrix-v2.json --artifact candidate-selection=sources/2026-W34/candidate-selection-v2.json --output sources/2026-W34/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json",
+    "no_TBD": "preflight + execute validate exact argv (no TBD, no argv_template); future §12 EXECUTE repeats same gate + runs child"
+  },
+  "selftests_v3": {
+    "mode": "--selftest (stdlib-only, owned scratch, packet raw-selftests/)",
+    "runs_preserved": [
+      "selftest-20261125T113556Z (v1 buggy)",
+      "selftest-20261125T113643Z (v1 5/5)",
+      "selftest-20261125T120716Z (v2 6/6)",
+      "selftest-20261125T120838Z (v2 6/6)",
+      "selftest-20261125T121207Z (v2 6/6)",
+      "selftest-20261125T122807Z (v3 6/6 current authority: T1 ok/0, T2 3, T3 term/-15 wall 2.00s, T4 refusal, T5 fail-closed, T6 kill/-9 wall 7.00s)"
+    ],
+    "current_authority": "selftest-20261125T122807Z, 6/6 PASS, script a29ba856... (v3 FULL776 gate + full material + exact argv validation; child Popen/GROUP unchanged, timers not duplicated per root — T3/T6 unchanged logic, T5 template rejection still FAIL-CLOSED)",
+    "no_dummy_core_pass": true
+  },
+  "readonly_preflight_v3_COMPLETE": {
+    "harness_sha256_bound": "a29ba856906bc91152c48cb3574904472e54a316b3f67510f0c4c6272fa4a891",
+    "source_manifest": "full776-expected-manifest-20261125T121223Z.json (195898B b0cc3104a34abdefc7317634e32699cc525da37b0b8111b23d10ce26ae036289)",
+    "setup_identity_current": "preflight-setup/setup-identity-20261125T123038Z? Actually v3 setup via build-v3 (no separate setup-identity? build-v3 verifies materials + writes plans directly, no setup-identity file — setup identity is FULL776-GO + V3-SETUP-GO outputs + gate JSONs)",
+    "plans_current_v3": [
+      "preflight-plans/SP-READONLY-preflight-20261125T123110Z.json (220190B 3c66dcae2db19dfbca389984cb22fa5f5143a8b2addc2dcc549dd3b97309d6a6, plan_kind READONLY-preflight, authorized false, exact argv, FULL776 + 31 + sequential own-target)",
+      "preflight-plans/W34-READONLY-preflight-20261125T123110Z.json (220090B 01d019260578957532c0f6a7bcef51b5b4cb28101a95bcc546a1918a0a8dc919, same)"
+    ],
+    "plans_superseded_history": [
+      "121126Z v2 (file_pins + sized_prefix + argv_template TBD, never preflighted)",
+      "121223Z v2 GO (partial: 2 pins + prefix14, NOT FULL776 — annotated NOT full entry PASS)",
+      "123038Z v3 BLOCKED (exact argv with --config, refused by gate requiring no --config — preserved, no marker)"
+    ],
+    "preflight_results_v3": {
+      "execution_markers_empty": true,
+      "SP": "GO (head deaa/parent e59/tree 7aa, FULL776 776 working+committed, preserved_exact 31, absent 7 own, exact argv, no child)",
+      "W34": "GO (same gate, separate marker/raw, own new target only, no SP coupling)",
+      "verdict": "COMPLETE-PREFLIGHT-GO (SAME mandatory gate each, not real marker, no child)"
+    }
+  },
+  "counts_for_review": {
+    "FULL776_working": 776,
+    "FULL776_committed_modes": 776,
+    "FULL776_stage_test_blobs": 2,
+    "FULL776_non_sources_clean": true,
+    "material_full_31": 31,
+    "material_breakdown": "9 (States 2 + Profiles 2 + CPs 2 + completions 2 + old SP 1) + 8 refs + 14 outputs = 31 (no dup with source 776, which has 0 sources/*)",
+    "exec_markers": 0,
+    "preflight_markers_v3_GO": 2,
+    "preflight_raw_v3_GO": 2
+  },
+  "independent_review": "REQUIRED BEFORE any §12 execute. Review v3 harness (FULL776 gate, no sized_prefix, full 31, sequential, exact argv) + TEMPLATE fail-closed + 6 selftest runs (esp 122807Z 6/6) + new copy independence/identity + FULL776 manifest (b0cc3104/195898) + entry-binding full rows (no malformed 67-char) + v3 123110Z plans (exact argv, harness+manifest bound, final plan SHAs above) + SP/W34 COMPLETE preflight GO (gate JSONs) + exec markers 0. Confirm: stdlib-only (except readonly Git new copy), no project execution, O_EXCL, owned-PGID kill, monotonic deadlines, env scrub, no 124, no auto advance, no TBD, no prefix, no rebaseline.",
+  "bounds": "No runtime/source/State/ref writes/network/subagents/Human readback now. Only selftests stdlib + Git readonly new copy + root data setup. Saved e59/frozen author/old real/proofs untouched except NEW real copy (independent, preserved). Whole NOT_READY/DM021+022OPEN/audit unstarted."
+}

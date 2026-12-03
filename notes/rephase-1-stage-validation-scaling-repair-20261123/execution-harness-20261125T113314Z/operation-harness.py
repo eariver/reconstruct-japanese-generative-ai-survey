@@ -1,0 +1,1790 @@
+#!/usr/bin/env python3
+"""Packet-local one-shot stage-validation operation harness (v2: mandatory Git gate + preflight-only).
+
+Scope / authority (read this first):
+- External operation evidence only. NOT a public shipping module/schema/framework.
+- Stdlib only. MUST NOT import project source (no scripts.*, no survey_*),
+  MUST NOT invoke project validators (--help/import probe/runtime/test/advance
+  all forbidden in harness development and in READONLY-preflight). Real
+  execution is authorized only by a separate future root dispatch (exact
+  §12) with a fully pinned EXECUTE plan (authorized_for_real_execution=true,
+  plan_kind=EXECUTE, exact HEAD/tree/file pins, no TBD). TEMPLATE plus
+  READONLY-preflight plans MUST fail closed for execute.
+- No shell=True anywhere. Child is Popen(start_new_session=True) with explicit
+  argv/cwd/env, monotonic deadline via wait/communicate(timeout=remaining),
+  owned-PGID-only TERM grace then KILL, wait/reap, distinct timeout/child-code
+  /wrapper classification (never 124). KILL fallback (timeout-kill, exit -9)
+  is proven by T6 SIGTERM-ignoring owned stdlib child (deadline 2s grace 5s).
+- Exclusive per-operation attempt marker O_EXCL bound to
+  op_id/issue/stage/source + unique raw directory. No retry/overwrite if
+  preflight/import/spawn fails. Repeated call with same op_id MUST refuse even
+  with a fresh log dir unless a new explicit root op_id is authorized.
+  Preflight-only uses separate preflight-markers/preflight-raw and NEVER
+  consumes the execution marker (markers/ stays empty after preflight).
+  Execute mode repeats the SAME mandatory gate AFTER acquiring its O_EXCL
+  marker, so a prior preflight PASS is never reusable authority.
+- Env scrub: remove GIT_DIR/WORK_TREE/INDEX/COMMON/OBJECT/ALTERNATES overrides
+  etc., set GIT_NO_LAZY_FETCH=1, GIT_OPTIONAL_LOCKS=0,
+  PYTHONDONTWRITEBYTECODE=1, PYTHONPATH=<abs real repo>, preserve HOME, never
+  write config. Read-only Git gate adds GIT_CONFIG_NOSYSTEM=1 and
+  GIT_CONFIG_GLOBAL=/dev/null (no config/HOME writes) with lazy-fetch disabled
+  and explicit --git-dir/--work-tree (no reliance on ambient overrides).
+- Direct CLI preferred: real argv MUST be
+  [sys.executable, "-m", "scripts.survey_stage_validation_v2", ...exact flags...]
+  with cwd=ABS real repo and PYTHONPATH=same. No custom runpy shim, no
+  monkeypatched validator/context, existing project CLI unmodified.
+- Mandatory real gate (ALWAYS, no skip flag): explicit repo toplevel,
+  full expected HEAD/parent/tree (==, never prefix, never observed-as-expected,
+  never missing-ok/fallback/rehash-into-baseline), intended source776
+  (ls-files count + diff name-only + stage/test pins), and approved
+  State/Profile/CP/completion/guard/forward-checkpoint/old-SP-report/14-outputs
+  /new-target bindings. Missing objects/errors refuse. Read-only Git commands
+  are allowlisted (rev-parse/log/ls-files/diff/status, --no-pager, explicit
+  dirs, 30s timeout). Git execution is allowed ONLY on the explicit NEW real
+  copy after separate root setup authorization, never on reconstruct Git,
+  never during selftests (selftests remain stdlib-only, no Git).
+- Grace + postchecks must fit below the outer tool timeout buffer. No auto
+  stage advance on report PASS; harness returns parsed report fields for root.
+- Interruption bound (honest, Q1): if the parent itself is SIGINT-killed or the
+  outer tool times out before RESULT.json/post-inventory/child-record completion,
+  all-fields capture is NOT guaranteed. Raw child-stdout/stderr.bin, marker,
+  and already-exclusively-written files are best-effort preserved; no global
+  crash-safe promise.
+- Selftest mode (--selftest) uses ONLY harmless stdlib-only children
+  (print / sys.exit / short sleep + owned grandchild / SIGTERM-ignoring KILL
+  probe) with child cwd and trial raw/markers in owned /tmp/opencode or ignored
+  runtime scratch. Preserved logs are parent writes into the packet
+  raw-selftests/ dir (allowed NEW packet files). NEVER prints dummy CORE PASS.
+  Prints clearly SELFTEST status, no auth.
+- Preflight-only mode (--preflight-only) invokes the SAME mandatory gate
+  without marker/child execution (separate preflight marker/raw). Any preflight
+  failure STOPs with no local fix/retry, even before child.
+
+Usage (execute, future §12 only, separate EXECUTE artifact required):
+  python3 operation-harness.py --plan <EXECUTE-plan.json> --step-id <STEP_ID>
+    [--grace-s 5.0]
+
+Usage (preflight-only, READONLY, allowed now after setup authorization):
+  python3 operation-harness.py --preflight-only --plan <READONLY-plan.json> --step-id <STEP_ID>
+
+Usage (harness development selftests, allowed now):
+  python3 operation-harness.py --selftest \
+    --selftest-log-dir <packet raw-selftests ABS> \
+    --scratch-parent <owned /tmp/opencode/... ABS> \
+    [--grace-s 1.0]
+
+Exit codes (harness wrapper, NOT child):
+  0 = harness completed; child completed within deadline (child returncode in
+      result.json, even if nonzero; root decides PASS/FAIL from report/fields).
+      For --preflight-only, 0 = GO (mandatory gate passed, observations recorded).
+  2 = child timed out; owned PGID TERM/KILLed, reaped; timed_out=true in JSON.
+  1 = preflight/marker/plan/pin failure (STOP, no retry). Includes template
+      fail-closed refusal, exclusive-refusal, and preflight BLOCK.
+  3 = spawn/postcheck/report-capture failure (STOP, no retry, partial preserved).
+Never exit 124 for timeout.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+HARNESS_VERSION = "20261125T113314Z-harness-v3"
+ALLOWED_VALIDATION_MODULES = ["scripts.survey_stage_validation_v2"]
+# Advance CLI module is intentionally NOT allowlisted. Future advance phase
+# requires separate root dispatch with report + genuine R2 indep review inputs
+# then normal agent CLI, no approve cmd / State write outside API. Any advance
+# op_kind in a plan whose allowed_ops does not include it MUST refuse.
+REAL_DEADLINE_S = 1200
+DEFAULT_GRACE_S = 5.0
+GIT_READONLY_TIMEOUT_S = 30.0
+# Read-only Git allowlist: exact subcommands only, --no-pager, explicit
+# --git-dir/--work-tree, no fetch/pull/checkout/commit/config/write.
+GIT_ALLOWLIST = {"rev-parse", "log", "ls-files", "diff", "status"}
+
+# Env vars that could redirect Git away from the intended real copy. Scrubbed.
+GIT_SCRUB_VARS = [
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_COMMON_DIR",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_CEILING_DIRECTORIES",
+    "GIT_DISCOVERY_ACROSS_FILESYSTEM",
+    "GIT_CONFIG",
+    "GIT_CONFIG_GLOBAL",
+    "GIT_CONFIG_SYSTEM",
+    "GIT_NAMESPACE",
+    "GIT_PREFIX",
+    "GIT_SUPER_PREFIX",
+    "GIT_EXTERNAL_DIFF",
+]
+
+
+def utc_now_iso() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: Path) -> tuple[int, str]:
+    h = hashlib.sha256()
+    n = 0
+    with open(path, "rb") as f:
+        while True:
+            chunk = f.read(65536)
+            if not chunk:
+                break
+            h.update(chunk)
+            n += len(chunk)
+    return (n, h.hexdigest())
+
+
+def is_hex(s: object, length: int) -> bool:
+    if not isinstance(s, str):
+        return False
+    if len(s) != length:
+        return False
+    try:
+        int(s, 16)
+    except ValueError:
+        return False
+    # require lowercase hex canonical (fail closed on uppercase/prefix)
+    if s != s.lower():
+        return False
+    if s.startswith("0x"):
+        return False
+    return True
+
+
+def contains_tbd_placeholder(obj: object) -> bool:
+    """Fail-closed TBD detector. Any string containing TBD or FUTURE_PIN
+    in a required pin field causes refusal. Does not invent expected SHA."""
+    if isinstance(obj, str):
+        u = obj.upper()
+        return ("TBD" in u) or ("FUTURE_PIN" in u)
+    if isinstance(obj, dict):
+        return any(contains_tbd_placeholder(k) or contains_tbd_placeholder(v) for k, v in obj.items())
+    if isinstance(obj, (list, tuple)):
+        return any(contains_tbd_placeholder(v) for v in obj)
+    return False
+
+
+def scrub_child_env(cwd_abs: str, preserve_home: str | None) -> dict[str, str]:
+    env: dict[str, str] = dict(os.environ)
+    for k in GIT_SCRUB_VARS:
+        env.pop(k, None)
+    # Explicit required settings.
+    env["GIT_NO_LAZY_FETCH"] = "1"
+    env["GIT_OPTIONAL_LOCKS"] = "0"
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    # PYTHONPATH same as ABS real repo (exact, no inherited leakage).
+    env["PYTHONPATH"] = cwd_abs
+    # Preserve HOME, never write config. If HOME missing, keep missing (fail
+    # in preflight rather than invent).
+    if preserve_home is not None:
+        env["HOME"] = preserve_home
+    # Remove PYTHONHOME if present (could redirect stdlib); keep failure
+    # visible rather than silent.
+    env.pop("PYTHONHOME", None)
+    # Ensure no lazy-fetch / alternates sneak via GIT_CONFIG_COUNT etc.
+    for k in list(env.keys()):
+        if k.startswith("GIT_CONFIG_") or k.startswith("GIT_REPLACE_"):
+            # GIT_CONFIG_* could inject config; scrub except the two we set.
+            if k not in ("GIT_NO_LAZY_FETCH", "GIT_OPTIONAL_LOCKS"):
+                env.pop(k, None)
+    return env
+
+
+def scrub_git_readonly_env() -> dict[str, str]:
+    """Scrubbed env for read-only Git gate: lazy-fetch disabled, root overrides
+    scrubbed, no config/HOME writes (NOSYSTEM + GLOBAL=/dev/null)."""
+    env: dict[str, str] = dict(os.environ)
+    for k in GIT_SCRUB_VARS:
+        env.pop(k, None)
+    env["GIT_NO_LAZY_FETCH"] = "1"
+    env["GIT_OPTIONAL_LOCKS"] = "0"
+    env["GIT_CONFIG_NOSYSTEM"] = "1"
+    env["GIT_CONFIG_GLOBAL"] = "/dev/null"
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    home = os.environ.get("HOME")
+    if home:
+        env["HOME"] = home
+    env.pop("PYTHONHOME", None)
+    env.pop("PYTHONPATH", None)
+    for k in list(env.keys()):
+        if k.startswith("GIT_CONFIG_") and k not in (
+            "GIT_CONFIG_NOSYSTEM",
+            "GIT_CONFIG_GLOBAL",
+        ):
+            env.pop(k, None)
+        if k.startswith("GIT_REPLACE_"):
+            env.pop(k, None)
+    # PYTHONPATH must not leak project source into Git helper (Git itself is
+    # not Python, but guard anyway).
+    return env
+
+
+def run_readonly_git(repo_path: str, git_args: list[str], timeout_s: float = GIT_READONLY_TIMEOUT_S) -> tuple[int, str, str]:
+    """Run one allowlisted read-only Git command on the explicit NEW repo.
+
+    Safety: no shell, explicit --git-dir/--work-tree (no reliance on ambient
+    GIT_DIR/WORK_TREE, which are scrubbed), --no-pager, allowlisted subcommand
+    only (rev-parse/log/ls-files/diff/status), scrubbed env with lazy-fetch
+    disabled + NOSYSTEM/GLOBAL=/dev/null, preserved HOME, never writes config.
+    Any timeout/error/nonzero is a gate failure (FAIL-CLOSED, no fallback).
+    """
+    if not os.path.isabs(repo_path) or not os.path.isdir(repo_path):
+        raise ValueError(f"repo_path must be ABS existing dir, got {repo_path!r}")
+    if not git_args or not isinstance(git_args, list) or not all(isinstance(a, str) for a in git_args):
+        raise ValueError("git_args must be non-empty list[str]")
+    sub = git_args[0]
+    if sub not in GIT_ALLOWLIST:
+        raise ValueError(f"git subcommand {sub!r} not in allowlist {sorted(GIT_ALLOWLIST)}")
+    # Forbid write-y flags even under allowlisted subcommands (fail closed).
+    forbidden = ("--rebase", "--merge", "--pull", "--push", "--fetch", "--clone",
+                 "--checkout", "--commit", "--amend", "--reset", "--clean",
+                 "--config", "gc", "prune", "reflog", "update-ref")
+    joined = " ".join(git_args)
+    for f in forbidden:
+        if f in joined:
+            raise ValueError(f"git args contain forbidden token {f!r}: {git_args!r}")
+    git_dir = os.path.join(repo_path, ".git")
+    if not os.path.isdir(git_dir):
+        raise ValueError(f".git dir missing in repo_path {repo_path!r} (no init here)")
+    # Independence: refuse alternates/commondir (must be independent COPY).
+    if os.path.exists(os.path.join(git_dir, "objects", "info", "alternates")):
+        raise ValueError("refuse: .git/objects/info/alternates exists (not independent COPY)")
+    if os.path.exists(os.path.join(git_dir, "commondir")):
+        raise ValueError("refuse: .git/commondir exists (not independent COPY)")
+    argv = ["git", "--no-pager", f"--git-dir={git_dir}", f"--work-tree={repo_path}"] + git_args
+    env = scrub_git_readonly_env()
+    try:
+        proc = subprocess.run(
+            argv,
+            cwd=repo_path,
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            stdin=subprocess.DEVNULL,
+            shell=False,
+            timeout=timeout_s,
+            start_new_session=True,
+            check=False,
+            text=True,
+        )
+    except subprocess.TimeoutExpired as e:
+        raise ValueError(f"git timeout after {timeout_s}s: {argv!r} partial={str(e)[:200]}")
+    except OSError as e:
+        raise ValueError(f"git spawn failed: {e!r} argv={argv!r}")
+    return (proc.returncode, proc.stdout, proc.stderr)
+
+
+def exclusive_write_bytes(path: Path, data: bytes) -> None:
+    """Create path with O_CREAT|O_EXCL|O_WRONLY. Refuse if exists."""
+    flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY
+    fd = os.open(str(path), flags, 0o644)
+    try:
+        # Single write loop; no overwrite, no append to existing.
+        view = memoryview(data)
+        while view:
+            nw = os.write(fd, view)
+            view = view[nw:]
+    finally:
+        os.close(fd)
+
+
+def inventory_one_path(path_str: str) -> dict:
+    """Stdlib-only inventory of one path. No follow for alias detection:
+    lstat first; if symlink, record link target and refuse to follow."""
+    rec: dict = {"path": path_str}
+    try:
+        st = os.lstat(path_str)
+    except FileNotFoundError:
+        rec.update({"exists": False})
+        return rec
+    except OSError as e:
+        rec.update({"exists": None, "error": f"lstat-failed: {e!r}"})
+        return rec
+    import stat as statmod
+
+    rec["exists"] = True
+    if statmod.S_ISLNK(st.st_mode):
+        try:
+            target = os.readlink(path_str)
+        except OSError as e:
+            target = f"<readlink-failed: {e!r}>"
+        rec.update({"is_symlink": True, "symlink_target": target, "is_file": False, "is_dir": False})
+        return rec
+    rec["is_symlink"] = False
+    if statmod.S_ISDIR(st.st_mode):
+        rec.update({"is_dir": True, "is_file": False})
+        try:
+            entries = sorted(os.listdir(path_str))
+        except OSError as e:
+            rec.update({"list_error": f"{e!r}"})
+            return rec
+        rec["entry_count"] = len(entries)
+        rec["entries"] = entries[:200]
+        rec["entries_truncated"] = len(entries) > 200
+        return rec
+    if statmod.S_ISREG(st.st_mode):
+        rec.update({"is_file": True, "is_dir": False, "size": st.st_size})
+        try:
+            n, h = sha256_file(Path(path_str))
+            rec.update({"sha256": h, "hashed_bytes": n})
+        except OSError as e:
+            rec.update({"hash_error": f"{e!r}"})
+        return rec
+    rec.update({"is_file": False, "is_dir": False, "other_kind": True, "mode": oct(st.st_mode)})
+    return rec
+
+
+def try_proc_snapshot(pid: int) -> dict | None:
+    """Best-effort optional /proc snapshot. Failures return None (not fatal)."""
+    try:
+        with open(f"/proc/{pid}/cmdline", "rb") as f:
+            raw = f.read(4096)
+        return {"cmdline_prefix_hex": raw[:256].hex(), "cmdline_len": len(raw)}
+    except Exception:
+        return None
+
+
+def run_child_owned(
+    argv: list[str],
+    cwd: str,
+    env: dict[str, str],
+    deadline_s: float,
+    grace_s: float,
+    stdout_path: Path,
+    stderr_path: Path,
+) -> dict:
+    """Run one child with actually enforced monotonic deadline, owned PGID only.
+
+    No shell. start_new_session=True so child PID == PGID. wait/communicate
+    with timeout=remaining (never external tool timeout). On expiry, signal
+    ONLY owned PGID (verified pgid==pid), bounded TERM grace then KILL,
+    wait/reap, collect output. Returns record dict.
+    """
+    if not isinstance(argv, list) or not argv or not all(isinstance(a, str) for a in argv):
+        raise ValueError("argv must be non-empty list[str]")
+    if not os.path.isabs(cwd) or not os.path.isdir(cwd):
+        raise ValueError(f"cwd must be ABS existing dir, got {cwd!r}")
+    if deadline_s <= 0 or grace_s < 0:
+        raise ValueError("deadline_s>0 grace_s>=0 required")
+
+    utc_start = utc_now_iso()
+    mono_start = time.monotonic()
+    # Exclusive stdout/stderr files (parent logs, not child writes outside).
+    # Created by parent before spawn so child output is captured to files.
+    out_fd = os.open(str(stdout_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+    err_fd = os.open(str(stderr_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+    # We use Popen with stdout=PIPE/stderr=PIPE then write to files ourselves
+    # to keep exact bytes + hashes in memory-bounded way? For expected small
+    # validator output this is fine; for large output PIPE could block, so we
+    # use communicate() with files? Simpler robust: Popen(stdout=out_fd,
+    # stderr=err_fd) then wait(). But then we cannot use communicate timeout
+    # for output? wait(timeout) works the same. Use file descriptors directly
+    # to avoid PIPE deadlock on large output.
+    os.close(out_fd)
+    os.close(err_fd)
+    # Reopen for Popen (Popen will open them). Remove the empty files first?
+    # We already created them exclusively; Popen with stdout=open(path,'ab')
+    # would truncate? Avoid truncation: open in append? Actually Popen needs
+    # file objects. Use explicit open in 'wb' after exclusive create would
+    # truncate an existing file — but we just created empty, so truncate is
+    # same as empty. To keep O_EXCL semantics, keep files and open 'ab'.
+    out_f = open(str(stdout_path), "ab", buffering=0)
+    err_f = open(str(stderr_path), "ab", buffering=0)
+    try:
+        proc = subprocess.Popen(
+            argv,
+            cwd=cwd,
+            env=env,
+            stdout=out_f,
+            stderr=err_f,
+            stdin=subprocess.DEVNULL,
+            start_new_session=True,
+            shell=False,
+        )
+    except Exception as e:
+        out_f.close()
+        err_f.close()
+        mono_end = time.monotonic()
+        return {
+            "spawned": False,
+            "pid": None,
+            "pgid": None,
+            "utc_start": utc_start,
+            "utc_end": utc_now_iso(),
+            "wall_s": mono_end - mono_start,
+            "exit_code": None,
+            "timed_out": False,
+            "wrapper": "spawn-failed",
+            "error": f"{e!r}",
+        }
+    pid = proc.pid
+    try:
+        pgid = os.getpgid(pid)
+    except Exception as e:
+        pgid = None
+        proc.kill()
+        proc.wait()
+        out_f.close()
+        err_f.close()
+        mono_end = time.monotonic()
+        return {
+            "spawned": True,
+            "pid": pid,
+            "pgid": None,
+            "utc_start": utc_start,
+            "utc_end": utc_now_iso(),
+            "wall_s": mono_end - mono_start,
+            "exit_code": proc.returncode,
+            "timed_out": False,
+            "wrapper": "spawn-failed",
+            "error": f"getpgid-failed: {e!r}",
+        }
+    owned = (pgid == pid)
+    proc_snapshot = try_proc_snapshot(pid)
+    # Deadline enforcement with monotonic clock.
+    remaining = deadline_s - (time.monotonic() - mono_start)
+    if remaining <= 0:
+        remaining = 0.01
+    timed_out = False
+    term_sent_utc = None
+    kill_sent_utc = None
+    try:
+        proc.wait(timeout=remaining)
+    except subprocess.TimeoutExpired:
+        timed_out = True
+        # Verify ownership before any signal: pgid must still equal pid.
+        try:
+            cur_pgid = os.getpgid(pid)
+        except Exception:
+            cur_pgid = None
+        if cur_pgid != pid or not owned:
+            # Do NOT kill unrelated PGID. Record and wait without signal?
+            # Still need to reap; try graceful wait then KILL only if owned.
+            # Here ownership is unexpected -> STOP without signaling.
+            out_f.close()
+            err_f.close()
+            # Best-effort reap with short wait (child may still run; we do NOT
+            # kill unrelated group). Mark wrapper ownership-failed.
+            try:
+                proc.wait(timeout=grace_s)
+            except subprocess.TimeoutExpired:
+                pass
+            mono_end = time.monotonic()
+            return {
+                "spawned": True,
+                "pid": pid,
+                "pgid": pgid,
+                "proc_snapshot": proc_snapshot,
+                "owned": False,
+                "utc_start": utc_start,
+                "utc_end": utc_now_iso(),
+                "wall_s": mono_end - mono_start,
+                "exit_code": proc.returncode,
+                "timed_out": True,
+                "wrapper": "ownership-failed-no-kill",
+                "error": f"pgid mismatch: pgid={pgid} pid={pid} cur={cur_pgid}",
+            }
+        # Owned: TERM only owned PGID.
+        term_sent_utc = utc_now_iso()
+        try:
+            os.killpg(pgid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        except Exception as e:
+            out_f.close()
+            err_f.close()
+            mono_end = time.monotonic()
+            return {
+                "spawned": True,
+                "pid": pid,
+                "pgid": pgid,
+                "owned": True,
+                "utc_start": utc_start,
+                "utc_end": utc_now_iso(),
+                "wall_s": mono_end - mono_start,
+                "exit_code": proc.returncode,
+                "timed_out": True,
+                "wrapper": "term-signal-failed",
+                "term_sent_utc": term_sent_utc,
+                "error": f"{e!r}",
+            }
+        try:
+            proc.wait(timeout=grace_s)
+        except subprocess.TimeoutExpired:
+            kill_sent_utc = utc_now_iso()
+            try:
+                os.killpg(pgid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            # After KILL, reap (blocking but bounded: KILL should terminate
+            # promptly; use short timeout then record if still alive).
+            try:
+                proc.wait(timeout=5.0)
+            except subprocess.TimeoutExpired:
+                out_f.close()
+                err_f.close()
+                mono_end = time.monotonic()
+                return {
+                    "spawned": True,
+                    "pid": pid,
+                    "pgid": pgid,
+                    "owned": True,
+                    "utc_start": utc_start,
+                    "utc_end": utc_now_iso(),
+                    "wall_s": mono_end - mono_start,
+                    "exit_code": proc.returncode,
+                    "timed_out": True,
+                    "wrapper": "kill-still-alive",
+                    "term_sent_utc": term_sent_utc,
+                    "kill_sent_utc": kill_sent_utc,
+                }
+    # Reaped (either completed or TERM/KILLed).
+    out_f.close()
+    err_f.close()
+    mono_end = time.monotonic()
+    # Hash captured output files.
+    try:
+        out_n, out_h = sha256_file(stdout_path)
+    except OSError as e:
+        out_n, out_h = -1, f"<hash-failed: {e!r}>"
+    try:
+        err_n, err_h = sha256_file(stderr_path)
+    except OSError as e:
+        err_n, err_h = -1, f"<hash-failed: {e!r}>"
+    if timed_out:
+        if kill_sent_utc is not None:
+            wrapper = "timeout-kill"
+        else:
+            wrapper = "timeout-term"
+    else:
+        if proc.returncode == 0:
+            wrapper = "ok"
+        else:
+            wrapper = "child-nonzero"
+    return {
+        "spawned": True,
+        "pid": pid,
+        "pgid": pgid,
+        "owned": True,
+        "proc_snapshot": proc_snapshot,
+        "utc_start": utc_start,
+        "utc_end": utc_now_iso(),
+        "wall_s": mono_end - mono_start,
+        "exit_code": proc.returncode,
+        "timed_out": timed_out,
+        "wrapper": wrapper,
+        "term_sent_utc": term_sent_utc,
+        "kill_sent_utc": kill_sent_utc,
+        "stdout_path": str(stdout_path),
+        "stderr_path": str(stderr_path),
+        "stdout_bytes": out_n,
+        "stdout_sha256": out_h,
+        "stderr_bytes": err_n,
+        "stderr_sha256": err_h,
+    }
+
+
+def mandatory_source_material_gate(repo_path: str, source_expected: dict, material_expected: dict) -> dict:
+    """ALWAYS-run mandatory read-only source/material gate (no skip flag, root §12).
+
+    Source: explicit toplevel, full HEAD/parent/tree (==, never prefix/observed/
+    missing-ok/fallback/rehash), intended FULL776 (count/pathset/duplicates/
+    prefix rejection; NOT only parent diff), working files vs expected sha/bytes/
+    modes + committed blob/mode vs worktree (status clean for non-sources +
+    ls-files batch + stage/test blobs). .git regular independent dir checked
+    before ANY Git (no parent reconstruct fallback), no alternates/commondir.
+    Material: full hashes ONLY (no sized_prefix branch); 9+8+14=31 exact
+    (States/Profiles/CPs/completions/old-SP + 8 refs + 14 outputs), modes,
+    guard/forward/own-new-target absences (sequential: each plan owns own new
+    target only). Any missing/error refuses (FAIL-CLOSED, no autorelax).
+    Uses ONLY read-only Git (allowlisted) + stdlib. No marker/child here.
+    Returns observations dict (actuals) on PASS.
+    """
+    if not isinstance(source_expected, dict) or not isinstance(material_expected, dict):
+        raise fail_closed("source_expected/material_expected must be objects")
+    if contains_tbd_placeholder(source_expected) or contains_tbd_placeholder(material_expected):
+        raise fail_closed("source/material pins contain TBD/FUTURE_PIN (fill after root bind, never invent)")
+    # Required source keys (FULL776, no optional skip).
+    for k in ("expected_head", "expected_parent", "expected_tree", "intended_total", "expected_diff_name_only", "source_full776", "stage_git_blob", "test_git_blob"):
+        if k not in source_expected:
+            raise fail_closed(f"source_expected missing {k!r}")
+    exp_head = source_expected["expected_head"]
+    exp_parent = source_expected["expected_parent"]
+    exp_tree = source_expected["expected_tree"]
+    if not is_hex(exp_head, 40) or not is_hex(exp_parent, 40) or not is_hex(exp_tree, 40):
+        raise fail_closed("source_expected head/parent/tree must be exact 40-char lowercase hex (no prefix)")
+    # .git regular independent dir BEFORE any Git (no parent reconstruct fallback).
+    git_dir = os.path.join(repo_path, ".git")
+    try:
+        st = os.lstat(git_dir)
+    except FileNotFoundError:
+        raise fail_closed(f".git missing in repo_path {repo_path!r} (no init here, no parent fallback)")
+    import stat as _sm
+    if not _sm.S_ISDIR(st.st_mode) or _sm.S_ISLNK(st.st_mode):
+        raise fail_closed(f".git must be regular independent dir (not symlink/file): {git_dir!r}")
+    if os.path.exists(os.path.join(git_dir, "objects", "info", "alternates")):
+        raise fail_closed("refuse: .git/objects/info/alternates exists (not independent COPY)")
+    if os.path.exists(os.path.join(git_dir, "commondir")):
+        raise fail_closed("refuse: .git/commondir exists (not independent COPY)")
+    obs: dict = {"repo_path": repo_path}
+    # 1. Toplevel must equal explicit repo_path.
+    rc, out, err = run_readonly_git(repo_path, ["rev-parse", "--show-toplevel"])
+    if rc != 0:
+        raise fail_closed(f"rev-parse --show-toplevel failed rc={rc} err={err[:300]!r}")
+    toplevel = out.strip()
+    obs["toplevel"] = toplevel
+    if toplevel != repo_path:
+        raise fail_closed(f"toplevel {toplevel!r} != repo_path {repo_path!r}")
+    # 2. HEAD/parent/tree exact.
+    rc, out, err = run_readonly_git(repo_path, ["rev-parse", "HEAD"])
+    if rc != 0:
+        raise fail_closed(f"rev-parse HEAD failed rc={rc} err={err[:300]!r}")
+    actual_head = out.strip()
+    obs["actual_head"] = actual_head
+    if actual_head != exp_head:
+        raise fail_closed(f"HEAD mismatch: actual {actual_head!r} != expected {exp_head!r}")
+    if not is_hex(actual_head, 40):
+        raise fail_closed(f"actual HEAD not 40-hex: {actual_head!r}")
+    rc, out, err = run_readonly_git(repo_path, ["rev-parse", "HEAD^"])
+    if rc != 0:
+        raise fail_closed(f"rev-parse HEAD^ failed rc={rc} err={err[:300]!r} (single-parent expected)")
+    actual_parent = out.strip()
+    obs["actual_parent"] = actual_parent
+    if actual_parent != exp_parent:
+        raise fail_closed(f"parent mismatch: actual {actual_parent!r} != expected {exp_parent!r}")
+    rc, out, err = run_readonly_git(repo_path, ["rev-parse", "HEAD^{tree}"])
+    if rc != 0:
+        raise fail_closed(f"rev-parse HEAD^{{tree}} failed rc={rc} err={err[:300]!r}")
+    actual_tree = out.strip()
+    obs["actual_tree"] = actual_tree
+    if actual_tree != exp_tree:
+        raise fail_closed(f"tree mismatch: actual {actual_tree!r} != expected {exp_tree!r}")
+    # FULL776: count/pathset/duplicates/prefix rejection (NOT only parent diff).
+    # source_full776 is list of 776 dicts {rel_path, sha256, bytes, git_mode, physical_mode}.
+    # Paths repo-relative, translated to ABS via repo_path (no manual copy).
+    try:
+        intended_total = int(source_expected.get("intended_total", 776))
+    except Exception:
+        raise fail_closed(f"intended_total must be int, got {source_expected.get('intended_total')!r}")
+    if intended_total != 776:
+        raise fail_closed(f"intended_total must be 776, got {intended_total}")
+    obs["intended_total"] = intended_total
+    full776 = source_expected.get("source_full776")
+    if not isinstance(full776, list) or len(full776) != 776:
+        raise fail_closed(f"source_full776 must be list of 776 (got {len(full776) if isinstance(full776, list) else type(full776).__name__}); no optional skip")
+    # Pathset uniqueness (reject duplicates/incomplete).
+    rels = []
+    for e in full776:
+        if not isinstance(e, dict):
+            raise fail_closed("source_full776 entry must be object")
+        for k in ("rel_path", "sha256", "bytes", "git_mode", "physical_mode"):
+            if k not in e:
+                raise fail_closed(f"source_full776 entry missing {k!r}")
+        rp = str(e["rel_path"])
+        if contains_tbd_placeholder(rp) or contains_tbd_placeholder(str(e["sha256"])):
+            raise fail_closed(f"source_full776 contains placeholder: {rp!r}")
+        if not is_hex(str(e["sha256"]), 64):
+            raise fail_closed(f"source_full776 {rp} sha must be 64-hex (no prefix), got {e['sha256']!r}")
+        rels.append(rp)
+    if len(set(rels)) != 776:
+        raise fail_closed(f"source_full776 pathset duplicates/incomplete: unique {len(set(rels))} != 776")
+    obs["source_full776_unique"] = 776
+    # Diff name-only must equal expected (exact, but NOT only check).
+    expected_diff = source_expected.get("expected_diff_name_only")
+    if not isinstance(expected_diff, list) or contains_tbd_placeholder(expected_diff):
+        raise fail_closed("expected_diff_name_only must be concrete list (no TBD, no skip)")
+    rc, out, err = run_readonly_git(repo_path, ["diff", "--name-only", "HEAD^", "HEAD"])
+    if rc != 0:
+        raise fail_closed(f"diff --name-only failed rc={rc} err={err[:300]!r}")
+    actual_diff = sorted([l for l in out.strip().splitlines() if l.strip() != ""])
+    obs["actual_diff_name_only"] = actual_diff
+    if sorted(expected_diff) != actual_diff:
+        raise fail_closed(f"diff name-only mismatch: actual {actual_diff!r} != expected {sorted(expected_diff)!r}")
+    # Working files vs expected (stdlib, exact, no symlink, within repo).
+    for e in full776:
+        rp = str(e["rel_path"])
+        ap = os.path.join(repo_path, rp)
+        exp_h = str(e["sha256"])
+        exp_n = int(e["bytes"])
+        exp_phys = str(e["physical_mode"])
+        inv = inventory_one_path(ap)
+        if not inv.get("exists") or not inv.get("is_file") or inv.get("is_symlink"):
+            raise fail_closed(f"FULL776 missing/not-regular/symlink: {rp!r}")
+        if inv.get("sha256") != exp_h or inv.get("size") != exp_n:
+            raise fail_closed(f"FULL776 content mismatch {rp}: got {inv.get('sha256')}/{inv.get('size')} want {exp_h}/{exp_n}")
+        # Physical mode exact (e.g., 0o664). inventory_one_path does not record mode; lstat here.
+        try:
+            st = os.lstat(ap)
+            import stat as _sm2
+            if _sm2.S_ISLNK(st.st_mode):
+                raise fail_closed(f"FULL776 symlink {rp}")
+            if oct(st.st_mode & 0o777) != exp_phys:
+                raise fail_closed(f"FULL776 mode {rp} got {oct(st.st_mode & 0o777)} want {exp_phys}")
+        except OSError as ex:
+            raise fail_closed(f"FULL776 lstat failed {rp}: {ex!r}")
+        # Git mode exact via batch map below (deferred); physical already checked.
+    obs["full776_working_ok"] = 776
+    # Committed blob+mode vs worktree: non-sources clean + ls-files batch + stage/test blobs.
+    # Non-sources must be clean (776 has 0 sources/*, all clean => working==committed).
+    rc, out, err = run_readonly_git(repo_path, ["status", "--porcelain", "--", ".", ":!sources/"])
+    if rc != 0:
+        raise fail_closed(f"status --porcelain failed rc={rc} err={err[:300]!r}")
+    if out.strip() != "":
+        raise fail_closed(f"non-sources not clean (776 must be clean): {out[:500]!r}")
+    rc, out, err = run_readonly_git(repo_path, ["ls-files", "--stage"])
+    if rc != 0:
+        raise fail_closed(f"ls-files --stage failed rc={rc} err={err[:300]!r}")
+    mode_map: dict[str, tuple[str, str]] = {}
+    for line in out.splitlines():
+        if not line.strip():
+            continue
+        try:
+            meta, path = line.split("\t", 1)
+            mode, blob, _ = meta.split()
+            mode_map[path] = (mode, blob)
+        except ValueError:
+            raise fail_closed(f"ls-files parse failed: {line!r}")
+    for e in full776:
+        rp = str(e["rel_path"])
+        if rp not in mode_map:
+            raise fail_closed(f"ls-files missing {rp} (must be committed)")
+        mode, _ = mode_map[rp]
+        if mode != str(e["git_mode"]):
+            raise fail_closed(f"git mode {rp} got {mode} want {e['git_mode']}")
+    # Stage/test blobs exact (from source776manifest, bound in source_expected).
+    for key, rel in (("stage_git_blob", "scripts/survey_stage_validation_v2.py"), ("test_git_blob", "tests/test_stage_validation_scaling_v2.py")):
+        exp_blob = str(source_expected.get(key, ""))
+        if not is_hex(exp_blob, 40):
+            raise fail_closed(f"{key} must be 40-hex blob SHA1, got {exp_blob!r}")
+        actual_blob = mode_map.get(rel, (None, None))[1]
+        if actual_blob != exp_blob:
+            raise fail_closed(f"blob mismatch {rel}: got {actual_blob} want {exp_blob}")
+    obs["full776_committed_ok"] = 776
+    # 6. Material: FULL hashes ONLY (no sized_prefix branch). 9+8+14=31 exact.
+    # preserved_exact must be 31 unique full-hash entries (States/Profiles/CPs/
+    # completions/old-SP + 8 refs + 14 outputs). Reject count/pathset/duplicates/prefix.
+    if "sized_prefix_outputs" in material_expected:
+        raise fail_closed("sized_prefix_outputs branch removed (root §12: expected hashes full only, no prefix)")
+    preserved = material_expected.get("preserved_exact", [])
+    if not isinstance(preserved, list) or len(preserved) != 31:
+        raise fail_closed(f"material_expected.preserved_exact must be list of 31 full-hash entries (9+8+14), got {len(preserved) if isinstance(preserved, list) else type(preserved).__name__}")
+    seen_mat: set[str] = set()
+    for entry in preserved:
+        if not isinstance(entry, dict):
+            raise fail_closed("preserved_exact entry must be object")
+        for k in ("abs_path", "expected_sha256", "byte_count"):
+            if k not in entry:
+                raise fail_closed(f"preserved_exact missing {k!r}")
+        ap = str(entry["abs_path"])
+        exp_h = str(entry["expected_sha256"])
+        exp_n = entry["byte_count"]
+        if contains_tbd_placeholder(ap) or contains_tbd_placeholder(exp_h):
+            raise fail_closed(f"preserved_exact contains placeholder: {ap!r}")
+        if not is_hex(exp_h, 64):
+            raise fail_closed(f"preserved_exact sha must be 64-hex (no prefix): {ap} got {exp_h!r}")
+        if ap in seen_mat:
+            raise fail_closed(f"preserved_exact duplicate path: {ap!r}")
+        seen_mat.add(ap)
+        inv = inventory_one_path(ap)
+        if not inv.get("exists") or not inv.get("is_file") or inv.get("is_symlink"):
+            raise fail_closed(f"preserved file missing/not-regular/symlink: {ap!r}")
+        if inv.get("sha256") != exp_h or inv.get("size") != exp_n:
+            raise fail_closed(f"preserved mismatch {ap}: got {inv.get('sha256')}/{inv.get('size')} want {exp_h}/{exp_n}")
+    obs["preserved_exact_ok"] = 31
+    # Absence-required paths (guard, forward checkpoints, new targets).
+    absent_list = material_expected.get("must_be_absent", [])
+    if not isinstance(absent_list, list):
+        raise fail_closed("material_expected.must_be_absent must be list")
+    for ap_raw in absent_list:
+        ap = str(ap_raw)
+        if contains_tbd_placeholder(ap):
+            raise fail_closed(f"must_be_absent contains placeholder: {ap!r}")
+        inv = inventory_one_path(ap)
+        if inv.get("exists"):
+            raise fail_closed(f"must_be_absent exists (refuse overwrite): {ap!r} inv={inv!r}")
+        if inv.get("is_symlink"):
+            raise fail_closed(f"must_be_absent is symlink alias: {ap!r}")
+    obs["absent_ok"] = len(absent_list)
+    return obs
+
+
+def load_and_validate_plan(plan_path: Path) -> tuple[bytes, dict, str]:
+    raw = plan_path.read_bytes()
+    plan_sha = sha256_bytes(raw)
+    try:
+        plan = json.loads(raw.decode("utf-8"))
+    except Exception as e:
+        raise ValueError(f"plan JSON syntax invalid: {e!r}; raw preserved ({len(raw)}B sha={plan_sha})")
+    if not isinstance(plan, dict):
+        raise ValueError("plan top-level must be object")
+    return (raw, plan, plan_sha)
+
+
+def fail_closed(msg: str) -> ValueError:
+    return ValueError(f"FAIL-CLOSED: {msg}")
+
+
+def validate_real_plan(plan: dict, step_id: str) -> dict:
+    """Validate EXECUTE plan (future §12 only). Raises on fail-closed."""
+    for k in ("plan_id", "plan_kind", "issue_id", "authorized_for_real_execution", "allowed_ops", "source_expected", "material_expected", "steps", "raw_parent", "markers_dir"):
+        if k not in plan:
+            raise fail_closed(f"plan missing required key {k!r}")
+    if plan.get("plan_kind") != "EXECUTE":
+        raise fail_closed(f"plan_kind must be EXECUTE for execute mode (got {plan.get('plan_kind')!r}); READONLY-preflight plans use --preflight-only")
+    if plan.get("authorized_for_real_execution") is not True:
+        raise fail_closed("plan not authorized for real execution (authorized_for_real_execution must be true; TEMPLATE/READONLY is false)")
+    allowed_ops = plan.get("allowed_ops")
+    if not isinstance(allowed_ops, list) or not allowed_ops:
+        raise fail_closed("allowed_ops must be non-empty list")
+    steps = plan.get("steps")
+    if not isinstance(steps, list) or not steps:
+        raise fail_closed("steps must be non-empty list")
+    step = None
+    for s in steps:
+        if isinstance(s, dict) and s.get("step_id") == step_id:
+            step = s
+            break
+    if step is None:
+        raise fail_closed(f"step_id {step_id!r} not found in plan")
+    # Step required keys.
+    for k in ("op_id", "issue_id", "stage", "op_kind", "argv", "cwd", "deadline_s", "expected_report"):
+        if k not in step:
+            raise fail_closed(f"step {step_id!r} missing {k!r}")
+    op_kind = step["op_kind"]
+    if op_kind not in allowed_ops:
+        raise fail_closed(f"op_kind {op_kind!r} not in allowed_ops {allowed_ops!r}")
+    # Only report-only is authorized in this packet's future plan. Advance
+    # requires separate root dispatch; refuse here.
+    if op_kind != "stage-validation-report-only":
+        raise fail_closed(f"op_kind {op_kind!r} not authorized in this harness dispatch (only stage-validation-report-only)")
+    argv = step["argv"]
+    if not isinstance(argv, list) or len(argv) < 6:
+        raise fail_closed("argv must be list with at least 6 elements (python -m module + 3 flags)")
+    if argv[0] != sys.executable:
+        raise fail_closed(f"argv[0] must equal current sys.executable {sys.executable!r}, got {argv[0]!r}")
+    if argv[1] != "-m":
+        raise fail_closed(f"argv[1] must be '-m', got {argv[1]!r}")
+    if argv[2] not in ALLOWED_VALIDATION_MODULES:
+        raise fail_closed(f"argv[2] {argv[2]!r} not in allowlist {ALLOWED_VALIDATION_MODULES!r}")
+    if contains_tbd_placeholder(argv):
+        raise fail_closed("argv contains TBD/FUTURE_PIN (root §12: exact CLI args required, no TBD; not produced by project import)")
+    # Exact CLI shape (root §12 literal, no --help probe): --repo-root ABS, --state REL, --artifact x2, --output REL. cfg default (no --config/--recorded-at).
+    # Example: [sys.executable, "-m", "scripts.survey_stage_validation_v2", "--repo-root", ABS, "--state", REL, "--artifact", "candidate-matrix=...", "--artifact", "candidate-selection=...", "--output", REL]
+    # Minimal structural check (no project import): must contain required flags, no --recorded-at/--config, no approve/State-write flags.
+    joined = " ".join(argv[3:])
+    for flag in ("--repo-root", "--state", "--artifact", "--output"):
+        if flag not in argv:
+            raise fail_closed(f"argv missing required flag {flag!r}: {argv!r}")
+    if "--recorded-at" in argv or "--config" in argv:
+        raise fail_closed(f"argv must use CLI UTC default + default cfg (no --recorded-at/--config): {argv!r}")
+    if any(a in ("approve", "--approve", "advance", "--advance") for a in argv):
+        raise fail_closed(f"argv must not contain approve/advance: {argv!r}")
+    cwd = step["cwd"]
+    if not isinstance(cwd, str) or not os.path.isabs(cwd):
+        raise fail_closed(f"cwd must be ABS path, got {cwd!r}")
+    if not os.path.isdir(cwd):
+        raise fail_closed(f"cwd does not exist or not dir: {cwd!r}")
+    try:
+        deadline = float(step["deadline_s"])
+    except Exception:
+        raise fail_closed(f"deadline_s must be numeric, got {step['deadline_s']!r}")
+    if deadline != float(REAL_DEADLINE_S):
+        raise fail_closed(f"real deadline_s must be exactly {REAL_DEADLINE_S}, got {deadline!r}")
+    # Source pins: FULL776 mandatory, no TBD, exact, no prefix, no skip. Root §12:
+    # thin source776manifest is BASE+DELTA summary NOT full enumeration; gate uses
+    # EXPECTED FULL776 (776 unique paths, sha64/bytes/modes) + committed blob/mode.
+    src = plan["source_expected"]
+    if not isinstance(src, dict):
+        raise fail_closed("source_expected must be object")
+    if contains_tbd_placeholder(src):
+        raise fail_closed("source_expected contains TBD/FUTURE_PIN placeholder; MUST be filled after root actual source epoch bind, not invented")
+    for k in ("expected_head", "expected_parent", "expected_tree", "intended_total", "expected_diff_name_only", "source_full776", "stage_git_blob", "test_git_blob"):
+        if k not in src:
+            raise fail_closed(f"source_expected missing {k!r} (FULL776 mandatory, no skip)")
+    for k in ("expected_head", "expected_parent", "expected_tree"):
+        v = src.get(k)
+        if not is_hex(v, 40):
+            raise fail_closed(f"source_expected.{k} must be exact 40-char lowercase hex (no prefix), got {v!r}")
+    if not isinstance(src["source_full776"], list) or len(src["source_full776"]) != 776:
+        raise fail_closed(f"source_full776 must be list of 776 (no count/pathset incomplete/duplicates/prefix)")
+    if "file_pins" in src:
+        raise fail_closed("file_pins is legacy v2 (use source_full776); no fallback")
+    if int(src.get("intended_total", 0)) != 776:
+        raise fail_closed("intended_total must be 776")
+    for k in ("raw_parent", "markers_dir"):
+        v = plan.get(k)
+        if not isinstance(v, str) or not os.path.isabs(v):
+            raise fail_closed(f"plan {k} must be ABS path, got {v!r}")
+        if contains_tbd_placeholder(v):
+            raise fail_closed(f"plan {k} contains placeholder")
+    # Material gate: FULL hashes ONLY (no sized_prefix branch). 9+8+14=31 exact.
+    if "material_inventory" in plan or "sized_prefix_outputs" in str(plan):
+        raise fail_closed("legacy v1/v2 material format (material_inventory/sized_prefix) removed (root §12 full hashes only); no fallback")
+    mat = plan.get("material_expected")
+    if not isinstance(mat, dict):
+        raise fail_closed("material_expected must be object")
+    if contains_tbd_placeholder(mat):
+        raise fail_closed("material_expected contains placeholder")
+    if "preserved_exact" not in mat or not isinstance(mat["preserved_exact"], list) or len(mat["preserved_exact"]) != 31:
+        raise fail_closed(f"material_expected.preserved_exact must be list of 31 (9+8+14 full hashes, no prefix), got {len(mat.get('preserved_exact', [])) if isinstance(mat.get('preserved_exact'), list) else type(mat.get('preserved_exact')).__name__}")
+    if "must_be_absent" not in mat or not isinstance(mat["must_be_absent"], list):
+        raise fail_closed("material_expected.must_be_absent must be list")
+    # Sequential absences: SP plan owns SP new target; W34 plan owns W34 new target only.
+    # W34 must NOT require SP new target absent (SP may have succeeded; each separate dispatch).
+    stage = step.get("stage")
+    absent_joined = " ".join(str(x) for x in mat["must_be_absent"])
+    if stage == "SP":
+        if "SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json" not in absent_joined:
+            raise fail_closed("SP plan must_be_absent must contain own SP new target (sequential)")
+    elif stage == "W34":
+        if "2026-W34/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json" not in absent_joined:
+            raise fail_closed("W34 plan must_be_absent must contain own W34 new target (sequential)")
+        if "SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json" in absent_joined:
+            raise fail_closed("W34 plan must NOT require SP new target absent (SP may have succeeded; separate dispatch)")
+    # Harness + source manifest binding (actual after edits, no silent swap).
+    if "harness_sha256" not in plan or not is_hex(plan["harness_sha256"], 64):
+        raise fail_closed("plan harness_sha256 must be 64-hex (actual after edits)")
+    if "source_manifest_sha256" not in plan or not is_hex(plan["source_manifest_sha256"], 64):
+        raise fail_closed("plan source_manifest_sha256 must be 64-hex (FULL776 manifest)")
+    if contains_tbd_placeholder(step.get("expected_report")):
+        raise fail_closed("expected_report contains placeholder")
+    if contains_tbd_placeholder(step.get("op_id")) or contains_tbd_placeholder(step.get("issue_id")):
+        raise fail_closed("op_id/issue_id contains placeholder")
+    # Harness binding: plan must record corrected harness SHA (no silent swap).
+    if "harness_sha256" in plan and not is_hex(plan["harness_sha256"], 64):
+        raise fail_closed("plan harness_sha256 must be 64-hex when present")
+    return step
+
+
+def validate_preflight_plan(plan: dict, step_id: str) -> dict:
+    """Validate READONLY-preflight plan (root §11: preflight ONLY, not execute).
+
+    Requires plan_kind=READONLY-preflight, authorized_for_real_execution is False,
+    full source/material pins (no TBD), same mandatory gate inputs as EXECUTE.
+    Never authorizes child execution. Raises FAIL-CLOSED otherwise.
+    """
+    for k in ("plan_id", "plan_kind", "issue_id", "authorized_for_real_execution", "allowed_ops", "source_expected", "material_expected", "steps", "preflight_raw_parent", "preflight_markers_dir"):
+        if k not in plan:
+            raise fail_closed(f"preflight plan missing required key {k!r}")
+    if plan.get("plan_kind") != "READONLY-preflight":
+        raise fail_closed(f"plan_kind must be READONLY-preflight for --preflight-only (got {plan.get('plan_kind')!r})")
+    if plan.get("authorized_for_real_execution") is not False:
+        raise fail_closed("READONLY-preflight plan must have authorized_for_real_execution=false (execute requires separate §12 EXECUTE artifact)")
+    if plan.get("allowed_ops") != ["stage-validation-report-only"]:
+        raise fail_closed(f"preflight allowed_ops must be exactly ['stage-validation-report-only'], got {plan.get('allowed_ops')!r}")
+    steps = plan.get("steps")
+    if not isinstance(steps, list) or not steps:
+        raise fail_closed("steps must be non-empty list")
+    step = None
+    for s in steps:
+        if isinstance(s, dict) and s.get("step_id") == step_id:
+            step = s
+            break
+    if step is None:
+        raise fail_closed(f"step_id {step_id!r} not found in plan")
+    for k in ("op_id", "issue_id", "stage", "op_kind", "argv", "cwd", "deadline_s", "expected_report"):
+        if k not in step:
+            raise fail_closed(f"preflight step {step_id!r} missing {k!r} (exact argv required, no TBD/template)")
+    if step.get("op_kind") != "stage-validation-report-only":
+        raise fail_closed(f"preflight op_kind must be stage-validation-report-only, got {step.get('op_kind')!r}")
+    # Exact argv (root §12 literal, no TBD, not produced by project import).
+    # Preflight validates argv shape (not executed); EXECUTE repeats gate + runs child.
+    argv = step.get("argv")
+    if not isinstance(argv, list) or len(argv) < 6:
+        raise fail_closed("preflight argv must be list with at least 6 elements")
+    if argv[0] != sys.executable or argv[1] != "-m" or argv[2] not in ALLOWED_VALIDATION_MODULES:
+        raise fail_closed(f"preflight argv must be [sys.executable, -m, scripts.survey_stage_validation_v2, ...], got {argv[:3]!r}")
+    if contains_tbd_placeholder(argv):
+        raise fail_closed("preflight argv contains TBD (root §12: exact CLI args, no TBD)")
+    if "--recorded-at" in argv or "--config" in argv:
+        raise fail_closed("preflight argv must use CLI UTC default + default cfg (no --recorded-at/--config)")
+    cwd = step.get("cwd")
+    if not isinstance(cwd, str) or not os.path.isabs(cwd) or not os.path.isdir(cwd):
+        raise fail_closed(f"preflight cwd must be ABS existing dir, got {cwd!r}")
+    try:
+        deadline = float(step.get("deadline_s"))
+    except Exception:
+        raise fail_closed(f"preflight deadline_s numeric required, got {step.get('deadline_s')!r}")
+    if deadline != float(REAL_DEADLINE_S):
+        raise fail_closed(f"preflight deadline_s must be exactly {REAL_DEADLINE_S}, got {deadline!r}")
+    src = plan.get("source_expected")
+    mat = plan.get("material_expected")
+    if not isinstance(src, dict) or not isinstance(mat, dict):
+        raise fail_closed("source_expected/material_expected must be objects")
+    if contains_tbd_placeholder(src) or contains_tbd_placeholder(mat) or contains_tbd_placeholder(step):
+        raise fail_closed("preflight plan/step contains TBD/FUTURE_PIN (exact required, no template)")
+    for k in ("expected_head", "expected_parent", "expected_tree", "intended_total", "expected_diff_name_only", "source_full776", "stage_git_blob", "test_git_blob"):
+        if k not in src:
+            raise fail_closed(f"preflight source_expected missing {k!r} (FULL776 mandatory)")
+    if not isinstance(src["source_full776"], list) or len(src["source_full776"]) != 776:
+        raise fail_closed("preflight source_full776 must be 776 (no incomplete/duplicates/prefix)")
+    if "preserved_exact" not in mat or not isinstance(mat["preserved_exact"], list) or len(mat["preserved_exact"]) != 31:
+        raise fail_closed("preflight material_expected.preserved_exact must be 31 (full hashes only, no sized_prefix)")
+    if "sized_prefix_outputs" in mat:
+        raise fail_closed("sized_prefix_outputs removed (full hashes only)")
+    # Sequential absences (own new target only; W34 must NOT require SP absent).
+    stage = step.get("stage")
+    absent_joined = " ".join(str(x) for x in mat.get("must_be_absent", []))
+    if stage == "SP" and "SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json" not in absent_joined:
+        raise fail_closed("SP preflight must_be_absent must contain own SP new target")
+    if stage == "W34":
+        if "2026-W34/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json" not in absent_joined:
+            raise fail_closed("W34 preflight must_be_absent must contain own W34 new target")
+        if "SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json" in absent_joined:
+            raise fail_closed("W34 preflight must NOT require SP new target absent (sequential)")
+    if "harness_sha256" not in plan or not is_hex(plan["harness_sha256"], 64):
+        raise fail_closed("preflight plan harness_sha256 must be 64-hex (actual after edits)")
+    if "source_manifest_sha256" not in plan or not is_hex(plan["source_manifest_sha256"], 64):
+        raise fail_closed("preflight plan source_manifest_sha256 must be 64-hex (FULL776 manifest)")
+    for k in ("preflight_raw_parent", "preflight_markers_dir"):
+        v = plan.get(k)
+        if not isinstance(v, str) or not os.path.isabs(v):
+            raise fail_closed(f"preflight plan {k} must be ABS, got {v!r}")
+    return step
+
+
+def do_real_step(plan_path: Path, plan: dict, plan_sha: str, step: dict, grace_s: float) -> int:
+    op_id = step["op_id"]
+    issue_id = step["issue_id"]
+    stage = step["stage"]
+    argv = list(step["argv"])
+    cwd = step["cwd"]
+    deadline_s = float(step["deadline_s"])
+    expected_report = str(step["expected_report"])
+    raw_parent = Path(str(plan["raw_parent"]))
+    markers_dir = Path(str(plan["markers_dir"]))
+    src = dict(plan["source_expected"])
+    mat_exp = dict(plan["material_expected"])
+
+    # Markers dir must exist (packet-local, created at harness setup, not by
+    # this run mutating unrelated paths). Raw parent must exist.
+    for d, name in ((markers_dir, "markers_dir"), (raw_parent, "raw_parent")):
+        if not d.is_dir():
+            print(f"harness STOP preflight: {name} does not exist: {d}", file=sys.stderr)
+            return 1
+    # Exclusive marker O_EXCL bound to op/issue/stage/source + raw dir.
+    marker_path = markers_dir / f"{op_id}.marker.json"
+    marker_content = {
+        "harness_version": HARNESS_VERSION,
+        "op_id": op_id,
+        "issue_id": issue_id,
+        "stage": stage,
+        "op_kind": step["op_kind"],
+        "source_expected_head": src.get("expected_head"),
+        "source_expected_tree": src.get("expected_tree"),
+        "plan_id": plan.get("plan_id"),
+        "plan_sha256": plan_sha,
+        "utc": utc_now_iso(),
+    }
+    try:
+        exclusive_write_bytes(marker_path, (json.dumps(marker_content, indent=2, sort_keys=True) + "\n").encode("utf-8"))
+    except FileExistsError:
+        print(f"harness STOP exclusive-refusal: marker exists for op_id {op_id!r} at {marker_path} (no retry/overwrite even with fresh logdir; new root op_id required)", file=sys.stderr)
+        return 1
+    except OSError as e:
+        print(f"harness STOP marker-create-failed: {e!r}", file=sys.stderr)
+        return 1
+
+    # Unique raw directory: raw_parent / op_id ; must NOT exist.
+    raw_dir = raw_parent / op_id
+    try:
+        raw_dir.mkdir(parents=False, exist_ok=False)
+    except FileExistsError:
+        print(f"harness STOP exclusive-refusal: raw_dir exists {raw_dir} (no overwrite)", file=sys.stderr)
+        return 1
+    except OSError as e:
+        print(f"harness STOP rawdir-create-failed: {e!r}", file=sys.stderr)
+        return 1
+
+    def raw_write(name: str, data: bytes) -> Path:
+        p = raw_dir / name
+        exclusive_write_bytes(p, data)
+        return p
+
+    # Preserve plan copy + argv/cwd/env + script identity.
+    try:
+        this_script = Path(__file__).resolve()
+        try:
+            script_n, script_h = sha256_file(this_script)
+        except OSError:
+            script_n, script_h = -1, "<unavailable>"
+        raw_write("plan-copy.json", Path(str(plan_path)).read_bytes())
+        raw_write("argv.json", (json.dumps({"argv": argv, "cwd": cwd, "deadline_s": deadline_s, "grace_s": grace_s, "expected_report": expected_report}, indent=2, sort_keys=True) + "\n").encode())
+        home = os.environ.get("HOME")
+        if not home:
+            print("harness STOP preflight: HOME missing (preserve HOME required, never write config)", file=sys.stderr)
+            raw_write("RESULT.json", (json.dumps({"wrapper": "preflight-failed", "error": "HOME missing", "plan_sha256": plan_sha}, indent=2) + "\n").encode())
+            return 1
+        child_env = scrub_child_env(cwd, home)
+        # Record scrubbed env (sorted keys) for evidence.
+        raw_write("env.json", (json.dumps({k: child_env[k] for k in sorted(child_env)}, indent=2) + "\n").encode())
+        raw_write("harness-meta.json", (json.dumps({"harness_version": HARNESS_VERSION, "script_path": str(this_script), "script_sha256": script_h, "script_bytes": script_n, "python": sys.executable, "plan_sha256": plan_sha, "op_id": op_id}, indent=2, sort_keys=True) + "\n").encode())
+    except OSError as e:
+        print(f"harness STOP raw-exclusive-write-failed: {e!r}", file=sys.stderr)
+        return 1
+
+    # Mandatory source/material gate AFTER O_EXCL marker (execute still repeats
+    # the gate after acquiring its marker; a prior preflight PASS is never
+    # reusable authority). No skip flag, no prefix, no missing-ok/fallback.
+    try:
+        gate_obs = mandatory_source_material_gate(cwd, src, mat_exp)
+    except ValueError as e:
+        try:
+            raw_write("RESULT.json", (json.dumps({"wrapper": "preflight-failed", "error": str(e), "plan_sha256": plan_sha, "harness_version": HARNESS_VERSION}, indent=2) + "\n").encode())
+            raw_write("mandatory-gate-error.json", (json.dumps({"error": str(e), "plan_sha256": plan_sha}, indent=2) + "\n").encode())
+        except OSError:
+            pass
+        print(f"harness STOP mandatory-gate: {e}", file=sys.stderr)
+        return 1
+    try:
+        raw_write("mandatory-gate.json", (json.dumps(gate_obs, indent=2, sort_keys=True) + "\n").encode())
+    except OSError as e:
+        print(f"harness STOP gate-write-failed: {e!r}", file=sys.stderr)
+        return 1
+    # Paths for post-inventory evidence (report/partial absence preserved).
+    # FULL776 rel->ABS via repo (cwd) + preserved_exact 31 (full hashes only, no sized_prefix).
+    paths_evidence: list[str] = [expected_report]
+    for e in src.get("source_full776", []):
+        if isinstance(e, dict) and isinstance(e.get("rel_path"), str):
+            paths_evidence.append(os.path.join(cwd, str(e["rel_path"])))
+    for entry in mat_exp.get("preserved_exact", []):
+        if isinstance(entry, dict) and isinstance(entry.get("abs_path"), str):
+            paths_evidence.append(str(entry["abs_path"]))
+
+    # Run child.
+    stdout_path = raw_dir / "child-stdout.bin"
+    stderr_path = raw_dir / "child-stderr.bin"
+    child_rec = run_child_owned(argv, cwd, child_env, deadline_s, grace_s, stdout_path, stderr_path)
+    # Post-inventory (including partial/report absence; never delete).
+    post: dict = {}
+    for p in paths_evidence:
+        post[p] = inventory_one_path(p)
+    try:
+        raw_write("post-inventory.json", (json.dumps(post, indent=2, sort_keys=True) + "\n").encode())
+        raw_write("child-record.json", (json.dumps(child_rec, indent=2, sort_keys=True) + "\n").encode())
+    except OSError as e:
+        print(f"harness STOP post-write-failed: {e!r} (partial preserved in {raw_dir})", file=sys.stderr)
+        return 3
+    # Preserved-paths must still match expected post (no mutation by child).
+    # Re-verify exact 31 pins vs post (gate verified pre; child must not mutate).
+    preserved_ok = True
+    preserved_err = None
+    for entry in mat_exp.get("preserved_exact", []):
+        ap = str(entry.get("abs_path", ""))
+        exp_h = str(entry.get("expected_sha256", ""))
+        exp_n = entry.get("byte_count")
+        b = post.get(ap, {})
+        if b.get("sha256") != exp_h or b.get("size") != exp_n or not b.get("exists"):
+            preserved_ok = False
+            preserved_err = f"preserved path mutated by child: {ap}"
+            break
+    # Report capture: exists/hash or absence; JSON parse failures preserve raw.
+    rep_post = post.get(expected_report, {})
+    report_info: dict = {"expected_report": expected_report, "post": rep_post}
+    report_fields = None
+    report_parse_error = None
+    if rep_post.get("exists") and rep_post.get("is_file") and not rep_post.get("is_symlink"):
+        try:
+            raw_bytes = Path(expected_report).read_bytes()
+            report_info.update({"bytes": len(raw_bytes), "sha256": sha256_bytes(raw_bytes)})
+            try:
+                doc = json.loads(raw_bytes.decode("utf-8"))
+                # Extract normal report12 fields if present; do NOT require
+                # PASS, do NOT advance.
+                want = ["schema_version", "check_id", "status", "issue_id", "from_state", "to_state", "production_state", "production_profile", "implementation_commit_sha", "contract", "artifacts", "recorded_at"]
+                if isinstance(doc, dict):
+                    report_fields = {k: doc.get(k) for k in want}
+                    report_info["fields_present"] = [k for k in want if k in doc]
+                else:
+                    report_parse_error = "report JSON top-level not object"
+            except Exception as e:
+                report_parse_error = f"report JSON parse failed: {e!r}; raw preserved ({len(raw_bytes)}B)"
+                # Preserve raw copy inside raw_dir (exclusive, already have
+                # report bytes on disk at expected_report; copy for evidence).
+                try:
+                    raw_write("report-raw-preserved.bin", raw_bytes)
+                except OSError:
+                    pass
+        except OSError as e:
+            report_parse_error = f"report read failed: {e!r}"
+    else:
+        report_info["absence"] = True
+        if rep_post.get("is_symlink"):
+            report_parse_error = "report is symlink alias post (refuse)"
+
+    result = {
+        "harness_version": HARNESS_VERSION,
+        "plan_id": plan.get("plan_id"),
+        "plan_sha256": plan_sha,
+        "op_id": op_id,
+        "issue_id": issue_id,
+        "stage": stage,
+        "op_kind": step["op_kind"],
+        "argv": argv,
+        "cwd": cwd,
+        "deadline_s": deadline_s,
+        "grace_s": grace_s,
+        "child": child_rec,
+        "preserved_ok": preserved_ok,
+        "preserved_error": preserved_err,
+        "report": report_info,
+        "report_fields": report_fields,
+        "report_parse_error": report_parse_error,
+        "raw_dir": str(raw_dir),
+        "marker": str(marker_path),
+    }
+    # Wrapper classification for harness exit (distinct from child code).
+    if not child_rec.get("spawned"):
+        result["wrapper_final"] = "spawn-failed"
+        exit_code = 3
+    elif child_rec.get("wrapper") in ("ownership-failed-no-kill", "term-signal-failed", "kill-still-alive"):
+        result["wrapper_final"] = child_rec["wrapper"]
+        exit_code = 3
+    elif child_rec.get("timed_out"):
+        result["wrapper_final"] = child_rec["wrapper"]
+        exit_code = 2
+    elif not preserved_ok:
+        result["wrapper_final"] = "preserved-mutated"
+        exit_code = 3
+    elif report_parse_error is not None:
+        result["wrapper_final"] = "report-capture-failed"
+        exit_code = 3
+    else:
+        result["wrapper_final"] = child_rec.get("wrapper", "ok")
+        exit_code = 0
+    # No auto advance: even if report status PASS, harness stops here and
+    # returns fields for root. Advance requires separate root dispatch.
+    result["advance"] = "NOT_ATTEMPTED (separate root dispatch required; no approve cmd / State write outside API)"
+    try:
+        raw_write("RESULT.json", (json.dumps(result, indent=2, sort_keys=True) + "\n").encode())
+    except OSError as e:
+        print(f"harness STOP result-write-failed: {e!r}", file=sys.stderr)
+        return 3
+    # Human-readable single line (no dummy CORE PASS).
+    print(f"harness done op={op_id} wrapper={result['wrapper_final']} child_exit={child_rec.get('exit_code')} timed_out={child_rec.get('timed_out')} report_exists={bool(rep_post.get('exists'))} raw={raw_dir}")
+    return exit_code
+
+
+def do_preflight_only(plan_path: Path, plan: dict, plan_sha: str, step: dict) -> int:
+    """READONLY-preflight: SAME mandatory gate, no marker/child execution.
+
+    Uses separate preflight-markers/preflight-raw (never consumes execution
+    markers/ raw). Any gate failure STOPs with no local fix/retry. Returns
+    0 for GO (gate passed), 1 for BLOCK. No project commands spawned.
+    """
+    op_id = step["op_id"]
+    issue_id = step["issue_id"]
+    stage = step["stage"]
+    cwd = step["cwd"]
+    src = dict(plan["source_expected"])
+    mat_exp = dict(plan["material_expected"])
+    pre_raw_parent = Path(str(plan["preflight_raw_parent"]))
+    pre_mark_dir = Path(str(plan["preflight_markers_dir"]))
+    for d, name in ((pre_mark_dir, "preflight_markers_dir"), (pre_raw_parent, "preflight_raw_parent")):
+        if not d.is_dir():
+            print(f"harness STOP preflight setup: {name} does not exist: {d}", file=sys.stderr)
+            return 1
+    # Preflight-exclusive marker (O_EXCL, separate from execution markers).
+    pre_marker = pre_mark_dir / f"{op_id}.preflight.json"
+    pre_content = {
+        "harness_version": HARNESS_VERSION,
+        "mode": "READONLY-preflight",
+        "op_id": op_id,
+        "issue_id": issue_id,
+        "stage": stage,
+        "plan_id": plan.get("plan_id"),
+        "plan_sha256": plan_sha,
+        "utc": utc_now_iso(),
+    }
+    try:
+        exclusive_write_bytes(pre_marker, (json.dumps(pre_content, indent=2, sort_keys=True) + "\n").encode())
+    except FileExistsError:
+        print(f"harness STOP preflight exclusive-refusal: marker exists {pre_marker} (no retry)", file=sys.stderr)
+        return 1
+    except OSError as e:
+        print(f"harness STOP preflight marker-create-failed: {e!r}", file=sys.stderr)
+        return 1
+    pre_raw_dir = pre_raw_parent / op_id
+    try:
+        pre_raw_dir.mkdir(parents=False, exist_ok=False)
+    except FileExistsError:
+        print(f"harness STOP preflight exclusive-refusal: raw exists {pre_raw_dir}", file=sys.stderr)
+        return 1
+    except OSError as e:
+        print(f"harness STOP preflight rawdir-create-failed: {e!r}", file=sys.stderr)
+        return 1
+
+    def pre_write(name: str, data: bytes) -> None:
+        exclusive_write_bytes(pre_raw_dir / name, data)
+
+    try:
+        this_script = Path(__file__).resolve()
+        try:
+            sn, sh = sha256_file(this_script)
+        except OSError:
+            sn, sh = -1, "<unavailable>"
+        pre_write("plan-copy.json", Path(str(plan_path)).read_bytes())
+        pre_write("harness-meta.json", (json.dumps({"harness_version": HARNESS_VERSION, "script_sha256": sh, "script_bytes": sn, "plan_sha256": plan_sha, "op_id": op_id}, indent=2, sort_keys=True) + "\n").encode())
+    except OSError as e:
+        print(f"harness STOP preflight raw-write-failed: {e!r}", file=sys.stderr)
+        return 1
+    # SAME mandatory gate as execute (no child, no execution marker).
+    try:
+        gate_obs = mandatory_source_material_gate(cwd, src, mat_exp)
+    except ValueError as e:
+        try:
+            pre_write("RESULT.json", (json.dumps({"mode": "READONLY-preflight", "verdict": "BLOCK", "error": str(e), "plan_sha256": plan_sha, "op_id": op_id}, indent=2) + "\n").encode())
+        except OSError:
+            pass
+        print(f"harness preflight BLOCK op={op_id} stage={stage}: {e}", file=sys.stderr)
+        return 1
+    result = {
+        "mode": "READONLY-preflight",
+        "verdict": "GO",
+        "harness_version": HARNESS_VERSION,
+        "plan_id": plan.get("plan_id"),
+        "plan_sha256": plan_sha,
+        "op_id": op_id,
+        "issue_id": issue_id,
+        "stage": stage,
+        "cwd": cwd,
+        "gate": gate_obs,
+        "preflight_marker": str(pre_marker),
+        "preflight_raw": str(pre_raw_dir),
+        "advance": "NOT_ATTEMPTED (preflight only; execute requires separate §12 EXECUTE dispatch)",
+    }
+    try:
+        pre_write("mandatory-gate.json", (json.dumps(gate_obs, indent=2, sort_keys=True) + "\n").encode())
+        pre_write("RESULT.json", (json.dumps(result, indent=2, sort_keys=True) + "\n").encode())
+    except OSError as e:
+        print(f"harness STOP preflight result-write-failed: {e!r}", file=sys.stderr)
+        return 1
+    print(f"harness preflight GO op={op_id} stage={stage} head={gate_obs.get('actual_head')} tree={gate_obs.get('actual_tree')} preflight_raw={pre_raw_dir}")
+    return 0
+
+
+# ---------------- selftest (harmless stdlib-only) ----------------
+
+def selftest_trial(
+    name: str,
+    argv: list[str],
+    cwd: str,
+    env_extra: dict[str, str] | None,
+    deadline_s: float,
+    grace_s: float,
+    trial_raw_dir: Path,
+    expect: dict,
+) -> dict:
+    trial_raw_dir.mkdir(parents=True, exist_ok=False)
+    home = os.environ.get("HOME", "")
+    base_env = dict(os.environ)
+    if env_extra:
+        base_env.update(env_extra)
+    # Use scrub with cwd to prove scrub works, but allow test marker.
+    child_env = scrub_child_env(cwd, home if home else None)
+    # Ensure test does not inherit GIT overrides (prove scrub).
+    child_env["SELFTEST_TRIAL"] = name
+    stdout_path = trial_raw_dir / "child-stdout.bin"
+    stderr_path = trial_raw_dir / "child-stderr.bin"
+    # Record exact script SHA+metadata (no parent real mutation).
+    try:
+        script_p = Path(__file__).resolve()
+        sn, sh = sha256_file(script_p)
+    except OSError:
+        script_p, sn, sh = Path(__file__), -1, "<unavailable>"
+    rec = run_child_owned(argv, cwd, child_env, deadline_s, grace_s, stdout_path, stderr_path)
+    # Read outputs for assertions (small, stdlib children only).
+    try:
+        out_text = stdout_path.read_bytes()[:8192].decode("utf-8", errors="replace")
+    except OSError:
+        out_text = "<unreadable>"
+    try:
+        err_text = stderr_path.read_bytes()[:8192].decode("utf-8", errors="replace")
+    except OSError:
+        err_text = "<unreadable>"
+    ok = True
+    notes: list[str] = []
+    if "exit_code" in expect and rec.get("exit_code") != expect["exit_code"]:
+        ok = False
+        notes.append(f"exit_code got {rec.get('exit_code')} want {expect['exit_code']}")
+    if "timed_out" in expect and rec.get("timed_out") != expect["timed_out"]:
+        ok = False
+        notes.append(f"timed_out got {rec.get('timed_out')} want {expect['timed_out']}")
+    if "wrapper" in expect and rec.get("wrapper") != expect["wrapper"]:
+        ok = False
+        notes.append(f"wrapper got {rec.get('wrapper')} want {expect['wrapper']}")
+    if "stdout_contains" in expect and expect["stdout_contains"] not in out_text:
+        ok = False
+        notes.append(f"stdout missing {expect['stdout_contains']!r}")
+    if expect.get("reaped"):
+        # Reaped means wait returned and /proc/<pid> absent (best-effort).
+        pid = rec.get("pid")
+        proc_exists = os.path.exists(f"/proc/{pid}") if isinstance(pid, int) else None
+        if proc_exists:
+            ok = False
+            notes.append(f"pid {pid} still in /proc (not reaped)")
+    # Ownership: PGID must equal PID for our owned session.
+    if expect.get("owned"):
+        if rec.get("pgid") != rec.get("pid"):
+            ok = False
+            notes.append(f"ownership pgid {rec.get('pgid')} != pid {rec.get('pid')}")
+    summary = {
+        "trial": name,
+        "ok": ok,
+        "notes": notes,
+        "argv": argv,
+        "cwd": cwd,
+        "deadline_s": deadline_s,
+        "grace_s": grace_s,
+        "child": rec,
+        "stdout_preview": out_text[:2000],
+        "stderr_preview": err_text[:2000],
+        "script_path": str(script_p),
+        "script_sha256": sh,
+        "script_bytes": sn,
+        "harness_version": HARNESS_VERSION,
+    }
+    (trial_raw_dir / "trial-summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return summary
+
+
+def run_selftests(log_dir: Path, scratch_parent: Path, grace_s: float) -> int:
+    """Run harmless stdlib-only trials. Returns 0 if all pass, 1 otherwise.
+    Preserves NEW unique logs in log_dir (packet). Trials' cwd/raw/markers in
+    scratch_parent (owned). No project imports, no Git, no real execution."""
+    log_dir.mkdir(parents=True, exist_ok=True)
+    # Unique run prefix.
+    run_id = f"selftest-{datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+    run_dir = log_dir / run_id
+    run_dir.mkdir(parents=False, exist_ok=False)
+    scratch_parent.mkdir(parents=True, exist_ok=True)
+    scratch_run = scratch_parent / run_id
+    scratch_run.mkdir(parents=False, exist_ok=False)
+    child_cwd = scratch_run / "child-cwd"
+    child_cwd.mkdir(parents=False, exist_ok=False)
+
+    try:
+        script_p = Path(__file__).resolve()
+        script_n, script_h = sha256_file(script_p)
+    except OSError:
+        script_p, script_n, script_h = Path(__file__), -1, "<unavailable>"
+
+    print(f"SELFTEST start (no auth, no real project attempt) run={run_id} harness={HARNESS_VERSION} script_sha={script_h}")
+    summaries: list[dict] = []
+
+    # T1: success stdout.
+    t1_dir = scratch_run / "t1-success"
+    s1 = selftest_trial(
+        name="T1-success-stdout",
+        argv=[sys.executable, "-c", "print('selftest-success-stdout')"],
+        cwd=str(child_cwd),
+        env_extra=None,
+        deadline_s=10.0,
+        grace_s=grace_s,
+        trial_raw_dir=t1_dir,
+        expect={"exit_code": 0, "timed_out": False, "wrapper": "ok", "stdout_contains": "selftest-success-stdout", "reaped": True, "owned": True},
+    )
+    summaries.append(s1)
+    print(f"SELFTEST T1 {'PASS' if s1['ok'] else 'FAIL'} {s1['notes']}")
+
+    # T2: nonzero exit.
+    t2_dir = scratch_run / "t2-nonzero"
+    s2 = selftest_trial(
+        name="T2-nonzero-exit",
+        argv=[sys.executable, "-c", "import sys; print('selftest-nonzero'); sys.exit(3)"],
+        cwd=str(child_cwd),
+        env_extra=None,
+        deadline_s=10.0,
+        grace_s=grace_s,
+        trial_raw_dir=t2_dir,
+        expect={"exit_code": 3, "timed_out": False, "wrapper": "child-nonzero", "stdout_contains": "selftest-nonzero", "reaped": True, "owned": True},
+    )
+    summaries.append(s2)
+    print(f"SELFTEST T2 {'PASS' if s2['ok'] else 'FAIL'} {s2['notes']}")
+
+    # T3: short timeout sleeping child + owned grandchild. Grandchild inherits
+    # PGID (no new session) so killpg terminates both. No files outside scratch.
+    sleep_py = (
+        "import subprocess, sys, time; "
+        "g = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)']); "
+        "time.sleep(30)"
+    )
+    t3_dir = scratch_run / "t3-timeout"
+    s3 = selftest_trial(
+        name="T3-timeout-owned-group",
+        argv=[sys.executable, "-c", sleep_py],
+        cwd=str(child_cwd),
+        env_extra=None,
+        deadline_s=2.0,
+        grace_s=min(grace_s, 2.0),
+        trial_raw_dir=t3_dir,
+        expect={"timed_out": True, "reaped": True, "owned": True},
+    )
+    # T3 wrapper must be timeout-term or timeout-kill (TERM grace may suffice).
+    # Accept either, but must be timeout* and timed_out true and exit -15/-9.
+    t3_ok_extra = True
+    t3_notes_extra: list[str] = []
+    if s3["child"].get("wrapper") not in ("timeout-term", "timeout-kill"):
+        t3_ok_extra = False
+        t3_notes_extra.append(f"wrapper got {s3['child'].get('wrapper')} want timeout-term/timeout-kill")
+    if s3["child"].get("exit_code") not in (-15, -9):
+        t3_ok_extra = False
+        t3_notes_extra.append(f"exit_code got {s3['child'].get('exit_code')} want -15/-9")
+    # Wall must be bounded: deadline + grace + small postcheck slack (< +10s).
+    wall = float(s3["child"].get("wall_s", 1e9))
+    if not (1.5 <= wall <= 2.0 + min(grace_s, 2.0) + 10.0):
+        t3_ok_extra = False
+        t3_notes_extra.append(f"wall {wall} outside expected bounded range")
+    s3["ok"] = bool(s3["ok"] and t3_ok_extra)
+    s3["notes"] = list(s3["notes"]) + t3_notes_extra
+    # Rewrite summary file with corrected verdict.
+    (t3_dir / "trial-summary.json").write_text(json.dumps(s3, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # Fix 20261125: was summaries[-1]=s3 which dropped T2; must append (old buggy run preserved as selftest-20261125T113556Z).
+    summaries.append(s3)
+    print(f"SELFTEST T3 {'PASS' if s3['ok'] else 'FAIL'} {s3['notes']} wall={wall:.2f}s wrapper={s3['child'].get('wrapper')} exit={s3['child'].get('exit_code')}")
+
+    # T4: exclusive attempt refusal (same op_id twice, second with fresh logdir
+    # must still refuse). Uses scratch markers/raw only.
+    markers_t4 = scratch_run / "t4-markers"
+    markers_t4.mkdir(parents=False, exist_ok=False)
+    raw_parent_t4 = scratch_run / "t4-raw"
+    raw_parent_t4.mkdir(parents=False, exist_ok=False)
+    op_t4 = f"SELFTEST-OP-{run_id}-T4"
+    marker_t4 = markers_t4 / f"{op_t4}.marker.json"
+    try:
+        exclusive_write_bytes(marker_t4, b'{"op": "first"}\n')
+        first_ok = True
+    except OSError:
+        first_ok = False
+    second_refused = False
+    try:
+        fresh_logdir = scratch_run / "t4-fresh-logdir"
+        fresh_logdir.mkdir(parents=False, exist_ok=False)
+        # Attempt same op_id with fresh logdir: marker create must fail.
+        exclusive_write_bytes(marker_t4, b'{"op": "second"}\n')
+        second_refused = False
+    except FileExistsError:
+        second_refused = True
+    except OSError:
+        second_refused = False
+    s4_ok = bool(first_ok and second_refused)
+    s4 = {
+        "trial": "T4-exclusive-refusal",
+        "ok": s4_ok,
+        "notes": [] if s4_ok else [f"first_ok={first_ok} second_refused={second_refused}"],
+        "op_id": op_t4,
+        "marker": str(marker_t4),
+        "first_created": first_ok,
+        "second_refused_despite_fresh_logdir": second_refused,
+        "script_sha256": script_h,
+        "harness_version": HARNESS_VERSION,
+    }
+    (scratch_run / "t4-summary.json").write_text(json.dumps(s4, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    summaries.append(s4)
+    print(f"SELFTEST T4 {'PASS' if s4_ok else 'FAIL'} (exclusive refusal even with fresh logdir)")
+
+    # T5: TEMPLATE fail-closed (nonexecutable until full pins). Load the
+    # packet TEMPLATE plan if present next to this script; it MUST refuse.
+    s5_ok = False
+    s5_notes: list[str] = []
+    template_candidates = [Path(__file__).resolve().parent / "operation-plan-TEMPLATE.json", Path("operation-plan-TEMPLATE.json")]
+    template_found = None
+    for c in template_candidates:
+        if c.is_file():
+            template_found = c
+            break
+    if template_found is None:
+        s5_notes.append("TEMPLATE file not found next to harness (expected operation-plan-TEMPLATE.json)")
+    else:
+        try:
+            _, tplan, _ = load_and_validate_plan(template_found)
+            try:
+                # Any step should refuse (unauthorized + TBD).
+                steps = tplan.get("steps", [])
+                sid = steps[0].get("step_id") if steps and isinstance(steps[0], dict) else "MISSING"
+                validate_real_plan(tplan, str(sid))
+                s5_notes.append("TEMPLATE unexpectedly passed validation (MUST fail closed)")
+            except ValueError as e:
+                # Expected fail-closed.
+                if "FAIL-CLOSED" in str(e):
+                    s5_ok = True
+                else:
+                    s5_notes.append(f"TEMPLATE refused but without FAIL-CLOSED marker: {e!r}")
+        except Exception as e:
+            # Syntax failure also counts as fail-closed? No: TEMPLATE must be
+            # valid JSON but unauthorized. Syntax error is a harness bug.
+            s5_notes.append(f"TEMPLATE load failed: {e!r}")
+    s5 = {"trial": "T5-template-fail-closed", "ok": s5_ok, "notes": s5_notes, "template": str(template_found) if template_found else None, "script_sha256": script_h, "harness_version": HARNESS_VERSION}
+    summaries.append(s5)
+    print(f"SELFTEST T5 {'PASS' if s5_ok else 'FAIL'} {s5_notes}")
+
+    # T6: forced KILL fallback on deliberately SIGTERM-ignoring owned stdlib child.
+    # No project import, no current repo, no grandchild (avoid zombie/nonchild
+    # ambiguity; T3 already proves owned-group TERM). Deadline 2s, grace 5s
+    # gives SIGKILL, parent wait/reap actual rc -9, timed_out true, wrapper
+    # timeout-kill distinct. No unrelated kill (pgid==pid verified in runner).
+    kill_py = "import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(30)"
+    t6_dir = scratch_run / "t6-kill"
+    s6 = selftest_trial(
+        name="T6-kill-fallback",
+        argv=[sys.executable, "-c", kill_py],
+        cwd=str(child_cwd),
+        env_extra=None,
+        deadline_s=2.0,
+        grace_s=5.0,
+        trial_raw_dir=t6_dir,
+        expect={"timed_out": True, "reaped": True, "owned": True},
+    )
+    t6_ok_extra = True
+    t6_notes_extra: list[str] = []
+    if s6["child"].get("wrapper") != "timeout-kill":
+        t6_ok_extra = False
+        t6_notes_extra.append(f"wrapper got {s6['child'].get('wrapper')} want timeout-kill")
+    if s6["child"].get("exit_code") != -9:
+        t6_ok_extra = False
+        t6_notes_extra.append(f"exit_code got {s6['child'].get('exit_code')} want -9")
+    wall6 = float(s6["child"].get("wall_s", 1e9))
+    # Expected wall ~ deadline(2) + grace(5) = ~7s, bounded with slack.
+    if not (6.0 <= wall6 <= 2.0 + 5.0 + 10.0):
+        t6_ok_extra = False
+        t6_notes_extra.append(f"wall {wall6} outside expected 6..17s range")
+    if s6["child"].get("kill_sent_utc") is None:
+        t6_ok_extra = False
+        t6_notes_extra.append("kill_sent_utc missing (KILL branch not taken)")
+    s6["ok"] = bool(s6["ok"] and t6_ok_extra)
+    s6["notes"] = list(s6["notes"]) + t6_notes_extra
+    (t6_dir / "trial-summary.json").write_text(json.dumps(s6, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    summaries.append(s6)
+    print(f"SELFTEST T6 {'PASS' if s6['ok'] else 'FAIL'} {s6['notes']} wall={wall6:.2f}s wrapper={s6['child'].get('wrapper')} exit={s6['child'].get('exit_code')}")
+
+    all_ok = all(bool(s.get("ok")) for s in summaries)
+    overall = {
+        "selftest": True,
+        "no_auth": True,
+        "no_real_project_attempt": True,
+        "run_id": run_id,
+        "utc": utc_now_iso(),
+        "harness_version": HARNESS_VERSION,
+        "script_path": str(script_p),
+        "script_sha256": script_h,
+        "script_bytes": script_n,
+        "python": sys.executable,
+        "scratch_parent": str(scratch_parent),
+        "scratch_run": str(scratch_run),
+        "child_cwd": str(child_cwd),
+        "grace_s": grace_s,
+        "trials": summaries,
+        "all_ok": all_ok,
+        "note": "SELFTEST status only; NOT a CORE PASS, no authority for real execution. Real SP/W34 validation requires separate future root dispatch with fully pinned plan.",
+    }
+    # Preserve NEW unique logs in packet log_dir/run_id (parent writes).
+    (run_dir / "SELFTEST-SUMMARY.json").write_text(json.dumps(overall, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # Copy trial summaries + child output hashes into run_dir for review.
+    for idx, s in enumerate(summaries):
+        (run_dir / f"trial-{idx+1:02d}-{s.get('trial','unknown')}.json").write_text(json.dumps(s, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # Also copy scratch trial raw (stdout/stderr bytes) for T1-T3/T6? They are
+    # small; copy bytes for evidence (parent copy, child did not write packet).
+    for tname in ("t1-success", "t2-nonzero", "t3-timeout", "t6-kill"):
+        src_d = scratch_run / tname
+        if src_d.is_dir():
+            for fn in ("child-stdout.bin", "child-stderr.bin", "trial-summary.json"):
+                src_f = src_d / fn
+                if src_f.is_file():
+                    try:
+                        data = src_f.read_bytes()[:65536]
+                        (run_dir / f"{tname}-{fn}").write_bytes(data)
+                    except OSError:
+                        pass
+    # Copy T4 marker evidence (small).
+    try:
+        (run_dir / "t4-summary.json").write_text((scratch_run / "t4-summary.json").read_text(encoding="utf-8"), encoding="utf-8")
+    except OSError:
+        pass
+    print(f"SELFTEST done all_ok={all_ok} preserved={run_dir} (SELFTEST only, no auth)")
+    return 0 if all_ok else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Packet-local one-shot stage-validation harness (stdlib only).")
+    ap.add_argument("--plan", help="ABS path to operation plan JSON (execute or preflight mode)")
+    ap.add_argument("--step-id", help="step_id to execute/preflight")
+    ap.add_argument("--grace-s", type=float, default=DEFAULT_GRACE_S, help="bounded TERM grace seconds (default 5)")
+    ap.add_argument("--preflight-only", action="store_true", help="READONLY-preflight: SAME mandatory gate, no marker/child (allowed now after setup auth)")
+    ap.add_argument("--selftest", action="store_true", help="run harmless stdlib-only selftests (allowed now)")
+    ap.add_argument("--selftest-log-dir", help="ABS packet raw-selftests dir for preserved logs (selftest mode)")
+    ap.add_argument("--scratch-parent", help="ABS owned scratch parent e.g. /tmp/opencode/... (selftest mode)")
+    args = ap.parse_args(argv)
+
+    if args.selftest:
+        if not args.selftest_log_dir or not args.scratch_parent:
+            print("SELFTEST requires --selftest-log-dir and --scratch-parent (both ABS)", file=sys.stderr)
+            return 1
+        log_dir = Path(args.selftest_log_dir)
+        scratch_parent = Path(args.scratch_parent)
+        if not log_dir.is_absolute() or not scratch_parent.is_absolute():
+            print("SELFTEST dirs must be ABS", file=sys.stderr)
+            return 1
+        # Safety: scratch_parent must be under /tmp/opencode or ignored runtime
+        # scratch to prevent parent real mutation. Allow /tmp/opencode/* and
+        # */.rephase-1-editorial-runtime/* (ignored). Refuse otherwise.
+        sp = str(scratch_parent)
+        allowed = ("/tmp/opencode" in sp) or (".rephase-1-editorial-runtime" in sp)
+        if not allowed:
+            print(f"SELFTEST scratch-parent must be owned /tmp/opencode or ignored runtime scratch, got {sp!r}", file=sys.stderr)
+            return 1
+        if args.grace_s < 0 or args.grace_s > 30:
+            print("SELFTEST grace-s must be 0..30", file=sys.stderr)
+            return 1
+        return run_selftests(log_dir, scratch_parent, float(args.grace_s))
+
+    # Real mode (execute future §12, or preflight-only §11 now).
+    if not args.plan or not args.step_id:
+        print("execute/preflight requires --plan and --step-id (TEMPLATE MUST refuse)", file=sys.stderr)
+        return 1
+    plan_path = Path(args.plan)
+    if not plan_path.is_absolute():
+        print("plan path must be ABS", file=sys.stderr)
+        return 1
+    if args.grace_s < 0 or args.grace_s > 30:
+        print("grace-s must be 0..30", file=sys.stderr)
+        return 1
+    try:
+        _, plan, plan_sha = load_and_validate_plan(plan_path)
+    except ValueError as e:
+        print(f"harness STOP plan-load-failed: {e}", file=sys.stderr)
+        return 1
+    if args.preflight_only:
+        try:
+            step = validate_preflight_plan(plan, args.step_id)
+        except ValueError as e:
+            print(f"harness STOP preflight-plan-validation: {e}", file=sys.stderr)
+            return 1
+        return do_preflight_only(plan_path, plan, plan_sha, step)
+    try:
+        step = validate_real_plan(plan, args.step_id)
+    except ValueError as e:
+        print(f"harness STOP plan-validation: {e}", file=sys.stderr)
+        return 1
+    return do_real_step(plan_path, plan, plan_sha, step, float(args.grace_s))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

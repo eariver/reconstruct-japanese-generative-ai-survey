@@ -1,0 +1,357 @@
+--- notes/rephase-1-stage-validation-scaling-repair-20261123/execution-harness-20261125T113314Z/operation-harness-v5.py	2026-11-27 23:37:31.286777673 +0900
++++ notes/rephase-1-stage-validation-scaling-repair-20261123/execution-harness-20261125T113314Z/operation-harness-v6.py	2026-11-30 22:49:45.781391638 +0900
+@@ -1,12 +1,12 @@
+ #!/usr/bin/env python3
+-"""Packet-local one-shot forward-operation harness v5 (advance/report; validation retained for compat).
++"""Packet-local one-shot forward-operation harness v6 (advance/report; validation retained for compat).
+ 
+ Scope / authority (read this first):
+ - External operation evidence only. NOT a public shipping module/schema/framework. No generic framework/performance code; reuse v3/v4 Popen/deadline/owned-group/marker/gate mechanics (timer code unchanged from v4).
+ - Stdlib only. MUST NOT import project source, MUST NOT invoke project validators/advance/Architecture validator (--help/import probe/runtime/test all forbidden in harness dev and READONLY-preflight). Real execution authorized only by separate future root dispatch with fully pinned EXECUTE plan. TEMPLATE/READONLY plans MUST fail closed for execute.
+ - Fixed forward allowlist (v5; v3 remains for stage-validation-report-only): normalSelectionAdvance EVIDENCE_REVIEWED→SELECTION_COMPLETE (normal agent CLI, State change allowed only via child), normalArchitectureReport SELECTION_COMPLETE→ARCHITECTURE (validator only, no State change; 3 artifacts, fresh ...architecture-r1.json), normalArchitectureAdvance SELECTION_COMPLETE→ARCHITECTURE_ESTABLISHED pending Human (normal agent CLI). No other stages/approve/exception/Draft/Release. v5 corrects v4 postcheck field/semantic gaps; timer/ownership/marker mechanics unchanged.
+ - Source actual deaa/e59/7aa frozen776 + material groups per plan (immutable preserved + one mutable State for advance + absent new checkpoint/report). Plan binds full hashes, no prefix/no skip. Source776 full gate always + full HEAD/parent/tree/toplevel/code input refs. Never synth State or rewrite by harness; child normal agent CLI only allowed State change.
+-- Advance postchecks (simple, no duplicated validator): v5 exact SelectionAdvance bindings — lifecycle_state EVIDENCE_REVIEWED→SELECTION_COMPLETE; machine_checkpoints.selection pending→passed; checkpoint_provenance.selection null→{path: expected EVIDENCE_REVIEWED.json repo-relative, sha256: ACTUAL new CP sha}; history exact prefix + one {from EVIDENCE_REVIEWED, to SELECTION_COMPLETE, recorded_at == new CP recorded_at, repository_commit_sha == expected_head deaa}; next_action stage:architecture; terminal_reason null; no other State field/mutable Source except one canonical new checkpoint (basename EVIDENCE_REVIEWED.json for Selection), no Human flags/provenance changes. Observe checkpoint/report/review refs/diff only; never implement core semantic validator. Existing report validation code (CODE StageReport12 fields) left to project validator authority. On unknown post partially written State JSON preserve bytes/hash error STOP no rollback/retry/cleanup.
++- Advance postchecks (simple, no duplicated validator): v5 exact SelectionAdvance bindings — lifecycle_state EVIDENCE_REVIEWED→SELECTION_COMPLETE; machine_checkpoints.selection pending→passed; checkpoint_provenance.selection null→{path: expected EVIDENCE_REVIEWED.json repo-relative, sha256: ACTUAL new CP sha}; history exact prefix + one {from EVIDENCE_REVIEWED, to SELECTION_COMPLETE, recorded_at == new CP recorded_at, repository_commit_sha == expected_head deaa}; next_action stage:architecture; terminal_reason null; no other State field/mutable Source except one canonical new checkpoint (basename EVIDENCE_REVIEWED.json for Selection), no Human flags/provenance changes. v6 before-image fix ONLY: real advance execute captures the verified mutable before-State exact bytes into the operation raw dir BEFORE spawning the child; post-diff uses ONLY that captured snapshot, never the live before path; fresh-pin recheck immediately before launch refuses on drift. Observe checkpoint/report/review refs/diff only; never implement core semantic validator. Existing report validation code (CODE StageReport12 fields) left to project validator authority. On unknown post partially written State JSON preserve bytes/hash error STOP no rollback/retry/cleanup.
+ - No shell=True. Popen(start_new_session=True) monotonic deadline wait/communicate, owned-PGID-only TERM grace then KILL, wait/reap, distinct timeout/child-code/wrapper (never 124). KILL proven by v3 T6 (deadline 2s grace 5s); v4 reuses same code (no timer rerun needed; targeted selftests for advance admission/mutable-scope only, mocks DATA, no Fake CORE PASS, actual operations unexecuted).
+ - Exclusive op marker BEFORE mandatory gate (one actual operation), O_EXCL bound op/issue/stage/source+raw dir. Preflight-only uses separate markers/raw, NEVER consumes execution marker; execute repeats SAME gate AFTER marker (prior preflight never reusable).
+ - Env scrub + read-only Git gate (allowlisted, explicit dirs, NOSYSTEM/GLOBAL=/dev/null, lazy-fetch disabled), never reconstruct Git, never selftest Git.
+@@ -30,7 +30,7 @@
+ from pathlib import Path
+ 
+ 
+-HARNESS_VERSION = "20261125T113314Z-harness-v5"
++HARNESS_VERSION = "20261125T113314Z-harness-v6"
+ ALLOWED_VALIDATION_MODULES = ["scripts.survey_stage_validation_v2"]
+ ALLOWED_AGENT_MODULES = ["scripts.survey_agent_control_v2"]
+ # Fixed forward allowlist (v5; v3 remains for stage-validation-report-only).
+@@ -815,13 +815,52 @@
+     return obs
+ 
+ 
++def capture_mutable_before_state(
++    mutable_abs: str,
++    expected_sha256: str,
++    expected_bytes: int,
++    dest_path: Path,
++) -> dict:
++    """v6 before-image capture (observer only, never a State writer).
++
++    Reads the live mutable before-State, verifies exact expected SHA/bytes,
++    then exclusively saves those exact bytes to dest_path (operation raw dir,
++    `mutable-before-state.json`; never a rewrite of the State source path).
++    Mismatch refuses FAIL-CLOSED (no fallback, no rebaseline, no retry).
++    Returns the capture pin {capture_path, sha256, bytes}. Same helper is
++    used by real execute and by the stdlib DATA regression (T9).
++    """
++    if not isinstance(mutable_abs, str) or not mutable_abs:
++        raise fail_closed("capture: mutable before-State path required (canonical plan path)")
++    if not is_hex(expected_sha256, 64):
++        raise fail_closed("capture: expected before SHA must be 64-hex (no prefix, no future guess)")
++    try:
++        live_raw = Path(mutable_abs).read_bytes()
++    except OSError as e:
++        raise fail_closed(f"capture: before-State read failed {mutable_abs!r}: {e!r}")
++    if len(live_raw) != int(expected_bytes) or sha256_bytes(live_raw) != expected_sha256:
++        raise fail_closed(
++            f"capture: live before-State mismatch (got {len(live_raw)}B sha={sha256_bytes(live_raw)} "
++            f"want {expected_bytes}B sha={expected_sha256}); refuse, no rebaseline"
++        )
++    try:
++        exclusive_write_bytes(dest_path, live_raw)
++    except FileExistsError:
++        raise fail_closed(f"capture: snapshot dest exists (no overwrite): {dest_path}")
++    except OSError as e:
++        raise fail_closed(f"capture: snapshot write failed {dest_path!r}: {e!r}")
++    return {"capture_path": str(dest_path), "sha256": expected_sha256, "bytes": int(expected_bytes)}
++
++
+ def check_advance_post(
+     repo_path: str,
+-    before_state_abs: str,
++    before_snapshot_abs: str,
+     after_state_abs: str,
+     new_checkpoint_abs: str | None,
+     op_kind: str,
+     expected_head: str | None = None,
++    expected_before_sha: str | None = None,
++    expected_before_n: int | None = None,
+ ) -> dict:
+     """Advance postchecks v5 exact (simple, no duplicated validator; observation only, no rollback).
+ 
+@@ -847,11 +886,22 @@
+     semantic validator. On parse fail preserve raw bytes/hash, STOP, no rollback.
+     Returns observations dict on PASS, raises FAIL-CLOSED on mismatch.
+     """
+-    # Read before/after State bytes (preserve raw on parse fail, no rollback).
++    # v6: before bytes come ONLY from the raw snapshot captured pre-child
++    # (mutable-before-state.json). Never reread the live before path (the child
++    # rewrites it in place). Missing/mutated snapshot fails; no live fallback.
++    if not before_snapshot_abs:
++        raise fail_closed("advance post: before snapshot path required (raw mutable-before-state.json); no live fallback")
++    if not isinstance(expected_before_sha, str) or not is_hex(expected_before_sha, 64):
++        raise fail_closed("advance post: expected before SHA required (64-hex, plan pin)")
+     try:
+-        before_raw = Path(before_state_abs).read_bytes()
++        before_raw = Path(before_snapshot_abs).read_bytes()
+     except OSError as e:
+-        raise fail_closed(f"advance post: before-State read failed {before_state_abs!r}: {e!r}")
++        raise fail_closed(f"advance post: before snapshot missing/unreadable {before_snapshot_abs!r} (no live fallback, STOP): {e!r}")
++    if expected_before_n is None or len(before_raw) != int(expected_before_n) or sha256_bytes(before_raw) != expected_before_sha:
++        raise fail_closed(
++            f"advance post: before snapshot mismatch (got {len(before_raw)}B sha={sha256_bytes(before_raw)} "
++            f"want {expected_before_n}B sha={expected_before_sha}); no live fallback, STOP"
++        )
+     try:
+         after_raw = Path(after_state_abs).read_bytes()
+     except OSError as e:
+@@ -1463,6 +1513,31 @@
+             pass
+         print(f"harness STOP mandatory-gate: {e}", file=sys.stderr)
+         return 1
++    # v6 before-image capture (advance execute only): read + verify the live
++    # mutable before-State, exclusively save exact bytes in raw dir, record the
++    # pin in mandatory-gate metadata. Never a State writer; no rebaseline.
++    is_advance_step = op_kind in ("normalSelectionAdvance", "normalArchitectureAdvance")
++    before_snapshot_abs = ""
++    before_snapshot_bytes = b""
++    if is_advance_step:
++        try:
++            ment = mat_exp["mutable_before_one_State"][0]
++            cap = capture_mutable_before_state(
++                str(ment["abs_path"]),
++                str(ment["expected_sha256"]),
++                int(ment["byte_count"]),
++                raw_dir / "mutable-before-state.json",
++            )
++        except (ValueError, KeyError) as e:
++            try:
++                raw_write("RESULT.json", (json.dumps({"wrapper": "before-capture-failed", "error": str(e), "plan_sha256": plan_sha, "harness_version": HARNESS_VERSION}, indent=2) + "\n").encode())
++            except OSError:
++                pass
++            print(f"harness STOP before-capture: {e}", file=sys.stderr)
++            return 1
++        gate_obs["mutable_before_capture"] = cap
++        before_snapshot_abs = cap["capture_path"]
++        before_snapshot_bytes = Path(before_snapshot_abs).read_bytes()
+     try:
+         raw_write("mandatory-gate.json", (json.dumps(gate_obs, indent=2, sort_keys=True) + "\n").encode())
+     except OSError as e:
+@@ -1471,7 +1546,6 @@
+     # Paths for post-inventory evidence. Advance ops observe State + new
+     # checkpoint + preserved + other absents (no expected_report).
+     # Validator-only report observes expected_report + preserved.
+-    is_advance_step = op_kind in ("normalSelectionAdvance", "normalArchitectureAdvance")
+     paths_evidence: list[str] = []
+     if is_advance_step:
+         paths_evidence.append(expected_new_checkpoint)
+@@ -1495,6 +1569,25 @@
+             continue  # expected to exist post; verified via check_advance_post
+         paths_evidence.append(ap)
+ 
++    # v6 fresh-pin recheck immediately before launch (advance only): the live
++    # mutable State must still equal the captured snapshot bytes. Drift after
++    # capture refuses with the marker consumed and no retry (no State writer).
++    if is_advance_step:
++        try:
++            ment_now = mat_exp["mutable_before_one_State"][0]
++            live_now = Path(str(ment_now["abs_path"])).read_bytes()
++        except OSError as e:
++            live_now = None
++            live_err = f"{e!r}"
++        else:
++            live_err = ""
++        if live_now != before_snapshot_bytes:
++            try:
++                raw_write("RESULT.json", (json.dumps({"wrapper": "before-changed-after-capture", "error": f"live before-State drifted after capture (read_err={live_err}); marker consumed, no retry", "plan_sha256": plan_sha, "harness_version": HARNESS_VERSION}, indent=2) + "\n").encode())
++            except OSError:
++                pass
++            print("harness STOP before-changed-after-capture (marker consumed, no retry)", file=sys.stderr)
++            return 1
+     # Run child.
+     stdout_path = raw_dir / "child-stdout.bin"
+     stderr_path = raw_dir / "child-stderr.bin"
+@@ -1546,11 +1639,17 @@
+         # preserved/other-absents still hold; otherwise preserve partial and STOP.
+         if child_rec.get("spawned") and not child_rec.get("timed_out") and child_rec.get("exit_code") == 0 and preserved_ok and absent_ok:
+             try:
+-                mutable_abs = str(mat_exp["mutable_before_one_State"][0]["abs_path"])
++                ment_post = mat_exp["mutable_before_one_State"][0]
++                mutable_abs = str(ment_post["abs_path"])
++                exp_before_sha = str(ment_post["expected_sha256"])
++                exp_before_n = int(ment_post["byte_count"])
+             except Exception:
+                 mutable_abs = ""
++                exp_before_sha = ""
++                exp_before_n = None
+             try:
+-                advance_post = check_advance_post(cwd, mutable_abs, mutable_abs, expected_new_checkpoint, op_kind, str(src.get("expected_head")))
++                # v6: post-diff uses the captured raw snapshot, never the live path.
++                advance_post = check_advance_post(cwd, before_snapshot_abs, mutable_abs, expected_new_checkpoint, op_kind, str(src.get("expected_head")), exp_before_sha, exp_before_n)
+                 raw_write("advance-post.json", (json.dumps(advance_post, indent=2, sort_keys=True) + "\n").encode())
+             except ValueError as e:
+                 advance_post_error = str(e)
+@@ -2318,7 +2417,10 @@
+             a_path = t8_dir / "after-state-ok.json"
+             b_path.write_bytes((json.dumps(before_doc, sort_keys=True) + "\n").encode())
+             a_path.write_bytes((json.dumps(after_ok_doc, sort_keys=True) + "\n").encode())
+-            r_ok2 = check_advance_post(str(child_cwd), str(b_path), str(a_path), new_cp_path, "normalSelectionAdvance", _t8_head)
++            # v6: b_path is the captured snapshot; bind its hash/bytes explicitly.
++            _t8_braw = b_path.read_bytes()
++            _t8_bsha, _t8_bn = sha256_bytes(_t8_braw), len(_t8_braw)
++            r_ok2 = check_advance_post(str(child_cwd), str(b_path), str(a_path), new_cp_path, "normalSelectionAdvance", _t8_head, _t8_bsha, _t8_bn)
+             t8_allowed_pass = True
+             t8_allowed_err = ""
+         except ValueError as e:
+@@ -2328,7 +2430,7 @@
+         try:
+             a_bad_path = t8_dir / "after-state-bad.json"
+             a_bad_path.write_bytes((json.dumps(after_bad_doc, sort_keys=True) + "\n").encode())
+-            check_advance_post(str(child_cwd), str(b_path), str(a_bad_path), new_cp_path, "normalSelectionAdvance", _t8_head)
++            check_advance_post(str(child_cwd), str(b_path), str(a_bad_path), new_cp_path, "normalSelectionAdvance", _t8_head, _t8_bsha, _t8_bn)
+             t8_disallowed_fail = False
+         except ValueError:
+             t8_disallowed_fail = True
+@@ -2336,7 +2438,7 @@
+         try:
+             a_human_path = t8_dir / "after-state-human.json"
+             a_human_path.write_bytes((json.dumps(after_human_doc, sort_keys=True) + "\n").encode())
+-            check_advance_post(str(child_cwd), str(b_path), str(a_human_path), new_cp_path, "normalSelectionAdvance", _t8_head)
++            check_advance_post(str(child_cwd), str(b_path), str(a_human_path), new_cp_path, "normalSelectionAdvance", _t8_head, _t8_bsha, _t8_bn)
+             t8_human_fail = False
+         except ValueError:
+             t8_human_fail = True
+@@ -2344,7 +2446,7 @@
+         try:
+             a_wrong_path = t8_dir / "after-state-wrongcp.json"
+             a_wrong_path.write_bytes((json.dumps(after_wrongcp_doc, sort_keys=True) + "\n").encode())
+-            check_advance_post(str(child_cwd), str(b_path), str(a_wrong_path), new_cp_path, "normalSelectionAdvance", _t8_head)
++            check_advance_post(str(child_cwd), str(b_path), str(a_wrong_path), new_cp_path, "normalSelectionAdvance", _t8_head, _t8_bsha, _t8_bn)
+             t8_wrong_fail = False
+         except ValueError:
+             t8_wrong_fail = True
+@@ -2352,7 +2454,7 @@
+         try:
+             wrong_cp_path = os.path.join(str(new_cp_dir), "SELECTION_COMPLETE.json")
+             Path(wrong_cp_path).write_bytes(Path(new_cp_path).read_bytes())
+-            check_advance_post(str(child_cwd), str(b_path), str(a_path), wrong_cp_path, "normalSelectionAdvance", _t8_head)
++            check_advance_post(str(child_cwd), str(b_path), str(a_path), wrong_cp_path, "normalSelectionAdvance", _t8_head, _t8_bsha, _t8_bn)
+             t8_basename_fail = False
+         except ValueError:
+             t8_basename_fail = True
+@@ -2360,7 +2462,7 @@
+         try:
+             a_part_path = t8_dir / "after-state-partial.json"
+             a_part_path.write_bytes(b'{"lifecycle_state": "SELECTION_COMPLETE", "machine_checkpoints": ')
+-            check_advance_post(str(child_cwd), str(b_path), str(a_part_path), new_cp_path, "normalSelectionAdvance", _t8_head)
++            check_advance_post(str(child_cwd), str(b_path), str(a_part_path), new_cp_path, "normalSelectionAdvance", _t8_head, _t8_bsha, _t8_bn)
+             t8_partial_fail = False
+             t8_partial_bytes_preserved = False
+         except ValueError as e:
+@@ -2388,6 +2490,107 @@
+     summaries.append(s8)
+     print(f"SELFTEST T8 {'PASS' if s8['ok'] else 'FAIL'} {s8['notes']} (mutable-scope diff, mocks DATA, no child, actual ops unexecuted)")
+ 
++    # T9 v6: before-image capture regression (observer DATA only; checkpoint
++    # fixtures explicit, NOT a CORE PASS, actual ops unexecuted, no project).
++    # SAME capture helper as real execute; no Git/project gate invocation.
++    t9_dir = scratch_run / "t9-before-capture"
++    t9_dir.mkdir(parents=False, exist_ok=False)
++    try:
++        _t9_head = "deaa75b0e10189334eb30583b5fcc3878ff3b701"
++        _t9_rec = "2026-11-30T00:00:00Z"
++        _t9_before = {"lifecycle_state": "EVIDENCE_REVIEWED", "machine_checkpoints": {"selection": "pending", "architecture": "pending"}, "checkpoint_provenance": {"selection": None, "architecture": None}, "history": [{"from": None, "to": "EVIDENCE_REVIEWED", "recorded_at": "2026-01-01T00:00:00Z", "repository_commit_sha": "aaa"}], "next_action": "stage:selection", "terminal_reason": None, "other_field": "keep"}
++        _t9_live = t9_dir / "live-state.json"
++        _t9_live.write_bytes((json.dumps(_t9_before, sort_keys=True) + "\n").encode())
++        _t9_braw = _t9_live.read_bytes()
++        _t9_bsha, _t9_bn = sha256_bytes(_t9_braw), len(_t9_braw)
++        _t9_log = t9_dir / "capture-log"
++        _t9_log.mkdir(parents=False, exist_ok=False)
++        _t9_snap = _t9_log / "mutable-before-state.json"
++        # SAME helper as execute: capture + pin stored.
++        _t9_pin = capture_mutable_before_state(str(_t9_live), _t9_bsha, _t9_bn, _t9_snap)
++        t9_pin_ok = bool(_t9_pin.get("sha256") == _t9_bsha and _t9_pin.get("bytes") == _t9_bn and _t9_snap.read_bytes() == _t9_braw)
++        t9_notes: list[str] = []
++        if not t9_pin_ok:
++            t9_notes.append("capture pin/snapshot bytes mismatch")
++        # Capture with wrong expected hash must refuse (source mismatch, no fallback).
++        try:
++            capture_mutable_before_state(str(_t9_live), "0" * 64, _t9_bn, t9_dir / "bad-snap.json")
++            t9_caprefuse = False
++        except ValueError:
++            t9_caprefuse = True
++        if not t9_caprefuse:
++            t9_notes.append("wrong-hash capture unexpectedly passed (must refuse)")
++        # New CP fixture (basename EVIDENCE_REVIEWED.json, FROM-state file).
++        _t9_cpdir = Path(str(child_cwd)) / "t9-cp"
++        _t9_cpdir.mkdir(parents=True, exist_ok=True)
++        _t9_cp = os.path.join(str(_t9_cpdir), "EVIDENCE_REVIEWED.json")
++        Path(_t9_cp).write_text(json.dumps({"from_state": "EVIDENCE_REVIEWED", "to_state": "SELECTION_COMPLETE", "recorded_at": _t9_rec}, sort_keys=True), encoding="utf-8")
++        _t9_cpsha = sha256_bytes(Path(_t9_cp).read_bytes())
++        _t9_rel = os.path.relpath(_t9_cp, str(child_cwd))
++        # Overwrite LIVE with valid after BEFORE postcheck (simulates child write).
++        _t9_after = {"lifecycle_state": "SELECTION_COMPLETE", "machine_checkpoints": {"selection": "passed", "architecture": "pending"}, "checkpoint_provenance": {"selection": {"path": _t9_rel, "sha256": _t9_cpsha}, "architecture": None}, "history": list(_t9_before["history"]) + [{"from": "EVIDENCE_REVIEWED", "to": "SELECTION_COMPLETE", "recorded_at": _t9_rec, "repository_commit_sha": _t9_head}], "next_action": "stage:architecture", "terminal_reason": None, "other_field": "keep"}
++        _t9_live.write_bytes((json.dumps(_t9_after, sort_keys=True) + "\n").encode())
++        t9_diverged = bool(_t9_live.read_bytes() != _t9_snap.read_bytes())
++        if not t9_diverged:
++            t9_notes.append("live/snapshot unexpectedly identical (overwrite failed)")
++        try:
++            check_advance_post(str(child_cwd), str(_t9_snap), str(_t9_live), _t9_cp, "normalSelectionAdvance", _t9_head, _t9_bsha, _t9_bn)
++            t9_pass = True
++            t9_pass_err = ""
++        except ValueError as e:
++            t9_pass = False
++            t9_pass_err = str(e)
++        if not t9_pass:
++            t9_notes.append(f"captured-before valid transition failed: {t9_pass_err[:160]}")
++        # Negatives on live-after variants (snapshot unchanged).
++        def _t9_rejects(doc: dict, label: str) -> bool:
++            p = t9_dir / f"after-{label}.json"
++            p.write_bytes((json.dumps(doc, sort_keys=True) + "\n").encode())
++            try:
++                check_advance_post(str(child_cwd), str(_t9_snap), str(p), _t9_cp, "normalSelectionAdvance", _t9_head, _t9_bsha, _t9_bn)
++                return False
++            except ValueError:
++                return True
++
++        _t9_other = json.loads(json.dumps(_t9_after))
++        _t9_other["other_field"] = "CHANGED"
++        _t9_hum = json.loads(json.dumps(_t9_after))
++        _t9_hum["next_action"] = "stage:architecture-human-approved"
++        _t9_hum["human_approval"] = True
++        _t9_prv = json.loads(json.dumps(_t9_after))
++        _t9_prv["checkpoint_provenance"]["selection"] = {"path": _t9_rel, "sha256": "f" * 64}
++        _t9_hst = json.loads(json.dumps(_t9_after))
++        _t9_hst["history"][1]["repository_commit_sha"] = "b" * 40
++        t9_neg = {"other": _t9_rejects(_t9_other, "other"), "human": _t9_rejects(_t9_hum, "human"), "prov": _t9_rejects(_t9_prv, "prov"), "history": _t9_rejects(_t9_hst, "history")}
++        for k, v in t9_neg.items():
++            if not v:
++                t9_notes.append(f"invalid {k} unexpectedly passed (must reject)")
++        # Snapshot deleted/mutated must NOT fall back to live.
++        _t9_del = t9_dir / "gone-snap.json"
++        try:
++            check_advance_post(str(child_cwd), str(_t9_del), str(_t9_live), _t9_cp, "normalSelectionAdvance", _t9_head, _t9_bsha, _t9_bn)
++            t9_nofallback = False
++        except ValueError:
++            t9_nofallback = True
++        if not t9_nofallback:
++            t9_notes.append("deleted snapshot unexpectedly passed (must fail, no live fallback)")
++        _t9_mut = t9_dir / "mut-snap.json"
++        _t9_mut.write_bytes(b'{"mutated": true}')
++        try:
++            check_advance_post(str(child_cwd), str(_t9_mut), str(_t9_live), _t9_cp, "normalSelectionAdvance", _t9_head, _t9_bsha, _t9_bn)
++            t9_nomut = False
++        except ValueError:
++            t9_nomut = True
++        if not t9_nomut:
++            t9_notes.append("mutated snapshot unexpectedly passed (must fail)")
++        t9_ok = bool(t9_pin_ok and t9_caprefuse and t9_diverged and t9_pass and all(t9_neg.values()) and t9_nofallback and t9_nomut)
++        s9 = {"trial": "T9-before-image-capture-regression", "ok": t9_ok, "notes": t9_notes, "pin_stored": t9_pin_ok, "capture_mismatch_refused": t9_caprefuse, "live_overwritten_pre_postcheck": t9_diverged, "captured_before_pass": t9_pass, "negatives_rejected": t9_neg, "deleted_snapshot_no_fallback": t9_nofallback, "mutated_snapshot_rejected": t9_nomut, "script_sha256": script_h, "harness_version": HARNESS_VERSION, "note": "observer DATA only (own scratch State/CP fixtures, SAME capture/postcheck helpers, no project/Git/child); checkpoint fixtures explicit, NOT a CORE PASS; actual ops unexecuted."}
++    except Exception as e:
++        s9 = {"trial": "T9-before-image-capture-regression", "ok": False, "notes": [f"exception: {e!r}"], "script_sha256": script_h, "harness_version": HARNESS_VERSION}
++    (t9_dir / "trial-summary.json").write_text(json.dumps(s9, indent=2, sort_keys=True) + "\n", encoding="utf-8")
++    summaries.append(s9)
++    print(f"SELFTEST T9 {'PASS' if s9['ok'] else 'FAIL'} {s9['notes']} (before-image capture, mocks DATA, no child, actual ops unexecuted)")
++
+     all_ok = all(bool(s.get("ok")) for s in summaries)
+     overall = {
+         "selftest": True,

@@ -1,0 +1,21 @@
+harness 20261125T113314Z-harness-v8
+REAL before: lifecycle SELECTION_COMPLETE mc.arch pending prov.arch None
+REAL before history_len 5 next stage:architecture term None
+--- FACE A: real before-shape exact §29 transition ---
+exact-realshape  expect=PASS   v8=FAIL: FAIL-CLOSED: advance post: checkpoint_provenance existing key changed: 'architecture' [MISMATCH-UNEXPECTED]
+--- FACE B: value enforcement (prov-key-absent shape to isolate value checks) ---
+exact-noshape    expect=PASS   v8=FAIL: FAIL-CLOSED: advance post: checkpoint_provenance existing key changed: 'architecture' [MISMATCH-UNEXPECTED]
+wrong-next       expect=FAIL   v8=FAIL: FAIL-CLOSED: advance post: checkpoint_provenance existing key changed: 'architecture' [OK]
+wrong-terminal   expect=FAIL   v8=FAIL: FAIL-CLOSED: advance post: checkpoint_provenance existing key changed: 'architecture' [OK]
+wrong-lifecycle  expect=FAIL   v8=FAIL: FAIL-CLOSED: advance post: checkpoint_provenance existing key changed: 'architecture' [OK]
+wrong-prov-sha   expect=FAIL   v8=FAIL: FAIL-CLOSED: advance post: checkpoint_provenance existing key changed: 'architecture' [OK]
+wrong-hist-sha   expect=FAIL   v8=FAIL: FAIL-CLOSED: advance post: checkpoint_provenance existing key changed: 'architecture' [OK]
+--- FACE B2: snapshot also lacks prov key (isolates pure value checks) ---
+exact            expect=PASS   v8=PASS [OK]
+wrong-next       expect=FAIL   v8=PASS [MISMATCH-UNEXPECTED]
+wrong-terminal   expect=FAIL   v8=PASS [MISMATCH-UNEXPECTED]
+wrong-lifecycle  expect=FAIL   v8=PASS [MISMATCH-UNEXPECTED]
+wrong-prov-sha   expect=FAIL   v8=PASS [MISMATCH-UNEXPECTED]
+wrong-hist-sha   expect=FAIL   v8=PASS [MISMATCH-UNEXPECTED]
+two-records      expect=FAIL   v8=PASS [MISMATCH-UNEXPECTED]
+NOTE B2 shape is synthetic-isolation only (real before HAS prov.architecture=None, which already fails per FACE A); value checks proven unenforced here.

@@ -1,5 +1,10 @@
 # Reconstruction 完了ロードマップ — 2026-10-19 再計画
 
+**CURRENT 2026-12-03 stage検証scaling限定実装完了＋実両版ARCHITECTURE到達／Human待ち（docs-only closeout）:**
+
+[評価](rephase-1-stage-validation-scaling-implementation-assessment.md)＋[packet](../notes/rephase-1-stage-validation-scaling-repair-20261123/README.md)＋必須ROOT全文[closeout](../notes/rephase-1-stage-validation-scaling-repair-20261123/astra-closeout-resolution.md)＋[repair §§1–33](../notes/rephase-1-stage-validation-scaling-repair-20261123/astra-repair-resolution.md)＋独立技術[§8](../notes/rephase-1-stage-validation-scaling-repair-20261123/final-implementation-review.md)／machine WITH後続FINAL-BINDING（先取りなし）＋訂正終端[v2](../notes/rephase-1-stage-validation-scaling-repair-20261123/independent-terminal-stage-review.md)／machine（正はmechanical-generated-hashes.json）＋[index](../notes/rephase-1-stage-validation-scaling-repair-20261123/closeout-evidence-index.md)／[現況補足](../notes/rephase-1-stage-validation-scaling-repair-20261123/architecture-terminal-status-ja.md)。
+deaa／e59／7aa、完全145 58M87A／776でpatch 9ab22／5849189B・manifest 2d340／188236B。25単独＋22別（合算なし）、CURRENT scoped7のみ。実測SP約150/151/105s・W34約868/869/603s（1200s内）、両ARCHITECTURE_ESTABLISHED・Human pending/null。doc check／final binding未実施。次Human continuation後はroot §6 bounded readiness／durable identity計画のみ、自動approve/commit/Production/Draft/PDF/R4/readerなし。Whole NOT_READY／DM021+022OPEN／audit未開始／quality-adoption-savings OPEN。通常Commit/Push Human-owned、readback不要・禁止。以下 prior preserved。
+
 **CURRENT 2026-11-22 prior-artifact reader 技術PASS／実運用PARTIAL（docs-only）:**
 
 [評価](rephase-1-prior-artifact-reader-implementation-assessment.md)＋[packet](../notes/rephase-1-prior-artifact-reader-repair-20261117/README.md)＋[必須ROOT全文](../notes/rephase-1-prior-artifact-reader-repair-20261117/astra-closeout-resolution.md)＋[独立最終§10](../notes/rephase-1-prior-artifact-reader-repair-20261117/final-implementation-review.md)／machine（WITH FINAL-BINDING、bindingは後続が正）＋[index](../notes/rephase-1-prior-artifact-reader-repair-20261117/closeout-evidence-index.md)。

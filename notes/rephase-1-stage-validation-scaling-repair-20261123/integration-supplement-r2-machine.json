@@ -1,0 +1,46 @@
+{
+  "unit": "rephase-1-stage-validation-scaling-repair-20261123",
+  "r2": true,
+  "map_only": true,
+  "supersedes": "integration-map.md §3 StepB keep-first-compound + outer-return-unchanged",
+  "scope": "PREARCH EVIDENCE_REVIEWED + SELECTION_COMPLETE in PUBLIC validate_stage -> Path; LEGACY/other lifecycles original",
+  "actual_signatures": {
+    "validate_stage": "(repo_root: Path, cfg: dict, state_path: Path, supplied: dict[str,Path], output_path: Path, recorded_at: datetime) -> Path",
+    "validate_stage_semantics": "(repo_root, cfg, state, profile_path, profile, artifacts, current, implementation_sha, state_path) -> None (never upstream)",
+    "evidence_basis": "-> dict (optimized branch NOT called as extra pass)",
+    "selection_basis": "-> dict (optimized branch NOT called as extra pass)",
+    "load_upstream_content": "(repo_root, profile_path, discovery_path, screening_path, evidence_path, views_path, ledger_path, completeness_path, expectations, root_records|None, root_path|None) -> dict{profile,discoveries,screening,evidence,views,ledger,completeness}",
+    "derive_matrix_rows_content": "(repo_root, upstream, profile_path, completeness_path, ledger_path, evidence_path, views_path) -> dict",
+    "matrix_against_upstream": "(repo_root, matrix, upstream, profile_path, completeness_path, ledger_path, evidence_path, views_path) -> list[str]",
+    "build_summary_with_upstream": "(repo_root, profile_path, discovery_path, screening_path, evidence_path, views_path, ledger_path, completeness_path, matrix_path, selection_path, architecture_path, upstream) -> dict",
+    "validate_selection": "(repo_root, selection, profile_path, matrix_path, completeness_path, ledger_path) -> list[str]",
+    "screening_effective": "resolve_effective_discovery_basis(repo_root, package_path, impl, accepted_root_path) -> {mode DIRECT|DERIVED_EXPANSION, path, root_path, root_records}",
+    "screening_active": "resolve_active_screening_acceptance(repo_root, state_path, impl) -> {path, acceptance} (checkpoint-selected)",
+    "low_capture": "low._capture_selection_read_set(repo_root, state_path) -> _SelectionReadSet DATA",
+    "low_recheck": "low._recheck_selection_read_set -> None; low._check_completion_slots_fresh -> None"
+  },
+  "sequence": [
+    "capture LOW readset + stage extras BEFORE semantics; same bytes parsed",
+    "initial authority once: LIVE State, READY, Profile/current/typed prior proof, original package basis ONCE under historical facade, HEAD, Contract8, true R/E vs effective",
+    "CONTENT upstream ONCE via base core, then recheck FULL original set before phase",
+    "matrix exact + Selection + Arch plan/expected-summary/attention via same cores; report 12 fields",
+    "prepublish: READY + full pins + cfg deepcopy + HEAD; report bytes known before write",
+    "return: lexical output check before resolve, no-overwrite, post-write full + report-bytes recheck before Path return"
+  ],
+  "new_helpers": {
+    "_capture_stage_selection_pins": "(repo_root, state_doc, supplied, cfg_raw) -> tuple pins DATA, no validation",
+    "_build_stage_validated_phase": "(repo_root, state_path, state_doc, cfg_frozen, profile_path/doc, current, prior, current_impl, read_set, stage_pins, upstream, expectations, root_records, root_path) -> _StageValidatedPhase DATA (owner-only)",
+    "_recheck_stage_validated_phase": "(repo_root, phase) -> None (prepublish + return)",
+    "_validate_selection_complete_from_phase": "(repo_root, phase) -> None (shared cores only)"
+  },
+  "pins": {
+    "enum_only": "checkpoint_provenance records + artifacts[] + DETERMINISTIC reviews[].result; Human publication approval separate, NEVER prior at EVIDENCE/SELECTION; no random path crawl",
+    "current": "matrix/selection (+ arch/summary/attention at SELECTION_COMPLETE) + prior Selection CP/report",
+    "tool": "stage validator live bytes control-root-only (not G76/pipeline/closure/DM022-7); config raw + consumed contracts",
+    "cfg": "deepcopy frozen, never replaced by default; freeze supplied/current/prior maps",
+    "report": "lexical check before resolve; expected bytes before write; full recheck before return; preserve output on failure, no rollback"
+  },
+  "imports_scope": "stage file + new test likely; LOW only if shared-missing justified; new explicit edge scripts.survey_architecture_v2_base (stage now imports wrapper only) allowed",
+  "tests": "test_prior_artifact_reader_repair_v2 two-route pattern; observer-wrapped ORIGINAL validators for body/task/card/View/Raw/X/COPY/State/CP/report/proof/decision/cfg/code/HEAD/missing/extra/symlink/current-artifact/report drift; LEGACY/other-stage separate; timing/deadline later",
+  "stop": "stop on new gap; R2 ready for independent confirmation; no implementation claim"
+}

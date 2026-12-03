@@ -1,0 +1,122 @@
+{
+  "TEMPLATE_WARNING": "NON-EXECUTABLE TEMPLATE. authorized_for_real_execution=false + FUTURE_PIN_TBD placeholders MUST fail closed. DO NOT invent expected HEAD/tree SHA. Future plan filled only after root actual source epoch bind (meaningful isolated source commit, 776 files). Harness validate_real_plan() MUST refuse this file. See README.md.",
+  "plan_id": "stage-validation-scaling-r1-TEMPLATE-20261125",
+  "issue_id": "FUTURE_ISSUE_TBD__MUST_BE_FILLED_BY_ROOT_AFTER_SOURCE_EPOCH_BIND",
+  "authorized_for_real_execution": false,
+  "allowed_ops": [
+    "stage-validation-report-only"
+  ],
+  "source_expected": {
+    "_comment": "Future final source: 776 files (775 e59 + new test). Stage c417 + test b354 file SHAs are known from independent-public-compat review; commit HEAD/tree NOT yet committed -> TBD fail-closed, never invented.",
+    "expected_head": "FUTURE_PIN_TBD__HEAD_NOT_YET_COMMITTED__FILL_AFTER_ROOT_SOURCE_EPOCH_BIND",
+    "expected_parent": "e59fa9bc5f323a640fd922412de7757e60eb5944",
+    "expected_parent_note": "Proposed parent from astra §6 (new independent copies from e59). Root MUST confirm actual HEAD parent/tree after source epoch bind; exact == required, never prefix.",
+    "expected_tree": "FUTURE_PIN_TBD__TREE_UNKNOWN_UNTIL_COMMIT__FILL_AFTER_ROOT_BIND",
+    "intended_file_count": 776,
+    "stage_file_sha256": "c4176599c99eddef980638d9c769dc452cfb42b7a333b855c6c08bab44c1adc8",
+    "stage_file_bytes": 111759,
+    "stage_file_note": "From astra §9: stage087? corrected to c417. File pin only; commit HEAD still TBD.",
+    "test_file_sha256": "b3543b7efc3dce1b9788d5608b29751a4f2df9a0f7993561d467f04e82b131fd",
+    "test_file_bytes": 60784,
+    "file_pins": [
+      {
+        "label": "stage-validator",
+        "abs_path": "/FUTURE_ABS_REAL_COPY_TBD/scripts/survey_stage_validation_v2.py",
+        "expected_sha256": "c4176599c99eddef980638d9c769dc452cfb42b7a333b855c6c08bab44c1adc8",
+        "byte_count": 111759
+      },
+      {
+        "label": "new-focused-test",
+        "abs_path": "/FUTURE_ABS_REAL_COPY_TBD/tests/FUTURE_TEST_FILENAME_TBD.py",
+        "expected_sha256": "b3543b7efc3dce1b9788d5608b29751a4f2df9a0f7993561d467f04e82b131fd",
+        "byte_count": 60784
+      }
+    ]
+  },
+  "raw_parent": "/FUTURE_ABS_PACKET_PATH_TBD/notes/rephase-1-stage-validation-scaling-repair-20261123/execution-harness-20261125T113314Z/raw",
+  "markers_dir": "/FUTURE_ABS_PACKET_PATH_TBD/notes/rephase-1-stage-validation-scaling-repair-20261123/execution-harness-20261125T113314Z/markers",
+  "git_precheck": {
+    "enabled": false,
+    "note": "Read-only isolated Git ONLY when later real execution authorized (now no Git). When enabled by authorized plan, harness MUST resolve exact expected parent/tree (==, never prefix). This TEMPLATE disables it."
+  },
+  "environment": {
+    "cwd_real_repo": "/FUTURE_ABS_REAL_COPY_TBD__NEW_REAL_COPY_SOURCE_776_DESCENDANT_OF_E59",
+    "pythonpath": "same-as-cwd (harness sets PYTHONPATH=<ABS real repo> exactly)",
+    "module": "sys.executable -m scripts.survey_stage_validation_v2 (direct CLI preferred; no runpy shim, no monkeypatch, existing CLI unmodified)",
+    "scrub": "GIT_DIR/WORK_TREE/INDEX/COMMON/OBJECT/ALTERNATES etc removed; GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 PYTHONDONTWRITEBYTECODE=1; preserve HOME; never write config",
+    "note": "cwd MUST be ABS real repo copy; PYTHONPATH same. No known scripts-import fail when run from repo root with PYTHONPATH=repo (to be confirmed at bind)."
+  },
+  "material_inventory": {
+    "_comment": "14 outputs + SP e59 report preserved; fresh per-edition reports. Paths TBD until real copy bound.",
+    "preserved_paths": [
+      "/FUTURE_ABS_REAL_COPY_TBD/PATH_TO_14_OUTPUTS_DIR_TBD",
+      "/FUTURE_ABS_REAL_COPY_TBD/PATH_TO_OLD_SP_E59_SELECTION_REPORT_TBD"
+    ],
+    "preserved_note": "Old SP e59-bound Selection report (~840s PASS, no advance) MUST be preserved post (SHA/size unchanged). 14 outputs preserved. Harness pre/post inventory enforces unchanged; never edits/re-pins saved SP report.",
+    "new_reports_must_not_exist_pre": true
+  },
+  "workflow": {
+    "order": "sequential SP then W34 report-only validation, each 1200s actual child deadline, separate op_id/marker/raw_dir per stage",
+    "report_name": "stage-validation-scaling-selection-r1.json per edition (fresh; distinct edition dirs, same basename)",
+    "advance_phase": "NOT authorized here. Future advance-phase ONLY by separate root dispatch: report + genuine R2 indep review inputs then normal agent CLI. No approve cmd / State write outside API. Harness op_kind advance-* will refuse under allowed_ops=[stage-validation-report-only]."
+  },
+  "steps": [
+    {
+      "step_id": "SP-EVIDENCE-REPORT-ONLY",
+      "op_id": "FUTURE_OP_ID_TBD__SP-r1__NEW_ROOT_OP_ID_REQUIRED",
+      "issue_id": "FUTURE_ISSUE_TBD__SP",
+      "stage": "SP",
+      "op_kind": "stage-validation-report-only",
+      "argv": [
+        "FUTURE_SYS_EXECUTABLE_TBD__MUST_EQUAL_sys.executable_AT_RUNTIME",
+        "-m",
+        "scripts.survey_stage_validation_v2",
+        "FUTURE_EXACT_VALIDATION_FLAGS_TBD__FILL_AFTER_ROOT_BIND__E_G_--state_--stage_--output_PER_EDITION"
+      ],
+      "cwd": "/FUTURE_ABS_REAL_COPY_TBD",
+      "deadline_s": 1200,
+      "grace_s": 5,
+      "expected_report": "/FUTURE_ABS_REAL_COPY_TBD/PATH_TO_SP_EDITION_TBD/stage-validation-scaling-selection-r1.json",
+      "note": "First in sequence. Root dispatches SP first; W34 only after SP returns. No auto advance on PASS."
+    },
+    {
+      "step_id": "W34-EVIDENCE-REPORT-ONLY",
+      "op_id": "FUTURE_OP_ID_TBD__W34-r1__NEW_ROOT_OP_ID_REQUIRED",
+      "issue_id": "FUTURE_ISSUE_TBD__W34",
+      "stage": "W34",
+      "op_kind": "stage-validation-report-only",
+      "argv": [
+        "FUTURE_SYS_EXECUTABLE_TBD__MUST_EQUAL_sys.executable_AT_RUNTIME",
+        "-m",
+        "scripts.survey_stage_validation_v2",
+        "FUTURE_EXACT_VALIDATION_FLAGS_TBD__FILL_AFTER_ROOT_BIND"
+      ],
+      "cwd": "/FUTURE_ABS_REAL_COPY_TBD",
+      "deadline_s": 1200,
+      "grace_s": 5,
+      "expected_report": "/FUTURE_ABS_REAL_COPY_TBD/PATH_TO_W34_EDITION_TBD/stage-validation-scaling-selection-r1.json",
+      "note": "Second in sequence, only after SP returns. Fresh report name per edition; old W34 absent (prior ~1250s tool kill, no report)."
+    }
+  ],
+  "outer_timeout_buffer": {
+    "child_deadline_s": 1200,
+    "grace_s": 5,
+    "postchecks_s": "~60",
+    "required_outer_s": ">1300 (grace + postchecks below outer tool timeout buffer)"
+  },
+  "fill_after_bind": [
+    "plan_id (new unique)",
+    "issue_id (real)",
+    "authorized_for_real_execution=true ONLY by explicit root dispatch",
+    "source_expected.expected_head (40-hex, exact, from actual commit body recompute)",
+    "source_expected.expected_tree (40-hex, exact)",
+    "source_expected.expected_parent (confirm actual parent == e59... or new decision)",
+    "raw_parent/markers_dir ABS packet paths (must exist)",
+    "environment.cwd_real_repo ABS new real copy (776 descendants/e59)",
+    "steps[].op_id (new unique per stage; exclusive O_EXCL)",
+    "steps[].argv exact (argv[0]==sys.executable, -m, scripts.survey_stage_validation_v2 + exact flags from --help in isolated copy)",
+    "steps[].cwd ABS real repo",
+    "steps[].expected_report ABS fresh per-edition stage-validation-scaling-selection-r1.json",
+    "material_inventory.preserved_paths ABS (14 outputs + old SP report) + expected SHAs"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "harness_dir": "notes/rephase-1-stage-validation-scaling-repair-20261123/execution-harness-20261125T113314Z",
+  "harness_version": "20261125T113314Z-harness-v1",
+  "status": "HARNESS_DEVELOPMENT_COMPLETE__SELFTESTED__NO_REAL_EXECUTION",
+  "mandatory": "astra-repair-resolution.md §9 FULL",
+  "files": [
+    "operation-harness.py",
+    "operation-plan-TEMPLATE.json",
+    "README.md",
+    "operation-harness-machine.json",
+    "raw-selftests/selftest-20261125T113556Z/ (first run, buggy summary preserved)",
+    "raw-selftests/selftest-20261125T113643Z/ (fixed rerun, 5/5 PASS)",
+    "markers/ (empty; future real O_EXCL markers only)"
+  ],
+  "harness_source_counts_current_fixed": {
+    "operation-harness.py": {
+      "lines": 1229,
+      "bytes": 55106,
+      "sha256": "d8f41706105ef6ab0aeff1fbb5c9468a9e0e9a5c4051944d3dd05c377bdfd3f8"
+    },
+    "operation-plan-TEMPLATE.json": {
+      "lines": 122,
+      "bytes": 7435,
+      "sha256": "9caeb09ff2f06c9f3c67624bddd6630322c6d52e922ac164d1e6d04549ade22a"
+    },
+    "README.md": {
+      "lines": 131,
+      "bytes": 7417,
+      "sha256": "8af3552111c30c124721ee6e302b087d8fe38fdb290624dd3e7779808083d300"
+    }
+  },
+  "template_executable": false,
+  "template_reason": "authorized_for_real_execution=false + FUTURE_PIN_TBD placeholders; validate_real_plan MUST refuse (T5 proves in both runs)",
+  "future_plan": {
+    "source_file_pins_known": {
+      "stage_c417_sha256": "c4176599c99eddef980638d9c769dc452cfb42b7a333b855c6c08bab44c1adc8",
+      "stage_bytes": 111759,
+      "test_b354_sha256": "b3543b7efc3dce1b9788d5608b29751a4f2df9a0f7993561d467f04e82b131fd",
+      "test_bytes": 60784
+    },
+    "commit_head": "FUTURE_PIN_TBD (not yet committed; never invent)",
+    "commit_tree": "FUTURE_PIN_TBD",
+    "proposed_parent": "e59fa9bc5f323a640fd922412de7757e60eb5944",
+    "intended_files": 776,
+    "workflow": "NEW real copy 776 descendants/e59, 14 outputs + SP e59 report preserved, fresh stage-validation-scaling-selection-r1.json per edition, sequential SP then W34, 1200s child deadlines each",
+    "advance": "separate root dispatch only; report + genuine R2 indep review inputs then normal agent CLI; no approve cmd / State write outside API"
+  },
+  "selftests": {
+    "mode": "--selftest (stdlib-only harmless children, child cwd/trial raw/markers in owned /tmp/opencode/stage-val-harness-selftest-20261125T113314Z, preserved parent logs in packet raw-selftests/)",
+    "first_run": {
+      "run_id": "selftest-20261125T113556Z",
+      "script_sha256": "cc9b6cdd7079a1053dad672b20387329f20f0340c819c2acdf35326bae042dd0",
+      "script_bytes": 54977,
+      "result": "all_ok=true BUT summary incomplete (bug: summaries[-1]=s3 dropped T2 from trials list; T2 files still present as t2-nonzero-*)",
+      "trials_in_summary": 4,
+      "preserved": "raw-selftests/selftest-20261125T113556Z/ (15 entries; trial-01-T1, trial-02-T3, trial-03-T4, trial-04-T5; missing trial-*-T2)",
+      "preserved_as_failure_evidence": true
+    },
+    "fixed_rerun": {
+      "run_id": "selftest-20261125T113643Z",
+      "script_sha256": "d8f41706105ef6ab0aeff1fbb5c9468a9e0e9a5c4051944d3dd05c377bdfd3f8",
+      "script_bytes": 55106,
+      "result": "all_ok=true, 5/5 PASS",
+      "trials": [
+        {
+          "id": "T1-success-stdout",
+          "exit_code": 0,
+          "timed_out": false,
+          "wrapper": "ok",
+          "owned_pgideqpid": true,
+          "reaped": true,
+          "stdout_contains": "selftest-success-stdout"
+        },
+        {
+          "id": "T2-nonzero-exit",
+          "exit_code": 3,
+          "timed_out": false,
+          "wrapper": "child-nonzero",
+          "owned": true,
+          "reaped": true
+        },
+        {
+          "id": "T3-timeout-owned-group",
+          "deadline_s": 2.0,
+          "wall_s": "~2.00",
+          "timed_out": true,
+          "wrapper": "timeout-term",
+          "exit_code": -15,
+          "owned_pgideqpid": true,
+          "grandchild_same_pgid_killed": true,
+          "reaped": true,
+          "no_unrelated_kill": true
+        },
+        {
+          "id": "T4-exclusive-refusal",
+          "first_created": true,
+          "second_refused_despite_fresh_logdir": true
+        },
+        {
+          "id": "T5-template-fail-closed",
+          "template_refused_fail_closed": true
+        }
+      ],
+      "preserved": "raw-selftests/selftest-20261125T113643Z/ (16 entries; trial-01..05 + t1/t2/t3 stdout/stderr + t4-summary + SELFTEST-SUMMARY.json)"
+    },
+    "no_dummy_core_pass": true,
+    "no_auth_no_real_project_attempt": true,
+    "deadlines_enforced_by_harness_monotonic_not_tool_timeout": true,
+    "ownership_reaping_verified": true,
+    "script_sha_captured": true,
+    "no_parent_real_mutation": true
+  },
+  "issues_for_independent_review": [
+    "Fixed harness selftest-summary bug (summaries[-1]=s3 dropped T2; now append). First buggy run preserved as selftest-20261125T113556Z; fixed rerun selftest-20261125T113643Z is authority for 5/5.",
+    "T3 used TERM-only path (timeout-term, exit -15, wall 2.00s); KILL path (timeout-kill) not exercised because child+grandchild died on TERM. Harness KILL branch is code-reviewed but not live-proven; independent reviewer to confirm branch logic suffices or request separate forced-KILL probe (still stdlib-only, no project).",
+    "Git precheck path intentionally refuses when enabled (no reviewed read-only implementation bound in this version). Future authorized dispatch must either keep git_precheck.enabled=false with file-pin checks only, or return to root with reviewed commands. Correct exact parent/tree resolution still required at bind.",
+    "Real argv trailing flags, ABS real-copy path, preserved/new report paths, op/issue IDs all TBD in TEMPLATE (fail closed). No invented SHA. Independent reviewer MUST verify TEMPLATE still refuses (T5) and that no real attempt occurred (markers/ empty, no project execution)."
+  ],
+  "independent_review": "REQUIRED BEFORE any real attempt. Review operation-harness.py + TEMPLATE + README + both raw-selftests runs. Confirm: stdlib-only, no project imports, O_EXCL semantics, owned-PGID-only kill, monotonic deadline, env scrub, no 124, no auto advance, TEMPLATE fail-closed, markers/ empty.",
+  "bounds": "No project imports/runtime/validators/tests/source edits/Git/copy real instances/network/Production/commit/config HOME/subagents now. Saved e59 parent readonly untouched. No Human Commit readback. No auto advance. Whole NOT_READY/DM021+022OPEN/audit unstarted."
+}

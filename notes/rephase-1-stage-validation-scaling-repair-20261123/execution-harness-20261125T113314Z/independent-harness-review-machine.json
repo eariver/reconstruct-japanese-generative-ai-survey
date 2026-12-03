@@ -1,0 +1,40 @@
+{
+  "review_id": "independent-harness-review-v3-20261125",
+  "reviewer": "fresh independent OPERATION-HARNESS reviewer (not author/root)",
+  "scope": "read-only; no Git execution/runtime/project imports/network/source changes/subagents; stdlib-readable JSON/hash comparison only",
+  "roots": "astra-repair-resolution.md §§9-12 FULL",
+  "verdict": "GO_TO_SEPARATE_ROOT_EXECUTE",
+  "verdict_meaning": "preflight COMPLETE; real execution NOT authorized here; requires separate immutable §12 EXECUTE artifact + root review/dispatch",
+  "history": "v1 BLOCKED (B1 git_precheck disabled+unimplemented, B2 KILL untested) CLOSED by v3; v1 preserved in snapshot-v1 + prior selftests",
+  "observed_pins": {
+    "harness": "a29ba856906bc91152c48cb3574904472e54a316b3f67510f0c4c6272fa4a891/88665B/1790 lines",
+    "full776_manifest": "b0cc3104a34abdefc7317634e32699cc525da37b0b8111b23d10ce26ae036289/195898B/776 unique",
+    "sp_readonly_plan_123110Z": "3c66dcae2db19dfbca389984cb22fa5f5143a8b2addc2dcc549dd3b97309d6a6/220190B/authorized FALSE/exact argv",
+    "w34_readonly_plan_123110Z": "01d019260578957532c0f6a7bcef51b5b4cb28101a95bcc546a1918a0a8dc919/220090B/authorized FALSE/exact argv",
+    "approved_head": "deaa75b0e10189334eb30583b5fcc3878ff3f701",
+    "approved_parent": "e59fa9bc5f323a640fd922412de7757e60eb5944",
+    "approved_tree": "7aa6859c75655495f406f6fb345151ae840b8295",
+    "stage_c417": "c4176599c99eddef980638d9c769dc452cfb42b7a333b855c6c08bab44c1adc8/111759",
+    "test_b354": "b3543b7efc3dce1b9788d5608b29751a4f2df9a0f7993561d467f04e82b131fd/60784",
+    "real_copy": ".rephase-1-editorial-runtime/stage-validation-scaling-real-20261125T120751Z/candidate-work",
+    "exec_markers": 0,
+    "preflight_go": 2
+  },
+  "gates_confirmed": [
+    "B1 mandatory FULL776+full31 gate ALWAYS no-skip: toplevel==repo, HEAD/parent/tree 40-hex ==, 776 unique 64-hex/modes, diff 2 files, working 776 + non-sources clean + ls-files modes + stage/test blobs 2ecf/cd6dec, material 31 full64, absent own-target-only sequential, no sized_prefix/file_pins/TBD/prefix/rehash",
+    ".git regular indep dir before ANY Git (no alternates/commondir/reconstruct fallback); toplevel/full IDs/modes; read-only allowlist + 30s timeout + scrubbed env",
+    "FULL776 working direct fresh + committed inferred via clean+tree+modes+blobs; qualified direct-vs-inferred, sufficient with bound parent-775 aa549",
+    "material 31 = 9 + 8 refs + 14 outputs, all full64, 8/14 groups complete, from approved R2/parent refs no rebaseline; W34 omits SP new target",
+    "exact normal CLI argv no --config/--recorded-at/TBD, argv0==sys.executable, -m allowlist, cwd ABS, PYTHONPATH==cwd, deadline 1200, op_kind report-only",
+    "exclusive marker/raw (exec vs preflight separate); exec repeats gate after marker; no retry/fallback/migration/advance/W34-spawn; mismatch STOP not prefix"
+  ],
+  "process_confirmed": [
+    "B2 KILL T6 timeout-kill/-9 wall ~7s (2+5 SIGTERM-ignoring owned stdlib child); T3 TERM group proven; owned pgid==pid, reaped, no unrelated kill",
+    "selftest 122807Z 6/6 authority (T1 ok/0 T2 3 T3 term/-15 T4 refusal T5 fail-closed T6 kill/-9); no dummy CORE PASS; no --help/import probe",
+    "monotonic deadline, owned-PGID-only TERM/KILL, always reap, rc vs timeout separate, never 124, raw preserved, honest interruption bound",
+    "no validator duplication; no framework/dashboards/approval flow"
+  ],
+  "plan_admission_vs_retry": "123038Z --config refused at admission before marker/Git gate (no marker/raw) = plan-shape refusal, not real-gate failure; 123110Z exact-argv correction is NOT prohibited §11 retry; v2 121223Z partial GO preserved as NOT full PASS per §12",
+  "no_project_execution": true,
+  "bounds": "Whole NOT_READY/DM021+022OPEN/audit unstarted; no sweeping old history/speculative framework extra"
+}

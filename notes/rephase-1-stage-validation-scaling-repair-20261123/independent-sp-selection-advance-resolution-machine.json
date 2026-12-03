@@ -1,0 +1,179 @@
+{
+  "reviewer": "fresh-independent-actualState-operation-reviewer-not-source-author-operator-root",
+  "scope": "read-only; NO Git/project imports/runtime/tests/network/source-State writes/subagents; stdlib hashlib/json/pathlib/os/stat only",
+  "read": [
+    "notes/rephase-1-stage-validation-scaling-repair-20261123/astra-repair-resolution.md §§17-20",
+    "execution-harness-20261125T113314Z/raw/SP-stage-scaling-selection-advance-r2/{mandatory-gate,argv,child-record,child-stdout.bin,child-stderr.bin,RESULT,advance-post-error,harness-meta,plan-copy,post-inventory}.json|bin",
+    ".rephase-1-editorial-runtime/stage-validation-scaling-real-20261125T120751Z/candidate-work/sources/SP-efficient-llm-2026/production-state.json",
+    ".rephase-1-editorial-runtime/stage-validation-scaling-real-20261125T120751Z/candidate-work/sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/EVIDENCE_REVIEWED.json",
+    "retained before-State: stage-validation-scaling-implementation-20261124T160500Z/candidate-work + prior-artifact-reader-real-20261122T065145Z/candidate-work (read-only, not Git)",
+    "harness operation-harness-v5.py + reviewed/EXECUTE R2 plans + FULL776 manifest b0cc3104…"
+  ],
+  "verdict": "NORMAL_SELECTION_ADVANCED_WITH_OBSERVER_DEFECT",
+  "verdict_meaning": "child SUCCESS (exit 0, canonical CP+SELECTION_COMPLETE with exact delta); wrapper FAIL distinct observer defect (live path reread as before); preserve both; NO replay/rollback; only pending W34 noted, NOT Architecture HUMAN PASS/R4/adoption/savings",
+  "child": {
+    "pid": 2175927,
+    "pgid": 2175927,
+    "exit_code": 0,
+    "timed_out": false,
+    "wrapper": "ok",
+    "wall_s": 105.2086102059111,
+    "utc_start": "2026-11-29T15:59:39.949306+00:00",
+    "utc_end": "2026-11-29T16:01:25.158050+00:00",
+    "stdout_bytes": 279,
+    "stdout_sha256": "72d25939d724c458b4675464699378386a0b37c4d547f53dc215d98aed94dee2",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_json": {
+      "state": "sources/SP-efficient-llm-2026/production-state.json",
+      "checkpoint": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/EVIDENCE_REVIEWED.json",
+      "lifecycle_state": "SELECTION_COMPLETE",
+      "next_action": "stage:architecture",
+      "terminal_reason": null
+    }
+  },
+  "wrapper": {
+    "wrapper_final": "advance-post-failed",
+    "advance_post_error": "FAIL-CLOSED: SelectionAdvance lifecycle_state must be EVIDENCE_REVIEWED→SELECTION_COMPLETE, got SELECTION_COMPLETE→SELECTION_COMPLETE",
+    "preserved_ok": true,
+    "absent_error": null,
+    "distinct_from_child": true,
+    "cause": "read same mutable State path after child as both before and after; no saved before bytes in raw"
+  },
+  "gate": {
+    "actual_head": "deaa75b0e10189334eb30583b5fcc3878ff3b701",
+    "actual_parent": "e59fa9bc5f323a640fd922412de7757e60eb5944",
+    "actual_tree": "7aa6859c75655495f406f6fb345151ae840b8295",
+    "full776_committed_ok": 776,
+    "full776_working_ok": 776,
+    "preserved_exact_ok": 36,
+    "absent_ok": 6,
+    "mutable_before_path": ".rephase-1-editorial-runtime/stage-validation-scaling-real-20261125T120751Z/candidate-work/sources/SP-efficient-llm-2026/production-state.json",
+    "expected_before_sha256": "38a6341107a401128d32537cda101321b42b5ec9088d07baba43b2adc4014bde",
+    "expected_before_bytes": 4266
+  },
+  "before_image": {
+    "expected_sha256": "38a6341107a401128d32537cda101321b42b5ec9088d07baba43b2adc4014bde",
+    "expected_bytes": 4266,
+    "retained_author_copy_sha256": "38a6341107a401128d32537cda101321b42b5ec9088d07baba43b2adc4014bde",
+    "retained_author_copy_bytes": 4266,
+    "retained_e59_copy_sha256": "38a6341107a401128d32537cda101321b42b5ec9088d07baba43b2adc4014bde",
+    "retained_e59_copy_bytes": 4266,
+    "retained_identical": true,
+    "matches_gate_expected": true,
+    "label": "retained after-the-fact comparison, NOT contemporaneous raw new; raw has no saved before bytes"
+  },
+  "after": {
+    "sp_state_sha256": "db0eb0f1992bf3559ff7b626f8ea3e918679e54e449687abf14ea6956d24f2aa",
+    "sp_state_bytes": 4655,
+    "sp_state_lifecycle": "SELECTION_COMPLETE",
+    "sp_state_next_action": "stage:architecture",
+    "sp_state_terminal_reason": null,
+    "new_checkpoint_sha256": "636e2c6c10e400fa4d26895c66b02bcefa174d91b24dc85ad7c898e73cf178c5",
+    "new_checkpoint_bytes": 6680,
+    "new_checkpoint_path": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/EVIDENCE_REVIEWED.json",
+    "new_checkpoint_recorded_at": "2026-11-29T15:59:40Z",
+    "new_checkpoint_implementation_sha": "deaa75b0e10189334eb30583b5fcc3878ff3b701"
+  },
+  "state_delta": {
+    "top_keys_unchanged_except": [
+      "lifecycle_state EVIDENCE_REVIEWED->SELECTION_COMPLETE",
+      "machine_checkpoints.selection pending->passed",
+      "checkpoint_provenance.selection null->{path EVIDENCE_REVIEWED.json, sha256 636e2c6c10e400fa4d26895c66b02bcefa174d91b24dc85ad7c898e73cf178c5}",
+      "history prefix4 + one {from EVIDENCE_REVIEWED, to SELECTION_COMPLETE, recorded_at 2026-11-29T15:59:40Z, repository_commit_sha deaa75b0e10189334eb30583b5fcc3878ff3b701}",
+      "next_action stage:selection->stage:architecture",
+      "terminal_reason null held"
+    ],
+    "human_gates": {
+      "architecture_review": "pending",
+      "publication_preview": "pending"
+    },
+    "human_gate_provenance": {
+      "architecture_review": null,
+      "publication_preview": null
+    },
+    "other_fields_unchanged": true
+  },
+  "checkpoint": {
+    "schema_version": "2.0-rc1",
+    "from_state": "EVIDENCE_REVIEWED",
+    "to_state": "SELECTION_COMPLETE",
+    "checkpoints": [
+      "selection"
+    ],
+    "artifacts": [
+      {
+        "name": "candidate-matrix",
+        "path": "sources/SP-efficient-llm-2026/candidate-matrix-v2.json",
+        "sha256": "2f62e2a82af38ce0d8d9eaa405399a1b24df5b70d62a9872f3d5aa8549d81a8b"
+      },
+      {
+        "name": "candidate-selection",
+        "path": "sources/SP-efficient-llm-2026/candidate-selection-v2.json",
+        "sha256": "4e6884d6bb8e8f5ca92b3344501687b686cd6355a65de69dfc98a9ab2e262a1f"
+      }
+    ],
+    "reviews": [
+      {
+        "check_id": "CORE_STAGE_CONTRACT",
+        "kind": "DETERMINISTIC",
+        "status": "PASS",
+        "executor": "scripts.survey_stage_validation_v2@deaa75b0e10189334eb30583b5fcc3878ff3b701",
+        "result": {
+          "path": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json",
+          "sha256": "09f843b53e04e1c6eb9a0ed7ac7c4a09f932bddd1bf46988c67cc187c4d65edf"
+        }
+      },
+      {
+        "check_id": "INDEPENDENT_SELECTION_REVIEW_SP-efficient-llm-2026_R2",
+        "kind": "AGENT_EDITORIAL",
+        "status": "PASS",
+        "executor": "fresh-independent-substantive-reviewer-not-author-operator-root",
+        "result": null
+      }
+    ],
+    "core_report_sha256": "09f843b53e04e1c6eb9a0ed7ac7c4a09f932bddd1bf46988c67cc187c4d65edf",
+    "core_report_bytes": 1704,
+    "r2_input_sha256": "d774e71bd624949fd16cb9d7ba9af40a557ac4cc768a3be6e3d504b50741fd2e",
+    "r2_input_bytes": 4839,
+    "loader_shape": "input 2 rows no status, STRING executor/evidence, agent no result_path, deterministic result_path exact; CP PASS is loader normalization, NOT Human approval",
+    "human_approval": false
+  },
+  "source_material": {
+    "harness_sha256": "85545194c725ba100e735adb56590131ca147246b823f8df20c20ef02a37da0f",
+    "harness_bytes": 158218,
+    "reviewed_plan_sha256": "67363dda53f59b27c613356824ad4372c6413be278d90a10f026a1fea7e6a587",
+    "reviewed_plan_bytes": 222673,
+    "execute_plan_sha256": "79856dd44497b116e29a8af25e79dcbbb91b46f961a63d287c4747bf00f2f8f8",
+    "execute_plan_bytes": 222672,
+    "execute_diff_single_field": "authorized_for_real_execution false->true",
+    "full776_manifest_sha256": "b0cc3104a34abdefc7317634e32699cc525da37b0b8111b23d10ce26ae036289",
+    "full776_manifest_bytes": 195898,
+    "full776_working_mismatches": 0,
+    "full776_intended_total": 776,
+    "stage_sha256": "c4176599c99eddef980638d9c769dc452cfb42b7a333b855c6c08bab44c1adc8",
+    "stage_bytes": 111759,
+    "test_sha256": "b3543b7efc3dce1b9788d5608b29751a4f2df9a0f7993561d467f04e82b131fd",
+    "test_bytes": 60784,
+    "preserved_exact": 36,
+    "preserved_mismatches": 0,
+    "w34_state_sha256": "a8586351b096fda65793dfc20604fae9404f9e9ea06e164c3b9f9c72b576e47d",
+    "w34_state_bytes": 4162,
+    "w34_lifecycle": "EVIDENCE_REVIEWED",
+    "guards_absent": 5,
+    "sp_selection_complete_absent": true,
+    "w34_forward_checkpoints_absent": true,
+    "old_sp_report_e424_preserved": true,
+    "code_immutable": true
+  },
+  "limits": [
+    "no contemporaneous before-State bytes in raw; retained comparison is after-the-fact, not new raw",
+    "reviewer confirms before-image gap, does not pretend harness success",
+    "child wall 105.2s is bounded observation, not speedup/savings",
+    "pending W34 only; no Architecture HUMAN PASS/R4/audit/adoption/savings",
+    "no Git CLI; bindings via gate+manifest+stdlib hashes"
+  ],
+  "no_replay_rollback": true,
+  "no_next_permission": true,
+  "whole": "NOT_READY/DM021+022OPEN/audit unstarted/quality-adoption-savings OPEN; ordinary Commit/Push Human-owned; Human Commit Point stop"
+}

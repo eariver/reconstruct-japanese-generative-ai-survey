@@ -1,0 +1,78 @@
+{
+  "mode": "W34-EXECUTE-RESULT (report-only, no advance, no further dispatch)",
+  "root_authority": "astra-repair-resolution.md §15 (W34 ONLY, one attempt; §14 STOP conditions unchanged)",
+  "plan": "exec-plans/W34-EXECUTE-20261125T173651Z.json (220006B 469d8099243df46a3536cf214e48aee99e5ac28c08445f20b37bd29872e514cf)",
+  "harness": "operation-harness.py (88665B a29ba856906bc91152c48cb3574904472e54a316b3f67510f0c4c6272fa4a891)",
+  "source_manifest": "preflight-setup/full776-expected-manifest-20261125T121223Z.json (195898B b0cc3104a34abdefc7317634e32699cc525da37b0b8111b23d10ce26ae036289)",
+  "op_id": "W34-stage-scaling-selection-r1",
+  "step_id": "W34-EVIDENCE-REPORT-ONLY",
+  "argv": ["/usr/bin/python3", "-m", "scripts.survey_stage_validation_v2", "--repo-root", "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/stage-validation-scaling-real-20261125T120751Z/candidate-work", "--state", "sources/2026-W34/production-state.json", "--artifact", "candidate-matrix=sources/2026-W34/candidate-matrix-v2.json", "--artifact", "candidate-selection=sources/2026-W34/candidate-selection-v2.json", "--output", "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/stage-validation-scaling-real-20261125T120751Z/candidate-work/sources/2026-W34/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json"],
+  "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/stage-validation-scaling-real-20261125T120751Z/candidate-work",
+  "deadline_s": 1200,
+  "child": {
+    "pid": 1976963,
+    "pgid": 1976963,
+    "owned": true,
+    "utc_start": "2026-11-25T17:49:00.048840+00:00",
+    "utc_end": "2026-11-25T18:03:27.576516+00:00",
+    "wall_s": 867.5275470810011,
+    "exit_code": 0,
+    "timed_out": false,
+    "wrapper": "ok",
+    "stdout_bytes": 245,
+    "stderr_bytes": 0
+  },
+  "report": {
+    "path": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json",
+    "sha256": "63397a98bdf1febaab471bef1212c109e606778ed9b91a577b4b06d171649da3",
+    "bytes": 1639,
+    "fields": ["schema_version", "check_id", "status", "issue_id", "from_state", "to_state", "production_state", "production_profile", "implementation_commit_sha", "contract", "artifacts", "recorded_at"],
+    "status": "PASS",
+    "from_state": "EVIDENCE_REVIEWED",
+    "to_state": "SELECTION_COMPLETE",
+    "implementation_commit_sha": "deaa75b0e10189334eb30583b5fcc3878ff3b701",
+    "production_state_sha256": "a8586351b096fda65793dfc20604fae9404f9e9ea06e164c3b9f9c72b576e47d",
+    "production_state_bytes": 4162,
+    "production_profile_sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1",
+    "artifacts_matrix_sha256": "f4469c85b819d8436d37eecbaac68e07551e4942f0d86f124e6b6469480261af",
+    "artifacts_selection_sha256": "f3a5000fe3c5370ae0768dc993f28fc3c64d9086ead566427728a1a6ff39a030",
+    "contract_keys": 8
+  },
+  "preserved_post": {
+    "preserved_ok": true,
+    "preserved_exact_31": 31,
+    "states_unchanged_EVIDENCE_REVIEWED": true,
+    "fourteen_unchanged": true,
+    "old_SP_e59_report_preserved": "1704 e42455130c8c68f5ca8975e521d0b32e4e1b31a6eb7ef5bbf53dc5907e66bd4f",
+    "new_SP_09f_before_after_unchanged": "1704 09f843b53e04e1c6eb9a0ed7ac7c4a09f932bddd1bf46988c67cc187c4d65edf",
+    "no_state_advanced_claim": true
+  },
+  "source_post": {
+    "FULL776_working": 776,
+    "FULL776_committed_modes": 776,
+    "stage_test_blobs": 2,
+    "non_sources_clean": true,
+    "no_prefix_exact_64hex": true
+  },
+  "scope": {
+    "wall_s": 867.5275470810011,
+    "outer_tool_timeout_ms": 1400000,
+    "cpu_io": "snapshots only (proc cmdline, stdout/stderr bytes, wall monotonic); no disk/throughput/speedup totals (prior W34 blocked >1200s tool kill 1250s exit 124; new 867s bounded wall observation, not controlled speedup)"
+  },
+  "markers": {
+    "execution_markers": ["SP-stage-scaling-selection-r1.marker.json", "W34-stage-scaling-selection-r1.marker.json"],
+    "execution_markers_count": 2,
+    "W34_marker_exclusive_no_retry": true,
+    "real_markers_dir": "markers/ (SP prior + W34 current, no duplicates, no fresh logdir)"
+  },
+  "reports": {
+    "W34_new_exists": true,
+    "SP_new_preserved": true,
+    "old_SP_preserved": true,
+    "W34_new_absent_pre": true
+  },
+  "raw": "raw/W34-stage-scaling-selection-r1/ (10 files: plan-copy, argv, env, harness-meta, mandatory-gate, child-stdout/stderr, child-record, post-inventory, RESULT.json wrapper ok)",
+  "sp_plan_harness_unchanged_no_edit": true,
+  "no_advance_no_next": true,
+  "whole": "NOT_READY/DM021+022OPEN/audit unstarted/quality-adoption-savings OPEN"
+}

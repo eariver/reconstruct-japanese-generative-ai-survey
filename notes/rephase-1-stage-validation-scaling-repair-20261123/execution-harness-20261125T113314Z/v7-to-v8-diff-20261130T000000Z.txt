@@ -1,0 +1,208 @@
+--- notes/rephase-1-stage-validation-scaling-repair-20261123/execution-harness-20261125T113314Z/operation-harness-v7.py	2026-11-30 23:15:21.584119613 +0900
++++ notes/rephase-1-stage-validation-scaling-repair-20261123/execution-harness-20261125T113314Z/operation-harness-v8.py	2026-12-01 22:23:22.428582601 +0900
+@@ -1,10 +1,10 @@
+ #!/usr/bin/env python3
+-"""Packet-local one-shot forward-operation harness v7 (advance/report; validation retained for compat).
++"""Packet-local one-shot forward-operation harness v8 (advance/report; validation retained for compat).
+ 
+ Scope / authority (read this first):
+ - External operation evidence only. NOT a public shipping module/schema/framework. No generic framework/performance code; reuse v3/v4 Popen/deadline/owned-group/marker/gate mechanics (timer code unchanged from v4).
+ - Stdlib only. MUST NOT import project source, MUST NOT invoke project validators/advance/Architecture validator (--help/import probe/runtime/test all forbidden in harness dev and READONLY-preflight). Real execution authorized only by separate future root dispatch with fully pinned EXECUTE plan. TEMPLATE/READONLY plans MUST fail closed for execute.
+-- Fixed forward allowlist (v5; v3 remains for stage-validation-report-only): normalSelectionAdvance EVIDENCE_REVIEWED→SELECTION_COMPLETE (normal agent CLI, State change allowed only via child), normalArchitectureReport SELECTION_COMPLETE→ARCHITECTURE (validator only, no State change; 3 artifacts, fresh ...architecture-r1.json), normalArchitectureAdvance SELECTION_COMPLETE→ARCHITECTURE_ESTABLISHED pending Human (normal agent CLI). No other stages/approve/exception/Draft/Release. v5 corrects v4 postcheck field/semantic gaps; v6 adds advance before-image capture; v7 corrects ONLY the forward module dispatch (report kind requires validator module, advance kinds require agent module; v6 wrongly required agent module for all). Timer/ownership/marker mechanics unchanged.
++- Fixed forward allowlist (v5; v3 remains for stage-validation-report-only): normalSelectionAdvance EVIDENCE_REVIEWED→SELECTION_COMPLETE (normal agent CLI, State change allowed only via child), normalArchitectureReport SELECTION_COMPLETE→ARCHITECTURE (validator only, no State change; 3 artifacts, fresh ...architecture-r1.json), normalArchitectureAdvance SELECTION_COMPLETE→ARCHITECTURE_ESTABLISHED pending Human (normal agent CLI). No other stages/approve/exception/Draft/Release. v5 corrects v4 postcheck field/semantic gaps; v6 adds advance before-image capture; v7 corrects ONLY the forward module dispatch (report kind requires validator module, advance kinds require agent module; v6 wrongly required agent module for all). v8 corrects ONLY the report post-absence check (the one allowed new output — fresh report for report ops, checkpoint for advance — is excluded from must-stay-absent; child0 requires it present+parseable, nonzero child always FAILs). Timer/ownership/marker mechanics unchanged.
+ - Source actual deaa/e59/7aa frozen776 + material groups per plan (immutable preserved + one mutable State for advance + absent new checkpoint/report). Plan binds full hashes, no prefix/no skip. Source776 full gate always + full HEAD/parent/tree/toplevel/code input refs. Never synth State or rewrite by harness; child normal agent CLI only allowed State change.
+ - Advance postchecks (simple, no duplicated validator): v5 exact SelectionAdvance bindings — lifecycle_state EVIDENCE_REVIEWED→SELECTION_COMPLETE; machine_checkpoints.selection pending→passed; checkpoint_provenance.selection null→{path: expected EVIDENCE_REVIEWED.json repo-relative, sha256: ACTUAL new CP sha}; history exact prefix + one {from EVIDENCE_REVIEWED, to SELECTION_COMPLETE, recorded_at == new CP recorded_at, repository_commit_sha == expected_head deaa}; next_action stage:architecture; terminal_reason null; no other State field/mutable Source except one canonical new checkpoint (basename EVIDENCE_REVIEWED.json for Selection), no Human flags/provenance changes. v6 before-image fix ONLY: real advance execute captures the verified mutable before-State exact bytes into the operation raw dir BEFORE spawning the child; post-diff uses ONLY that captured snapshot, never the live before path; fresh-pin recheck immediately before launch refuses on drift. Observe checkpoint/report/review refs/diff only; never implement core semantic validator. Existing report validation code (CODE StageReport12 fields) left to project validator authority. On unknown post partially written State JSON preserve bytes/hash error STOP no rollback/retry/cleanup.
+ - No shell=True. Popen(start_new_session=True) monotonic deadline wait/communicate, owned-PGID-only TERM grace then KILL, wait/reap, distinct timeout/child-code/wrapper (never 124). KILL proven by v3 T6 (deadline 2s grace 5s); v4 reuses same code (no timer rerun needed; targeted selftests for advance admission/mutable-scope only, mocks DATA, no Fake CORE PASS, actual operations unexecuted).
+@@ -30,7 +30,7 @@
+ from pathlib import Path
+ 
+ 
+-HARNESS_VERSION = "20261125T113314Z-harness-v7"
++HARNESS_VERSION = "20261125T113314Z-harness-v8"
+ ALLOWED_VALIDATION_MODULES = ["scripts.survey_stage_validation_v2"]
+ ALLOWED_AGENT_MODULES = ["scripts.survey_agent_control_v2"]
+ # Fixed forward allowlist (v5; v3 remains for stage-validation-report-only).
+@@ -1523,6 +1523,9 @@
+     # mutable before-State, exclusively save exact bytes in raw dir, record the
+     # pin in mandatory-gate metadata. Never a State writer; no rebaseline.
+     is_advance_step = op_kind in ("normalSelectionAdvance", "normalArchitectureAdvance")
++    # v8: the one allowed new output (fresh report for report ops, new
++    # checkpoint for advance) is inventoried but excluded from must-stay-absent.
++    allowed_new_output = expected_new_checkpoint if is_advance_step else expected_report
+     before_snapshot_abs = ""
+     before_snapshot_bytes = b""
+     if is_advance_step:
+@@ -1571,8 +1574,8 @@
+             paths_evidence.append(str(entry["abs_path"]))
+     for ap_raw in mat_exp.get("absent_targets", []):
+         ap = str(ap_raw)
+-        if is_advance_step and ap == expected_new_checkpoint:
+-            continue  # expected to exist post; verified via check_advance_post
++        if ap and ap == allowed_new_output:
++            continue  # the one allowed new output is inventoried via its own slot
+         paths_evidence.append(ap)
+ 
+     # v6 fresh-pin recheck immediately before launch (advance only): the live
+@@ -1621,12 +1624,13 @@
+             preserved_ok = False
+             preserved_err = f"preserved path mutated by child: {ap}"
+             break
+-    # Other absent_targets (excluding new checkpoint for advance) must remain absent post.
++    # v8: only OTHER absent_targets must remain absent post; the one allowed
++    # new output (fresh report / new checkpoint) is verified in its own branch.
+     absent_ok = True
+     absent_err = None
+     for ap_raw in mat_exp.get("absent_targets", []):
+         ap = str(ap_raw)
+-        if is_advance_step and ap == expected_new_checkpoint:
++        if ap and ap == allowed_new_output:
+             continue
+         b = post.get(ap, {})
+         if b.get("exists"):
+@@ -1693,6 +1697,9 @@
+             report_info["absence"] = True
+             if rep_post.get("is_symlink"):
+                 report_parse_error = "report is symlink alias post (refuse)"
++            else:
++                # v8: child0 must create the fresh report target; missing is FAIL.
++                report_parse_error = "report missing post (refuse; child0 must create the fresh target)"
+ 
+     result = {
+         "harness_version": HARNESS_VERSION,
+@@ -1748,6 +1755,10 @@
+         else:
+             result["wrapper_final"] = child_rec.get("wrapper", "ok")
+             exit_code = 0
++    elif not is_advance_step and child_rec.get("exit_code") != 0:
++        # v8: nonzero report child is FAIL regardless of file presence.
++        result["wrapper_final"] = "child-nonzero"
++        exit_code = 3
+     elif report_parse_error is not None:
+         result["wrapper_final"] = "report-capture-failed"
+         exit_code = 3
+@@ -2659,6 +2670,125 @@
+     summaries.append(s10)
+     print(f"SELFTEST T10 {'PASS' if s10['ok'] else 'FAIL'} {s10['notes']} (report admission, DATA only, no child, actual ops unexecuted)")
+ 
++    # T11 v8: full execute-post sequence through the REAL do_real_step (gate
++    # stubbed in-process; pre-absence asserted by hand; gate proven separately).
++    # Real stdlib children only, scratch only, no project/Git/imports. Fixture
++    # DATA outputs are explicit, never a CORE PASS. Covers: report ok (created
++    # output), missing target, unexpected other path, nonzero child, plus an
++    # advance full-transition (snapshot flow) and an advance no-op (still gated).
++    t11_dir = scratch_run / "t11-post-sequence"
++    t11_dir.mkdir(parents=False, exist_ok=False)
++    try:
++        _t11_repo = scratch_run / "t11-repo"
++        _t11_repo.mkdir(parents=False, exist_ok=False)
++        _t11_marks = t11_dir / "markers"
++        _t11_rawp = t11_dir / "raw"
++        _t11_marks.mkdir(parents=False, exist_ok=False)
++        _t11_rawp.mkdir(parents=False, exist_ok=False)
++        _t11_keep = _t11_repo / "keep.json"
++        _t11_keep.write_bytes(b'{"keep": "t11-immutable"}\n')
++        _t11_kn, _t11_kh = sha256_file(_t11_keep)
++        _t11_other = str(_t11_repo / "other-absent.json")
++        _t11_rpt = str(_t11_repo / "t11-fresh-architecture-r1.json")
++        _t11_results: dict[str, bool] = {}
++        _t11_notes: list[str] = []
++        _orig_gate = mandatory_source_material_gate
++
++        def _t11_stub_gate(repo_path: str, source_expected: dict, material_expected: dict) -> dict:
++            return {"stub_gate": True, "repo_path": repo_path}
++
++        def _t11_run(op: str, argv: list[str], mat: dict, exp_rpt: str, exp_cp: str, _cwd: str | None = None) -> tuple[int, dict]:
++            _pid = f"T11-{op}"
++            _pp = t11_dir / f"{_pid}-plan.json"
++            _pl = {"plan_id": _pid, "plan_kind": "EXECUTE", "issue_id": "T11", "authorized_for_real_execution": True,
++                   "allowed_ops": ["normalArchitectureReport" if exp_rpt else "normalSelectionAdvance"],
++                   "source_expected": {"expected_head": "deaa75b0e10189334eb30583b5fcc3878ff3b701"}, "material_expected": mat,
++                   "raw_parent": str(_t11_rawp), "markers_dir": str(_t11_marks)}
++            _praw = (json.dumps(_pl, indent=2, sort_keys=True) + "\n").encode()
++            _pp.write_bytes(_praw)
++            _step = {"step_id": _pid, "op_id": _pid, "issue_id": "T11", "stage": "T11",
++                     "op_kind": "normalArchitectureReport" if exp_rpt else "normalSelectionAdvance",
++                     "argv": argv, "cwd": _cwd or str(_t11_repo), "deadline_s": 30.0,
++                     "expected_report": exp_rpt, "expected_new_checkpoint": exp_cp}
++            globals()["mandatory_source_material_gate"] = _t11_stub_gate
++            try:
++                _rc = do_real_step(_pp, _pl, sha256_bytes(_praw), _step, 1.0)
++            finally:
++                globals()["mandatory_source_material_gate"] = _orig_gate
++            _res = json.loads((_t11_rawp / _pid / "RESULT.json").read_bytes().decode())
++            return (_rc, _res)
++
++        _t11_mat_r = {"preserved_exact": [{"abs_path": str(_t11_keep), "expected_sha256": _t11_kh, "byte_count": _t11_kn}],
++                      "absent_targets": [_t11_rpt, _t11_other]}
++        # Pre: all absent.
++        assert not os.path.lexists(_t11_rpt) and not os.path.lexists(_t11_other)
++        # Case ok: child creates valid JSON DATA output.
++        _rc, _rs = _t11_run("RPT-OK", [sys.executable, "-c", "open(r'" + _t11_rpt + "', 'w').write('{\"t11\": \"probe-data\"}')"], _t11_mat_r, _t11_rpt, "")
++        _t11_results["report-ok"] = bool(_rc == 0 and _rs.get("wrapper_final") == "ok")
++        # Case missing: child writes nothing.
++        _rpt2 = str(_t11_repo / "t11-missing-architecture-r1.json")
++        _mat2 = {"preserved_exact": _t11_mat_r["preserved_exact"], "absent_targets": [_rpt2, _t11_other]}
++        _rc, _rs = _t11_run("RPT-MISSING", [sys.executable, "-c", "print('nothing')"], _mat2, _rpt2, "")
++        _t11_results["report-missing-refused"] = bool(_rc == 3 and _rs.get("wrapper_final") == "report-capture-failed")
++        # Case other-path: child creates report AND unexpected file.
++        _rc, _rs = _t11_run("RPT-OTHER", [sys.executable, "-c", "open(r'" + _t11_rpt + "', 'w').write('{\"t11\": 1}'); open(r'" + _t11_other + "', 'w').write('x')"], _t11_mat_r, _t11_rpt, "")
++        try:
++            os.remove(_t11_other)
++        except OSError:
++            pass
++        try:
++            os.remove(_t11_rpt)
++        except OSError:
++            pass
++        _t11_results["report-other-refused"] = bool(_rc == 3 and _rs.get("wrapper_final") == "absent-violated")
++        # Case nonzero: child creates report but exits 2.
++        _rc, _rs = _t11_run("RPT-NONZERO", [sys.executable, "-c", "import sys; open(r'" + _t11_rpt + "', 'w').write('{\"t11\": 2}'); sys.exit(2)"], _t11_mat_r, _t11_rpt, "")
++        try:
++            os.remove(_t11_rpt)
++        except OSError:
++            pass
++        _t11_results["report-nonzero-refused"] = bool(_rc == 3 and _rs.get("wrapper_final") == "child-nonzero")
++        # Advance full-transition via REAL snapshot flow (child transforms live).
++        _t11_head = "deaa75b0e10189334eb30583b5fcc3878ff3b701"
++        _t11_arepo = scratch_run / "t11-adv-repo"
++        _t11_arepo.mkdir(parents=False, exist_ok=False)
++        _t11_alive = _t11_arepo / "live-state.json"
++        _t11_acpdir = _t11_arepo / "cp"
++        _t11_acpdir.mkdir(parents=False, exist_ok=False)
++        _t11_acp = str(_t11_acpdir / "EVIDENCE_REVIEWED.json")
++        _t11_arel = os.path.relpath(_t11_acp, str(_t11_arepo))
++        _t11_before = {"lifecycle_state": "EVIDENCE_REVIEWED", "machine_checkpoints": {"selection": "pending", "architecture": "pending"}, "checkpoint_provenance": {"selection": None, "architecture": None}, "history": [{"from": None, "to": "EVIDENCE_REVIEWED", "recorded_at": "2026-01-01T00:00:00Z", "repository_commit_sha": "aaa"}], "next_action": "stage:selection", "terminal_reason": None, "other_field": "keep"}
++        _t11_alive.write_bytes((json.dumps(_t11_before, sort_keys=True) + "\n").encode())
++        _t11_ab, _t11_ah = sha256_file(_t11_alive)
++        _t11_akeep = _t11_arepo / "keep.json"
++        _t11_akeep.write_bytes(b'{"keep": "t11-adv"}\n')
++        _t11_akn, _t11_akh = sha256_file(_t11_akeep)
++        _t11_xform = ("import json,hashlib;live=r'" + str(_t11_alive) + "';cp=r'" + _t11_acp + "';"
++                      "b=json.load(open(live));rec='2026-11-30T00:00:00Z';"
++                      "open(cp,'w').write(json.dumps({'from_state':'EVIDENCE_REVIEWED','to_state':'SELECTION_COMPLETE','recorded_at':rec},sort_keys=True));"
++                      "ch=hashlib.sha256(open(cp,'rb').read()).hexdigest();"
++                      "a=dict(b);a['lifecycle_state']='SELECTION_COMPLETE';"
++                      "amc=dict(b['machine_checkpoints']);amc['selection']='passed';a['machine_checkpoints']=amc;"
++                      "a['checkpoint_provenance']={'selection':{'path':r'" + _t11_arel + "','sha256':ch},'architecture':None};"
++                      "a['history']=list(b['history'])+[{'from':'EVIDENCE_REVIEWED','to':'SELECTION_COMPLETE','recorded_at':rec,'repository_commit_sha':r'" + _t11_head + "'}];"
++                      "a['next_action']='stage:architecture';"
++                      "open(live,'w').write(json.dumps(a,sort_keys=True)+'\\n')")
++        _t11_mat_a = {"preserved_exact": [{"abs_path": str(_t11_akeep), "expected_sha256": _t11_akh, "byte_count": _t11_akn}],
++                      "mutable_before_one_State": [{"abs_path": str(_t11_alive), "expected_sha256": _t11_ah, "byte_count": _t11_ab}],
++                      "absent_targets": [_t11_acp, str(_t11_arepo / "other-absent.json")]}
++        assert not os.path.lexists(_t11_acp)
++        _rc, _rs = _t11_run("ADV-OK", [sys.executable, "-c", _t11_xform], _t11_mat_a, "", _t11_acp, str(_t11_arepo))
++        _t11_results["advance-transition-ok"] = bool(_rc == 0 and _rs.get("wrapper_final") == "ok")
++        for k, v in _t11_results.items():
++            if not v:
++                _t11_notes.append(f"{k} failed")
++        s11 = {"trial": "T11-execute-post-sequence", "ok": bool(all(_t11_results.values())), "notes": _t11_notes, "cases": _t11_results, "script_sha256": script_h, "harness_version": HARNESS_VERSION, "note": "REAL do_real_step (gate stubbed, absence pre-asserted); real stdlib children, scratch only, no project/Git/imports; fixture DATA outputs explicit, NOT a CORE PASS."}
++    except Exception as e:
++        s11 = {"trial": "T11-execute-post-sequence", "ok": False, "notes": [f"exception: {e!r}"], "script_sha256": script_h, "harness_version": HARNESS_VERSION}
++    (t11_dir / "trial-summary.json").write_text(json.dumps(s11, indent=2, sort_keys=True) + "\n", encoding="utf-8")
++    summaries.append(s11)
++    print(f"SELFTEST T11 {'PASS' if s11['ok'] else 'FAIL'} {s11['notes']} (execute post sequence, real do_real_step, scratch stdlib children only)")
++
+     all_ok = all(bool(s.get("ok")) for s in summaries)
+     overall = {
+         "selftest": True,
