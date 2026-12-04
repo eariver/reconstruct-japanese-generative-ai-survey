@@ -1,0 +1,58 @@
+{
+  "asserts": {
+    "distinct_missing_le_affected_all": true,
+    "distinct_missing_le_affected_foot": true,
+    "foot_rows_accounted": 11522,
+    "head_rows_accounted": 32243,
+    "index_rows_accounted": 43264
+  },
+  "counts": {
+    "all_affected_paths": 31407,
+    "all_index_distinct": 29947,
+    "all_missing_distinct": 26274,
+    "foot_affected_paths": 477,
+    "foot_combined_distinct": 3386,
+    "foot_distinct_head_oids": 497,
+    "foot_distinct_index_oids": 3369,
+    "foot_miss_flag": {
+      "H": 477
+    },
+    "foot_miss_top": {
+      "sources": 477
+    },
+    "foot_missing_combined_distinct": 490,
+    "foot_missing_head_distinct": 490,
+    "foot_missing_index_distinct": 473,
+    "foot_not_in_index": 0,
+    "foot_total": 11522,
+    "foot_wrong": 0,
+    "head_blobs_total": 32243,
+    "index_total": 43264,
+    "miss_flag": {
+      "H": 477,
+      "S": 30930
+    },
+    "miss_top": {
+      "sources": 25490,
+      "surveys": 5917
+    }
+  },
+  "discovery": {
+    "blob_status": "present",
+    "flag": "H",
+    "in_head": true,
+    "in_index": true,
+    "in_work": true,
+    "index_equals_head": true,
+    "index_equals_work": true
+  },
+  "notes": "No Git writes. No tree-write probe. Row-count asserts passed, no zip truncation (lengths asserted before join).",
+  "old_error": {
+    "cause": "old need_blobs combined index+HEAD OIDs while affected counted index-only; distinct combined can exceed index-affected. Correction separates index-only vs HEAD-only vs combined.",
+    "old_report_affected": 477,
+    "old_report_combined_missing": 490,
+    "transcribed_vs_generated": "old counts were program-generated but from mixed OID domain; prose presented combined distinct as footprint missing without domain label. Disclosed as inaccurate presentation, not manual transcription."
+  },
+  "orig_diag": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-architecture-review-surface-20261203/diagnosis-20261203T140659Z",
+  "utc": "20261203T141518Z"
+}

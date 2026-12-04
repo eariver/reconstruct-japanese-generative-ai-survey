@@ -1,0 +1,235 @@
+{
+  "utc": "20261204T022757Z",
+  "role": "fresh independent pending-verifier reviewer, not code author/operator",
+  "packet_dir": "notes/rephase-1-architecture-review-surface-20261203/independent-pending-verifier-review-20261204T022757Z",
+  "v3_packet": "notes/rephase-1-architecture-review-surface-20261203/pending-verification-v3-20261204T022300Z",
+  "authority": "astra-operation-resolution.md \u00a7\u00a711-14",
+  "pins": {
+    "content_guard.py": {
+      "bytes": 19030,
+      "sha256": "141f0093a2956994bcb4d89a0ebcb51203e1de23edf3d5512131af568c88ae13"
+    },
+    "pending_verifier_v3.py": {
+      "bytes": 11302,
+      "sha256": "934a5455857701a384b321bb8fce1f121ba9141bfd1c4c326c8dd382a24f13d1"
+    },
+    "parent_launcher_v3.py": {
+      "bytes": 7038,
+      "sha256": "6dc216033ef286409cc66d8d95fc4fed3eae74bf25ae2ef6712e9813b4d6e9d5"
+    },
+    "data_preflight_v3.py": {
+      "bytes": 4854,
+      "sha256": "5d49f7b81a2a65a7052542b052e548245123d4195530bb4939e7970a17b00ed5"
+    },
+    "launch-2026-W34.json": {
+      "bytes": 4476,
+      "sha256": "645aa2b5f54ab7729c0ebec05f33927c008c367aa818642de8a389f11e39373b"
+    },
+    "launch-SP-efficient-llm-2026.json": {
+      "bytes": 4541,
+      "sha256": "30ad84010a3925d4d1f24e48037365b0179aa9a8f66b99c100713eb62a6d9ea5"
+    },
+    "pending-verification-plan-v3.md": {
+      "bytes": 5820,
+      "sha256": "7dc33cc0ff87319b1b0ef5cd19deb18fdc9ef28f59d64429ed1a54b5187ad6dc"
+    }
+  },
+  "pins_vs_prep": {
+    "content_guard.py": {
+      "prep_sha": "141f0093a2956994bcb4d89a0ebcb51203e1de23edf3d5512131af568c88ae13",
+      "cur_sha": "141f0093a2956994bcb4d89a0ebcb51203e1de23edf3d5512131af568c88ae13",
+      "match": true,
+      "prep_bytes": 19030,
+      "cur_bytes": 19030,
+      "bytes_match": true
+    },
+    "pending_verifier_v3.py": {
+      "prep_sha": "934a5455857701a384b321bb8fce1f121ba9141bfd1c4c326c8dd382a24f13d1",
+      "cur_sha": "934a5455857701a384b321bb8fce1f121ba9141bfd1c4c326c8dd382a24f13d1",
+      "match": true,
+      "prep_bytes": 11302,
+      "cur_bytes": 11302,
+      "bytes_match": true
+    },
+    "parent_launcher_v3.py": {
+      "prep_sha": "6dc216033ef286409cc66d8d95fc4fed3eae74bf25ae2ef6712e9813b4d6e9d5",
+      "cur_sha": "6dc216033ef286409cc66d8d95fc4fed3eae74bf25ae2ef6712e9813b4d6e9d5",
+      "match": true,
+      "prep_bytes": 7038,
+      "cur_bytes": 7038,
+      "bytes_match": true
+    },
+    "data_preflight_v3.py": {
+      "prep_sha": "5d49f7b81a2a65a7052542b052e548245123d4195530bb4939e7970a17b00ed5",
+      "cur_sha": "5d49f7b81a2a65a7052542b052e548245123d4195530bb4939e7970a17b00ed5",
+      "match": true,
+      "prep_bytes": 4854,
+      "cur_bytes": 4854,
+      "bytes_match": true
+    },
+    "launch-2026-W34.json": {
+      "prep_sha": "645aa2b5f54ab7729c0ebec05f33927c008c367aa818642de8a389f11e39373b",
+      "cur_sha": "645aa2b5f54ab7729c0ebec05f33927c008c367aa818642de8a389f11e39373b",
+      "match": true,
+      "prep_bytes": 4476,
+      "cur_bytes": 4476,
+      "bytes_match": true
+    },
+    "launch-SP-efficient-llm-2026.json": {
+      "prep_sha": "30ad84010a3925d4d1f24e48037365b0179aa9a8f66b99c100713eb62a6d9ea5",
+      "cur_sha": "30ad84010a3925d4d1f24e48037365b0179aa9a8f66b99c100713eb62a6d9ea5",
+      "match": true,
+      "prep_bytes": 4541,
+      "cur_bytes": 4541,
+      "bytes_match": true
+    },
+    "pending-verification-plan-v3.md": {
+      "prep_sha": "7dc33cc0ff87319b1b0ef5cd19deb18fdc9ef28f59d64429ed1a54b5187ad6dc",
+      "cur_sha": "7dc33cc0ff87319b1b0ef5cd19deb18fdc9ef28f59d64429ed1a54b5187ad6dc",
+      "match": true,
+      "prep_bytes": 5820,
+      "cur_bytes": 5820,
+      "bytes_match": true
+    }
+  },
+  "required_apis": {
+    "hg._state_context": true,
+    "hg._dm022_require_ready": true,
+    "hg._validate_gate_pending": true,
+    "hg._validate_pending_gate_surface": true,
+    "hg._authority": true,
+    "hg._review_commit": true,
+    "hg._require_expected_branch_head": true
+  },
+  "api_shapes": {
+    "_state_context(repo_root,cfg,state_path)": true,
+    "_dm022_require_ready(repo_root,state_path)": true,
+    "_validate_gate_pending(state,ARCH)": true,
+    "_validate_pending_gate_surface(5)": true,
+    "_authority(2)": true,
+    "_review_commit(5)": true,
+    "_require_expected_branch_head(3)": true
+  },
+  "guard": {
+    "has_run_supervised_new_session_param": true,
+    "has_git_blob_oid_sha1": true,
+    "has_observe_full_single": true,
+    "has_strict_counts": true,
+    "has_mode_check_100644_100755": true,
+    "has_extra_symlink_alias": true,
+    "has_before_after": true,
+    "has_batch_strict": true,
+    "has_state_pending_null": true,
+    "has_approval_lexists": true,
+    "has_source776_776": true
+  },
+  "parent": {
+    "raw_root_vs_child": true,
+    "exclusive_marker": true,
+    "hash_pins_before_child": true,
+    "one_owned_group_new_session_true": true,
+    "timeout_1200": true,
+    "post_fail_nonzero": true,
+    "child_fail_not_promoted": true
+  },
+  "launch_w34": {
+    "timeout_is_1200": true,
+    "cwd_is_candidate": true,
+    "repo_root_is_candidate": true,
+    "bare_is_bare": true,
+    "has_hashes": true,
+    "argv_has_child": true,
+    "raw_root_has_raw_pending": true,
+    "status_frozen": true
+  },
+  "launch_sp": {
+    "timeout_is_1200": true,
+    "cwd_is_candidate": true,
+    "repo_root_is_candidate": true,
+    "bare_is_bare": true,
+    "has_hashes": true,
+    "argv_has_child": true,
+    "raw_root_has_raw_pending": true,
+    "status_frozen": true
+  },
+  "data_w34": {
+    "summary": {
+      "issue": "2026-W34",
+      "head": "2454e54e82d438d1398c863bfd9dd6e7bccd134a",
+      "total": 12302
+    },
+    "summary_total": 12302,
+    "real_raw_exists": false,
+    "real_child_exists": false,
+    "data_raw_exists": true
+  },
+  "data_sp": {
+    "summary": {
+      "issue": "SP-efficient-llm-2026",
+      "head": "2454e54e82d438d1398c863bfd9dd6e7bccd134a",
+      "total": 12302
+    },
+    "summary_total": 12302,
+    "real_raw_exists": false,
+    "real_child_exists": false,
+    "data_raw_exists": true
+  },
+  "branches": {
+    "cand_has_w34": true,
+    "cand_has_sp": true,
+    "bare_has_w34": true,
+    "bare_has_sp": true,
+    "bare_retained_deaa": true,
+    "tracking_w34": true,
+    "tracking_sp": true
+  },
+  "supervisor": {
+    "success": {
+      "exit": "0",
+      "timeout": "0",
+      "killed": "0",
+      "new_session": "1"
+    },
+    "nonzero": {
+      "exit": "3",
+      "timeout": "0",
+      "killed": "0",
+      "new_session": "1"
+    },
+    "timeout_term": {
+      "exit": "-15",
+      "timeout": "1",
+      "killed": "0",
+      "new_session": "1"
+    },
+    "timeout_kill_ignoreTERM": {
+      "exit": "-9",
+      "timeout": "1",
+      "killed": "1",
+      "new_session": "1"
+    },
+    "nested-git-no-setsid": {
+      "exit": "0",
+      "timeout": "0",
+      "killed": "0",
+      "new_session": "0"
+    }
+  },
+  "boundary": {
+    "v2_exists": true,
+    "retention_draft_exists": true,
+    "v3_data_preflight_no_real_marker": true,
+    "project_child_not_executed": true
+  },
+  "verdict": "GO_FOR_EXACT_PENDING_VERIFICATION",
+  "scope": [
+    "launch-2026-W34.json",
+    "launch-SP-efficient-llm-2026.json"
+  ],
+  "note": "All hashes/bytes mechanically generated; prose contains no hand inventories. No project execution by reviewer. Scope fresh code/plan guard check, not whole history hydration/R4/semantic quality.",
+  "all_pins_match": true,
+  "all_apis_present": true,
+  "all_shapes": true,
+  "all_guard": true,
+  "all_parent": true
+}

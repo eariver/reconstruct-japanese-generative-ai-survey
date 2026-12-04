@@ -1,0 +1,40 @@
+===SETUP-LOG 20261203T135019Z===
+CMD: ls -la .rephase-1-editorial-runtime/stage-validation-scaling-real-20261125T120751Z/candidate-work/.git
+total 5784
+drwxrwxr-x   7 eariver eariver    4096 Nov 27 22:53 .
+drwxrwxr-x  12 eariver eariver    4096 Nov 16 11:20 ..
+-rw-rw-r--   1 eariver eariver     112 Nov 25 20:38 COMMIT_EDITMSG
+-rw-rw-r--   1 eariver eariver      41 Nov 25 20:38 HEAD
+-rw-rw-r--   1 eariver eariver     232 Nov 16 10:01 config
+-rw-rw-r--   1 eariver eariver      57 Oct  3 00:00 config.worktree
+-rw-rw-r--   1 eariver eariver      73 Oct  3 00:00 description
+drwxrwxr-x   2 eariver eariver    4096 Oct 19 01:39 hooks
+-rw-rw-r--   1 eariver eariver 5869479 Nov 27 22:52 index
+drwxrwxr-x   2 eariver eariver    4096 Oct 19 01:39 info
+drwxrwxr-x   3 eariver eariver    4096 Oct 19 01:39 logs
+drwxrwxr-x 164 eariver eariver    4096 Nov 25 20:38 objects
+drwxrwxr-x   3 eariver eariver    4096 Oct 19 01:39 refs
+-rw-rw-r--   1 eariver eariver      41 Oct  3 00:00 shallow
+EXIT:0
+CMD: cat HEAD/config/shallow
+deaa75b0e10189334eb30583b5fcc3878ff3b701
+
+[core]
+	repositoryformatversion = 1
+	filemode = true
+	bare = false
+	logallrefupdates = true
+[extensions]
+	worktreeConfig = true
+[remote "origin"]
+	url = https://invalid.invalid/inert.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+
+774dd39a951c9ac3818e83dfffd4c7666efb0a20
+
+CMD: GIT_NO_LAZY_FETCH=1 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null git --git-dir=... rev-parse HEAD
+deaa75b0e10189334eb30583b5fcc3878ff3b701
+EXIT:0
+CMD: find nested .git + symlinks + pyc
+.rephase-1-editorial-runtime/stage-validation-scaling-real-20261125T120751Z/candidate-work/.git
+PYC_COUNT 0
