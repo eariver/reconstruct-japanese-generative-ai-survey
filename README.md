@@ -2,7 +2,15 @@
 
 External architecture review and reconstruction workspace for `eariver/japanese-generative-ai-survey`. Production remains read-only until the Human explicitly authorizes a change.
 
-## Re:Phase 1 — start here
+## Re:Phase 1 — Architectureレビュー資料（Remote閲覧）
+
+**[レビュー資料の入口 — W34 / SP-efficient-llm-2026](outputs/architecture-review-2454e54e/README.md)**
+
+隔離snapshot `2454e54e82d438d1398c863bfd9dd6e7bccd134a` から、dossier、両版のState・Architecture・Selection、研究記録、除外記録など75ファイルをbyte-exactで収録しています。リンク先はこのリポジトリの `main` で閲覧できます。[出所・ハッシュ対応表](outputs/architecture-review-2454e54e/export-manifest.json)と[検証記録](outputs/architecture-review-2454e54e/verification-report.md)も収録しています。
+
+HumanのArchitecture判断はpendingです。出所snapshotのSHAと、このreconstructリポジトリの公開commitは別です。現在の到達点は[Architecture review surface評価](outputs/rephase-1-architecture-review-surface-assessment.md)を参照してください。
+
+## Prior Re:Phase 1 entries — historical
 
 **Current 2026-10-23: the selected R3 versioned editorial operation is bounded implementation complete.** Both routes support repeated pre-Preview corrections, real PDFs, explicit activation/resume and the configured direct Preview/Freeze/Release flow in synthetic-authority fixtures. Final source is an intended57-path overlay over actual409 with a saved direct-apply patch; evidence is a qualified multi-run composition. Whole project remains NOT_READY.
 
