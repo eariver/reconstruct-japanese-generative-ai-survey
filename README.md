@@ -4,11 +4,13 @@ External architecture review and reconstruction workspace for `eariver/japanese-
 
 ## Re:Phase 1 — Architectureレビュー資料（Remote閲覧）
 
+**最新：W34・SPともArchitecture承認済み。** [承認結果の確認入口](outputs/architecture-approval-004269fb/README.md)には、承認結果commit `004269fbf09510942c0c510ed467c3af1b6651d8` のState・承認履歴・Human発言memoの11ファイルを収録しています。[承認・保持の評価](outputs/rephase-1-architecture-approval-assessment.md)と[次のDraft作成手順](notes/rephase-1-architecture-approval-20261205/draft-continuation-plan.md)を参照してください。Publication Previewはpendingです。
+
 **[レビュー資料の入口 — W34 / SP-efficient-llm-2026](outputs/architecture-review-2454e54e/README.md)**
 
 隔離snapshot `2454e54e82d438d1398c863bfd9dd6e7bccd134a` から、dossier、両版のState・Architecture・Selection、研究記録、除外記録など75ファイルをbyte-exactで収録しています。リンク先はこのリポジトリの `main` で閲覧できます。[出所・ハッシュ対応表](outputs/architecture-review-2454e54e/export-manifest.json)と[検証記録](outputs/architecture-review-2454e54e/verification-report.md)も収録しています。
 
-HumanのArchitecture判断はpendingです。出所snapshotのSHAと、このreconstructリポジトリの公開commitは別です。現在の到達点は[Architecture review surface評価](outputs/rephase-1-architecture-review-surface-assessment.md)を参照してください。
+上記75ファイルは承認前のレビュー対象をそのまま保存したもので、収録Stateのpending表記も当時のbytesです。承認対象snapshot・承認結果commit・このreconstructリポジトリの公開commitは別です。レビュー対象の確立時点については[Architecture review surface評価](outputs/rephase-1-architecture-review-surface-assessment.md)を参照してください。
 
 ## Prior Re:Phase 1 entries — historical
 
