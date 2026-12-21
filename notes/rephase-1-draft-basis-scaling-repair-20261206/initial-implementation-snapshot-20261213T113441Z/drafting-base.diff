@@ -1,0 +1,262 @@
+diff --git a/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/candidate-work/scripts/survey_drafting_v2_base.py b/.rephase-1-editorial-runtime/draft-basis-scaling-implementation-20261213T065500Z/candidate-work/scripts/survey_drafting_v2_base.py
+index 24da3e91..d416c655 100644
+--- a/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/candidate-work/scripts/survey_drafting_v2_base.py
++++ b/.rephase-1-editorial-runtime/draft-basis-scaling-implementation-20261213T065500Z/candidate-work/scripts/survey_drafting_v2_base.py
+@@ -305,10 +305,11 @@ def _load_drafting_basis_content(
+     )
+     # Content matrix check (State-free): re-derive via architecture content.
+     # (effective_discovery is validated above for Drafting binding; matrix
+-    # re-derivation via arch content re-validates the same effective basis.)
+-    _ = effective_discovery
++    # re-derivation via arch content re-validates the same effective basis.
++    # Root records/path stay R for session-root validation; only the Matrix
++    # content call receives validated E.)
+     expected_matrix = arch_base.derive_candidate_matrix_content(
+-        repo_root, profile_path, discovery_path, screening_path, evidence_path,
++        repo_root, profile_path, effective_discovery, screening_path, evidence_path,
+         views_path, ledger_path, completeness_path, expectations, root_records, root_path,
+     )
+     errors: list[str] = []
+@@ -441,39 +442,21 @@ def _load_drafting_basis(
+     }
+ 
+ 
+-def derive_draft_package(
+-    repo_root: Path,
+-    profile_path: Path,
+-    discovery_path: Path,
+-    screening_path: Path,
++def _build_evidence_inputs_direct(
++    matrix: dict[str, Any],
++    evidence_acceptance: dict[str, Any],
++    plan_package: dict[str, Any],
+     evidence_path: Path,
+-    views_path: Path,
+-    ledger_path: Path,
+-    completeness_path: Path,
+-    matrix_path: Path,
+-    selection_path: Path,
+-    architecture_path: Path,
+-    review_summary_path: Path,
+-    approval_path: Path,
+-    package_id: str,
+-    implementation_sha: str,
+-) -> dict[str, Any]:
+-    upstream = _load_drafting_basis(
+-        repo_root, profile_path, discovery_path, screening_path, evidence_path,
+-        views_path, ledger_path, completeness_path, matrix_path, selection_path,
+-        architecture_path, review_summary_path, approval_path, implementation_sha,
+-    )
+-    profile = upstream["profile"]
+-    matrix = upstream["matrix"]
+-    plan = upstream["architecture"]
+-    evidence_acceptance = upstream["evidence"]
+-    packages = [row for row in plan["packages"] if row["package_id"] == package_id]
+-    if len(packages) != 1:
+-        raise ValueError(f"Draft package_id must resolve exactly once in Architecture: {package_id}")
+-    plan_package = packages[0]
++) -> list[dict[str, Any]]:
++    """Shared pure direct-package Evidence input construction (no upstream).
++
++    Single algorithm for public defaults and owned-phase reuse: projects
++    placements from shared matrix/evidence_acceptance (same
++    matrix_by_id/evidence_by_task checks), loads per-card bytes with FILE
++    sha binding. No caller-verified dict, no hidden upstream re-entry.
++    """
+     matrix_by_id = {row["candidate_id"]: row for row in matrix["rows"]}
+     evidence_by_task = {row["evidence_task_id"]: row for row in evidence_acceptance["results"]}
+-
+     inputs: list[dict[str, Any]] = []
+     placements = [
+         *[(cid, "PRIMARY") for cid in plan_package["primary_candidate_ids"]],
+@@ -498,12 +481,65 @@ def derive_draft_package(
+             "evidence_card": core.load_json(card_path),
+         })
+     if not inputs:
+-        raise ValueError(f"Architecture package has no factual Evidence inputs: {package_id}")
++        raise ValueError(f"Architecture package has no factual Evidence inputs: {plan_package.get('package_id')}")
++    return inputs
++
++
++def _build_evidence_inputs_cross(
++    matrix: dict[str, Any],
++    evidence_acceptance: dict[str, Any],
++    reference_ids: list[str],
++    evidence_path: Path,
++) -> list[dict[str, Any]]:
++    """Shared pure cross-package synthesis input construction (SUPPORTING only)."""
++    matrix_by_id = {row["candidate_id"]: row for row in matrix["rows"]}
++    evidence_by_task = {row["evidence_task_id"]: row for row in evidence_acceptance["results"]}
++    inputs: list[dict[str, Any]] = []
++    for candidate_id in reference_ids:
++        row = matrix_by_id.get(candidate_id)
++        if row is None:
++            raise ValueError(f"cross-package synthesis references unknown Matrix candidate: {candidate_id}")
++        task_id = row["evidence_task_id"]
++        result_meta = evidence_by_task.get(task_id)
++        if result_meta is None or result_meta["sha256"] != row["evidence_sha256"]:
++            raise ValueError(f"Draft Evidence/Matrix identity mismatch: {task_id}")
++        card_path = evidence_path.parent / "results" / result_meta["filename"]
++        if core.sha256_file(card_path) != result_meta["sha256"]:
++            raise ValueError(f"Draft Evidence bytes changed: {task_id}")
++        inputs.append({
++            "candidate_id": candidate_id,
++            "architecture_usage": "SUPPORTING",
++            "evidence_task_id": task_id,
++            "evidence_sha256": result_meta["sha256"],
++            "evidence_card": core.load_json(card_path),
++        })
++    if not inputs:
++        raise ValueError("cross-package synthesis package has no authorized Evidence references")
++    return inputs
++
++
++def _build_package_envelope(
++    profile_doc: dict[str, Any],
++    matrix: dict[str, Any],
++    plan: dict[str, Any],
++    evidence_acceptance: dict[str, Any],
++    plan_package: dict[str, Any],
++    package_id: str,
++    profile_path: Path,
++    architecture_path: Path,
++    review_summary_path: Path,
++    approval_path: Path,
++    matrix_path: Path,
++    selection_path: Path,
++    evidence_path: Path,
++    inputs: list[dict[str, Any]],
++) -> dict[str, Any]:
++    """Shared pure Draft Package envelope (same fields for all callers)."""
+     return {
+         "schema_version": "2.0-rc1",
+-        "issue_id": profile["issue_id"],
+-        "research_profile": profile["research_profile"],
+-        "publication_profile": profile["publication_profile"],
++        "issue_id": profile_doc["issue_id"],
++        "research_profile": profile_doc["research_profile"],
++        "publication_profile": profile_doc["publication_profile"],
+         "package_id": package_id,
+         "basis": {
+             "production_profile_sha256": core.sha256_file(profile_path),
+@@ -537,6 +573,44 @@ def derive_draft_package(
+     }
+ 
+ 
++def derive_draft_package(
++    repo_root: Path,
++    profile_path: Path,
++    discovery_path: Path,
++    screening_path: Path,
++    evidence_path: Path,
++    views_path: Path,
++    ledger_path: Path,
++    completeness_path: Path,
++    matrix_path: Path,
++    selection_path: Path,
++    architecture_path: Path,
++    review_summary_path: Path,
++    approval_path: Path,
++    package_id: str,
++    implementation_sha: str,
++) -> dict[str, Any]:
++    upstream = _load_drafting_basis(
++        repo_root, profile_path, discovery_path, screening_path, evidence_path,
++        views_path, ledger_path, completeness_path, matrix_path, selection_path,
++        architecture_path, review_summary_path, approval_path, implementation_sha,
++    )
++    profile = upstream["profile"]
++    matrix = upstream["matrix"]
++    plan = upstream["architecture"]
++    evidence_acceptance = upstream["evidence"]
++    packages = [row for row in plan["packages"] if row["package_id"] == package_id]
++    if len(packages) != 1:
++        raise ValueError(f"Draft package_id must resolve exactly once in Architecture: {package_id}")
++    plan_package = packages[0]
++    inputs = _build_evidence_inputs_direct(matrix, evidence_acceptance, plan_package, evidence_path)
++    return _build_package_envelope(
++        profile, matrix, plan, evidence_acceptance, plan_package, package_id,
++        profile_path, architecture_path, review_summary_path, approval_path,
++        matrix_path, selection_path, evidence_path, inputs,
++    )
++
++
+ def derive_draft_package_from_accepted_state(
+     repo_root: Path,
+     state_path: Path,
+@@ -672,69 +746,12 @@ def derive_draft_package_from_accepted_state(
+     if len(packages) != 1:
+         raise ValueError(f"Draft package_id must resolve exactly once in Architecture: {package_id}")
+     plan_package = packages[0]
+-    matrix_by_id = {row["candidate_id"]: row for row in matrix["rows"]}
+-    evidence_by_task = {row["evidence_task_id"]: row for row in evidence_acceptance["results"]}
+-    inputs: list[dict[str, Any]] = []
+-    placements = [
+-        *[(cid, "PRIMARY") for cid in plan_package["primary_candidate_ids"]],
+-        *[(cid, "SUPPORTING") for cid in plan_package["supporting_candidate_ids"]],
+-    ]
+-    for candidate_id, usage in placements:
+-        row = matrix_by_id.get(candidate_id)
+-        if row is None:
+-            raise ValueError(f"Architecture Draft package references unknown Matrix candidate: {candidate_id}")
+-        task_id = row["evidence_task_id"]
+-        result_meta = evidence_by_task.get(task_id)
+-        if result_meta is None or result_meta["sha256"] != row["evidence_sha256"]:
+-            raise ValueError(f"Draft Evidence/Matrix identity mismatch: {task_id}")
+-        card_path = evidence_path.parent / "results" / result_meta["filename"]
+-        if core.sha256_file(card_path) != result_meta["sha256"]:
+-            raise ValueError(f"Draft Evidence bytes changed: {task_id}")
+-        inputs.append({
+-            "candidate_id": candidate_id,
+-            "architecture_usage": usage,
+-            "evidence_task_id": task_id,
+-            "evidence_sha256": result_meta["sha256"],
+-            "evidence_card": core.load_json(card_path),
+-        })
+-    if not inputs:
+-        raise ValueError(f"Architecture package has no factual Evidence inputs: {package_id}")
+-    return {
+-        "schema_version": "2.0-rc1",
+-        "issue_id": profile_doc["issue_id"],
+-        "research_profile": profile_doc["research_profile"],
+-        "publication_profile": profile_doc["publication_profile"],
+-        "package_id": package_id,
+-        "basis": {
+-            "production_profile_sha256": core.sha256_file(profile_path),
+-            "architecture_sha256": core.sha256_file(architecture_path),
+-            "architecture_review_summary_sha256": core.sha256_file(review_summary_path),
+-            "architecture_approval_sha256": core.sha256_file(approval_path),
+-            "candidate_matrix_sha256": core.sha256_file(matrix_path),
+-            "candidate_selection_sha256": core.sha256_file(selection_path),
+-            "evidence_acceptance_sha256": core.sha256_file(evidence_path),
+-        },
+-        "package": {
+-            "title": plan_package["title"],
+-            "purpose": plan_package["purpose"],
+-            "drafting_order": plan_package["drafting_order"],
+-            "primary_candidate_ids": list(plan_package["primary_candidate_ids"]),
+-            "supporting_candidate_ids": list(plan_package["supporting_candidate_ids"]),
+-            "must_cover_requirements": list(plan_package["must_cover_requirements"]),
+-            "boundaries": list(plan_package["boundaries"]),
+-        },
+-        "candidate_matrix": matrix,
+-        "evidence_acceptance": evidence_acceptance,
+-        "evidence_inputs": inputs,
+-        "drafting_constraints": {
+-            "language": "ja",
+-            "raw_sources_forbidden": True,
+-            "unknowns_remain_unknown": True,
+-            "citation_granularity": "EVENT_CLAIM_METRIC_LIMITATION",
+-        },
+-        "profile_extensions": dict(plan_package["profile_extensions"]),
+-        "publication_extensions": dict(plan_package["publication_extensions"]),
+-    }
++    inputs = _build_evidence_inputs_direct(matrix, evidence_acceptance, plan_package, evidence_path)
++    return _build_package_envelope(
++        profile_doc, matrix, plan, evidence_acceptance, plan_package, package_id,
++        profile_path, architecture_path, review_summary_path, approval_path,
++        matrix_path, selection_path, evidence_path, inputs,
++    )
+ 
+ 
+ def validate_draft_package(package: dict[str, Any], *derive_args: Any) -> list[str]:

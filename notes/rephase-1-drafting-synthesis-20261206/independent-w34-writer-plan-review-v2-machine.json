@@ -1,0 +1,89 @@
+{
+  "artifact": "independent-w34-writer-plan-review-v2",
+  "basis": "root-\u00a79 + v1-raw-failure + v2-parent-plan-machine-DATA-raw narrow diff only, no broad resem",
+  "verdict": "GO_EXACT_W34_WRITER_V2",
+  "authoritative_v2": {
+    "plan": {
+      "path": "notes/rephase-1-drafting-synthesis-20261206/drafting-exec-W34-v2/plan-W34-draft-v2.json",
+      "bytes": 12063,
+      "sha256": "d1bc53ca4b67b15a58351c21bfee595a33e0b33e720d19fd1498bc5eb9eaac14",
+      "len": 64
+    },
+    "parent": {
+      "path": "notes/rephase-1-drafting-synthesis-20261206/drafting-exec-W34-v2/parent_drafting_w34.py",
+      "bytes": 29999,
+      "sha256": "567160bd3e6d87390854b03f900a08fcb714e7c304d7b84225b225acb031ce55",
+      "len": 64
+    },
+    "machine": "notes/rephase-1-drafting-synthesis-20261206/drafting-exec-W34-v2/machine-W34-draft-v2.json",
+    "data_raw": "notes/rephase-1-drafting-synthesis-20261206/drafting-exec-W34-v2/data-preflight-W34-v2-01",
+    "real_raw": "notes/rephase-1-drafting-synthesis-20261206/drafting-exec-W34-v2/raw-drafting-W34-v2",
+    "data_summary_sha256": "f890205c22d0f9f89bbb263f7355387df8fda1399330d3e8565dc8b08355fb46"
+  },
+  "retention_fix": {
+    "source_retention_head": "deaa75b0e10189334eb30583b5fcc3878ff3b701",
+    "source_retention_len": 40,
+    "derived_from": "pinned source_manifest source_identity.author_head (mechanical, no manual 40hex)",
+    "manifest": {
+      "bytes": 188236,
+      "sha256": "2d3407887f08090b9fee230c95624631fc0d0cc4de0624df3c617559e0fbad96"
+    },
+    "not_snapshot_parent": "2454e54e82d438d1398c863bfd9dd6e7bccd134a",
+    "execution_kept": {
+      "head": "004269fbf09510942c0c510ed467c3af1b6651d8",
+      "parent": "2454e54e82d438d1398c863bfd9dd6e7bccd134a",
+      "tree": "0b45d1fd10ef80b158546e0cd0b1c3b54ed9e7fc"
+    },
+    "v1_bug": "v1 parent line140 compared bare retained-source/deaa to execution parent 2454 (exit6, no child, raw preserved); prose said deaa",
+    "v2_fix": "v2 parent compares bare retained-source/deaa to source_retention_head deaa; guards plan!=manifest and plan!=execution conflation; execution bindings separate"
+  },
+  "unchanged": {
+    "cli": [
+      "python3",
+      "-m",
+      "scripts.run_drafting_synthesis_v2_agent",
+      "--repo-root",
+      "<ABS-candidate-work>",
+      "--state",
+      "sources/2026-W34/production-state.json",
+      "--input",
+      "sources/2026-W34/execution/drafting-synthesis-w34-r2-20261206/w34-draft-input-r2.json"
+    ],
+    "runtime_input": {
+      "rel": "sources/2026-W34/execution/drafting-synthesis-w34-r2-20261206/w34-draft-input-r2.json",
+      "bytes": 40708,
+      "sha256": "41c1dd94673b87c8fa29d4e890525ab53fac5abd459bafe59993798e1e148281"
+    },
+    "allowed_13_same_as_v1": true,
+    "timeout": 1200,
+    "pre": 12312,
+    "post": 12325
+  },
+  "same_preflight": {
+    "function": "parent_preflight() single definition, called by both --data-preflight and real path, no divergent copy",
+    "data_mode": "exclusive data_raw_root, asserts v2 real_raw absent, calls parent_preflight, writes summary, returns before child, no project import",
+    "real_mode": "exclusive real_raw_root, calls parent_preflight then _run_child_and_postcheck, full gates in real only",
+    "data_exit": 0,
+    "guards_complete": "pre-001-HEAD/002-tree/003-catfile/004-cand/005-bare/006-track/007-config/008-009-lstree + batchcheck + inventory + States + old Gates + 13-absent; no failure.txt/exception.txt",
+    "real_raw_absent": true
+  },
+  "post_scope_retained": "corrected v1 postcontent (parsed archive equality, runner/text/boundary, States/refs/config unchanged, TERM5/KILL/new_session True/nested False, _strict_load, no copied validator/PASS) retained, no new defects",
+  "prior_miss_disclosure": "v1 GO missed code-vs-prose retained-ref mismatch (prose deaa correct, code 2454 wrong); disclosed, not retrospective pass; v1 raw preserved",
+  "prior_typo_preserved": "independent-w34-writer-plan-review-orig-20261206T060000Z/ retains 63-char typo + correction files unchanged",
+  "bounds": {
+    "forbidden": [
+      "writer",
+      "validator",
+      "advance",
+      "test",
+      "git-write",
+      "network",
+      "subagents",
+      "reconstruct-git",
+      "project-import"
+    ],
+    "method": "docs-only narrow diff + read-only mechanical hashes, never executed",
+    "tool": "apply_patch-unavailable used bash-mechanical + read/write disclosed"
+  },
+  "root_can_invoke": "exactly one v2 parent with v2 plan, same 13 absent slots, 1200s, STOP-on-any-failure"
+}

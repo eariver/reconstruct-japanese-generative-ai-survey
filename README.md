@@ -2,9 +2,15 @@
 
 External architecture review and reconstruction workspace for `eariver/japanese-generative-ai-survey`. Production remains read-only until the Human explicitly authorizes a change.
 
-## Re:Phase 1 — Architectureレビュー資料（Remote閲覧）
+## Re:Phase 1 — 内部Draft完成（2026-12-21）
 
-**最新：W34・SPともArchitecture承認済み。** [承認結果の確認入口](outputs/architecture-approval-004269fb/README.md)には、承認結果commit `004269fbf09510942c0c510ed467c3af1b6651d8` のState・承認履歴・Human発言memoの11ファイルを収録しています。[承認・保持の評価](outputs/rephase-1-architecture-approval-assessment.md)と[次のDraft作成手順](notes/rephase-1-architecture-approval-20261205/draft-continuation-plan.md)を参照してください。Publication Previewはpendingです。
+**[W34本文](outputs/draft-complete-4daf304f/W34.md) · [SP本文](outputs/draft-complete-4daf304f/SP.md) · [生成物と検証記録](outputs/draft-complete-4daf304f/README.md)**
+
+両版とも `DRAFT_COMPLETE`。次は読者向け原稿と刊行物の検証です。[修復・検証結果と次工程](outputs/rephase-1-draft-basis-scaling-assessment.md)を参照してください。
+
+## Architectureレビュー資料（承認時点の記録）
+
+W34・SPともArchitecture承認済み。[承認結果の確認入口](outputs/architecture-approval-004269fb/README.md)には、承認結果commit `004269fbf09510942c0c510ed467c3af1b6651d8` のState・承認履歴・Human発言memoの11ファイルを収録しています。[承認・保持の評価](outputs/rephase-1-architecture-approval-assessment.md)と[当時のDraft作成手順](notes/rephase-1-architecture-approval-20261205/draft-continuation-plan.md)を参照してください。Publication Previewはpendingです。
 
 **[レビュー資料の入口 — W34 / SP-efficient-llm-2026](outputs/architecture-review-2454e54e/README.md)**
 

@@ -1,0 +1,32 @@
+# Stage-validation preparation SP v2 + advance observer template (PREPARATION ONLY)
+
+Authority: `notes/rephase-1-draft-basis-scaling-repair-20261206/astra-repair-resolution.md` §§15–18. No actual validator/advance child, no live/source/State edits, no reconstruct Git, no network/subagents. Existing old packet `stage-validation-preparation-20261214T143917Z` and its raw (including `raw-stage-validation-W34-real-v2`) preserved byte-unchanged; old hashes rechecked (W34 v2 parent `6ecddd3f…`, W34 v2 plan `e8d687af…`, SP template parent `c80042df…`, SP template plan `8ab9ff12…`).
+
+## Actual carry and baseline
+
+- Actual immutable W34 normal validator report present: `sources/2026-W34/orchestration/v2/stage-validation/draft-basis-scaling-draft-r1.json`, 4212B, sha256 `c786e0bd67258fe8caa2c34263b021adc98faebfeadb23797a8ffd598fba5b6c`, physical mode `0o664`; recorded_at `2026-12-20T15:46:27Z` (child157898 exit0/post true/wall894.714s, preserved in old raw). No advances.
+- Execution HEAD `4daf304f6e5f9682b4cb1724c3be313bc3202336`, parent `004269fbf09510942c0c510ed467c3af1b6651d8`, tree `8166e6ca9ea638302a6a4b3b657fefa2429ccd73`, tree_total 12357, distinct 4158, remaining45 45. Approval 004269 tree `0b45d1fd…`; reviewed `2454e54e…`; source-retention `deaa75b0…`.
+- Source777 195378B `873b84aa…`, old776 188236B `2d340788…`, guard 19030B `141f0093…` sha checked before import, gitonly 12008B `e97f2b83…`, memo 2037B `be9672a2…`, 8 Gates, inputs R2 40708B `41c1dd94…` / R3 48299B `4ffea597…`, 34 outputs unchanged; physical **12349** (12348 baseline + W34 report only), SP report absent, both canonical `ARCHITECTURE_ESTABLISHED.json` checkpoints absent.
+- States unchanged: W34 5084B `e3fe8037…` + SP 5227B `12f404a7…`, both `ARCHITECTURE_ESTABLISHED`/approved/`stage:drafting-synthesis`/history6.
+
+## SP report v2 (runnable only after separate review/dispatch)
+
+- Parent: `parent_stage_validation_sp_v2.py`, 39294B, sha256 `16d9e140ca1f5c56e98f72c334d9bed2455b6d1df7e38d2c08b8fd7ecd4be47e`.
+- Plan: `plan-SP-stage-validation-v2.json`, 17899B, sha256 `bf8e58c4d93589bf1a0ae815c5b1ecb6b049d365dccebf1a2a982bd0c4b6da7d`; status `EXECUTABLE_PARENT_SP_STAGE_VALIDATION_V2_PENDING_INDEPENDENT_AND_ROOT_GO_NO_CHILD_YET`; `recorded_at_policy=RUNTIME_CAPTURED_AT_LAUNCH`, `recorded_at_example` format-only (no `recorded_at` key).
+- SP actual plan: 20 artifacts (synthesis-input/result +9×2 packages), expected ids p1…p9, output `sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/draft-basis-scaling-draft-r1.json` only new; W34 report carry bound present (`path/bytes 4212/sha c786…/phys 0o664`); pre12349 → post12350. Parent captures actual UTC once before REAL Popen for `--recorded-at`, saves `real-argv.json` + `real-UTC.txt` + `real-UTC-captured.txt`, requires report `recorded_at == launch_utc` (not preparation time); DATA has no child/time; 1200s owned child TERM5/KILL/wait/reap.
+- DATA preflight PASS (same parent preflight, no child/project imports): `data-preflight-SP-stage-validation-01/` summary `physical=12349`, head `4daf…`, `w34_report_carry_ok=true`, `reports_absent_SP=true`, `states_approved=true`, `source_retention_ok=true`, `real_raw_absent=true`; mode `DATA-PREFLIGHT-SAME-PREFLIGHT-NO-CHILD`; plan-sha matches plan; pre-inventory 12349; no `raw-stage-validation-SP-real-v2` created.
+- Later REAL command (NOT run now): `python3 <packet>/parent_stage_validation_sp_v2.py --plan <packet>/plan-SP-stage-validation-v2.json` (raw root absent; exclusive raw; any error STOP preserve, no retry).
+
+## Advance observer template (NOT executable as prepared)
+
+- Files: `advance-observer-template-W34-SP.py` 31186B sha256 `16faaad00201bd9b81908983618c5bad0670baa0d7b7bc20e9426b71b789db37`; `plan-template-advance-W34-SP.json` 8673B sha256 `87845f4c036cdf562aa96368a40e243a45276d3da73e109b9c3a3d660577e2a5`; status `TEMPLATE_PENDING_ACTUAL_SP_REPORT_AND_AUTHENTIC_REVIEWS`. Refuses while TEMPLATE/TBD; no review payload created.
+- Order W34 then SP, separate unique raw roots `raw-advance-W34`, `raw-advance-SP` (both absent now), plus existing DATA raw separate. Based on proven supervisor: guard SHA/bytes before import, scrubbed env, isolated readonly candidate Git only, 1200s child TERM5/KILL/wait/reap, exclusive marker/raw, full before/after inventory, STOP on any error no repair/retry/cleanup.
+- Source CLI per edition: `python3 -m scripts.survey_agent_control_v2 --repo-root <ABS> advance-stage --state sources/<issue>/production-state.json --artifact NAME=PATH (exact 12 W34 / 20 SP from actual report) --reviews <actual repo-relative review JSON> --summary <nonempty>`. No `--recorded-at` (normal CLI captures actual UTC), no `--implementation-sha`; global `--repo-root` before literal `advance-stage`.
+- Observer compares actual saved `pre-state-bytes.bin` to post State and canonical checkpoint `sources/<issue>/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json`: exact checkpoint 11 keys, from ARCHITECTURE_ESTABLISHED to DRAFT_COMPLETE, checkpoints `["draft"]`, implementation 4daf + config orchestrator, contract = preState = report, artifacts = report/live (12/20), reviews = truthful normalized input with exactly one deterministic CORE_STAGE_CONTRACT→actual report, valid recorded_at, summary match. Allowed State diff only: lifecycle DRAFT_COMPLETE; machine_checkpoints draft passed; checkpoint_provenance draft = CP authority; history +1 exact row matching CP recorded_at/4daf; next_action derived per config (`stage:reader-publication-validation`); terminal_reason None and both `human_gates`/`human_gate_provenance` unchanged; all other keys unchanged. Post full inventory must be pre-set + checkpoint only; all other files (including review inputs/reports/States/14 other edition files) unchanged; refs/config/HEAD unchanged; 45 gitonly absent.
+- Bind after actual reports/reviews: SP report bytes+sha256, authenticity review payload paths+sha256 for W34/SP, root dispatch summaries; status non-template. W34 report already actual-pinned. No authentic review payload files created now.
+
+## Unresolved blockers
+
+1. SP real validator child not yet run (pending independent/root review GO and dispatch); plan/run path described above.
+2. Authentic W34 and SP review payloads not yet created; advance plan template fields remain TBD/TEMPLATE and refuse execution; no advance child.
+3. Root/independent confirmation of SP v2 + advance template precedes any separate execution; no source/State/ref/checkpoint/commit changes made.

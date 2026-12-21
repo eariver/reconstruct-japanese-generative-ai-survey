@@ -1,0 +1,30 @@
+test_owned_derive_vs_public_byte_equality (tests.test_draft_basis_scaling_repair_v2.DraftBasisScalingRepairTests.test_owned_derive_vs_public_byte_equality) ... 
+  test_owned_derive_vs_public_byte_equality (tests.test_draft_basis_scaling_repair_v2.DraftBasisScalingRepairTests.test_owned_derive_vs_public_byte_equality) (profile='WEEKLY') ... ERROR
+  test_owned_derive_vs_public_byte_equality (tests.test_draft_basis_scaling_repair_v2.DraftBasisScalingRepairTests.test_owned_derive_vs_public_byte_equality) (profile='THEMATIC') ... ERROR
+test_pin_file_drift_and_head_real_git (tests.test_draft_basis_scaling_repair_v2.DraftBasisScalingRepairTests.test_pin_file_drift_and_head_real_git) ... ok
+test_input_path_compat_and_state_containment (tests.test_draft_basis_scaling_repair_v2.DraftBasisScalingRepairTests.test_input_path_compat_and_state_containment) ... ok
+
+======================================================================
+ERROR: test_owned_derive_vs_public_byte_equality (tests.test_draft_basis_scaling_repair_v2.DraftBasisScalingRepairTests.test_owned_derive_vs_public_byte_equality) (profile='WEEKLY')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/draft-basis-scaling-implementation-20261213T065500Z/candidate-work/tests/test_draft_basis_scaling_repair_v2.py", line 814, in test_owned_derive_vs_public_byte_equality
+    owned_sin = runner._build_synthesis_from_phase(phase, [(pkg_path, result_path)])
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/draft-basis-scaling-implementation-20261213T065500Z/candidate-work/scripts/run_drafting_synthesis_v2_interactive.py", line 706, in _build_synthesis_from_phase
+    raise ValueError("Draft Package invalid before Synthesis: " + "; ".join(pkg_errors))
+ValueError: Draft Package invalid before Synthesis: Draft Package canonical accepted Evidence authority is missing
+
+======================================================================
+ERROR: test_owned_derive_vs_public_byte_equality (tests.test_draft_basis_scaling_repair_v2.DraftBasisScalingRepairTests.test_owned_derive_vs_public_byte_equality) (profile='THEMATIC')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/draft-basis-scaling-implementation-20261213T065500Z/candidate-work/tests/test_draft_basis_scaling_repair_v2.py", line 814, in test_owned_derive_vs_public_byte_equality
+    owned_sin = runner._build_synthesis_from_phase(phase, [(pkg_path, result_path)])
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/draft-basis-scaling-implementation-20261213T065500Z/candidate-work/scripts/run_drafting_synthesis_v2_interactive.py", line 706, in _build_synthesis_from_phase
+    raise ValueError("Draft Package invalid before Synthesis: " + "; ".join(pkg_errors))
+ValueError: Draft Package invalid before Synthesis: Draft Package canonical accepted Evidence authority is missing
+
+----------------------------------------------------------------------
+Ran 3 tests in 81.874s
+
+FAILED (errors=2)

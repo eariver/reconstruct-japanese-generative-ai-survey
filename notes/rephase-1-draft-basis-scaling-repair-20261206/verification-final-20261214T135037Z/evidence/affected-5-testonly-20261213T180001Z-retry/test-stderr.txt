@@ -1,0 +1,28 @@
+test_direct_basis_resolution_is_identity (tests.test_survey_drafting_basis_v2.DraftingEffectiveDiscoveryBasisTests.test_direct_basis_resolution_is_identity) ... ok
+test_derived_expansion_from_root_caller_passes (tests.test_survey_drafting_basis_v2.DraftingEffectiveDiscoveryBasisTests.test_derived_expansion_from_root_caller_passes) ... ok
+test_cross_package_synthesis_shares_effective_basis (tests.test_survey_drafting_basis_v2.DraftingEffectiveDiscoveryBasisTests.test_cross_package_synthesis_shares_effective_basis)
+The synthesis wrapper resolves the same effective basis from root. ... ok
+test_weekly_and_thematic_share_generic_draft_contract_without_dummy_fields (tests.test_survey_drafting_v2.SurveyDraftingV2Tests.test_weekly_and_thematic_share_generic_draft_contract_without_dummy_fields) ... ok
+test_synthesis_rejects_forged_embedded_evidence_even_if_result_rebinds_to_package (tests.test_survey_drafting_integrity_v2.SurveyDraftingIntegrityV2Tests.test_synthesis_rejects_forged_embedded_evidence_even_if_result_rebinds_to_package) ... FAIL
+
+======================================================================
+FAIL: test_synthesis_rejects_forged_embedded_evidence_even_if_result_rebinds_to_package (tests.test_survey_drafting_integrity_v2.SurveyDraftingIntegrityV2Tests.test_synthesis_rejects_forged_embedded_evidence_even_if_result_rebinds_to_package)
+----------------------------------------------------------------------
+ValueError: Draft Package invalid before Synthesis: evidence_inputs[0] embedded Evidence Card differs from canonical evidence accepted object
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/opencode/newruntime/testonly-adapt-current-20261213T180001Z/candidate-work/tests/test_survey_drafting_integrity_v2.py", line 61, in test_synthesis_rejects_forged_embedded_evidence_even_if_result_rebinds_to_package
+    with self.assertRaisesRegex(
+         ~~~~~~~~~~~~~~~~~~~~~~^
+        ValueError, "embedded Evidence Card differs from canonical accepted object"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AssertionError: "embedded Evidence Card differs from canonical accepted object" does not match "Draft Package invalid before Synthesis: evidence_inputs[0] embedded Evidence Card differs from canonical evidence accepted object"
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.594s
+
+FAILED (failures=1)

@@ -1,0 +1,13 @@
+diff --git a/tmp/opencode/newruntime/testonly-adapt-current-20261213T180001Z/candidate-work/tests/test_survey_drafting_integrity_v2.py b/tmp/opencode/newruntime/testonly-final-20261214T134915Z/candidate-work/tests/test_survey_drafting_integrity_v2.py
+index 4c2d496a..9b0bc1bd 100644
+--- a/tmp/opencode/newruntime/testonly-adapt-current-20261213T180001Z/candidate-work/tests/test_survey_drafting_integrity_v2.py
++++ b/tmp/opencode/newruntime/testonly-final-20261214T134915Z/candidate-work/tests/test_survey_drafting_integrity_v2.py
+@@ -59,7 +59,7 @@ class SurveyDraftingIntegrityV2Tests(unittest.TestCase):
+         core.write_json(rebound_result_path, rebound_result)
+ 
+         with self.assertRaisesRegex(
+-            ValueError, "embedded Evidence Card differs from canonical accepted object"
++            ValueError, "embedded Evidence Card differs from canonical evidence accepted object"
+         ):
+             drafting.build_synthesis_input(
+                 chain["root"],

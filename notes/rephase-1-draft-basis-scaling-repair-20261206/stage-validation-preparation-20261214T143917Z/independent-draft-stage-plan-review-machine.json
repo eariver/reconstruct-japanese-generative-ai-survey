@@ -1,0 +1,63 @@
+{
+  "approval": "004269fbf09510942c0c510ed467c3af1b6651d8",
+  "artifact_map_lengths": {
+    "sp_20": true,
+    "w34_12": true
+  },
+  "baseline": {
+    "distinct": 4158,
+    "head": "4daf304f6e5f9682b4cb1724c3be313bc3202336",
+    "parent": "004269fbf09510942c0c510ed467c3af1b6651d8",
+    "physical": 12348,
+    "remaining45": 45,
+    "reviewed": "2454e54e82d438d1398c863bfd9dd6e7bccd134a",
+    "source_retention": "deaa75b0e10189334eb30583b5fcc3878ff3b701",
+    "sp_21_present": 21,
+    "tree": "8166e6ca9ea638302a6a4b3b657fefa2429ccd73",
+    "tree_total": 12357,
+    "w34_13_present": 13
+  },
+  "child_supervision": {
+    "kill_after_sec": 5,
+    "nested_escape": false,
+    "new_session_child": true,
+    "real_raw_absent": true,
+    "saved_argv_once": true,
+    "timeout_sec": 1200
+  },
+  "code_pins": {
+    "parent_sp": "c80042dfe3bdd5895bae117b05dc65e8e5fa2a4b5ec18682a6f6564d9fc485e2",
+    "parent_w34": "366a534ad0b4812affd516bb10a051d0631092b593537d834af7ae31a768612",
+    "plan_sp": "8ab9ff120254b3842226eab45d984c223d407a5ac5caa02ca117086471aec9f2",
+    "plan_w34": "45a5dbc4e3fa3e39dd2096a4f6a2d18020ee7699944f33fc935e66a179ba748f"
+  },
+  "method": "docs-only read-only source/JSON; no validator/import/writer/advance/tests/Git writes/source/State/network/reconstruct Git/subagents",
+  "recorded_at_defect": {
+    "actual_code": "survey_stage_validation_v2.py:2091 supplied recorded-at overrides now(utc); 2051/1955 writes supplied into report",
+    "fix": "capture actual UTC once at REAL launch, build --recorded-at once, save real-argv.json+real-UTC.txt, postcheck == saved launch value; apply to W34 now and SP with W34 carry binding; no other changes",
+    "parent_w34_argv": "parent_stage_validation_w34.py:412 uses plan recorded_at",
+    "parent_w34_postcheck": "parent_stage_validation_w34.py:627-628 report==plan",
+    "parent_sp_postcheck": "parent_stage_validation_sp.py:612 report==plan",
+    "plan_fixed": "2026-12-14T14:39:17Z preparation time, not launch UTC",
+    "required": "actual UTC captured at launch per root S15"
+  },
+  "report_shape": {
+    "check_id": "CORE_STAGE_CONTRACT",
+    "fields_12": true,
+    "from": "ARCHITECTURE_ESTABLISHED",
+    "handwritten": false,
+    "status": "PASS",
+    "to": "DRAFT_COMPLETE"
+  },
+  "reviewed_prose": {
+    "sp": "READY_FOR_NORMAL_DRAFT_STAGE internal only",
+    "w34": "READY_FOR_NORMAL_DRAFT_STAGE internal only"
+  },
+  "scope": "independent NEW-source stage-validation report-only plan review; no stage acceptance/Human Decision",
+  "sp_template": "TEMPLATE_PENDING_W34_REPORT not executable; needs actual W34 report binding, not guessed SHA",
+  "states": {
+    "sp": "12f404a71ed269923b2a8e7c412f1220243eecd322a800f0a51ee9ae3b49012f",
+    "w34": "e3fe8037e2396733386a8bbf4da899b02b268260bf7754c6a98292658d8c19b3"
+  },
+  "verdict": "CHANGES_REQUIRED_narrow_recorded_at_runtime_capture_only__W34_otherwise_GO_EXACT__SP_TEMPLATE_PENDING"
+}

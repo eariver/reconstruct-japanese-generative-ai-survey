@@ -1,0 +1,870 @@
+#!/usr/bin/env python3
+"""Generate reviewed Core v2 Draft Results and Profile Synthesis from a compact agent input.
+
+The compact input addresses factual material by Discovery ID. This runner derives the
+self-contained Draft Packages from the approved Architecture, resolves stable Evidence
+references from those packages, validates every Draft Result, builds the canonical
+Profile Synthesis Input, validates the Synthesis Result, and archives the exact semantic
+input. It never advances Production State.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+from scripts import survey_agent_control_v2 as agent
+from scripts import survey_drafting_v2 as drafting
+from scripts import survey_drafting_v2_base as drafting_base
+from scripts import survey_drafting_citation_refs_v2 as citation_refs
+from scripts import survey_production_v2 as core
+from scripts import survey_research_authority_v2 as low
+
+
+def _load(path: Path) -> dict[str, Any]:
+    return core.load_json(path)
+
+
+def _rel(root: Path, path: Path) -> str:
+    return str(path.resolve().relative_to(root.resolve())).replace('\\', '/')
+
+
+def _screening_path(root: Path, source_root: Path) -> Path:
+    attention=_load(source_root/'architecture-review-attention-v2.json')
+    raw=attention.get('basis',{}).get('screening_acceptance_path')
+    if not isinstance(raw,str) or not raw:
+        raise ValueError('Architecture Review Attention missing screening_acceptance_path')
+    path=(root/raw).resolve()
+    path.relative_to(root)
+    if not path.is_file():
+        raise ValueError('screening acceptance path missing')
+    return path
+
+
+def _dm022_require_ready(root: Path, state_path: Path) -> None:
+    low.require_research_operation_ready(root, state_path)
+
+
+def _dm022_pinned_family(repo_root: Path, state: dict[str, Any]) -> str:
+    """Strict pinned-record family (no triplet heuristic, no fallback).
+
+    Healthy LEGACY same-triplet states return LEGACY. Malformed records raise
+    (fail closed, never fall back to the other branch after an exception).
+    """
+    prov = state.get("checkpoint_provenance", {})
+    if not isinstance(prov, dict):
+        return "LEGACY"
+    ev = prov.get("evidence")
+    if not isinstance(ev, dict) or set(ev) != {"path", "sha256"}:
+        return "LEGACY"
+    fam = low.load_typed_checkpoint_record(repo_root, repo_root / str(ev["path"]))
+    if isinstance(fam, dict):
+        return str(fam.get("family", "LEGACY"))
+    return "LEGACY"
+
+
+def _upstream(root: Path, state_path: Path) -> dict[str, Path]:
+    state=_load(state_path)
+    if state.get('lifecycle_state') != 'ARCHITECTURE_ESTABLISHED':
+        raise ValueError('interactive Drafting requires ARCHITECTURE_ESTABLISHED State')
+    if state.get('human_gates',{}).get('architecture_review') != 'approved':
+        raise ValueError('interactive Drafting requires approved Architecture Review')
+    cfg = _load(root / core.DEFAULT_CONFIG)
+    state_errors = agent.validate_agent_state(root, cfg, state)
+    if state_errors:
+        raise ValueError('Production State invalid before interactive Drafting: ' + '; '.join(state_errors))
+    profile_path=root/state['profile']['path']
+    profile=_load(profile_path)
+    source_root=root/profile['paths']['source_root']
+    # DM022 READY entry: Draft while the transition guard is held refuses;
+    # post-adoption Draft resolves the new four refs (no old fallback).
+    _dm022_require_ready(root, state_path)
+    discovery_acceptance=source_root/'discovery/discovery-accepted-v2.json'
+    accepted=_load(discovery_acceptance)
+    raw_discovery=accepted.get('discovery_path')
+    if not isinstance(raw_discovery,str) or not raw_discovery:
+        raise ValueError('Discovery Acceptance missing discovery_path')
+    discovery_path=(root/raw_discovery).resolve()
+    discovery_path.relative_to(root)
+    if not discovery_path.is_file():
+        raise ValueError('accepted Discovery JSONL missing')
+    matrix_path=source_root/'candidate-matrix-v2.json'
+    matrix=_load(matrix_path)
+    if _dm022_pinned_family(root, state) == "PREARCH":
+        four = low.resolve_research_authority(root, state_path)
+        if not isinstance(four, dict) or four.get("family") != "PREARCH":
+            raise ValueError("PREARCH research resolution did not return PREARCH family")
+        refs = four.get("artifact_refs")
+        if not isinstance(refs, dict) or set(refs) != {"evidence-acceptance", "edition-views-acceptance", "materiality-ledger", "profile-completeness"}:
+            raise ValueError("PREARCH artifact_refs must be exactly the 4 NamedRefs")
+        evidence_path = root / str(refs["evidence-acceptance"]["path"])
+        views_path = root / str(refs["edition-views-acceptance"]["path"])
+        _ledger_resolved = root / str(refs["materiality-ledger"]["path"])
+        _comp_resolved = root / str(refs["profile-completeness"]["path"])
+    else:
+        active = agent.resolve_active_evidence_views(root, cfg, state)
+        evidence_path = active['evidence_path']
+        views_path = active['views_path']
+        _ledger_resolved = source_root/'materiality-ledger-v2.json'
+        _comp_resolved = source_root/'profile-completeness-v2.json'
+    if matrix.get('basis', {}).get('evidence_acceptance_sha256') != core.sha256_file(evidence_path):
+        raise ValueError('Candidate Matrix does not bind checkpoint-bound Evidence acceptance')
+    if matrix.get('basis', {}).get('edition_views_acceptance_sha256') != core.sha256_file(views_path):
+        raise ValueError('Candidate Matrix does not bind checkpoint-bound Edition Views acceptance')
+    # Matrix<->Evidence binding is checked vs R4 bytes (70-73); Ledger/Matrix
+    # bindings below use the same resolved R4 refs.
+    approval_ref=state.get('human_gate_provenance',{}).get('architecture_review')
+    if not isinstance(approval_ref,dict) or not isinstance(approval_ref.get('path'),str):
+        raise ValueError('Architecture approval provenance missing')
+    approval_path=root/approval_ref['path']
+    return {
+        'state': state_path,
+        'profile': profile_path,
+        'source_root': source_root,
+        'discovery': discovery_path,
+        'screening': _screening_path(root, source_root),
+        'evidence': evidence_path,
+        'views': views_path,
+        'ledger': _ledger_resolved,
+        'completeness': _comp_resolved,
+        'matrix': matrix_path,
+        'selection': source_root/'candidate-selection-v2.json',
+        'architecture': source_root/'architecture-v2.json',
+        'review': source_root/'architecture-review-summary-v2.json',
+        'approval': approval_path,
+    }
+
+
+def _ref_rows(card: dict[str,Any], task_id: str, mode: str) -> list[dict[str,Any]]:
+    return citation_refs.ref_rows(card, task_id, mode)
+
+
+def _refs(package: dict[str,Any], discovery_ids: list[str], mode: str) -> list[dict[str,Any]]:
+    return citation_refs.refs(package, discovery_ids, mode)
+
+
+def _classes(package: dict[str,Any], refs: list[dict[str,Any]]) -> set[str]:
+    index=drafting._card_ref_index(package)
+    values=set()
+    for ref in refs:
+        values.add(index[(ref['evidence_task_id'],ref['kind'],ref['evidence_id'])][2] or 'PRIMARY_FACT')
+    return values
+
+
+def _attribution(package: dict[str,Any], refs: list[dict[str,Any]]) -> str:
+    if not refs: return 'NONE'
+    classes=_classes(package, refs)
+    if 'SOCIAL_OBSERVATION' in classes: return 'SOCIAL' if classes == {'SOCIAL_OBSERVATION'} else 'MIXED'
+    if 'INFERENCE' in classes: return 'INFERENCE' if classes == {'INFERENCE'} else 'MIXED'
+    claimed={'VENDOR_CLAIM','PROJECT_CLAIM','AUTHOR_CLAIM'}
+    if classes & claimed: return 'ATTRIBUTED' if classes <= claimed else 'MIXED'
+    return 'FACTUAL'
+
+
+def _draft_result(root: Path, package_path: Path, package: dict[str,Any], spec: dict[str,Any], runner: dict[str,Any], draft_version: str) -> dict[str,Any]:
+    deck_refs=_refs(package, spec['deck_discovery_ids'], spec.get('deck_ref_mode','CLAIMS'))
+    blocks=[]
+    for row in spec['blocks']:
+        mode=row.get('ref_mode','CLAIMS')
+        refs=_refs(package, row.get('discovery_ids',[]), mode) if mode != 'NONE' else []
+        blocks.append({'block_id':row['block_id'],'block_type':row['block_type'],'text':row['text'],'attribution_mode':_attribution(package,refs),'evidence_refs':refs})
+    boundary_id=f'{package["package_id"]}-boundaries'
+    boundary_refs=[]
+    for item in package['evidence_inputs']:
+        boundary_refs.extend(_ref_rows(item['evidence_card'],item['evidence_task_id'],'LIMITATIONS'))
+    if boundary_refs:
+        blocks.append({'block_id':boundary_id,'block_type':'CLAIM_BOUNDARY','text':'この節の読解上の境界: ' + ' / '.join(package['package']['boundaries']),'attribution_mode':_attribution(package,boundary_refs),'evidence_refs':boundary_refs})
+    else:
+        blocks.append({'block_id':boundary_id,'block_type':'CLAIM_BOUNDARY','text':'この節の読解上の境界: ' + ' / '.join(package['package']['boundaries']),'attribution_mode':'NONE','evidence_refs':[]})
+    content_ids=[row['block_id'] for row in blocks if row['block_type'] != 'HEADING']
+    result={
+        'schema_version':'2.0-rc1','issue_id':package['issue_id'],'research_profile':package['research_profile'],'publication_profile':package['publication_profile'],'package_id':package['package_id'],
+        'draft_version':draft_version,'status':'ESTABLISHED',
+        'basis':{'draft_package_sha256':core.sha256_file(package_path),'prompt_id':'article-drafting-v2','prompt_sha256':core.sha256_file(root/drafting.DRAFT_PROMPT)},
+        'runner':runner,'headline':spec['headline'],'deck':spec['deck'],'deck_attribution_mode':_attribution(package,deck_refs),'deck_evidence_refs':deck_refs,'blocks':blocks,
+        'must_cover_coverage':[{'requirement':req,'block_ids':content_ids} for req in package['package']['must_cover_requirements']],
+        'boundary_dispositions':[{'boundary':boundary,'handling':'EXPLICITLY_STATED','block_ids':[boundary_id],'rationale':'Approved Architecture boundary is preserved explicitly in the Draft Result.'} for boundary in package['package']['boundaries']],
+        'profile_extensions':package['profile_extensions'],'publication_extensions':package['publication_extensions'],
+    }
+    return result
+
+
+def _resolve_author_paths(repo_root_arg: Any, state_arg: Any, input_arg: Any) -> tuple[Path, Path, Path]:
+    """Preserve original author-input path meaning (no silent narrowing).
+
+    Original: root=Path(repo_root).resolve(); state=(root/state).resolve();
+    input=(root/input).resolve(). Absolute outside-repo preserved via
+    Path(root)/absolute == absolute; relative resolved against repo_root
+    (which when repo_root='.' is CWD). No extra containment imposed here;
+    State containment enforced later by facade canonical checks; input
+    outside-repo allowed (SHA/len bound, ancestor check skipped outside).
+    """
+    repo_abs = Path(repo_root_arg).resolve()
+    state_abs = (repo_abs / str(state_arg)).resolve()
+    input_abs = (repo_abs / str(input_arg)).resolve()
+    return repo_abs, state_abs, input_abs
+
+
+def _pin_file(repo_abs: Path, abs_path: Path, label: str, expected_sha: str | None = None, expected_len: int | None = None) -> tuple[tuple[str, Path, str, int], bytes]:
+    try:
+        raw = abs_path.read_bytes()
+    except OSError as exc:
+        raise ValueError(f"{label} unreadable: {abs_path}: {exc}") from exc
+    sha = hashlib.sha256(raw).hexdigest()
+    if expected_sha is not None and sha != expected_sha:
+        raise ValueError(f"{label} FILE sha drift: {abs_path}")
+    if expected_len is not None and len(raw) != expected_len:
+        raise ValueError(f"{label} byte_count mismatch: {abs_path}")
+    try:
+        low._require_no_symlink_ancestors(repo_abs, abs_path, label)
+    except Exception as exc:
+        try:
+            abs_path.resolve().relative_to(repo_abs.resolve())
+        except ValueError:
+            pass
+        else:
+            raise ValueError(f"{label} ancestor check failed: {abs_path}: {exc}") from exc
+    return ((label, abs_path, sha, len(raw)), raw)
+
+
+def _capture_drafting_extras(repo_abs: Path, state_abs: Path, input_abs: Path, low_read_set: Any) -> dict[str, Any]:
+    """Capture Draft-owned extras DATA before any full semantic admission.
+
+    Reuses LOW read_set (DATA, no authority) + explicit Draft rels, same pin
+    helpers, no arbitrary walker, no swallowed dependency. Returns pins,
+    expectations, root_records/root_path, resolved paths, frozen docs, HEAD.
+    """
+    pins: list[tuple[str, Path, str, int]] = []
+    # Input (allow outside-repo absolute; ancestor skipped outside).
+    input_pin, input_raw = _pin_file(repo_abs, input_abs, "drafting input")
+    pins.append(input_pin)
+    try:
+        input_doc = json.loads(input_raw.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError(f"drafting input JSON invalid: {exc}") from exc
+    # Default cfg + owner code + contracts (explicit, no walker).
+    cfg_abs = repo_abs / core.DEFAULT_CONFIG
+    cfg_pin, cfg_raw = _pin_file(repo_abs, cfg_abs, "drafting default cfg")
+    pins.append(cfg_pin)
+    try:
+        cfg_doc = json.loads(cfg_raw.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError(f"drafting cfg JSON invalid: {exc}") from exc
+    for rel, label in [
+        (str(drafting.DRAFT_PROMPT), "drafting prompt"),
+        (str(drafting.SYNTHESIS_PROMPT), "drafting synthesis prompt"),
+        (str(drafting_base.DRAFT_PACKAGE_SCHEMA), "drafting package schema"),
+        (str(drafting_base.DRAFT_RESULT_SCHEMA), "drafting result schema"),
+        (str(drafting_base.SYNTHESIS_INPUT_SCHEMA), "drafting synthesis input schema"),
+        (str(drafting_base.SYNTHESIS_RESULT_SCHEMA), "drafting synthesis result schema"),
+        ("scripts/run_drafting_synthesis_v2_interactive.py", "drafting owner runner"),
+        ("scripts/survey_drafting_v2_base.py", "drafting owner base"),
+        ("scripts/survey_drafting_v2.py", "drafting owner wrapper"),
+        ("scripts/survey_drafting_citation_refs_v2.py", "drafting owner refs"),
+    ]:
+        abs_p = repo_abs / rel
+        pin, _ = _pin_file(repo_abs, abs_p, label)
+        pins.append(pin)
+    # State/Profile via LOW (reuse frozen docs, re-pin for Draft phase).
+    state_doc = low_read_set.state_doc
+    profile_doc = low_read_set.profile_doc
+    source_root = low_read_set.source_root
+    if not isinstance(state_doc, dict) or not isinstance(profile_doc, dict):
+        raise ValueError("drafting LOW read_set docs invalid")
+    # Source root must be repo-relative (from profile, DATA).
+    try:
+        srel = profile_doc["paths"]["source_root"]
+    except (KeyError, TypeError) as exc:
+        raise ValueError(f"drafting profile source_root invalid: {exc}") from exc
+    if not isinstance(srel, str) or not srel:
+        raise ValueError("drafting profile source_root invalid")
+    # Discovery-accepted + R + X-intake (explicit rels, no walker).
+    disc_acc_abs = source_root / "discovery/discovery-accepted-v2.json"
+    disc_acc_pin, disc_acc_raw = _pin_file(repo_abs, disc_acc_abs, "drafting discovery-accepted")
+    pins.append(disc_acc_pin)
+    try:
+        disc_acc = json.loads(disc_acc_raw.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError(f"drafting discovery-accepted JSON invalid: {exc}") from exc
+    raw_r = disc_acc.get("discovery_path")
+    if not isinstance(raw_r, str) or not raw_r:
+        raise ValueError("drafting discovery-accepted missing discovery_path")
+    r_abs = (repo_abs / raw_r).resolve()
+    r_pin, _ = _pin_file(repo_abs, r_abs, "drafting Root Discovery", expected_sha=disc_acc.get("discovery_sha256") if isinstance(disc_acc.get("discovery_sha256"), str) else None)
+    pins.append(r_pin)
+    x_ref = disc_acc.get("x_source_intake")
+    if not isinstance(x_ref, dict) or not isinstance(x_ref.get("path"), str) or not isinstance(x_ref.get("sha256"), str):
+        raise ValueError("drafting discovery-accepted missing x_source_intake")
+    x_abs = (repo_abs / str(x_ref["path"])).resolve()
+    x_pin, _ = _pin_file(repo_abs, x_abs, "drafting X intake", expected_sha=str(x_ref["sha256"]))
+    pins.append(x_pin)
+    # Attention + screening acceptance + package + batches + E (explicit).
+    attn_abs = source_root / "architecture-review-attention-v2.json"
+    attn_pin, attn_raw = _pin_file(repo_abs, attn_abs, "drafting review attention")
+    pins.append(attn_pin)
+    try:
+        attn = json.loads(attn_raw.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError(f"drafting attention JSON invalid: {exc}") from exc
+    scr_rel = attn.get("basis", {}).get("screening_acceptance_path") if isinstance(attn.get("basis"), dict) else None
+    if not isinstance(scr_rel, str) or not scr_rel:
+        raise ValueError("drafting attention missing screening_acceptance_path")
+    scr_abs = (repo_abs / scr_rel).resolve()
+    scr_exp_sha = attn.get("basis", {}).get("screening_acceptance_sha256") if isinstance(attn.get("basis"), dict) else None
+    scr_pin, scr_raw = _pin_file(repo_abs, scr_abs, "drafting screening acceptance", expected_sha=scr_exp_sha if isinstance(scr_exp_sha, str) else None)
+    pins.append(scr_pin)
+    try:
+        scr_acc = json.loads(scr_raw.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError(f"drafting screening acceptance JSON invalid: {exc}") from exc
+    pkg_sha = scr_acc.get("package_sha256")
+    if not isinstance(pkg_sha, str) or not pkg_sha:
+        raise ValueError("drafting screening acceptance missing package_sha256")
+    pkg_abs = scr_abs.parent / "package.json"
+    pkg_pin, pkg_raw = _pin_file(repo_abs, pkg_abs, "drafting screening package", expected_sha=pkg_sha)
+    pins.append(pkg_pin)
+    try:
+        pkg_doc = json.loads(pkg_raw.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError(f"drafting screening package JSON invalid: {exc}") from exc
+    basis = pkg_doc.get("basis") if isinstance(pkg_doc, dict) else None
+    if not isinstance(basis, dict) or not isinstance(basis.get("discovery_path"), str) or not isinstance(basis.get("discovery_sha256"), str):
+        raise ValueError("drafting screening package basis missing discovery_path/sha")
+    e_abs = (repo_abs / str(basis["discovery_path"])).resolve()
+    e_pin, _ = _pin_file(repo_abs, e_abs, "drafting Effective Discovery", expected_sha=str(basis["discovery_sha256"]))
+    pins.append(e_pin)
+    batches = pkg_doc.get("input", {}).get("batches") if isinstance(pkg_doc.get("input"), dict) else None
+    if not isinstance(batches, list):
+        raise ValueError("drafting screening package batches missing")
+    for b in batches:
+        if not isinstance(b, dict) or not isinstance(b.get("path"), str) or not isinstance(b.get("sha256"), str):
+            raise ValueError("drafting screening batch row invalid")
+        b_abs = (pkg_abs.parent / str(b["path"])).resolve()
+        b_pin, _ = _pin_file(repo_abs, b_abs, f"drafting screening batch {b.get('batch_id')}", expected_sha=str(b["sha256"]))
+        pins.append(b_pin)
+    # Evidence/Views/Ledger/Completeness via PREARCH checkpoint artifacts (DATA, no validation).
+    # LOW already pins four artifacts; re-pin explicitly for Draft phase via checkpoint record.
+    # Checkpoint record path from LOW? Use state checkpoint_provenance evidence (same triplet).
+    prov = state_doc.get("checkpoint_provenance", {}) if isinstance(state_doc.get("checkpoint_provenance"), dict) else {}
+    ev_ref = prov.get("evidence")
+    if not isinstance(ev_ref, dict) or not isinstance(ev_ref.get("path"), str) or not isinstance(ev_ref.get("sha256"), str):
+        raise ValueError("drafting checkpoint_provenance evidence missing")
+    cp_abs = (repo_abs / str(ev_ref["path"])).resolve()
+    cp_pin, cp_raw = _pin_file(repo_abs, cp_abs, "drafting PREARCH checkpoint", expected_sha=str(ev_ref["sha256"]))
+    pins.append(cp_pin)
+    try:
+        cp_doc = json.loads(cp_raw.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError(f"drafting checkpoint JSON invalid: {exc}") from exc
+    # Typed record artifacts (explicit, no walker).
+    rec = cp_doc.get("record") if isinstance(cp_doc.get("record"), dict) else cp_doc
+    arts = rec.get("artifacts") if isinstance(rec, dict) else None
+    if not isinstance(arts, list) or len(arts) != 4:
+        raise ValueError("drafting PREARCH artifacts must be exactly 4")
+    art_by_name: dict[str, dict[str, Any]] = {}
+    for a in arts:
+        if not isinstance(a, dict) or not isinstance(a.get("name"), str) or not isinstance(a.get("path"), str) or not isinstance(a.get("sha256"), str):
+            raise ValueError("drafting PREARCH artifact row invalid")
+        art_by_name[str(a["name"])] = a
+        a_abs = (repo_abs / str(a["path"])).resolve()
+        a_pin, _ = _pin_file(repo_abs, a_abs, f"drafting artifact {a['name']}", expected_sha=str(a["sha256"]))
+        pins.append(a_pin)
+    for need in ("evidence-acceptance", "edition-views-acceptance", "materiality-ledger", "profile-completeness"):
+        if need not in art_by_name:
+            raise ValueError(f"drafting PREARCH artifacts missing {need}")
+    # Evidence package + tasks + cards + supplement (explicit from package/acceptance).
+    ev_acc_abs = (repo_abs / str(art_by_name["evidence-acceptance"]["path"])).resolve()
+    ev_pkg_abs = ev_acc_abs.parent / "package.json"
+    ev_pkg_pin, ev_pkg_raw = _pin_file(repo_abs, ev_pkg_abs, "drafting evidence package")
+    pins.append(ev_pkg_pin)
+    try:
+        ev_pkg = json.loads(ev_pkg_raw.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError(f"drafting evidence package JSON invalid: {exc}") from exc
+    # Tasks (explicit rels from package).
+    tasks = ev_pkg.get("tasks") if isinstance(ev_pkg, dict) else None
+    if not isinstance(tasks, list):
+        raise ValueError("drafting evidence package tasks missing")
+    for t in tasks:
+        if not isinstance(t, dict) or not isinstance(t.get("path"), str) or not isinstance(t.get("sha256"), str):
+            raise ValueError("drafting evidence task row invalid")
+        t_abs = (ev_pkg_abs.parent / str(t["path"])).resolve()
+        t_pin, _ = _pin_file(repo_abs, t_abs, f"drafting evidence task {t.get('evidence_task_id')}", expected_sha=str(t["sha256"]))
+        pins.append(t_pin)
+    # Supplement (explicit).
+    supp = ev_pkg.get("authority_supplement") if isinstance(ev_pkg, dict) else None
+    if isinstance(supp, dict) and isinstance(supp.get("path"), str) and isinstance(supp.get("sha256"), str):
+        s_abs = (repo_abs / str(supp["path"])).resolve()
+        s_pin, _ = _pin_file(repo_abs, s_abs, "drafting evidence supplement", expected_sha=str(supp["sha256"]))
+        pins.append(s_pin)
+    # Cards (explicit from acceptance results).
+    try:
+        ev_acc_raw = ev_acc_abs.read_bytes()
+        ev_acc = json.loads(ev_acc_raw.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError(f"drafting evidence acceptance JSON invalid: {exc}") from exc
+    results = ev_acc.get("results") if isinstance(ev_acc, dict) else None
+    if not isinstance(results, list):
+        raise ValueError("drafting evidence acceptance results missing")
+    for r in results:
+        if not isinstance(r, dict) or not isinstance(r.get("filename"), str) or not isinstance(r.get("sha256"), str):
+            raise ValueError("drafting evidence result row invalid")
+        c_abs = (ev_acc_abs.parent / "results" / str(r["filename"])).resolve()
+        c_pin, _ = _pin_file(repo_abs, c_abs, f"drafting evidence card {r.get('evidence_task_id')}", expected_sha=str(r["sha256"]))
+        pins.append(c_pin)
+    # Views (explicit from views acceptance).
+    vw_acc_abs = (repo_abs / str(art_by_name["edition-views-acceptance"]["path"])).resolve()
+    try:
+        vw_acc_raw = vw_acc_abs.read_bytes()
+        vw_acc = json.loads(vw_acc_raw.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError(f"drafting views acceptance JSON invalid: {exc}") from exc
+    vw_rows = vw_acc.get("views") if isinstance(vw_acc, dict) else None
+    if not isinstance(vw_rows, list):
+        raise ValueError("drafting views acceptance views missing")
+    for vr in vw_rows:
+        if not isinstance(vr, dict) or not isinstance(vr.get("evidence_task_id"), str) or not isinstance(vr.get("view_sha256"), str):
+            raise ValueError("drafting views row invalid")
+        tid = str(vr["evidence_task_id"])
+        digest = hashlib.sha256(tid.encode("utf-8")).hexdigest()[:20]
+        v_abs = (vw_acc_abs.parent / "views" / f"view-{digest}.json").resolve()
+        v_pin, _ = _pin_file(repo_abs, v_abs, f"drafting view {tid}", expected_sha=str(vr["view_sha256"]))
+        pins.append(v_pin)
+    # Ledger/Completeness/Matrix/Selection/Architecture/Summary/Approval (canonical + approval).
+    for rel, label in [
+        ("candidate-matrix-v2.json", "drafting candidate matrix"),
+        ("candidate-selection-v2.json", "drafting candidate selection"),
+        ("architecture-v2.json", "drafting architecture"),
+        ("architecture-review-summary-v2.json", "drafting review summary"),
+    ]:
+        f_abs = source_root / rel
+        f_pin, _ = _pin_file(repo_abs, f_abs, label)
+        pins.append(f_pin)
+    # Approval from human_gate_provenance (explicit, no review-record fields).
+    hg = state_doc.get("human_gate_provenance", {}).get("architecture_review") if isinstance(state_doc.get("human_gate_provenance"), dict) else None
+    if not isinstance(hg, dict) or not isinstance(hg.get("path"), str) or not isinstance(hg.get("sha256"), str):
+        raise ValueError("drafting approval provenance missing")
+    appr_abs = (repo_abs / str(hg["path"])).resolve()
+    appr_pin, _ = _pin_file(repo_abs, appr_abs, "drafting approval", expected_sha=str(hg["sha256"]))
+    pins.append(appr_pin)
+    # Checkpoint_provenance selection/architecture records (explicit).
+    for key in ("selection", "architecture"):
+        cref = prov.get(key)
+        if not isinstance(cref, dict) or not isinstance(cref.get("path"), str) or not isinstance(cref.get("sha256"), str):
+            raise ValueError(f"drafting checkpoint_provenance {key} missing")
+        c_abs = (repo_abs / str(cref["path"])).resolve()
+        c_pin, _ = _pin_file(repo_abs, c_abs, f"drafting checkpoint {key}", expected_sha=str(cref["sha256"]))
+        pins.append(c_pin)
+    # HEAD + expectations + root_records/root_path (frozen, no new baseline).
+    try:
+        head = core.repository_commit_sha(repo_abs)
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"drafting HEAD capture failed: {exc}") from exc
+    expectations = low_read_set.expectations
+    if not isinstance(expectations, dict) or not expectations.get("issue_id") or not expectations.get("research_profile") or not expectations.get("canonical_state_path"):
+        raise ValueError("drafting expectations missing")
+    try:
+        from scripts import survey_screening_v2 as screening_mod
+        root_records = screening_mod.read_jsonl(r_abs)
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"drafting Root set unreadable: {exc}") from exc
+    root_path = r_abs
+    return {
+        "pins": tuple(pins),
+        "input_doc": input_doc,
+        "cfg_doc": cfg_doc,
+        "expectations": dict(expectations),
+        "root_records": copy.deepcopy(root_records),
+        "root_path": root_path,
+        "r_abs": r_abs,
+        "e_abs": e_abs,
+        "source_root": source_root,
+        "head": head,
+    }
+
+
+def _recheck_drafting_extras(repo_abs: Path, extras: dict[str, Any]) -> None:
+    for label, path, exp_sha, exp_len in extras["pins"]:
+        try:
+            raw = Path(path).read_bytes()
+        except OSError as exc:
+            raise ValueError(f"{label} unreadable (recheck): {path}: {exc}") from exc
+        if len(raw) != exp_len or hashlib.sha256(raw).hexdigest() != exp_sha:
+            raise ValueError(f"{label} bytes changed (recheck): {path}")
+        try:
+            low._require_no_symlink_ancestors(repo_abs, Path(path), f"{label} ancestor (recheck)")
+        except Exception:
+            try:
+                Path(path).resolve().relative_to(repo_abs.resolve())
+            except ValueError:
+                pass
+            else:
+                raise
+    try:
+        cur_head = core.repository_commit_sha(repo_abs)
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"drafting HEAD recheck failed: {exc}") from exc
+    if cur_head != extras["head"]:
+        raise ValueError(f"drafting HEAD moved (expected {extras['head']}, got {cur_head})")
+
+
+def _build_drafting_run_phase(repo_abs: Path, state_abs: Path, input_abs: Path) -> dict[str, Any]:
+    """Private RAW-path factory, runner-owned try/finally.
+
+    Freezes LOW DATA + Draft extras BEFORE any full semantic admission,
+    performs complete original predicates once, rechecks pins before
+    returning private phase. Explicit phase-active flag invalidated on owner
+    success/failure. No public API receives phase/cache.
+    """
+    cfg_frozen_raw = (repo_abs / core.DEFAULT_CONFIG).read_bytes()
+    input_frozen_raw = Path(input_abs).read_bytes()
+    low_rs = low._capture_selection_read_set(repo_abs, state_abs)
+    if not getattr(low_rs, "is_prearch", False):
+        raise ValueError("owned drafting phase only for PREARCH (LEGACY keeps defaults)")
+    extras = _capture_drafting_extras(repo_abs, state_abs, input_abs, low_rs)
+    try:
+        head_early = core.repository_commit_sha(repo_abs)
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"drafting HEAD capture failed: {exc}") from exc
+    if head_early != extras["head"]:
+        raise ValueError("drafting HEAD moved during capture")
+    # Complete original current/historical predicates once (union, no extra first pass).
+    up = _upstream(repo_abs, state_abs)
+    state_doc = _load(state_abs)
+    cfg_doc = _load(repo_abs / core.DEFAULT_CONFIG)
+    input_doc = _load(input_abs)
+    if input_doc.get("schema_version") != "2.0-rc1" or input_doc.get("issue_id") != state_doc.get("issue_id"):
+        raise ValueError("interactive Drafting input identity mismatch")
+    if set(input_doc) != {"schema_version", "issue_id", "draft_version", "runner", "packages", "synthesis"}:
+        raise ValueError("interactive Drafting input envelope invalid")
+    plan_doc = _load(up["architecture"])
+    if {row["package_id"] for row in input_doc["packages"]} != {row["package_id"] for row in plan_doc["packages"]}:
+        raise ValueError("interactive Drafting must cover every Architecture package exactly once")
+    # Full content derivation once via shared validated basis (R->E fix, true R/root retained).
+    # Uses facade once for first package to bind full authority, then reuses validated objects.
+    first_pid = sorted(plan_doc["packages"], key=lambda r: (r["drafting_order"], r["package_id"]))[0]["package_id"]
+    first_pkg = drafting_base.derive_draft_package_from_accepted_state(
+        repo_abs, state_abs, up["profile"], up["discovery"], up["screening"], up["evidence"], up["views"], up["ledger"], up["completeness"], up["matrix"], up["selection"], up["architecture"], up["review"], up["approval"], first_pid
+    )
+    validated = {
+        "profile": _load(up["profile"]),
+        "matrix": first_pkg["candidate_matrix"],
+        "architecture": plan_doc,
+        "evidence_acceptance": first_pkg["evidence_acceptance"],
+        "first_package": first_pkg,
+    }
+    # Re-derive full basis once more via content loader to bind historical proof/contract/tool/trueR-E?
+    # Facade already called _load_drafting_basis_content once (with E fix); reuse its validated Matrix/Evidence.
+    # Recheck original pins before returning private phase (no new baseline after drift).
+    low._recheck_selection_read_set(repo_abs, state_abs, low_rs)
+    _recheck_drafting_extras(repo_abs, extras)
+    try:
+        head_late = core.repository_commit_sha(repo_abs)
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"drafting HEAD capture failed: {exc}") from exc
+    if head_late != head_early:
+        raise ValueError(f"drafting HEAD moved during initial validation (early {head_early} vs late {head_late})")
+    # Completion slots lightweight (no full READY repeat here; full READY already via _upstream + facade).
+    # _upstream called _dm022_require_ready once; facade called validate_agent_state + checkpoints + four refs.
+    # Once prepublish READY will be owned by runner before first write.
+    return {
+        "repo_root": repo_abs,
+        "state_path": state_abs,
+        "input_path": input_abs,
+        "low_read_set": low_rs,
+        "extras": extras,
+        "upstream": up,
+        "state_doc": state_doc,
+        "cfg_doc": cfg_doc,
+        "input_doc": input_doc,
+        "plan": plan_doc,
+        "validated": validated,
+        "head": head_late,
+        "_valid": True,
+        "_phase_active": True,
+    }
+
+
+def _recheck_drafting_phase(phase: dict[str, Any]) -> None:
+    if not phase.get("_valid") or not phase.get("_phase_active"):
+        raise ValueError("drafting phase expired (no reuse across invocations)")
+    repo_abs = phase["repo_root"]
+    if phase["cfg_doc"] != _load(repo_abs / core.DEFAULT_CONFIG):
+        raise ValueError("drafting phase cfg mutated")
+    low._recheck_selection_read_set(repo_abs, phase["state_path"], phase["low_read_set"])
+    _recheck_drafting_extras(repo_abs, phase["extras"])
+    try:
+        cur_head = core.repository_commit_sha(repo_abs)
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"drafting HEAD recheck failed: {exc}") from exc
+    if cur_head != phase["head"]:
+        raise ValueError(f"drafting HEAD moved (expected {phase['head']}, got {cur_head})")
+    cur_state = _load(phase["state_path"])
+    if cur_state.get("lifecycle_state") != phase["state_doc"].get("lifecycle_state"):
+        raise ValueError("drafting State lifecycle changed")
+    # Guard + completion freshness (narrow, no full graph rerun).
+    try:
+        low.require_no_active_guard(phase["extras"]["source_root"])
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"drafting guard present (recheck): {exc}") from exc
+    prov = cur_state.get("checkpoint_provenance", {}) if isinstance(cur_state.get("checkpoint_provenance"), dict) else {}
+    ev = prov.get("evidence") if isinstance(prov, dict) else None
+    if not isinstance(ev, dict) or not isinstance(ev.get("path"), str):
+        raise ValueError("drafting completion slots evidence ref missing (recheck)")
+    try:
+        low._check_completion_slots_fresh(repo_abs, phase["extras"]["source_root"], {"path": str(ev.get("path")), "sha256": str(ev.get("sha256"))})
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"drafting completion slots check failed (recheck): {exc}") from exc
+    # Frozen input/state bytes still match.
+    if _load(phase["input_path"]) != phase["input_doc"]:
+        raise ValueError("drafting input bytes changed (recheck)")
+
+
+def _derive_package_from_phase(phase: dict[str, Any], package_id: str) -> dict[str, Any]:
+    """Private owner route into shared pure construction/validation.
+
+    Reuses validated Matrix/Evidence/Profile/Plan, same algorithms as public
+    defaults (no duplicate algorithm, no public compound upstream re-entry).
+    Covers normal placed + single final empty cross-package synthesis.
+    """
+    _recheck_drafting_phase(phase)
+    up = phase["upstream"]
+    validated = phase["validated"]
+    plan = phase["plan"]
+    matches = [row for row in plan.get("packages", []) if row.get("package_id") == package_id]
+    if len(matches) != 1:
+        raise ValueError(f"Draft package_id must resolve exactly once in Architecture: {package_id}")
+    plan_package = matches[0]
+    matrix = validated["matrix"]
+    evidence_acceptance = validated["evidence_acceptance"]
+    profile_doc = _load(up["profile"])
+    # Direct vs empty cross-package (same as public wrapper, shared helpers).
+    from scripts import survey_drafting_v2 as drafting_mod
+    if drafting_mod._direct_candidate_ids(plan_package):
+        inputs = drafting_base._build_evidence_inputs_direct(matrix, evidence_acceptance, plan_package, up["evidence"])
+    else:
+        ref_ids = drafting_mod._cross_package_reference_ids(plan, plan_package)
+        inputs = drafting_base._build_evidence_inputs_cross(matrix, evidence_acceptance, ref_ids, up["evidence"])
+    return drafting_base._build_package_envelope(
+        profile_doc, matrix, plan, evidence_acceptance, plan_package, package_id,
+        up["profile"], up["architecture"], up["review"], up["approval"],
+        up["matrix"], up["selection"], up["evidence"], inputs,
+    )
+
+
+def _build_synthesis_from_phase(phase: dict[str, Any], pairs: list[tuple[Path, Path]]) -> dict[str, Any]:
+    """Private owner route into shared pure synthesis (same algorithms)."""
+    _recheck_drafting_phase(phase)
+    up = phase["upstream"]
+    # Reuse validated profile/plan/approval + pair bytes; keep pure per-pair checks.
+    for pkg_p, res_p in pairs:
+        pkg = _load(pkg_p)
+        pkg_errors = drafting_base.validate_self_contained_draft_package(pkg, up["profile"], up["architecture"], up["review"], up["approval"])
+        if pkg_errors:
+            raise ValueError("Draft Package invalid before Synthesis: " + "; ".join(pkg_errors))
+        res = _load(res_p)
+        r_errors = drafting_base.validate_draft_result(res, pkg_p, phase["repo_root"] / drafting.DRAFT_PROMPT)
+        if r_errors:
+            raise ValueError("Draft Result invalid before Synthesis: " + "; ".join(r_errors))
+    return drafting_base.build_synthesis_input(phase["repo_root"], up["profile"], up["architecture"], up["review"], up["approval"], pairs)
+
+
+def _require_no_alias_no_overwrite(path: Path, label: str) -> None:
+    if path.is_symlink() or path.exists():
+        raise ValueError(f"refusing existing Draft artifacts: {label}")
+
+
+def _require_owned_ancestry(repo_abs: Path, path: Path, draft_root: Path) -> None:
+    try:
+        path.resolve().relative_to(draft_root.resolve())
+    except ValueError as exc:
+        raise ValueError(f"drafting owned target outside draft root: {path}") from exc
+    try:
+        low._require_no_symlink_ancestors(repo_abs, path, "drafting owned target")
+    except Exception as exc:
+        try:
+            path.resolve().relative_to(repo_abs.resolve())
+        except ValueError:
+            raise ValueError(f"drafting owned target escapes repository: {path}") from exc
+        raise ValueError(f"drafting owned target ancestor check failed: {path}: {exc}") from exc
+
+
+def _run_owned_interactive_phase(repo_abs: Path, state_abs: Path, input_abs: Path) -> dict[str, Any]:
+    phase: dict[str, Any] | None = None
+    try:
+        phase = _build_drafting_run_phase(repo_abs, state_abs, input_abs)
+        _recheck_drafting_phase(phase)
+        # Full READY once before first publication (expensive, not per-write full graph).
+        _dm022_require_ready(repo_abs, state_abs)
+        _recheck_drafting_phase(phase)
+        up = phase["upstream"]
+        state_doc = phase["state_doc"]
+        input_doc = phase["input_doc"]
+        plan = phase["plan"]
+        draft_root = up["source_root"] / "draft/v2"
+        # Fixed output paths, no overwrite/aliases, allowed own mkdir only.
+        pairs: list[tuple[Path, Path]] = []
+        outputs: list[dict[str, str]] = []
+        pre_count: int | None = None
+        try:
+            pre_count = sum(1 for _ in up["source_root"].rglob("*") if _.is_file())
+        except OSError:
+            pre_count = None
+        for plan_row in sorted(plan["packages"], key=lambda r: (r["drafting_order"], r["package_id"])):
+            pid = plan_row["package_id"]
+            spec = {row["package_id"]: row for row in input_doc["packages"]}[pid]
+            if set(spec) != {"package_id", "headline", "deck", "deck_discovery_ids", "blocks"}:
+                raise ValueError(f"interactive package fields invalid: {pid}")
+            package = _derive_package_from_phase(phase, pid)
+            package_dir = draft_root / "packages" / pid
+            package_path = package_dir / "draft-package.json"
+            result_path = package_dir / "draft-result.json"
+            _require_owned_ancestry(repo_abs, package_path, draft_root)
+            _require_owned_ancestry(repo_abs, result_path, draft_root)
+            _require_no_alias_no_overwrite(package_path, pid)
+            _require_no_alias_no_overwrite(result_path, pid)
+            _recheck_drafting_phase(phase)
+            expected_pkg_bytes = core.json_bytes(package)
+            core.write_json(package_path, package)
+            if core.sha256_file(package_path) != hashlib.sha256(expected_pkg_bytes).hexdigest():
+                raise ValueError(f"drafting package bytes not expected: {pid}")
+            result = _draft_result(repo_abs, package_path, package, spec, input_doc["runner"], input_doc["draft_version"])
+            errors = drafting_base.validate_draft_result(result, package_path, repo_abs / drafting.DRAFT_PROMPT)
+            if errors:
+                raise ValueError(f"{pid} Draft Result invalid: " + "; ".join(errors))
+            _recheck_drafting_phase(phase)
+            if result_path.exists() or result_path.is_symlink():
+                raise ValueError(f"refusing existing Draft artifacts: {pid}")
+            expected_res_bytes = core.json_bytes(result)
+            core.write_json(result_path, result)
+            if core.sha256_file(result_path) != hashlib.sha256(expected_res_bytes).hexdigest():
+                raise ValueError(f"drafting result bytes not expected: {pid}")
+            pairs.append((package_path, result_path))
+            outputs.append({"package_id": pid, "package": _rel(repo_abs, package_path), "result": _rel(repo_abs, result_path)})
+        # Synthesis (shared pure, no upstream re-entry).
+        synthesis_input = drafting_base.build_synthesis_input(repo_abs, up["profile"], up["architecture"], up["review"], up["approval"], pairs)
+        synthesis_input_path = draft_root / "profile-synthesis-input.json"
+        synthesis_result_path = draft_root / "profile-synthesis-result.json"
+        _require_owned_ancestry(repo_abs, synthesis_input_path, draft_root)
+        _require_owned_ancestry(repo_abs, synthesis_result_path, draft_root)
+        _require_no_alias_no_overwrite(synthesis_input_path, "synthesis-input")
+        _recheck_drafting_phase(phase)
+        expected_si_bytes = core.json_bytes(synthesis_input)
+        core.write_json(synthesis_input_path, synthesis_input)
+        if core.sha256_file(synthesis_input_path) != hashlib.sha256(expected_si_bytes).hexdigest():
+            raise ValueError("drafting synthesis input bytes not expected")
+        syn = input_doc["synthesis"]
+        if set(syn) != {"profile_payload", "publication_payload"}:
+            raise ValueError("interactive synthesis fields invalid")
+        synthesis_result = {
+            "schema_version": "2.0-rc1", "issue_id": state_doc["issue_id"], "research_profile": state_doc["research_profile"], "publication_profile": state_doc["publication_profile"], "synthesis_version": "v1.0", "status": "ESTABLISHED",
+            "basis": {"synthesis_input_sha256": core.sha256_file(synthesis_input_path), "prompt_id": "profile-synthesis-v2", "prompt_sha256": core.sha256_file(repo_abs / drafting.SYNTHESIS_PROMPT)},
+            "runner": input_doc["runner"], "profile_payload": syn["profile_payload"], "publication_payload": syn["publication_payload"],
+        }
+        errors = drafting_base.validate_synthesis_result(synthesis_result, synthesis_input_path, repo_abs / drafting.SYNTHESIS_PROMPT)
+        if errors:
+            raise ValueError("Profile Synthesis Result invalid: " + "; ".join(errors))
+        _require_no_alias_no_overwrite(synthesis_result_path, "synthesis-result")
+        _recheck_drafting_phase(phase)
+        expected_sr_bytes = core.json_bytes(synthesis_result)
+        core.write_json(synthesis_result_path, synthesis_result)
+        if core.sha256_file(synthesis_result_path) != hashlib.sha256(expected_sr_bytes).hexdigest():
+            raise ValueError("drafting synthesis result bytes not expected")
+        archive = draft_root / "interactive-drafting-synthesis-input.json"
+        _require_owned_ancestry(repo_abs, archive, draft_root)
+        if archive.exists():
+            raise ValueError("refusing existing interactive Drafting archive")
+        _recheck_drafting_phase(phase)
+        core.write_json(archive, input_doc)
+        # Outer return strict: owned outputs + readset + HEAD before success.
+        _recheck_drafting_phase(phase)
+        result_obj = {"packages": outputs, "synthesis_input": _rel(repo_abs, synthesis_input_path), "synthesis_result": _rel(repo_abs, synthesis_result_path), "archive": _rel(repo_abs, archive)}
+        phase["_phase_active"] = False
+        phase["_valid"] = False
+        return result_obj
+    finally:
+        if phase is not None:
+            phase["_phase_active"] = False
+            phase["_valid"] = False
+
+
+def _run_legacy_interactive(repo_abs: Path, state_abs: Path, input_abs: Path) -> dict[str, Any]:
+    data=_load(input_abs); up=_upstream(repo_abs,state_abs); state=_load(state_abs)
+    if data.get('schema_version')!='2.0-rc1' or data.get('issue_id')!=state['issue_id']:
+        raise SystemExit('interactive Drafting input identity mismatch')
+    if set(data) != {'schema_version','issue_id','draft_version','runner','packages','synthesis'}:
+        raise SystemExit('interactive Drafting input envelope invalid')
+    plan=_load(up['architecture']); specs=data['packages']
+    if {row['package_id'] for row in specs} != {row['package_id'] for row in plan['packages']}:
+        raise SystemExit('interactive Drafting must cover every Architecture package exactly once')
+    spec_by_id={row['package_id']:row for row in specs}
+    draft_root=up['source_root']/'draft/v2'; pairs=[]; outputs=[]
+    for plan_row in sorted(plan['packages'],key=lambda r:(r['drafting_order'],r['package_id'])):
+        pid=plan_row['package_id']; spec=spec_by_id[pid]
+        if set(spec) != {'package_id','headline','deck','deck_discovery_ids','blocks'}:
+            raise SystemExit(f'interactive package fields invalid: {pid}')
+        package=drafting.derive_draft_package_from_accepted_state(repo_abs,state_abs,up['profile'],up['discovery'],up['screening'],up['evidence'],up['views'],up['ledger'],up['completeness'],up['matrix'],up['selection'],up['architecture'],up['review'],up['approval'],pid)
+        package_dir=draft_root/'packages'/pid; package_path=package_dir/'draft-package.json'; result_path=package_dir/'draft-result.json'
+        if package_path.exists() or result_path.exists(): raise SystemExit(f'refusing existing Draft artifacts: {pid}')
+        _dm022_require_ready(repo_abs, state_abs)
+        core.write_json(package_path,package)
+        result=_draft_result(repo_abs,package_path,package,spec,data['runner'],data['draft_version'])
+        errors=drafting.validate_draft_result(result,package_path,repo_abs/drafting.DRAFT_PROMPT)
+        if errors: raise SystemExit(f'{pid} Draft Result invalid: ' + '; '.join(errors))
+        _dm022_require_ready(repo_abs, state_abs)
+        if result_path.exists() or result_path.is_symlink():
+            raise SystemExit(f'refusing existing Draft artifacts: {pid}')
+        core.write_json(result_path,result); pairs.append((package_path,result_path)); outputs.append({'package_id':pid,'package':_rel(repo_abs,package_path),'result':_rel(repo_abs,result_path)})
+    synthesis_input=drafting.build_synthesis_input(repo_abs,up['profile'],up['architecture'],up['review'],up['approval'],pairs)
+    synthesis_input_path=draft_root/'profile-synthesis-input.json'; synthesis_result_path=draft_root/'profile-synthesis-result.json'
+    _dm022_require_ready(repo_abs, state_abs)
+    if synthesis_input_path.exists() or synthesis_input_path.is_symlink():
+        raise SystemExit('refusing existing interactive Drafting synthesis input')
+    core.write_json(synthesis_input_path,synthesis_input)
+    syn=data['synthesis']
+    if set(syn) != {'profile_payload','publication_payload'}: raise SystemExit('interactive synthesis fields invalid')
+    synthesis_result={
+        'schema_version':'2.0-rc1','issue_id':state['issue_id'],'research_profile':state['research_profile'],'publication_profile':state['publication_profile'],'synthesis_version':'v1.0','status':'ESTABLISHED',
+        'basis':{'synthesis_input_sha256':core.sha256_file(synthesis_input_path),'prompt_id':'profile-synthesis-v2','prompt_sha256':core.sha256_file(repo_abs/drafting.SYNTHESIS_PROMPT)},
+        'runner':data['runner'],'profile_payload':syn['profile_payload'],'publication_payload':syn['publication_payload'],
+    }
+    errors=drafting.validate_synthesis_result(synthesis_result,synthesis_input_path,repo_abs/drafting.SYNTHESIS_PROMPT)
+    if errors: raise SystemExit('Profile Synthesis Result invalid: ' + '; '.join(errors))
+    _dm022_require_ready(repo_abs, state_abs)
+    if synthesis_result_path.exists() or synthesis_result_path.is_symlink():
+        raise SystemExit('refusing existing interactive Drafting synthesis result')
+    core.write_json(synthesis_result_path,synthesis_result)
+    archive=draft_root/'interactive-drafting-synthesis-input.json'
+    _dm022_require_ready(repo_abs, state_abs)
+    if archive.exists(): raise SystemExit('refusing existing interactive Drafting archive')
+    core.write_json(archive,data)
+    return {'packages':outputs,'synthesis_input':_rel(repo_abs,synthesis_input_path),'synthesis_result':_rel(repo_abs,synthesis_result_path),'archive':_rel(repo_abs,archive)}
+
+
+def main() -> int:
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--repo-root',default='.')
+    ap.add_argument('--state',required=True)
+    ap.add_argument('--input',required=True)
+    args=ap.parse_args()
+    # Preserve original author-input path meaning (absolute/outside-repo or CWD-relative).
+    repo_abs, state_abs, input_abs = _resolve_author_paths(args.repo_root, args.state, args.input)
+    # Decide PREARCH owned-phase vs LEGACY defaults via pinned family (DATA, no full READY yet).
+    try:
+        probe_state = _load(state_abs)
+        family = _dm022_pinned_family(repo_abs, probe_state)
+    except (OSError, ValueError):
+        family = "LEGACY"
+    if family == "PREARCH":
+        out = _run_owned_interactive_phase(repo_abs, state_abs, input_abs)
+    else:
+        out = _run_legacy_interactive(repo_abs, state_abs, input_abs)
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

@@ -1,0 +1,20 @@
+test_late_drift_via_owned_phase (tests.test_draft_basis_scaling_repair_v2.DraftBasisScalingRepairTests.test_late_drift_via_owned_phase) ... ERROR
+
+======================================================================
+ERROR: test_late_drift_via_owned_phase (tests.test_draft_basis_scaling_repair_v2.DraftBasisScalingRepairTests.test_late_drift_via_owned_phase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/draft-basis-scaling-implementation-20261213T065500Z/candidate-work/tests/test_draft_basis_scaling_repair_v2.py", line 953, in test_late_drift_via_owned_phase
+    runner._recheck_drafting_phase(phase)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/draft-basis-scaling-implementation-20261213T065500Z/candidate-work/scripts/run_drafting_synthesis_v2_interactive.py", line 740, in _recheck_drafting_phase
+    low._recheck_selection_read_set(repo_abs, phase["state_path"], phase["low_read_set"])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/draft-basis-scaling-implementation-20261213T065500Z/candidate-work/scripts/survey_research_authority_v2.py", line 2070, in _recheck_selection_read_set
+    raise ResearchAuthorityError(f"{label} bytes changed (recheck): {path}")
+scripts.survey_research_authority_v2.ResearchAuthorityError: production state bytes changed (recheck): /tmp/opencode/tmpu_cd8f1x/sources/2026-W33/production-state.json
+
+----------------------------------------------------------------------
+Ran 1 test in 25.614s
+
+FAILED (errors=1)

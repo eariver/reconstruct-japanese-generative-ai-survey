@@ -1,0 +1,75 @@
+diff --git a/tests/test_survey_architecture_v2.py b/tests/test_survey_architecture_v2.py
+index 2194ef0..009d669 100644
+--- a/tests/test_survey_architecture_v2.py
++++ b/tests/test_survey_architecture_v2.py
+@@ -23,6 +23,7 @@ class SurveyArchitectureV2Tests(unittest.TestCase):
+         temp, root, cfg = helper.sandbox()
+         self.addCleanup(temp.cleanup)
+         profile_path, state_path = helper.init_profile(root, cfg, research_profile)
++        IMPLEMENTATION_SHA = core.repository_commit_sha(root)  # test-only current-epoch adaptation (was 4*40, inherited deficiency proven on parent)
+         issue_id = core.load_json(state_path)["issue_id"]
+         discovery_path, screening_acceptance = helper.make_screening(
+             root,
+@@ -477,4 +478,4 @@ class SurveyArchitectureV2Tests(unittest.TestCase):
+ 
+ 
+ if __name__ == "__main__":
+-    unittest.main()
+\ No newline at end of file
++    unittest.main()
+diff --git a/tests/test_survey_drafting_basis_v2.py b/tests/test_survey_drafting_basis_v2.py
+index 5b0a227..1755850 100644
+--- a/tests/test_survey_drafting_basis_v2.py
++++ b/tests/test_survey_drafting_basis_v2.py
+@@ -129,6 +129,7 @@ class DraftingEffectiveDiscoveryBasisTests(unittest.TestCase):
+         temp, root, cfg = helper.sandbox()
+         self.addCleanup(temp.cleanup)
+         profile_path, state_path = helper.init_profile(root, cfg, research_profile)
++        IMPLEMENTATION_SHA = core.repository_commit_sha(root)  # test-only current-epoch adaptation (was 4*40)
+         issue_id = core.load_json(state_path)["issue_id"]
+ 
+         raw = root / "raw/source.json"
+@@ -389,6 +390,7 @@ class DraftingEffectiveDiscoveryBasisTests(unittest.TestCase):
+         self, research_profile: str, *, extra_packages: tuple[dict, ...] = ()
+     ) -> dict:
+         chain = self._derived_chain(research_profile)
++        IMPLEMENTATION_SHA = core.repository_commit_sha(chain["root"])  # test-only current-epoch adaptation
+         root = chain["root"]
+         selection = self._selection_for(chain)
+         selection_path = root / "selection-v2.json"
+@@ -447,6 +449,7 @@ class DraftingEffectiveDiscoveryBasisTests(unittest.TestCase):
+         return chain
+ 
+     def _derive(self, chain: dict, discovery_path: Path) -> dict:
++        IMPLEMENTATION_SHA = core.repository_commit_sha(chain["root"])  # test-only current-epoch adaptation
+         return drafting.derive_draft_package(
+             chain["root"],
+             chain["profile_path"],
+@@ -474,6 +477,7 @@ class DraftingEffectiveDiscoveryBasisTests(unittest.TestCase):
+             methodName="test_drafting_requires_exact_independent_architecture_approval"
+         )
+         chain = helper.build_authorized_chain("THEMATIC")
++        IMPLEMENTATION_SHA = core.repository_commit_sha(chain["root"])  # test-only current-epoch adaptation
+         self.addCleanup(helper.doCleanups)
+         resolved = drafting_base._resolve_effective_screening_discovery(
+             chain["root"], chain["screening"], chain["discovery_path"], IMPLEMENTATION_SHA
+diff --git a/tests/test_survey_drafting_v2.py b/tests/test_survey_drafting_v2.py
+index a8caf31..358639f 100644
+--- a/tests/test_survey_drafting_v2.py
++++ b/tests/test_survey_drafting_v2.py
+@@ -18,6 +18,7 @@ IMPLEMENTATION_SHA = "4" * 40
+ class SurveyDraftingV2Tests(unittest.TestCase):
+     def build_authorized_chain(self, research_profile: str) -> dict:
+         chain = architecture_tests.SurveyArchitectureV2Tests.chain(self, research_profile)
++        IMPLEMENTATION_SHA = core.repository_commit_sha(chain["root"])  # test-only current-epoch adaptation
+ 
+         # Drafting production consumes the content-addressed canonical accepted
+         # Evidence tree, not only the earlier per-run acceptance. Preserve the
+@@ -90,6 +91,7 @@ class SurveyDraftingV2Tests(unittest.TestCase):
+         return chain
+ 
+     def derive_package(self, chain: dict) -> dict:
++        IMPLEMENTATION_SHA = core.repository_commit_sha(chain["root"])  # test-only current-epoch adaptation
+         package_id = core.load_json(chain["architecture_path"])["packages"][0]["package_id"]
+         return drafting.derive_draft_package(
+             chain["root"],

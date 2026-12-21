@@ -1,0 +1,8 @@
+Parent control setup hit unexpected Git scope: copied author .git index has 12356 entries (full edition tree, not scoped 777).
+`git checkout --detach 004269` in NEW independent DB exited 0 but working tree has only scripts/4 files, `git status --short` shows many ` D` (unstaged deletions).
+`git ls-files --stage` count 12356 confirms full-tree index.
+Working tree missing config/schemas/etc. needed for test sandbox copy, so test not run in this partial (would fail with missing files, not the intended HEAD-mismatch control).
+Preserved as partial, no rmtree/overwrite/retry. STOP for root.
+Author HEAD 4daf, parent 004269/tree 0b45 verified before checkout. Inodes differ check not completed due to missing files.
+Failing 13-test methods (5 methods, 7 errors) all show `implementation commit differs from authoritative state` in `survey_production_v2.verify_state_basis` via `IMPLEMENTATION_SHA="4"*40` vs real fixture HEAD from `core.repository_commit_sha(root)` in temp fixture.
+Our 4-file delta touches runner/drafting_v2/drafting_base/stage_validation only, not production/screening/evidence HEAD logic. No stale claim made; root parent review required if stale control needed.

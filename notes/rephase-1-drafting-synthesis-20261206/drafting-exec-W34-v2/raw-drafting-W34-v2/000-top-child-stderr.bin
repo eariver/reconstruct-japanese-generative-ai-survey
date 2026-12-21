@@ -1,0 +1,53 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/candidate-work/scripts/run_drafting_synthesis_v2_agent.py", line 27, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/candidate-work/scripts/run_drafting_synthesis_v2_agent.py", line 22, in main
+    runpy.run_path(str(target), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/candidate-work/scripts/run_drafting_synthesis_v2_interactive.py", line 255, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/candidate-work/scripts/run_drafting_synthesis_v2_interactive.py", line 215, in main
+    package=drafting.derive_draft_package_from_accepted_state(root,state_path,up['profile'],up['discovery'],up['screening'],up['evidence'],up['views'],up['ledger'],up['completeness'],up['matrix'],up['selection'],up['architecture'],up['review'],up['approval'],pid)
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/candidate-work/scripts/survey_drafting_v2.py", line 399, in derive_draft_package_from_accepted_state
+    return _base.derive_draft_package_from_accepted_state(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        repo_root, state_path, profile_path, discovery_path, screening_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        package_id,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/candidate-work/scripts/survey_drafting_v2_base.py", line 662, in derive_draft_package_from_accepted_state
+    upstream = _load_drafting_basis_content(
+        repo_root, profile_path, discovery_path, screening_path, evidence_path,
+        views_path, ledger_path, completeness_path, matrix_path, selection_path,
+        architecture_path, review_summary_path, approval_path, expectations, root_records, root_path,
+    )
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/candidate-work/scripts/survey_drafting_v2_base.py", line 310, in _load_drafting_basis_content
+    expected_matrix = arch_base.derive_candidate_matrix_content(
+        repo_root, profile_path, discovery_path, screening_path, evidence_path,
+        views_path, ledger_path, completeness_path, expectations, root_records, root_path,
+    )
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/candidate-work/scripts/survey_architecture_v2_base.py", line 173, in derive_candidate_matrix_content
+    upstream = _load_upstream_content(
+        repo_root, profile_path, discovery_path, screening_path, evidence_path,
+        views_path, ledger_path, completeness_path, expectations, root_records, root_path,
+    )
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/candidate-work/scripts/survey_architecture_v2_base.py", line 110, in _load_upstream_content
+    screening_acceptance, _, discoveries = evidence._validate_screening_acceptance_content(
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        repo_root, screening_path, discovery_path, expectations, root_records, root_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/candidate-work/scripts/survey_evidence_v2.py", line 1941, in _validate_screening_acceptance_content
+    raise ValueError("Screening acceptance points at a different Discovery set")
+ValueError: Screening acceptance points at a different Discovery set

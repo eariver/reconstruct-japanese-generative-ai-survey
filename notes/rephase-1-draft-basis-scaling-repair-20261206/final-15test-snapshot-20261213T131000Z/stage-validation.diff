@@ -1,0 +1,29 @@
+diff --git a/scripts/survey_stage_validation_v2.py b/scripts/survey_stage_validation_v2.py
+index 2ecf827..e4cb349 100644
+--- a/scripts/survey_stage_validation_v2.py
++++ b/scripts/survey_stage_validation_v2.py
+@@ -1673,7 +1673,23 @@ def _validate_stage_semantics(
+             if errors:
+                 raise StageValidationError(f"Draft extension propagation invalid for {package_id}: " + "; ".join(errors))
+             draft_pairs.append((package_path, result_path))
+-        expected_input = drafting.build_synthesis_input(repo_root, profile_path, architecture_path, review_path, approval_path, draft_pairs)
++        # PREARCH: thread validated State-selected Evidence (4-ref) + canonical Matrix singleton
++        # via strict family/ref resolution; LEGACY/default/history keeps 6-arg fallback.
++        if _dm022_pinned_family(repo_root, state) == "PREARCH":
++            four = agent.resolve_active_research_four_refs(repo_root, cfg, state)
++            refs = four.get("artifact_refs") if isinstance(four, dict) else None
++            if not isinstance(refs, dict) or set(refs) != {"evidence-acceptance", "edition-views-acceptance", "materiality-ledger", "profile-completeness"}:
++                raise StageValidationError("PREARCH artifact_refs must be exactly the 4 NamedRefs")
++            ev_path = repo_root / str(refs["evidence-acceptance"]["path"])
++            try:
++                _src_rel = profile.get("paths", {}).get("source_root")
++                _src_root = core.repo_local_path(repo_root, _src_rel, "paths.source_root")
++            except (KeyError, TypeError, ValueError) as exc:
++                raise StageValidationError(f"Drafting Profile source_root invalid: {exc}") from exc
++            mx_path = _src_root / "candidate-matrix-v2.json"
++            expected_input = drafting.build_synthesis_input(repo_root, profile_path, architecture_path, review_path, approval_path, draft_pairs, evidence_ref=ev_path, matrix_ref=mx_path)
++        else:
++            expected_input = drafting.build_synthesis_input(repo_root, profile_path, architecture_path, review_path, approval_path, draft_pairs)
+         synthesis_input_path, synthesis_result_path = _require(current, "synthesis-input", "synthesis-result")
+         if core.load_json(synthesis_input_path) != expected_input:
+             raise StageValidationError("Profile Synthesis Input differs from validated Draft Package/Result set")

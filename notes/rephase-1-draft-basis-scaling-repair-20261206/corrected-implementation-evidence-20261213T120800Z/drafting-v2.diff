@@ -1,0 +1,146 @@
+diff --git a/scripts/survey_drafting_v2.py b/scripts/survey_drafting_v2.py
+index 4c4c049..2af21f0 100644
+--- a/scripts/survey_drafting_v2.py
++++ b/scripts/survey_drafting_v2.py
+@@ -157,14 +157,19 @@ def _historical_raw_authority_hashes(
+         pass
+     matrix_exists = matrix_path.is_file()
+     accepted_root_exists = accepted_root.is_dir()
+-    if not matrix_exists and not accepted_root_exists:
+-        # Compatibility is limited to isolated legacy/unit fixtures that never
+-        # materialized either canonical production authority component.
+-        return errors, raw_hashes
+-    if not matrix_exists:
+-        return ["Draft Package canonical Candidate Matrix is missing"], {}
+-    if not accepted_root_exists:
+-        return ["Draft Package canonical accepted Evidence authority is missing"], {}
++    if evidence_ref is not None and matrix_ref is not None:
++        # Versioned R4 mode (owned PREARCH phase): canonical tree not required;
++        # versioned paths already checked above. Validate directly against R4 bytes.
++        pass
++    else:
++        if not matrix_exists and not accepted_root_exists:
++            # Compatibility is limited to isolated legacy/unit fixtures that never
++            # materialized either canonical production authority component.
++            return errors, raw_hashes
++        if not matrix_exists:
++            return ["Draft Package canonical Candidate Matrix is missing"], {}
++        if not accepted_root_exists:
++            return ["Draft Package canonical accepted Evidence authority is missing"], {}
+ 
+     matrix_sha = basis.get("candidate_matrix_sha256")
+     if not isinstance(matrix_sha, str) or core.sha256_file(matrix_path) != matrix_sha:
+@@ -302,69 +307,15 @@ def derive_draft_package(
+     profile = upstream["profile"]
+     matrix = upstream["matrix"]
+     evidence_acceptance = upstream["evidence"]
+-    matrix_by_id = {row["candidate_id"]: row for row in matrix["rows"]}
+-    evidence_by_task = {
+-        row["evidence_task_id"]: row for row in evidence_acceptance["results"]
+-    }
+-
+-    inputs: list[dict[str, Any]] = []
+-    for candidate_id in reference_ids:
+-        row = matrix_by_id.get(candidate_id)
+-        if row is None:
+-            raise ValueError(
+-                f"cross-package synthesis references unknown Matrix candidate: {candidate_id}"
+-            )
+-        task_id = row["evidence_task_id"]
+-        result_meta = evidence_by_task.get(task_id)
+-        if result_meta is None or result_meta["sha256"] != row["evidence_sha256"]:
+-            raise ValueError(f"Draft Evidence/Matrix identity mismatch: {task_id}")
+-        card_path = evidence_path.parent / "results" / result_meta["filename"]
+-        if core.sha256_file(card_path) != result_meta["sha256"]:
+-            raise ValueError(f"Draft Evidence bytes changed: {task_id}")
+-        inputs.append({
+-            "candidate_id": candidate_id,
+-            "architecture_usage": "SUPPORTING",
+-            "evidence_task_id": task_id,
+-            "evidence_sha256": result_meta["sha256"],
+-            "evidence_card": core.load_json(card_path),
+-        })
+-
+-    return {
+-        "schema_version": "2.0-rc1",
+-        "issue_id": profile["issue_id"],
+-        "research_profile": profile["research_profile"],
+-        "publication_profile": profile["publication_profile"],
+-        "package_id": package_id,
+-        "basis": {
+-            "production_profile_sha256": core.sha256_file(profile_path),
+-            "architecture_sha256": core.sha256_file(architecture_path),
+-            "architecture_review_summary_sha256": core.sha256_file(review_summary_path),
+-            "architecture_approval_sha256": core.sha256_file(approval_path),
+-            "candidate_matrix_sha256": core.sha256_file(matrix_path),
+-            "candidate_selection_sha256": core.sha256_file(selection_path),
+-            "evidence_acceptance_sha256": core.sha256_file(evidence_path),
+-        },
+-        "package": {
+-            "title": plan_package["title"],
+-            "purpose": plan_package["purpose"],
+-            "drafting_order": plan_package["drafting_order"],
+-            "primary_candidate_ids": list(plan_package["primary_candidate_ids"]),
+-            "supporting_candidate_ids": list(plan_package["supporting_candidate_ids"]),
+-            "must_cover_requirements": list(plan_package["must_cover_requirements"]),
+-            "boundaries": list(plan_package["boundaries"]),
+-        },
+-        "candidate_matrix": matrix,
+-        "evidence_acceptance": evidence_acceptance,
+-        "evidence_inputs": inputs,
+-        "drafting_constraints": {
+-            "language": "ja",
+-            "raw_sources_forbidden": True,
+-            "unknowns_remain_unknown": True,
+-            "citation_granularity": "EVENT_CLAIM_METRIC_LIMITATION",
+-        },
+-        "profile_extensions": dict(plan_package["profile_extensions"]),
+-        "publication_extensions": dict(plan_package["publication_extensions"]),
+-    }
++    plan_arch = upstream["architecture"]
++    # Shared pure cross-package input construction (same algorithm as phase reuse).
++    inputs = _base._build_evidence_inputs_cross(matrix, evidence_acceptance, reference_ids, evidence_path)
++    # Shared envelope with empty placements preserved.
++    return _base._build_package_envelope(
++        profile, matrix, plan_arch, evidence_acceptance, plan_package, package_id,
++        profile_path, architecture_path, review_summary_path, approval_path,
++        matrix_path, selection_path, evidence_path, inputs,
++    )
+ 
+ 
+ def derive_draft_package_from_accepted_state(
+@@ -415,31 +366,9 @@ def derive_draft_package_from_accepted_state(
+     # reloading the direct package's embedded Matrix/Evidence (same bytes).
+     matrix = _direct_pkg["candidate_matrix"]
+     evidence_acceptance = _direct_pkg["evidence_acceptance"]
+-    profile = _direct_pkg
+-    # Build synthesis-only inputs from already-validated authorities.
+-    matrix_by_id = {row["candidate_id"]: row for row in matrix["rows"]}
+-    evidence_by_task = {row["evidence_task_id"]: row for row in evidence_acceptance["results"]}
+-    inputs: list[dict[str, Any]] = []
+-    for candidate_id in reference_ids:
+-        row = matrix_by_id.get(candidate_id)
+-        if row is None:
+-            raise ValueError(f"cross-package synthesis references unknown Matrix candidate: {candidate_id}")
+-        task_id = row["evidence_task_id"]
+-        result_meta = evidence_by_task.get(task_id)
+-        if result_meta is None or result_meta["sha256"] != row["evidence_sha256"]:
+-            raise ValueError(f"Draft Evidence/Matrix identity mismatch: {task_id}")
+-        card_path = evidence_path.parent / "results" / result_meta["filename"]
+-        if core.sha256_file(card_path) != result_meta["sha256"]:
+-            raise ValueError(f"Draft Evidence bytes changed: {task_id}")
+-        inputs.append({
+-            "candidate_id": candidate_id,
+-            "architecture_usage": "SUPPORTING",
+-            "evidence_task_id": task_id,
+-            "evidence_sha256": result_meta["sha256"],
+-            "evidence_card": core.load_json(card_path),
+-        })
+-    if not inputs:
+-        raise ValueError(f"cross-package synthesis package has no authorized Evidence references: {package_id}")
++    # Build synthesis-only inputs from already-validated authorities via shared
++    # pure helper (same algorithm as phase reuse, no second upstream).
++    inputs = _base._build_evidence_inputs_cross(matrix, evidence_acceptance, reference_ids, evidence_path)
+     # Reuse direct package envelope for profile/basis with synthesis placements.
+     _pkg = dict(_direct_pkg)
+     _pkg["package_id"] = package_id
