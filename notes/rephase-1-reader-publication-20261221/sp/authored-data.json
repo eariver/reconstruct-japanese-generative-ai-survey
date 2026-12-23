@@ -1,0 +1,3566 @@
+{
+  "status": "PROPOSAL_FOR_FUTURE_SOURCE_SELECTION_NOT_VALID_UNDER_CURRENT_CONTRACT",
+  "not_claimed_valid": true,
+  "proposal_only": true,
+  "current_accepted_source_change": false,
+  "current_contract_derivation_status": "FAIL_CLOSED_BEFORE_AUTHORED_LOAD: 21 selected records still have accepted entity URL != accepted source URL at resolve_source_access_provenance; no current accepted cards/Evidence/State were changed",
+  "schema_target": "publication-authored longform revision envelope (schema_version 2.0-rc1) for scripts/survey_longform_derivation_v2.py::build_longform_reader_input; projected reader schema schemas/longform-reader-input-v2.schema.json",
+  "status_reason": "Author-side r2 corrections use exact accepted source URLs and source-level publication/access dates for all 21 discrepant records, with both multi-source links for D062/D093. 19 are single accepted source selections for a future supported reader source-selection change; D062/D093 are explicit reader-proposal editorial primary choices per astra-resolution.md §3 and are not live Core authority. The current contract still refuses before loading authored input and no accepted source is changed or repinned.",
+  "counts": {
+    "packages": 9,
+    "selected_dids": 130,
+    "primary_dids": 14,
+    "supporting_dids": 116,
+    "technical_notes": 130,
+    "obligations": 15,
+    "current_contract_blocking_records": 21,
+    "exact_single_source_selections": 19,
+    "editorial_multi_source_primary_selections": 2
+  },
+  "r1_preserved_under": "notes/rephase-1-reader-publication-20261221/sp/r1/",
+  "r1_sha256": {
+    "SP.md": "38047cb8a19894394472bab4f243fd3d96eba0a36c7ff1a4bf4250f8515c340d",
+    "authored-data.json": "1129784bf6f26bdc5f6b3c360b435cb5caed16a010b9f83b60d76a6b205d5a4e",
+    "source-map.json": "3aa989274c3a7e52e4fd26e13c2be706cd9597ad61f65a126de33cdf971acfb7",
+    "author-notes.md": "ec61b118ec565057f54366b7809c486582a29969f5f4f89422007557758571b7"
+  },
+  "r2_preserved_under": "notes/rephase-1-reader-publication-20261221/sp/r2/",
+  "r2_sha256": {
+    "SP.md": "8a68dacef9bb0b4e234aedc0b140547427f701c08da905c92b32636bfd124ed1",
+    "authored-data.json": "ac785b832f69dd02f218ffe399bfca5b88b09d0cbe3e88195398cd17a8f9a5e3",
+    "source-map.json": "ef7eb4b1e5d137807c97ca08d74aa70853a849e4580a6321556b6e0ea7a8756c",
+    "author-notes.md": "ccd075e5ac742c05e34227f76e0d8d8da9e9f4361f8c8a5b3edda4242b752b29",
+    "r2-change-log.md": "c057f9a009e33d28d2da2c4e877bce7794ab250953dc3d878501009da72dd82f"
+  },
+  "proposal_multi_source_selections": {
+    "status": "PROPOSAL_EVIDENCE_ONLY_OUTSIDE_AUTHORED_PAYLOAD_SCHEMA_NOT_RUNTIME_AUTHORITY",
+    "placement": "top-level outside authored_payload; no current accepted source change",
+    "D062": {
+      "discovery_id": "EFF-D062",
+      "selection_notes": "Reader-proposal editorial choice per astra-resolution.md §3/§5: primary is the original SARATHI work (supplement-src-324833e48fd79d22, arXiv 2308.16369); supporting is the follow-up Sarathi-Serve (supplement-src-eef3e7d55c702106, arXiv 2403.02310). Not live Core authority or a retroactive metadata change.",
+      "not_runtime_authority": true,
+      "not_current_accepted_source_change": true,
+      "placement": "OUTSIDE authored_payload (existing schema payload unchanged); PROPOSAL evidence only",
+      "primary": {
+        "source_id": "supplement-src-324833e48fd79d22",
+        "role": "PRIMARY",
+        "url": "https://arxiv.org/abs/2308.16369",
+        "published_at": "2023-08-31T00:03:02Z",
+        "published_date": "2023-08-31",
+        "accessed_at": "2026-09-22T14:00:00Z",
+        "urldate": "2026-09-22",
+        "title": "SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills (Agrawal et al.)",
+        "source_class": "PRIMARY_PAPER",
+        "relation": "Corrected authority for chunked-prefill scheduling: bound locator 2308.16315 is unrelated (digit transposition); this arXiv identity record is the true paper.",
+        "raw_path": "sources/SP-efficient-llm-2026/external/evidence-supplement/raw/supp-d062-sarathi2023-abs.html",
+        "raw_sha256": "07bd7039597a8a92a888c791c8e3c427b6ec383c904db8b4831b50d635df71b2",
+        "byte_count": 44150
+      },
+      "supporting": [
+        {
+          "source_id": "supplement-src-eef3e7d55c702106",
+          "role": "SUPPORTING",
+          "url": "https://arxiv.org/abs/2403.02310",
+          "published_at": "2024-03-04T18:47:08Z",
+          "published_date": "2024-03-04",
+          "accessed_at": "2026-09-22T14:00:00Z",
+          "urldate": "2026-09-22",
+          "title": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve (Agrawal et al.)",
+          "source_class": "PRIMARY_PAPER",
+          "relation": "Same-line serving follow-up to SARATHI 2023 (throughput-latency tradeoff); additive authority for the disaggregation-adjacent scheduler thread.",
+          "raw_path": "sources/SP-efficient-llm-2026/external/evidence-supplement/raw/supp-d062-sarathiserve2024-abs.html",
+          "raw_sha256": "dbe01f1de4c4848f19e3376875025c745262e7aecf17cb7faa6a7610c903e948",
+          "byte_count": 45145
+        }
+      ],
+      "rendered_link_and_date_verification": {
+        "primary_url_in_note": true,
+        "primary_url_in_reference": true,
+        "all_supporting_urls_in_note": true,
+        "all_supporting_urls_in_reference": true,
+        "primary_dates_in_note": true,
+        "primary_dates_in_reference": true,
+        "supporting_dates_in_note": true,
+        "supporting_dates_in_reference": true,
+        "source_ids_match_binding": true,
+        "roles_match": true,
+        "all_checks_pass": true
+      }
+    },
+    "D093": {
+      "discovery_id": "EFF-D093",
+      "selection_notes": "Reader-proposal editorial choice per astra-resolution.md §3/§5: primary is bibliographic identity (supplement-src-2f561e2e32b9f5f6, arXiv 2509.16941 abs); supporting is the inspected full text v2 (supplement-src-da141b8265766ca3, arxiv.org/html/2509.16941v2). Not live Core authority or a retroactive metadata change.",
+      "not_runtime_authority": true,
+      "not_current_accepted_source_change": true,
+      "placement": "OUTSIDE authored_payload (existing schema payload unchanged); PROPOSAL evidence only",
+      "primary": {
+        "source_id": "supplement-src-2f561e2e32b9f5f6",
+        "role": "PRIMARY",
+        "url": "https://arxiv.org/abs/2509.16941",
+        "published_at": "2025-09-21T06:28:17Z",
+        "published_date": "2025-09-21",
+        "accessed_at": "2026-09-22T14:00:00Z",
+        "urldate": "2026-09-22",
+        "title": "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks? (Deng et al.)",
+        "source_class": "PRIMARY_PAPER",
+        "relation": "Corrected identity authority for SWE-bench-Pro: bound locator 2503.01324 is an unrelated federated-learning paper; this arXiv identity record is the true benchmark paper.",
+        "raw_path": "sources/SP-efficient-llm-2026/external/evidence-supplement/raw/supp-d093-swepro-abs.html",
+        "raw_sha256": "21f69a25e615c4223357fe653663aeb94f962732cbbb1277e827bd3014f9df53",
+        "byte_count": 45614
+      },
+      "supporting": [
+        {
+          "source_id": "supplement-src-da141b8265766ca3",
+          "role": "SUPPORTING",
+          "url": "https://arxiv.org/html/2509.16941v2",
+          "published_at": "2025-09-21T06:28:17Z",
+          "published_date": "2025-09-21",
+          "accessed_at": "2026-09-22T14:00:00Z",
+          "urldate": "2026-09-22",
+          "title": "SWE-Bench Pro full text v2 (results: public/commercial splits, frontier <45% Pass@1)",
+          "source_class": "PRIMARY_PAPER",
+          "relation": "Full-text authority for SWE-bench-Pro scale/split/results figures (1,865 problems, 41 repos, public/commercial/held-out, contamination-resistant collection).",
+          "raw_path": "sources/SP-efficient-llm-2026/external/evidence-supplement/raw/supp-d093-swepro-html.html",
+          "raw_sha256": "39227863caa76e97e293bb51070835ed7411290f501dd3e1425ec38595b95ee3",
+          "byte_count": 597003
+        }
+      ],
+      "rendered_link_and_date_verification": {
+        "primary_url_in_note": true,
+        "primary_url_in_reference": true,
+        "all_supporting_urls_in_note": true,
+        "all_supporting_urls_in_reference": true,
+        "primary_dates_in_note": true,
+        "primary_dates_in_reference": true,
+        "supporting_dates_in_note": true,
+        "supporting_dates_in_reference": true,
+        "source_ids_match_binding": true,
+        "roles_match": true,
+        "all_checks_pass": true
+      }
+    }
+  },
+  "blocking_constraints": [
+    {
+      "discovery_id": "EFF-D005",
+      "package_id": "p2-scaling-adaptation",
+      "role": "supporting",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2206.06277",
+      "proposal_primary_source_id": "supplement-src-826dbb98ef8af92d",
+      "proposal_primary_url": "https://arxiv.org/abs/2209.05433",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D008",
+      "package_id": "p4-attention-engram",
+      "role": "PRIMARY",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2608.30320",
+      "proposal_primary_source_id": "supplement-src-d711ecee9747087b",
+      "proposal_primary_url": "https://arxiv.org/pdf/2608.30320v1",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D027",
+      "package_id": "p4-attention-engram",
+      "role": "PRIMARY",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2510.26692",
+      "proposal_primary_source_id": "supplement-src-8f0c74d69a49bf6c",
+      "proposal_primary_url": "https://arxiv.org/pdf/2510.26692v2",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D030",
+      "package_id": "p9-capstones-measurement",
+      "role": "PRIMARY",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "proposal_primary_source_id": "supplement-src-ee795fde92025089",
+      "proposal_primary_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/dba1be0a40aa45a94ad051997016db3960a90277/README.md",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D032",
+      "package_id": "p9-capstones-measurement",
+      "role": "PRIMARY",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://www.deepseek.com/",
+      "proposal_primary_source_id": "supplement-src-d31c45e64b7cea4c",
+      "proposal_primary_url": "https://www.deepseek.com/en/news/v3-2-exp/",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D036",
+      "package_id": "p5-decoding-testtime",
+      "role": "PRIMARY",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2401.15077",
+      "proposal_primary_source_id": "supplement-src-25c1f6c365fc812a",
+      "proposal_primary_url": "https://arxiv.org/pdf/2401.15077v3",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D061",
+      "package_id": "p7-serving-routing",
+      "role": "supporting",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2411.01181",
+      "proposal_primary_source_id": "supplement-src-08a78004c1c2fd3b",
+      "proposal_primary_url": "https://arxiv.org/abs/2407.00079",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D062",
+      "package_id": "p7-serving-routing",
+      "role": "supporting",
+      "selection_kind": "EDITORIAL_MULTI_SOURCE_PRIMARY",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2308.16315",
+      "proposal_primary_source_id": "supplement-src-324833e48fd79d22",
+      "proposal_primary_url": "https://arxiv.org/abs/2308.16369",
+      "proposal_supporting_source_ids": [
+        "supplement-src-eef3e7d55c702106"
+      ],
+      "proposal_supporting_urls": [
+        "https://arxiv.org/abs/2403.02310"
+      ],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D093",
+      "package_id": "p9-capstones-measurement",
+      "role": "supporting",
+      "selection_kind": "EDITORIAL_MULTI_SOURCE_PRIMARY",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2503.01324",
+      "proposal_primary_source_id": "supplement-src-2f561e2e32b9f5f6",
+      "proposal_primary_url": "https://arxiv.org/abs/2509.16941",
+      "proposal_supporting_source_ids": [
+        "supplement-src-da141b8265766ca3"
+      ],
+      "proposal_supporting_urls": [
+        "https://arxiv.org/html/2509.16941v2"
+      ],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D094",
+      "package_id": "p9-capstones-measurement",
+      "role": "supporting",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2406.06750",
+      "proposal_primary_source_id": "supplement-src-46c4106a61d8b9cb",
+      "proposal_primary_url": "https://arxiv.org/abs/2601.11868",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D098",
+      "package_id": "p9-capstones-measurement",
+      "role": "supporting",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2404.18532",
+      "proposal_primary_source_id": "supplement-src-85c7e505c911e2ee",
+      "proposal_primary_url": "https://arxiv.org/abs/2404.06654",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D112",
+      "package_id": "p4-attention-engram",
+      "role": "supporting",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2406.02032",
+      "proposal_primary_source_id": "supplement-src-9a65c3c472fb23c9",
+      "proposal_primary_url": "https://arxiv.org/abs/2406.02069",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D119",
+      "package_id": "p9-capstones-measurement",
+      "role": "supporting",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://github.com/triton-inference-server/perf_analyzer",
+      "proposal_primary_source_id": "supplement-src-6fe51b459a274631",
+      "proposal_primary_url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D123",
+      "package_id": "p4-attention-engram",
+      "role": "PRIMARY",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2609.19969",
+      "proposal_primary_source_id": "supplement-src-8ebcb3c969d5baaf",
+      "proposal_primary_url": "https://arxiv.org/pdf/2609.19969v1",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D125",
+      "package_id": "p4-attention-engram",
+      "role": "PRIMARY",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2512.02556",
+      "proposal_primary_source_id": "supplement-src-932f948f35a308ac",
+      "proposal_primary_url": "https://arxiv.org/pdf/2512.02556v1",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D139",
+      "package_id": "p2-scaling-adaptation",
+      "role": "supporting",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2308.01833",
+      "proposal_primary_source_id": "supplement-src-8aa19103ded60575",
+      "proposal_primary_url": "https://arxiv.org/abs/2305.10429",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D148",
+      "package_id": "p5-decoding-testtime",
+      "role": "PRIMARY",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2408.03314",
+      "proposal_primary_source_id": "supplement-src-a37ddc72f19c9273",
+      "proposal_primary_url": "https://arxiv.org/pdf/2408.03314v1",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D149",
+      "package_id": "p5-decoding-testtime",
+      "role": "PRIMARY",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2501.19393",
+      "proposal_primary_source_id": "supplement-src-960dd079a3825c8c",
+      "proposal_primary_url": "https://arxiv.org/pdf/2501.19393v3",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D150",
+      "package_id": "p5-decoding-testtime",
+      "role": "PRIMARY",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2504.01296",
+      "proposal_primary_source_id": "supplement-src-36187e872e8ea736",
+      "proposal_primary_url": "https://arxiv.org/pdf/2504.01296v1",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D151",
+      "package_id": "p5-decoding-testtime",
+      "role": "PRIMARY",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2604.10739",
+      "proposal_primary_source_id": "supplement-src-89bf74c7065d29cd",
+      "proposal_primary_url": "https://arxiv.org/pdf/2604.10739v1",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    },
+    {
+      "discovery_id": "EFF-D154",
+      "package_id": "p7-serving-routing",
+      "role": "PRIMARY",
+      "selection_kind": "EXACT_ACCEPTED_SOURCE_URL",
+      "accepted_entity_primary_url": "https://arxiv.org/abs/2305.05176",
+      "proposal_primary_source_id": "supplement-src-6df8822a389e0f8b",
+      "proposal_primary_url": "https://arxiv.org/pdf/2305.05176v1",
+      "proposal_supporting_source_ids": [],
+      "proposal_supporting_urls": [],
+      "current_contract_failure": "scripts/survey_longform_derivation_v2.py:509 _project_longform_records_content -> resolve_source_access_provenance URL equality (line 95 single mismatch / line 102 multi no match)",
+      "proposal_only": true
+    }
+  ],
+  "editorial_multi_source_choices": {
+    "EFF-D062": {
+      "primary_source_id": "supplement-src-324833e48fd79d22",
+      "supporting_source_ids": [
+        "supplement-src-eef3e7d55c702106"
+      ],
+      "primary_url": "https://arxiv.org/abs/2308.16369",
+      "supporting_urls": [
+        "https://arxiv.org/abs/2403.02310"
+      ],
+      "basis": "Primary is the original SARATHI work (supplement-src-324833e48fd79d22, arXiv 2308.16369); supporting is the follow-up Sarathi-Serve (supplement-src-eef3e7d55c702106, arXiv 2403.02310). Reader-proposal editorial choice per astra-resolution.md §3, not live Core authority or retroactive metadata change.",
+      "not_current_authority": true
+    },
+    "EFF-D093": {
+      "primary_source_id": "supplement-src-2f561e2e32b9f5f6",
+      "supporting_source_ids": [
+        "supplement-src-da141b8265766ca3"
+      ],
+      "primary_url": "https://arxiv.org/abs/2509.16941",
+      "supporting_urls": [
+        "https://arxiv.org/html/2509.16941v2"
+      ],
+      "basis": "Primary is bibliographic identity (supplement-src-2f561e2e32b9f5f6, arXiv 2509.16941 abs); supporting is the inspected full text v2 (supplement-src-da141b8265766ca3, arxiv.org/html/2509.16941v2). Reader-proposal editorial choice per astra-resolution.md §3, not live Core authority or retroactive metadata change.",
+      "not_current_authority": true
+    }
+  },
+  "evidence_bindings_file": "source-map.json (evidence_bindings)",
+  "authored_payload": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "SP-efficient-llm-2026",
+    "runner": "packet-only-sp-reader-publication-r2-20261221",
+    "cover": {
+      "headline": "効率化の設計地図 — 計算・記憶・復号・精度・提供・生成回避",
+      "deck": "denseな拡大から条件付きの実行へ至る2026年時点の技術サーベイ。9つの主題を、原典の条件と限界つきで読み解く。",
+      "anchors": [
+        "計算と記憶のボトルネック",
+        "条件付き計算と注意設計",
+        "復号・精度・提供・計測"
+      ]
+    },
+    "frontmatter": {
+      "heading": "はじめに: 本号の読み方",
+      "lede": "大規模言語モデルの効率化は、計算量を一律に減らす物差しではなく、どの資源をどの局面で節約するかの設計判断の集まりである。本号は、学習と推論のボトルネック、条件付き計算、注意とKV記憶、復号とテスト時計算、精度とローカル実行、サービングと振り分け、生成を避ける特化、そして2026年型旗艦と計測方法を9つの主題に分けて整理する。",
+      "scope_notes": [
+        "対象時点は2026年9月21日16時10分UTCであり、原典の公開日・配信日・参照日を各技術ノートに記す。Jevについては2026年9月20日と9月21日の保存版を歴史的な提供版として扱い、後日の版ずれを過去へ投影しない。",
+        "主張は論文・報告・モデルカード・リポジトリ・提供者文書の記述範囲に限定し、要旨・節・告知・身元情報のどこまでを確認したかを各主題の境界と技術ノートに記す。提供者側の速度・価格・精度の主張は独立検証のない報告として切り分ける。",
+        "4系列の横断比較は定性・非順位づけであり、条件の異なる数値を点数化して勝敗を決めない。係数表、図ごとの数値、評価スキャフォールド設定、ハーネスや版の結びつけなど未確認の項目は、確認済みの主張に読み替えない。"
+      ]
+    },
+    "final_summary": {
+      "heading": "この号の総括",
+      "paragraphs": [
+        "本号を貫く転換は、高密度モデルと完全注意を単純に巨大化する発想から、必要な計算だけを行い、必要な記憶だけを保持し、生成と提供の無駄を削り、必要なら生成そのものを避ける設計へ移ったことである。学習側ではモデルとデータの配分、低精度の型、更新規則、蒸留と適応、分散並列が別々の資源を扱う。推論側では前処理と復号の分離、KV共有と圧縮、疎な注意や線形系列混合、推測的復号、テスト時計算、量子化と実行環境、KV管理と振り分けが重なる。これらを一括して高速化と呼ばず、遅延・スループット・記憶・通信・費用のどこを変えるのかを分けて読む必要がある。",
+        "原典の性格も一様ではない。多くは論文の要旨や節、提供者の告知、モデルカード、リポジトリ文書の範囲で確認したもので、図ごとの数値や評価スキャフォールド・ハーネス・版の結びつけは未確認のまま残る。Jevの文書は提供者の保存版であり、独立した再現や内部手順の開示はない。Qwen3.8の移植記録はマージされた存在だけを扱い、正しさや性能は主張しない。条件付き記憶、テスト時計算の分類と実運用、振り分けの定式と価格の鮮度にも未確定の論点が残る。",
+        "実務で効率を比べる際は、対象のワークロードで前処理と復号のどちらが重いか、記憶占有と帯域がどこで詰まるか、数値形式と実行環境が揃っているか、計測のシナリオとハーネスが同じかを先に確かめる。公開・商用・非公開のベンチマークを混ぜず、提供者の数値を独立検証済みとして扱わず、単一の倍率を普遍の短縮率にしない。本号の各技術ノートは、その確認のための条件と限界を原典ごとに記している。"
+      ]
+    },
+    "longform_revision": {
+      "review_reference": "pending-independent-review-sp-reader-publication-r2-20261221",
+      "new_external_evidence": false,
+      "packages": [
+        {
+          "package_id": "p1-bottleneck",
+          "theme_at_a_glance": [
+            {
+              "label": "学習側の物差し",
+              "text": "損失がモデル規模・データ・計算量にどう応えるかという規模法則と、モデルと学習トークンの配分を分けて見る。要旨段階の整理として扱い、係数や等計算量曲線の細部は使わない。",
+              "discovery_ids": [
+                "EFF-D001",
+                "EFF-D002"
+              ]
+            },
+            {
+              "label": "推論側の物差し",
+              "text": "生成は前処理と復号で性格が異なる。反復的な順序づけと位相の分離を軸に、計算・記憶帯域・通信・遅延・スループットを別々に測る。",
+              "discovery_ids": [
+                "EFF-D003"
+              ]
+            },
+            {
+              "label": "費用の分け方",
+              "text": "トークン単価とタスク完了までの総費用、総パラメータと活性パラメータ、KVキャッシュと重みの占有量を混同しない。",
+              "discovery_ids": [
+                "EFF-D001",
+                "EFF-D002",
+                "EFF-D003"
+              ]
+            }
+          ],
+          "narrative_sections": [
+            {
+              "heading": "規模拡大の出発点と配分の見直し",
+              "paragraphs": [
+                {
+                  "text": "大規模言語モデルの設計では、損失がモデル規模・データ量・計算量に対してべき乗則で下がるという見方が出発点になる。Kaplanらの論文はこの関係を要旨の水準で提示し、高密度モデルを大きくする路線の基準線を作った。後年のChinchillaの研究は、同程度の計算予算でもモデル規模と学習トークン数をほぼ均等に伸ばす方が効率がよいと論じ、従来の大型モデルは学習不足だったと見直した。ここで示された「およそ20トークン毎パラメータ」という目安は論文の見出しの処方であり、普遍の定数ではない。",
+                  "discovery_ids": [
+                    "EFF-D001",
+                    "EFF-D002"
+                  ]
+                },
+                {
+                  "text": "この見直しは、単にパラメータを増やすのではなく、限られた計算予算を学習データとモデル容量のどちらへ配分するかという問いを前景化した。同じ計算量で得られる損失を比べる際は、モデル規模だけでなく学習トークン数とデータの質を見る必要がある。係数表や等計算量曲線の全体は本稿では確認しておらず、ここでの整理は要旨段階の主張に限る。",
+                  "discovery_ids": [
+                    "EFF-D001",
+                    "EFF-D002"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "生成の二相を分ける",
+              "paragraphs": [
+                {
+                  "text": "推論側では、要求をまとめて最後まで処理する方式から、要求ごとに処理を差し替える反復的な順序づけへの転換が大きい。Orcaは生成モデル向けの分散サービングで、反復レベルの連続的なスケジューリングを導入し、前処理フェーズと復号フェーズのスケジューリングを分ける枠組みを示した。その後のvLLMやSGLangのスケジューラ設計へつながる系譜として位置づけられているが、手順の詳細やスループットの数値は本稿では確認しておらず、数値的な高速化としては引用しない。",
+                  "discovery_ids": [
+                    "EFF-D003"
+                  ]
+                },
+                {
+                  "text": "効率を議論する前に、どの資源が詰まっているのかを見分ける必要がある。学習と推論、前処理と復号、計算律速と記憶帯域・通信律速、遅延とスループット、計算量と記憶移動量、総パラメータと活性パラメータ、KVキャッシュと重みの占有量、エネルギーと利用率、トークン単価とタスク完了費用は、それぞれ別の物差しで測る。小さな工夫を一律に全体の高速化と呼ばないための共通言語がここにある。",
+                  "discovery_ids": [
+                    "EFF-D001",
+                    "EFF-D002",
+                    "EFF-D003"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timeline": [
+            {
+              "label": "2020年",
+              "text": "規模法則の基準線が提示され、モデル規模・データ・計算量に対する損失のべき乗則が要旨水準で整理される。",
+              "discovery_ids": [
+                "EFF-D001"
+              ]
+            },
+            {
+              "label": "2022年",
+              "text": "計算最適な学習配分の見直しが入り、モデルと学習トークンをほぼ均等に伸ばす処方が示される。",
+              "discovery_ids": [
+                "EFF-D002"
+              ]
+            },
+            {
+              "label": "2022年",
+              "text": "生成サービングで反復的な順序づけと前処理・復号の分離が提示される。",
+              "discovery_ids": [
+                "EFF-D003"
+              ]
+            }
+          ],
+          "synthesis": {
+            "heading": "詰まりの見取り図",
+            "paragraphs": [
+              {
+                "text": "本節は、学習側の規模と配分、推論側の前処理と復号の分離、そして資源ごとの物差しを分けて置く。損失のべき乗則と配分の見直しは、モデル容量とデータ量の選択を扱う。Orcaの反復的な順序づけは、生成の待ち時間とスループットを別の構造で捉える。この三つを混ぜると、ある工夫がどの資源を減らしたのかが見えなくなる。",
+                "discovery_ids": [
+                  "EFF-D001",
+                  "EFF-D002",
+                  "EFF-D003"
+                ]
+              },
+              {
+                "text": "条件として、Kaplanの係数表と実験条件、Chinchillaの等計算量曲線とアブレーション、Orcaのスケジューリング詳細と速度表は確認していない。比率や目安は論文の見出しであり、普遍の定数や実測の高速化として扱わない。",
+                "discovery_ids": [
+                  "EFF-D001",
+                  "EFF-D002",
+                  "EFF-D003"
+                ]
+              }
+            ]
+          },
+          "reader_claim_boundary": [
+            {
+              "text": "本節の記述は要旨・告知段階の整理に限定される。規模法則の係数表や実験条件、等計算量曲線の全体、スケジューリング手順やスループットの数値は確認していない。約20トークン毎パラメータは論文の見出しの処方であり、普遍の定数ではない。",
+              "discovery_ids": [
+                "EFF-D001",
+                "EFF-D002",
+                "EFF-D003"
+              ]
+            }
+          ],
+          "technical_notes": [
+            {
+              "title": "Scaling Laws for Neural Language Models (Kaplan et al., 2020)",
+              "discovery_id": "EFF-D001",
+              "chronology": "2020年1月23日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "モデル規模・データ量・計算量に対して損失がべき乗則で下がる関係を、高密度モデルのスケーリング法則として提示した。",
+                "規模拡大だけでは推論時に生じるボトルネック費用を解消しないという問題意識を示した（本稿の整理）。"
+              ],
+              "limitation": "係数表や実験条件の本文は確認しておらず、要旨水準の整理に限る。",
+              "primary_url": "https://arxiv.org/abs/2001.08361"
+            },
+            {
+              "title": "Training Compute-Optimal Large Language Models / Chinchilla (Hoffmann et al., 2022)",
+              "discovery_id": "EFF-D002",
+              "chronology": "2022年3月29日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "従来の大型モデルは学習不足であり、計算予算に対してモデル規模と学習トークン数をほぼ均等に伸ばす方が効率がよいと見直した。",
+                "モデルと学習トークンの配分目安として、およそ20トークン毎パラメータという見出しを示した。"
+              ],
+              "limitation": "等計算量曲線やアブレーション表の全体は確認しておらず、比率は論文の処方であって普遍の定数ではない。",
+              "primary_url": "https://arxiv.org/abs/2203.15556"
+            },
+            {
+              "title": "Orca: A Distributed Serving System for Transformer Generative Models (OSDI'22)",
+              "discovery_id": "EFF-D003",
+              "chronology": "2022年7月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "生成モデル向けの分散サービングで、要求をまとめて最後まで処理する方式に代えて、反復レベルの連続的な順序づけを導入した。",
+                "前処理フェーズと復号フェーズでスケジューリングを分け、生成の局面ごとに処理を制御する枠組みを示した。"
+              ],
+              "limitation": "スケジューリング手順の詳細とスループット数値は確認しておらず、数値的な高速化としては引用しない。",
+              "primary_url": "https://www.usenix.org/conference/osdi22/presentation/yu"
+            }
+          ]
+        },
+        {
+          "package_id": "p2-scaling-adaptation",
+          "theme_at_a_glance": [
+            {
+              "label": "低精度の型と学習",
+              "text": "8ビット浮動小数の型の定義と、大規模混合専門家モデルでの混合精度学習、細粒度の行列積カーネル、複数トークン予測の補助目的を並べる。",
+              "discovery_ids": [
+                "EFF-D005",
+                "EFF-D006",
+                "EFF-D065",
+                "EFF-D038"
+              ]
+            },
+            {
+              "label": "更新とデータ配分",
+              "text": "直交化による更新、繰り返し文の除去、代理モデルによる混合比の調整、系列ハイブリッドの告知を、それぞれ別の効率化として扱う。",
+              "discovery_ids": [
+                "EFF-D007",
+                "EFF-D138",
+                "EFF-D139",
+                "EFF-D009"
+              ]
+            },
+            {
+              "label": "蒸留と適応",
+              "text": "柔らかい教師信号による蒸留、重みを凍らせた低ランク適応、強化学習で育てた推論を小さなモデルへ写す流れを置く。",
+              "discovery_ids": [
+                "EFF-D067",
+                "EFF-D068",
+                "EFF-D069"
+              ]
+            },
+            {
+              "label": "分散と記憶",
+              "text": "テンソル・管路・完全分散の並列、CPU退避、活性チェックポインティング、系列方向の分散と環状注意を、載せるための工夫と記憶の交換として読む。",
+              "discovery_ids": [
+                "EFF-D101",
+                "EFF-D102",
+                "EFF-D103",
+                "EFF-D104",
+                "EFF-D105",
+                "EFF-D106",
+                "EFF-D107",
+                "EFF-D108"
+              ]
+            }
+          ],
+          "narrative_sections": [
+            {
+              "heading": "低精度の型と学習目的",
+              "paragraphs": [
+                {
+                  "text": "8ビット浮動小数（FP8）の型は、後の大規模な混合精度学習の前提になる。FP8の論文はE4M3とE5M2の二つの形式を定義し、混合精度の手法を提示したと記録される。DeepSeek-V3は671B級の混合専門家モデルをFP8混合精度で学習し、細粒度の量子化とDeepGEMM・DeepEPのスタックを支えにしたと報告される。DeepGEMMは細粒度のFP8行列積を実装するカーネルであり、ブロック単位のスケーリングが大規模FP8学習を数値的に成立させる要素として位置づけられる。ただしFP8論文のスケーリング則本文や層別レシピ、DeepGEMMのコードと数値解析は確認しておらず、ここでは型と実装の関係を要旨・記録の水準で整理する。",
+                  "discovery_ids": [
+                    "EFF-D005",
+                    "EFF-D006",
+                    "EFF-D065"
+                  ]
+                },
+                {
+                  "text": "DeepSeek-V3は学習目的にも工夫を入れ、共有の基幹の上に独立した複数の出力頭を置く複数トークン予測を予備学習に使ったと報告される。元になった研究では、複数トークン予測が学習時の追加負荷を抑えつつサンプル効率を高め、規模が大きいほど効果が伸びるという主張と、自己推測復号への応用可能性が示されている。ただし累代・規模別のアブレーションや付録の導出は本稿では確認しておらず、性能の数値を独立に再現したものでもない。",
+                  "discovery_ids": [
+                    "EFF-D006",
+                    "EFF-D038"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "更新・蒸留・適応",
+              "paragraphs": [
+                {
+                  "text": "更新規則では、勾配更新にNewton-Schulz法による直交化を施すMuonが、Qwen3.8-Flash-NextやDeepSeek-V4系の報告で学習の安定化と高い学習率の許容に役立つと報告されている。参照実装はコミュニティのリポジトリであり、論文ではないため収束定理をそこに帰属させない。蒸留の出発点には、柔らかくした教師の出力を目標にする知識蒸留があり、品質と容量のトレードオフを枠づけた。低ランク適応では、学習済みの重みを凍結し、小さな低ランク分解行列だけを学習することで、微調整の記憶と保存量を大きく減らす。DeepSeek-R1は大規模な強化学習で推論能力を育て、その推論の型を小さな高密度モデルへ蒸留する流れを示した。いずれも温度実験・順位走査・学習管路の評価表の全体は確認しておらず、仕組みの由来と位置づけに留める。",
+                  "discovery_ids": [
+                    "EFF-D007",
+                    "EFF-D067",
+                    "EFF-D068",
+                    "EFF-D069"
+                  ]
+                },
+                {
+                  "text": "Qwen系では、Qwen3-Nextの告知がゲート付き差分ネットワークと注意を3対1で混ぜる系列ハイブリッドの方向を掲げ、その後のQwen3.5から3.8へ続く系譜の起点として記録されている。ただし告知本文は取得しておらず、記述は要約と後続のQwen3.8系の報告による裏づけの範囲に限られる。この流れは、学習と推論の両方の効率を同時に狙う設計として、後章の注意機構の議論へ接続する。",
+                  "discovery_ids": [
+                    "EFF-D009"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "データ配分と分散並列",
+              "paragraphs": [
+                {
+                  "text": "学習データの側では、繰り返しの除去と混合比の調整が効率を変える。重複除去の研究は、61語の文が6万回繰り返される例を挙げ、重複を除くことで記憶した文の再生が10分の1になり、同じかより良い精度に少ない学習段階で達し、検証データの4%以上に影響する学習・検証の重なりも減ると報告する。DoReMiは280Mの代理モデルと参照モデルをGroup DRO（分布ロバスト最適化）で学習して領域ごとの混合重みを決め、その重みで30倍大きい8Bモデルを学習すると、基準精度まで2.6倍速く達し、Pile上の少数例学習が6.5ポイント改善したと報告する。いずれも論文の報告範囲であり、重複除去の道具の詳細やGroup DRO（分布ロバスト最適化）の定式・領域重み表の全体は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D138",
+                    "EFF-D139"
+                  ]
+                },
+                {
+                  "text": "分散学習の工夫は、計算量自体を減らすより、大きなモデルを装置に載せ、記憶と通信の制約をやり繰りする。Megatron-LMは層内を分けるテンソル並列で8.3Bモデルを512台で学習し、15.1ペタフロップスと76%の拡張効率を報告した。GPipeは層の列を微小バッチに分けて流し、活性の再計算と引き換えに記憶を抑える。ZeROは最適化状態・勾配・パラメータを細断して装置数に応じて学習可能な大きさを伸ばし、ZeRO-OffloadはCPUへデータと計算を退避して単一GPUで13B以上の学習を狙う。活性チェックポインティングは記憶をn層に対して平方根程度に抑える代わりに順伝播を1回余分に行い、FSDPは完全細断データ並列を処理系とメモリ割り当てに合わせて製品化した。系列方向では、DeepSpeed-Ulyssesが列方向に分けて頭部を全対全交換し、Ring Attentionが区画ごとの注意と順伝播を環状に回してKV区画の通信を重ね、学習可能な文脈を装置数倍に伸ばす。いずれも通信や配置の解析・表の全体は確認しておらず、仕組みの説明に留める。",
+                  "discovery_ids": [
+                    "EFF-D101",
+                    "EFF-D102",
+                    "EFF-D103",
+                    "EFF-D104",
+                    "EFF-D105",
+                    "EFF-D106",
+                    "EFF-D107",
+                    "EFF-D108"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timeline": [
+            {
+              "label": "2015–2016年",
+              "text": "柔らかい教師信号による蒸留と、活性チェックポインティングによる記憶と計算の交換が提示される。",
+              "discovery_ids": [
+                "EFF-D067",
+                "EFF-D105"
+              ]
+            },
+            {
+              "label": "2018–2021年",
+              "text": "管路並列、テンソル並列、ZeRO、CPU退避、低ランク適応、重複除去が相次いで整備される。",
+              "discovery_ids": [
+                "EFF-D102",
+                "EFF-D101",
+                "EFF-D103",
+                "EFF-D104",
+                "EFF-D068",
+                "EFF-D138"
+              ]
+            },
+            {
+              "label": "2022–2024年",
+              "text": "FP8形式の定義、混合比の最適化、強化学習による推論蒸留、複数トークン予測、大規模FP8学習が報告される。",
+              "discovery_ids": [
+                "EFF-D005",
+                "EFF-D139",
+                "EFF-D069",
+                "EFF-D038",
+                "EFF-D006"
+              ]
+            }
+          ],
+          "synthesis": {
+            "heading": "規模だけを増やさない学習の整え方",
+            "paragraphs": [
+              {
+                "text": "低精度の型、更新規則、データの重複除去と混合比、蒸留と低ランク適応、分散並列は、それぞれ別の資源と制約に効く。FP8は演算と数値表現を変え、データ配分は同じ計算予算の使い方を変え、並列化は装置に載せるための分割を変える。これらを一括して「学習の高速化」と呼ぶと、何がどれだけ変わったのかが失われる。",
+                "discovery_ids": [
+                  "EFF-D005",
+                  "EFF-D006",
+                  "EFF-D138",
+                  "EFF-D139",
+                  "EFF-D101",
+                  "EFF-D103"
+                ]
+              },
+              {
+                "text": "条件として、FP8形式とDoReMiの書誌側の正規URLは別資料を指すため、本稿では参照した原典のURLと日付を各技術ノート・出典一覧に示し、書誌側の修正は保留する。低精度の層別レシピ、カーネルの数値解析、Qwen3-Nextの告知本文、蒸留・適応・並列の表や通信解析は確認していない。数値は各論文の報告として扱い、独立した再現や普遍的な短縮率としては扱わない。",
+                "discovery_ids": [
+                  "EFF-D005",
+                  "EFF-D139",
+                  "EFF-D009",
+                  "EFF-D038",
+                  "EFF-D101"
+                ]
+              }
+            ]
+          },
+          "reader_claim_boundary": [
+            {
+              "text": "本節は要旨・節・告知の範囲で、低精度学習、更新、蒸留、適応、データ配分、分散並列の役割を分ける。FP8論文のスケーリング則や層別レシピ、DeepGEMMのコード、DeepSeek-V3の学習基盤と評価表、Qwen3-Nextの告知本文、各並列手法の通信解析や表の全体は確認していない。数値は論文の報告であり、独立再現ではない。",
+              "discovery_ids": [
+                "EFF-D005",
+                "EFF-D006",
+                "EFF-D065",
+                "EFF-D009",
+                "EFF-D101"
+              ]
+            },
+            {
+              "text": "FP8形式とDoReMiの書誌側の正規URLは別資料を指すため、本稿では参照した原典のURLと日付を各技術ノート・出典一覧に示し、書誌側の修正は保留する。原典の要旨・身元記録の範囲で内容を扱い、URLの誤りを過去の主張に投影しない。",
+              "discovery_ids": [
+                "EFF-D005",
+                "EFF-D139"
+              ]
+            }
+          ],
+          "technical_notes": [
+            {
+              "title": "FP8 Formats for Deep Learning (Micikevicius et al., 2022)",
+              "discovery_id": "EFF-D005",
+              "chronology": "2022年9月12日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "FP8の二つの形式E4M3とE5M2を定義し、深層学習向けの混合精度手法を提示した。",
+                "その形式と手法はDeepSeek V系の学習やMXFP4・MXFP8の配信経路で採用されたものとして記録されている。"
+              ],
+              "limitation": "スケーリング則や層別レシピの本文は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+              "primary_url": "https://arxiv.org/abs/2209.05433"
+            },
+            {
+              "title": "DeepSeek-V3 Technical Report (2024)",
+              "discovery_id": "EFF-D006",
+              "chronology": "2024年12月27日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "671B級の混合専門家モデルをFP8混合精度で学習し、細粒度の量子化とDeepGEMM・DeepEPのスタックを用いたと報告する。",
+                "共有基幹に複数の独立出力頭を置く複数トークン予測を、予備学習の目的に導入した。"
+              ],
+              "limitation": "学習基盤や評価表の全体は確認しておらず、ベンチマーク数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2412.19437"
+            },
+            {
+              "title": "Muon optimizer reference implementation (Keller Jordan)",
+              "discovery_id": "EFF-D007",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "勾配更新にNewton-Schulz法による直交化を施し、その更新則が学習を安定させ高い学習率を許すと報告されている。",
+                "Qwen3.8-Flash-NextやDeepSeek-V4系の報告が、この更新則を参照している。"
+              ],
+              "limitation": "参照実装はコミュニティのリポジトリで論文ではなく、コードや実験記録は監査していない。収束定理はこの記録に帰属させない。",
+              "primary_url": "https://github.com/KellerJordan/Muon"
+            },
+            {
+              "title": "Distilling the Knowledge in a Neural Network (Hinton et al., 2015)",
+              "discovery_id": "EFF-D067",
+              "chronology": "2015年3月9日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "柔らかくした教師の出力を目標とする知識蒸留を導入した。",
+                "蒸留をモデルの品質と容量のトレードオフとして提示し、小さなモデルへ知識を写す枠組みを与えた。"
+              ],
+              "limitation": "温度実験の本文は確認しておらず、後続の蒸留評価をこの記録だけで代表させない。",
+              "primary_url": "https://arxiv.org/abs/1503.02531"
+            },
+            {
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)",
+              "discovery_id": "EFF-D068",
+              "chronology": "2021年6月17日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "学習済みの重みを凍結し、低ランク分解の小さな学習可能行列だけを加える適応法を提示した。",
+                "微調整の記憶と保存量を桁単位で減らし、微調整の効率を事前学習（pretraining）や推論の効率と区別して扱う枠を作った。"
+              ],
+              "limitation": "順位走査の表の全体は確認しておらず、他の微調整手法との普遍的な優劣は主張しない。",
+              "primary_url": "https://arxiv.org/abs/2106.09685"
+            },
+            {
+              "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (Shoeybi et al., 2019)",
+              "discovery_id": "EFF-D101",
+              "chronology": "2019年8月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "層内を分けるテンソル並列を最小限の通信操作で導入した。",
+                "8.3Bモデルを512台のGPUで学習し、15.1ペタフロップスと76%の拡張効率を報告した。"
+              ],
+              "limitation": "通信操作の設計や実験条件の本文は確認しておらず、数値は論文の報告である。",
+              "primary_url": "https://arxiv.org/abs/1909.08053"
+            },
+            {
+              "title": "Deduplicating Training Data Makes Language Models Better (Lee et al., 2021)",
+              "discovery_id": "EFF-D138",
+              "chronology": "2021年7月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "学習データの重複を除くと、61語の文が6万回繰り返される例では記憶した文の再生が10分の1になり、同じかより良い精度に少ない段階で達すると報告した。",
+                "重複除去により学習と検証の重なりも減り、検証データの4%以上に影響する重なりが抑えられると報告した。"
+              ],
+              "limitation": "重複除去道具の解析の全体は確認しておらず、数値は論文の報告に限る。",
+              "primary_url": "https://arxiv.org/abs/2107.06499"
+            },
+            {
+              "title": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining (Xie et al., 2023)",
+              "discovery_id": "EFF-D139",
+              "chronology": "2023年5月17日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "280Mの代理モデルと参照モデルをGroup DRO（分布ロバスト最適化）で学習し、下流課題の知識なしに領域ごとの混合重みを決める方法を提案した。",
+                "その重みで30倍大きい8Bモデルを学習すると基準精度まで2.6倍速く達し、Pileの少数例学習が6.5ポイント改善したと報告した。"
+              ],
+              "limitation": "Group DRO（分布ロバスト最適化）の定式や領域重み表の全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+              "primary_url": "https://arxiv.org/abs/2305.10429"
+            },
+            {
+              "title": "DeepGEMM (DeepSeek FP8 GEMM library)",
+              "discovery_id": "EFF-D065",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "細粒度のFP8行列積を実装し、DeepSeek-V3のFP8学習のカーネル側を担う。",
+                "ブロック単位のFP8スケーリングをカーネルで扱うことが、大規模FP8学習を数値的に成立させる要素になる（本稿の整理）。"
+              ],
+              "limitation": "カーネルコードや数値解析は確認しておらず、性能や精度の独立検証はない。",
+              "primary_url": "https://github.com/deepseek-ai/DeepGEMM"
+            },
+            {
+              "title": "Better & Faster Large Language Models via Multi-token Prediction (Gloeckle et al., 2024)",
+              "discovery_id": "EFF-D038",
+              "chronology": "2024年4月18日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "共有の基幹に独立した複数の出力頭を置く複数トークン予測を補助目的として提案し、規模が大きいほどサンプル効率の改善が伸びると報告した。",
+                "自己推測復号への応用と情報理論的な分析を節と付録で示し、2026年型旗艦の復号再利用へつながる経路を準備した。"
+              ],
+              "limitation": "累代・規模別のアブレーションと付録の導出は構造の範囲で、本文の数値は独立確認していない。",
+              "primary_url": "https://arxiv.org/abs/2404.19737"
+            },
+            {
+              "title": "Qwen3-Next: Towards Ultimate Training & Inference Efficiency (Qwen blog)",
+              "discovery_id": "EFF-D009",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "ゲート付き差分ネットワークと注意を3対1で混ぜる系列ハイブリッドの方向を告知した。",
+                "告知ではこのハイブリッドを、学習と推論の両面の効率化に向けた設計方向として掲げている（告知本文の範囲）。"
+              ],
+              "limitation": "告知本文は取得しておらず、要約と後続報告による裏づけの範囲に限る。",
+              "primary_url": "https://qwen.ai/blog?from=research.latest-advancements-list&id=4074cca80393150c248e508aa62983f9cb7d27cd"
+            },
+            {
+              "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (2025)",
+              "discovery_id": "EFF-D069",
+              "chronology": "2025年1月22日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "大規模な強化学習によって推論能力を育てる手法を示した。",
+                "獲得した推論の型を小さな高密度学生モデルへ蒸留するR1-Distill系を示した。"
+              ],
+              "limitation": "強化学習の管路と蒸留評価表の全体は確認しておらず、現在の蒸留利用をこの記録だけで代表させない。",
+              "primary_url": "https://arxiv.org/abs/2501.12948"
+            },
+            {
+              "title": "GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism (Huang et al., 2018)",
+              "discovery_id": "EFF-D102",
+              "chronology": "2018年11月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "層の列を複数の加速器に分け、微小バッチに分けて流す管路並列を提案した。",
+                "ほぼ線形の速度向上と活性再計算による記憶削減を報告し、管路の泡と記憶削減のトレードオフを示した。"
+              ],
+              "limitation": "分割アルゴリズムの本文は確認しておらず、通信やスケジューリングの詳細は扱わない。",
+              "primary_url": "https://arxiv.org/abs/1811.06965"
+            },
+            {
+              "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (Rajbhandari et al., 2019)",
+              "discovery_id": "EFF-D103",
+              "chronology": "2019年10月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "データ並列とモデル並列に残る記憶の冗長性を、最適化状態・勾配・パラメータの細断で取り除いた。",
+                "装置数に応じて学習可能なモデル規模を伸ばし、本稿の系譜整理ではFSDPへ続く完全細断データ並列の土台として扱う。"
+              ],
+              "limitation": "通信量の解析の全体は確認しておらず、実装や性能の独立確認はない。",
+              "primary_url": "https://arxiv.org/abs/1910.02054"
+            },
+            {
+              "title": "ZeRO-Offload: Democratizing Billion-Scale Model Training (Ren et al., 2021)",
+              "discovery_id": "EFF-D104",
+              "chronology": "2021年1月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "データと計算をCPUへ退避し、データ移動を抑えることで、単一GPUで13B以上のモデルを学習する構成を示した。",
+                "V100で10Bモデルを学習した際に毎GPU40テラフロップスを報告した。"
+              ],
+              "limitation": "スケジューリング設計の本文は確認しておらず、数値は論文の報告に限る。",
+              "primary_url": "https://arxiv.org/abs/2101.06840"
+            },
+            {
+              "title": "Training Deep Nets with Sublinear Memory Cost (Chen et al., 2016)",
+              "discovery_id": "EFF-D105",
+              "chronology": "2016年4月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "n層のネットワークで活性の保存を平方根程度に抑えるため、グラフ解析とその場での共有を用いる方法を示した。",
+                "記憶削減の代わりにバッチ当たり順伝播を1回余分に行う計算交換を明示し、活性チェックポインティングを単純な節約として読まない枠を与えた。"
+              ],
+              "limitation": "グラフ解析アルゴリズムの本文は確認しておらず、一般的な削減率は主張しない。",
+              "primary_url": "https://arxiv.org/abs/1604.06174"
+            },
+            {
+              "title": "PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel (Zhao et al., 2023)",
+              "discovery_id": "EFF-D106",
+              "chronology": "2023年4月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "完全細断データ並列を、処理系の振り分けとCUDAのキャッシュ割り当てに合わせて製品化した。",
+                "既存実装への変更を抑えて大規模学習を扱えるよう共同設計した。"
+              ],
+              "limitation": "共同設計の詳細は確認しておらず、実装の性能や他手法との比較は扱わない。",
+              "primary_url": "https://arxiv.org/abs/2304.11277"
+            },
+            {
+              "title": "DeepSpeed-Ulysses: System Optimizations for Enabling Training of Extreme Long Sequence Transformer Models (Jacobs et al., 2023)",
+              "discovery_id": "EFF-D107",
+              "chronology": "2023年9月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "系列の次元に沿って分割し、頭部を全対全で交換する系列並列を提案した。",
+                "バッチ・テンソル・管路並列が届かない極端に長い系列の学習を可能にする。"
+              ],
+              "limitation": "通信効率の解析の全体は確認しておらず、本文の数値は独立確認していない。",
+              "primary_url": "https://arxiv.org/abs/2309.14509"
+            },
+            {
+              "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context (Liu et al., 2023)",
+              "discovery_id": "EFF-D108",
+              "chronology": "2023年10月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "区画ごとの注意と順伝播を装置の環状配置で分散する。",
+                "KV区画の通信を計算と重ねることで、学習可能な文脈を装置数倍に伸ばす。"
+              ],
+              "limitation": "重なり解析の全体は確認しておらず、実装や性能の独立確認はない。",
+              "primary_url": "https://arxiv.org/abs/2310.01889"
+            }
+          ]
+        },
+        {
+          "package_id": "p3-moe",
+          "theme_at_a_glance": [
+            {
+              "label": "疎なゲートの出発点",
+              "text": "上位の専門家だけを選ぶ学習と負荷を均す損失、専門家並列と容量係数、上位1件選択への単純化を分けて読む。",
+              "discovery_ids": [
+                "EFF-D010",
+                "EFF-D011",
+                "EFF-D012"
+              ]
+            },
+            {
+              "label": "細粒度・共有・現行系譜",
+              "text": "開放重みの混合専門家、細粒度と共有専門家、潜在注意との結合、Qwen系の幅、V4系の報告とカードを、系譜と報告範囲つきで置く。",
+              "discovery_ids": [
+                "EFF-D013",
+                "EFF-D014",
+                "EFF-D015",
+                "EFF-D016",
+                "EFF-D017",
+                "EFF-D124"
+              ]
+            },
+            {
+              "label": "通信・計算・深さ方向",
+              "text": "専門家並列の送受信、異種CPU/GPU配置、専門家がトークンを選ぶ方式、区画疎行列カーネル、層ごとの参加上限と早期終了を並べる。",
+              "discovery_ids": [
+                "EFF-D064",
+                "EFF-D051",
+                "EFF-D133",
+                "EFF-D134",
+                "EFF-D115",
+                "EFF-D116"
+              ]
+            }
+          ],
+          "narrative_sections": [
+            {
+              "heading": "条件付き計算の系譜",
+              "paragraphs": [
+                {
+                  "text": "混合専門家の出発点は、トークンごとに一部の専門家だけを選ぶまばらなゲートと、負荷を均す補助損失にある。Shazeerらは学習される上位1件・上位k件のゲートを導入し、パラメータ容量とトークン当たり計算量を分離した。GShardは専門家並列と細断された送受信で単一装置の記憶を超えて拡張し、トークン溢れを扱う容量係数の仕組みを持ち込んだ。Switch Transformerは上位1件の選択に単純化して通信と振り分けを簡素化する代わりに、ゲートの表現力を絞る選択を示した。いずれもゲート式や学習表の全体は確認しておらず、仕組みの整理に留める。",
+                  "discovery_ids": [
+                    "EFF-D010",
+                    "EFF-D011",
+                    "EFF-D012"
+                  ]
+                },
+                {
+                  "text": "その後の展開では、開放重みのMixtralが8つの専門家から上位2件を選び、トークン当たりおよそ13Bを活性化する構成を示した。DeepSeekMoEは専門家を細粒度の特化家と共通知識を担う共有専門家に分け、装置数を制限した経路で通信を抑える。DeepSeek-V2はこの細粒度・共有の設計に多頭潜在注意を組み合わせ、236B総パラメータ・21B活性パラメータとし、KV圧縮と疎な計算を同時に掲げた。Qwen3の報告は高密度と混合専門家を含む0.6Bから235B級の幅を示し、Qwen3-Next以降の効率重視のハイブリッドへ連続する系譜として読まれる。V4-Flashのモデルカードは284B総・13B活性の混合専門家に圧縮注意とハイブリッド注意、多様体制約付き超接続、FP4専門家とFP8の混合精度を記すが、カード本文は取得しておらず、記述は要旨と報告の補強に限る。DeepSeek-V4の技術報告はMoEと複数トークン予測の継承、多様体制約付き超接続、圧縮・疎な注意のハイブリッド、直交化更新、細粒度の専門家並列を節の構造として記すが、節ごとの定式と評価表は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D013",
+                    "EFF-D014",
+                    "EFF-D015",
+                    "EFF-D016",
+                    "EFF-D017",
+                    "EFF-D124"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "計算・通信・深さの条件付け",
+              "paragraphs": [
+                {
+                  "text": "専門家の選択を支えるのは、通信と計算カーネルの両面である。DeepEPは学習と推論のための専門家並列の送受信ライブラリとして、DeepSeek規模の振り分けと統合を担う。MegaBlocksは混合専門家をブロック疎行列として定式化し、専用のGPUカーネルでトークンを落とさず処理し、比較対象に対して40%の学習短縮や2.4倍の速度を報告する。両者は通信と計算の相補的な要素として読めるが、ライブラリのコードやベンチマーク数値は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D064",
+                    "EFF-D134"
+                  ]
+                },
+                {
+                  "text": "ルーティングの対象を変える発想もある。Expert Choiceはトークンが専門家を選ぶのではなく、専門家が上位k件のトークンを選ぶ方式で、各専門家の容量を固定しつつトークンごとの専門家数を可変にする。Mixture-of-Depthsは層ごとに参加するトークン数を上位k件で絞り、静的な計算グラフのまま系列方向と深さ方向に計算量を不均等配分する。これは専門家選択とは別の軸であり、名前の近さだけで混同しない。LayerSkipは層の脱落と早期終了損失で早い層の終了精度を高め、早い層の草案を残りの層で検証する自己推測復号につなげる。異種配置では、KTransformersがCPUとGPUに専門家を置き分けてオフロードし、総パラメータが大きく活性の小さい混合専門家の重み記憶問題に対応する。これらも容量配分・脱落スケジュール・詳細表の全体は確認しておらず、仕組みの水準に留める。",
+                  "discovery_ids": [
+                    "EFF-D133",
+                    "EFF-D115",
+                    "EFF-D116",
+                    "EFF-D051"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timeline": [
+            {
+              "label": "2017–2021年",
+              "text": "まばらなゲート、専門家並列と容量係数、上位1件選択への単純化が提示される。",
+              "discovery_ids": [
+                "EFF-D010",
+                "EFF-D011",
+                "EFF-D012"
+              ]
+            },
+            {
+              "label": "2022年",
+              "text": "専門家がトークンを選ぶ方式と、区画疎行列による混合専門家の計算カーネルが示される。",
+              "discovery_ids": [
+                "EFF-D133",
+                "EFF-D134"
+              ]
+            },
+            {
+              "label": "2024年",
+              "text": "細粒度・共有専門家、開放重み混合専門家、潜在注意との結合、深さ方向の条件付け、層脱落が並ぶ。",
+              "discovery_ids": [
+                "EFF-D014",
+                "EFF-D013",
+                "EFF-D015",
+                "EFF-D115",
+                "EFF-D116"
+              ]
+            },
+            {
+              "label": "2026年",
+              "text": "V4系のモデルカードと技術報告が、注意・精度・更新・並列を含む構成を記述する。",
+              "discovery_ids": [
+                "EFF-D017",
+                "EFF-D124"
+              ]
+            }
+          ],
+          "synthesis": {
+            "heading": "必要な部分だけ動かす工夫の読み分け",
+            "paragraphs": [
+              {
+                "text": "混合専門家、深さ方向の参加制限、早期終了、異種配置は、いずれも全体を動かさずに要所だけを動かす発想だが、選ぶ対象と支払うコストが違う。専門家選択はパラメータ容量とトークン当たり計算を分け、深さ方向の制限は計算グラフを保ったまま層ごとの参加を変え、早期終了は層を飛ばし、異種配置は重みの置き場所を変える。総パラメータ、活性パラメータ、記憶占有、通信量、振り分けの負荷を分けて見る必要がある。",
+                "discovery_ids": [
+                  "EFF-D010",
+                  "EFF-D014",
+                  "EFF-D115",
+                  "EFF-D116",
+                  "EFF-D051"
+                ]
+              },
+              {
+                "text": "条件として、専門家ごとの微小評価や粒度走査、ゲート式、潜在注意の定式と評価表、通信カーネルの速度表、容量配分や脱落スケジュールの全体は確認していない。V4-Flashのカード本文は取得しておらず、V4報告も節の構造と要旨の範囲に留まる。本版で扱わない他系統の機構は対象外であり、数値の比較は行わない。",
+                "discovery_ids": [
+                  "EFF-D014",
+                  "EFF-D015",
+                  "EFF-D017",
+                  "EFF-D124"
+                ]
+              }
+            ]
+          },
+          "reader_claim_boundary": [
+            {
+              "text": "本節の記述は要旨・節・カードの範囲に限定される。ゲート式、粒度走査やアブレーション、潜在注意の定式と評価表、通信カーネルや速度表、容量配分・脱落スケジュールの全体は確認していない。モデルカードの本文が未取得の項目は要約と他報告による補強に留める。",
+              "discovery_ids": [
+                "EFF-D010",
+                "EFF-D014",
+                "EFF-D017",
+                "EFF-D124",
+                "EFF-D051"
+              ]
+            }
+          ],
+          "technical_notes": [
+            {
+              "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (Shazeer et al., 2017)",
+              "discovery_id": "EFF-D010",
+              "chronology": "2017年1月23日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "学習される上位1件・上位k件のまばらなゲートと、負荷を均す補助損失を導入し、パラメータ容量とトークン当たり計算量を分離した。",
+                "このゲートと負荷均衡の定式が、GShardやSwitchをはじめとする後続の上位k経路の仕組みの祖先になった。"
+              ],
+              "limitation": "ゲート式やLSTM実験表の全体は確認しておらず、仕組みの整理に留める。",
+              "primary_url": "https://arxiv.org/abs/1701.06538"
+            },
+            {
+              "title": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding (Lepikhin et al., 2020)",
+              "discovery_id": "EFF-D011",
+              "chronology": "2020年6月30日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "専門家並列と細断された送受信で、単一装置の記憶を超えて混合専門家を拡張し、トークン溢れを扱う容量係数の仕組みを持ち込んだ。",
+                "著者らは、自動細断がまばらな拡張をコンパイラで扱えるようにし、その後の大規模混合専門家学習の前提になると述べる。"
+              ],
+              "limitation": "細断注釈や翻訳ベンチマーク表の全体は確認しておらず、数値は扱わない。",
+              "primary_url": "https://arxiv.org/abs/2006.16668"
+            },
+            {
+              "title": "DeepSeekMoE: Towards the Ultimate Specialist Lexicon (DeepSeek-AI, 2024)",
+              "discovery_id": "EFF-D014",
+              "chronology": "2024年1月11日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "専門家を細粒度の特化家と、共通の知識を担う共有専門家に分ける設計を提案した。",
+                "装置数を制限した経路で通信を抑え、本稿の系譜整理ではこの設計をDeepSeek-V2・V3からV4系へ引き継がれた機構として扱う。"
+              ],
+              "limitation": "専門家粒度の走査を含むアブレーション表の全体は確認しておらず、数値は扱わない。",
+              "primary_url": "https://arxiv.org/abs/2401.06066"
+            },
+            {
+              "title": "DeepEP (DeepSeek expert-parallel communication library)",
+              "discovery_id": "EFF-D064",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "学習と推論のための専門家並列の送受信ライブラリとして、DeepSeek規模の振り分けと統合を担う。",
+                "本稿の整理では、計算側のMegaBlocksに対する通信側のライブラリとして対比する。"
+              ],
+              "limitation": "ライブラリのコードとベンチマーク数値は確認しておらず、性能を独立に確認したものではない。",
+              "primary_url": "https://github.com/deepseek-ai/DeepEP"
+            },
+            {
+              "title": "Mixture-of-Depths: Dynamically allocating compute in transformer-based language models (Raposo et al., 2024)",
+              "discovery_id": "EFF-D115",
+              "chronology": "2024年4月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "層ごとに参加するトークン数を上位k件の経路で上限づけ、静的な計算グラフのまま系列方向と深さ方向に計算量を不均等配分する方法を提案した。",
+                "経路の対象が専門家選択ではなく深さ方向の参加である点で、混合専門家とは別の条件付き計算として区別される。"
+              ],
+              "limitation": "容量配分の分析の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2404.02258"
+            },
+            {
+              "title": "Switch Transformers: Scaling to Trillion Parameter Models (Fedus et al., 2021)",
+              "discovery_id": "EFF-D012",
+              "chronology": "2021年1月11日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "混合専門家の経路を上位1件の専門家選択に単純化し、負荷均衡損失と組み合わせた。",
+                "ルーティングの表現力を絞る代わりに、通信と振り分けを簡素にする設計を示した。"
+              ],
+              "limitation": "拡張曲線や多言語表の全体は確認しておらず、性能の数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2101.03961"
+            },
+            {
+              "title": "Mixtral of Experts (Jiang et al., 2024)",
+              "discovery_id": "EFF-D013",
+              "chronology": "2024年1月8日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "8つの専門家から上位2件を選ぶ開放重みの混合専門家で、大規模閉鎖研究室の外でも競争力のあるまばらな活性化の品質を示した。",
+                "トークン当たりおよそ13Bのパラメータを活性化する構成を採り、専門家の常駐・オフロード・経路の費用をコミュニティで議論する契機になった。"
+              ],
+              "limitation": "経路分析やベンチマーク表の全体は確認しておらず、活性パラメータの数は確立された水準の記述に限る。",
+              "primary_url": "https://arxiv.org/abs/2401.04088"
+            },
+            {
+              "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (2024)",
+              "discovery_id": "EFF-D015",
+              "chronology": "2024年5月7日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "DeepSeekMoEと多頭潜在注意を組み合わせ、236B総パラメータ・21B活性パラメータの混合専門家モデルを提示した。",
+                "KV圧縮とまばらな計算を同時に第一級の主張とし、MLAがDeepSeek系のKV設計へ入る分岐点になった。"
+              ],
+              "limitation": "MLAの定式やベンチマーク表の全体は確認しておらず、性能数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2405.04434"
+            },
+            {
+              "title": "Qwen3 Technical Report (Qwen Team, 2025)",
+              "discovery_id": "EFF-D016",
+              "chronology": "2025年5月14日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "Qwen3の報告は高密度と混合専門家を含む0.6Bから235B級のモデル群の幅を記録する。",
+                "本稿の系譜整理では、この幅が効率重視のQwen3-Next以降のハイブリッドへ続く前段として置かれる。"
+              ],
+              "limitation": "モデル群のベンチマーク表の全体は確認しておらず、個別モデルの数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2505.09388"
+            },
+            {
+              "title": "DeepSeek-V4-Flash model card (Hugging Face)",
+              "discovery_id": "EFF-D017",
+              "chronology": "2026年4月23日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "284B総・13B活性の混合専門家チェックポイントに、圧縮注意とハイブリッド注意、多様体制約付きの超接続を記す。",
+                "FP4専門家とFP8の混合精度を採用する構成として記録される。"
+              ],
+              "limitation": "モデルカードの本文は取得しておらず、記述は要旨とV4報告による補強の範囲に限る。精度の変種や各ミラーの許諾文字列は版の結びつけが未確認で、確定値として引用しない。",
+              "primary_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+            },
+            {
+              "title": "KTransformers (heterogeneous CPU/GPU MoE execution)",
+              "discovery_id": "EFF-D051",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "混合専門家をCPUとGPUに異種配置し、専門家をオフロードする。",
+                "総パラメータが大きく活性の小さいモデルの重み記憶問題を扱う。本稿では重み容量と活性計算を分ける配置として整理する。"
+              ],
+              "limitation": "リポジトリは取得しておらず、仕組みの記述の水準に留める。",
+              "primary_url": "https://github.com/kvcache-ai/ktransformers"
+            },
+            {
+              "title": "Mixture-of-Experts with Expert Choice Routing (Zhou et al., 2022)",
+              "discovery_id": "EFF-D133",
+              "chronology": "2022年2月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "トークンが専門家を選ぶのではなく、専門家が上位k件のトークンを選ぶ方式を提案する。",
+                "各専門家の容量を固定しつつ、トークンごとの専門家数を可変にする。"
+              ],
+              "limitation": "学習短縮の分析の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2202.09368"
+            },
+            {
+              "title": "MegaBlocks: Efficient Sparse Training with Mixture-of-Experts (Gale et al., 2022)",
+              "discovery_id": "EFF-D134",
+              "chronology": "2022年11月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "混合専門家をブロック疎行列として定式化し、専用のGPUカーネルでトークンを落とさず処理する。",
+                "比較対象に対して40%の学習短縮と、Megatron-LMの密な実装に対して2.4倍の速度を報告した。"
+              ],
+              "limitation": "カーネル設計や速度表の全体は確認しておらず、数値は独立確認していない。",
+              "primary_url": "https://arxiv.org/abs/2211.15841"
+            },
+            {
+              "title": "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding (Elhoushi et al., 2024)",
+              "discovery_id": "EFF-D116",
+              "chronology": "2024年4月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "層の脱落と早期終了損失で学習し、早い層が精度よく終了できるようにしたうえで、早い層の草案を残りの層で検証する自己推測復号を行う。",
+                "別の草案モデルを要さずに条件付き深さと復号加速を結ぶ点で、二つの系統を橋渡しする。"
+              ],
+              "limitation": "脱落スケジューリングや速度表の全体は確認しておらず、数値は独立確認していない。",
+              "primary_url": "https://arxiv.org/abs/2404.16710"
+            },
+            {
+              "title": "DeepSeek-V4 technical report (2026)",
+              "discovery_id": "EFF-D124",
+              "chronology": "2026年4月26日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "V3からMoEと複数トークン予測を継承しつつ、多様体制約付き超接続、圧縮と疎な注意のハイブリッド、直交化更新、細粒度の専門家並列を記す。",
+                "1.6T総・49B活性のProと284B総・13B活性のFlashを32T超のトークンで学習し、Pro-Maxや100万文脈での計算・KV削減を報告する節構成を持つ。"
+              ],
+              "limitation": "節ごとの定式と評価表は未確認であり、数値は要旨・節の報告として扱う。",
+              "primary_url": "https://arxiv.org/abs/2606.19348"
+            }
+          ]
+        },
+        {
+          "package_id": "p4-attention-engram",
+          "theme_at_a_glance": [
+            {
+              "label": "共有と精密計算",
+              "text": "頭を共有してKVを減らす方式、近似せず読み書きを減らす注意、機種依存の並列・低精度最適化、局所窓と学習型の疎注意を並べる。",
+              "discovery_ids": [
+                "EFF-D018",
+                "EFF-D019",
+                "EFF-D020",
+                "EFF-D021",
+                "EFF-D022",
+                "EFF-D025",
+                "EFF-D026"
+              ]
+            },
+            {
+              "label": "系列混合の設計変更",
+              "text": "選択的状態空間、ゲート付き差分、Qwen系の3対1ハイブリッド、Kimi系の細粒度ゲート付き線形注意を、計算・記憶の置き場所を変える設計として扱う。",
+              "discovery_ids": [
+                "EFF-D023",
+                "EFF-D024",
+                "EFF-D008",
+                "EFF-D027"
+              ]
+            },
+            {
+              "label": "疎な注意とKV管理",
+              "text": "DeepSeek系の疎な注意とKV圧縮、GLM系の採用、KVキャッシュの選択・追い出し・オフロード・外部化を、報告条件つきで置く。",
+              "discovery_ids": [
+                "EFF-D123",
+                "EFF-D125",
+                "EFF-D031",
+                "EFF-D128",
+                "EFF-D083",
+                "EFF-D109",
+                "EFF-D110",
+                "EFF-D111",
+                "EFF-D112",
+                "EFF-D114"
+              ]
+            },
+            {
+              "label": "条件付き記憶",
+              "text": "Engramの疎な参照による条件付き記憶と、Qwen側のホストn-gram表との関係を、派生の断定を避けて並行・未解決として読む。",
+              "discovery_ids": [
+                "EFF-D143",
+                "EFF-D144"
+              ]
+            }
+          ],
+          "narrative_sections": [
+            {
+              "heading": "KV共有と精密な注意",
+              "paragraphs": [
+                {
+                  "text": "注意機構のメモリ削減は、鍵と値の頭を共有する方向から始まった。MQAは全クエリ頭で単一の鍵・値頭を共有し、KVキャッシュの占有量を頭数分の1程度に減らすが、品質のコストを伴う。GQAはクエリ頭をグループ化して共有KV頭を参照し、学習済みのMHAチェックポイントからの再学習で到達できるため、MLA以前の標準的なKV削減として広がった。KV占有の漸近的な性質はこれら共有方式や疎注意で変わり、後述の精密な注意カーネルはそこを変えない。",
+                  "discovery_ids": [
+                    "EFF-D018",
+                    "EFF-D019"
+                  ]
+                },
+                {
+                  "text": "もう一つの方向は、近似を入れずに記憶の読み書きを減らすIO効率の工夫である。FlashAttentionはタイリングとオンラインsoftmaxで正確な注意を計算し、HBMの読み書きを抑えて大きな実時間短縮を得る。FlashAttention-2は並列性と作業分割を組み替えて初代の約2倍を報告し、FlashAttention-3はHopper世代の非同期実行とFP8経路を活かす。同じ数式でも機種世代で実現効率が変わる点が重要であり、KVの漸近的な削減とは区別する。局所注意では、Mistral 7BのスライディングウィンドウとGQAの組み合わせが実用の基準になり、NSAは圧縮・選択・滑走を階層的に組み合わせる疎注意をハードウェアに寄り添うカーネルで端から端まで学習する。これらの複雑さの証明、分割の詳細、ベンチマーク表の全体は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D020",
+                    "EFF-D021",
+                    "EFF-D022",
+                    "EFF-D025",
+                    "EFF-D026"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "系列混合と2026年の旗艦",
+              "paragraphs": [
+                {
+                  "text": "系列混合の側では、入力に応じて状態を選ぶMambaの選択的状態空間が線形時間の混合を提示し、ゲート付き差分ネットワークは差分更新則にスカラーのゲートを加えて再帰側の記憶制御を改善した。Qwen3.8-Flash-Nextの報告は、3層のゲート付き差分ネットと1層の注意を交互に置くハイブリッドに、ホスト側に置く51Bのn-gram表と単一の複数トークン予測層を組み合わせる構成を記す。125B総・6B活性に51Bのホストn-gram表を加える構成で、Qwen3.8-27B-Baseに対して14指標すべて、Qwen3.7-Plus-Baseに対して8/14で優位に立ち、残りも2.6ポイント以内に収まると報告される。条件は約3分の1の活性パラメータ・学習トークン・約9分の1のFLOPsであり、提供側・著者側の報告で表ごとの分解や独立再現はない。評価は損失と指標、学習・前処理・復号の費用、ハイパーパラメータと安定性の3軸で行い、n-gram語彙を増やすと損失は単調に下がる一方で正答率は飽和する乖離も報告されている。",
+                  "discovery_ids": [
+                    "EFF-D008",
+                    "EFF-D023",
+                    "EFF-D024",
+                    "EFF-D029"
+                  ]
+                },
+                {
+                  "text": "Kimi Linearは、ゲート付き差分ネットワークを細かいゲートで拡張したKDAを、区画単位のDPLR変形アルゴリズムで計算し、KDAと完全注意を3対1で交互配置して全体の流れを保つ。同一条件の比較で完全な多頭潜在注意に対してKVを75%削減し、100万トークンで復号を6倍にすると報告するが、課題ごとの表は節の範囲で独立再現は残る。KDAカーネル、vLLM経路、モデルチェックポイントは公開されており、第三者の追試を可能にする面がある一方、コードの監査やカーネルの数値・性能は確認していない。報告書の許諾は非商用・改変不可であり、モデル重みの許諾とは区別して扱う必要がある。Qwen側の実行環境文書はプレビュー版の262K文脈と本番API版の1M文脈・道具呼び出しを区別し、SGLang・vLLM・TokenSpeed・KTransformersの対応行列を示すが、行列や脚注の本文は未確認である。",
+                  "discovery_ids": [
+                    "EFF-D027",
+                    "EFF-D028",
+                    "EFF-D132",
+                    "EFF-D127"
+                  ]
+                },
+                {
+                  "text": "DeepSeek系では、V3.2の報告がLightning Indexer（稲妻型索引器）と細粒度の上位k選択を多頭潜在注意のMQAモードの下で使い、V3.1-Terminusからの継続学習で唯一の構成変更とする疎な注意を述べる。索引器の式は少数の頭でFP8実装可能な形とされ、疎な注意を入れてもV3.1-Terminusと同等のEloを保つと報告される。V4.1-Flashの報告は552Bのマルチモーダル混合専門家、100万文脈、符号化（前処理）8B・復号（デコード）16Bを活性化する構成、Full・Reindex・Reuseの3モードが大域KVと索引器のKを共有するCSA2、学習時のFP4大域KV、SWAの有界再生による永続記憶の削減を記す。ただし図ごとのベンチマーク数値や評価スキャフォールド設定は未確認であり、図を根拠にした数値は引用しない。告知頁は552B構成とHBM・SSD上のKV削減、API提供と価格を告知の範囲で示すが、本文は取得しておらず技術報告の所在も告知水準に留まる。GLM-5の報告は744B総・40B活性でDeepSeek由来の疎な注意をMLA・SimpleGDNとともに採用し、非同期強化学習基盤を記す。他研究室への採用は機構の広がりを示すが、導入詳細や評価表の全体は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D123",
+                    "EFF-D125",
+                    "EFF-D031",
+                    "EFF-D128",
+                    "EFF-D083"
+                  ]
+                },
+                {
+                  "text": "KVキャッシュの管理では、H2Oが少数の重いトークンと直近のトークンを残す観察、StreamingLLMが先頭のアテンションシンク（吸着）トークンとスライディングウィンドウを保つことで流れ作業の生成を補うこと、SnapKVがプロンプト末尾の観察窓から頭ごとの重要位置を選んで微調整なしで圧縮KVを使うことを示した。PyramidKVは層ごとにKV予算を変える。LMCacheはKVの再利用・オフロード・分離を特定の実行基盤から外へ出す層として位置づけられる。いずれも本文の分析や評価表の全体は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D109",
+                    "EFF-D110",
+                    "EFF-D111",
+                    "EFF-D112",
+                    "EFF-D114"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "条件付き記憶 Engram",
+              "paragraphs": [
+                {
+                  "text": "Engramは、記号の埋め込みをトークナイザ圧縮・多頭ハッシュ・文脈付きゲート・多分岐統合で引き直し、O(1)参照で静的記憶と計算を付け替える条件付き記憶の試みである。混合専門家の計算と静的記憶の配分を入れ替えるスパース配分則を提案し、同規模・同FLOPsの混合専門家に対して27Bモデルで複数指標の改善を著者側が報告する。配分曲線の点や学習費用の会計は未確認であり、数値は著者報告として扱う。公式リポジトリはデモ、論文PDF、評価図を公開するが、コード・デモ・図の中身は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D143",
+                    "EFF-D144"
+                  ]
+                },
+                {
+                  "text": "条件付き記憶は、混合専門家による条件付き計算と相補的な疎性の軸として読める。ただしEngramとQwen側のホストn-gram表の間に確立した派生関係があるとは言えず、両者は計算と記憶の圧力に対する並行した応答として扱う。Qwen側のn-gram表の系譜整理は次章で扱う。",
+                  "discovery_ids": [
+                    "EFF-D143"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timeline": [
+            {
+              "label": "2019–2023年",
+              "text": "KV共有（MQA・GQA）、IO効率の正確な注意、選択的状態空間、局所窓とGQAの組み合わせ、KVの追い出し・保持の工夫が並ぶ。",
+              "discovery_ids": [
+                "EFF-D018",
+                "EFF-D019",
+                "EFF-D020",
+                "EFF-D023",
+                "EFF-D025",
+                "EFF-D109",
+                "EFF-D110"
+              ]
+            },
+            {
+              "label": "2024–2025年",
+              "text": "精密注意の並列化と低精度化、ゲート付き差分、学習型の疎注意、KV選択の観察窓、V3.2の疎注意報告、Kimi Linearの提案が続く。",
+              "discovery_ids": [
+                "EFF-D021",
+                "EFF-D022",
+                "EFF-D024",
+                "EFF-D026",
+                "EFF-D111",
+                "EFF-D125",
+                "EFF-D027"
+              ]
+            },
+            {
+              "label": "2026年",
+              "text": "Qwen3.8、V4.1、Engram、GLM系の報告と文書が、注意・記憶・精度・再生を組み合わせた構成を記す。",
+              "discovery_ids": [
+                "EFF-D008",
+                "EFF-D123",
+                "EFF-D143",
+                "EFF-D128",
+                "EFF-D083"
+              ]
+            }
+          ],
+          "synthesis": {
+            "heading": "注意と記憶の置き場所を分けて読む",
+            "paragraphs": [
+              {
+                "text": "ここでは、正確さを保ったままIOを減らす注意、計算や記憶の漸近を変える疎注意・線形系列混合、KVキャッシュの選択と追い出し・オフロード、条件付き記憶を分けて扱う。MQAやGQAはKVの頭数を減らし、FlashAttentionは演算を近似せず読み書きを減らし、Mambaやゲート付き差分は系列混合の構造を変え、CSA2やSWA有界再生は大域KVと永続記憶の置き場所を変える。Engramは静的記憶を疎に参照する別の軸であり、混合専門家の計算配分とは相補的だが、Qwen側のn-gram表との派生関係は未解決である。",
+                "discovery_ids": [
+                  "EFF-D018",
+                  "EFF-D020",
+                  "EFF-D023",
+                  "EFF-D027",
+                  "EFF-D123",
+                  "EFF-D143"
+                ]
+              },
+              {
+                "text": "条件として、提供側・著者側の比率や勝ちは報告条件つきで、表ごとの分解、課題ごとの表、図ごとの数値と評価スキャフォールド、配分曲線や学習費用、カーネルの数値と振る舞いは確認していない。独立した再現や監査はなく、由来の断定や普遍の証明にはしない。Engramの節では、検索の先行例の境界やQwen側の派生関係の評価は本稿の対象外であり、並行・未解決という限定を保つ。",
+                "discovery_ids": [
+                  "EFF-D008",
+                  "EFF-D027",
+                  "EFF-D123",
+                  "EFF-D143"
+                ]
+              }
+            ]
+          },
+          "reader_claim_boundary": [
+            {
+              "text": "本節は要旨・節・告知・モデルカードの範囲で注意と記憶の設計を整理する。表ごとの分解、課題ごとの表、図ごとの数値や評価スキャフォールド、索引の温め手順、配分曲線や学習費用、カーネルの数値と振る舞いは確認していない。提供側・著者側の比率や比較は条件つきで、独立再現や監査は行っていない。",
+              "discovery_ids": [
+                "EFF-D008",
+                "EFF-D027",
+                "EFF-D123",
+                "EFF-D143",
+                "EFF-D125"
+              ]
+            },
+            {
+              "text": "条件付き記憶については、Engramを混合専門家と相補的な疎性の軸として扱い、Qwen側のn-gram表との派生関係は並行・未解決のままにする。検索先行例の境界評価は本稿の対象外である。",
+              "discovery_ids": [
+                "EFF-D143",
+                "EFF-D144"
+              ]
+            }
+          ],
+          "technical_notes": [
+            {
+              "title": "On the Design of Qwen3.8-Next Architecture (Qwen Team, 2026)",
+              "discovery_id": "EFF-D008",
+              "chronology": "2026年8月31日 公開（参照記録: 2026年11月1日）",
+              "technical_points": [
+                "125B総・6B活性に51Bのホストn-gram表を加える構成で、Qwen3.8-27B-Baseに対して14指標すべて、Qwen3.7-Plus-Baseに対して8/14で優位に立ち、残りも2.6ポイント以内に収まると著者側が報告する。条件は約3分の1の活性パラメータ・学習トークン・約9分の1のFLOPsである。",
+                "損失と指標、学習・前処理・復号の費用、ハイパーパラメータと安定性の3軸で評価し、4分岐と要素ごとのゲートを持つ残余接続や、n-gram語彙の増加で損失は下がるが正答率が飽和する乖離を報告する。"
+              ],
+              "limitation": "表ごとの分解や疎な注意の評価詳細は確認しておらず、提供側・著者側の比率は条件付きとして扱う。",
+              "primary_url": "https://arxiv.org/pdf/2608.30320v1"
+            },
+            {
+              "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)",
+              "discovery_id": "EFF-D020",
+              "chronology": "2022年5月27日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "タイル化とオンラインsoftmaxで正確な注意を計算し、HBMの読み書きを抑える。",
+                "近似を入れずに大きな実時間短縮を得て、IO効率を狙う工夫と計算・記憶の漸近を変える方式を区別する軸になる。"
+              ],
+              "limitation": "IO複雑さの証明やベンチマーク表の全体は確認しておらず、数値は独立確認していない。",
+              "primary_url": "https://arxiv.org/abs/2205.14135"
+            },
+            {
+              "title": "Kimi Linear: An Expressive, Efficient Attention Architecture (Moonshot AI, 2025)",
+              "discovery_id": "EFF-D027",
+              "chronology": "2025年11月1日 公開（参照記録: 2026年11月1日）",
+              "technical_points": [
+                "ゲート付き差分ネットワークを細かいゲートで拡張したKDAを区画単位の変形アルゴリズムで計算し、KDAと完全注意を3対1で交互配置して全体の流れを保つ。",
+                "48B総・3B活性の構成で、同一条件の比較において完全な多頭潜在注意に対してKVを75%削減し、100万文脈で復号を6倍にすると報告する。KDAカーネル、推論基盤経路、チェックポイントも公開されている。"
+              ],
+              "limitation": "課題ごとの表は節の範囲で、独立した再現は未了である。カーネルの数値と性能、リポジトリのコードは確認していない。報告書の許諾は非商用・改変不可で、重みの許諾とは区別する。",
+              "primary_url": "https://arxiv.org/pdf/2510.26692v2"
+            },
+            {
+              "title": "DeepSeek-V4.1-Flash technical report (2026)",
+              "discovery_id": "EFF-D123",
+              "chronology": "2026年9月17日 公開（参照記録: 2026年11月1日）",
+              "technical_points": [
+                "552Bのマルチモーダル混合専門家、100万文脈、符号化（前処理）8B・復号（デコード）16Bを活性化する構成を示す。",
+                "Full・Reindex・Reuseの3モードが大域KVと索引器のKを共有するCSA2、学習時のFP4大域KV（V4-Flash比1/4）、SWA有界再生（永続記憶1/8）、45Tトークンのマルチモーダル事前学習を記す。"
+              ],
+              "limitation": "図ごとのベンチマーク数値や評価スキャフォールド設定は未確認で、図を根拠に数値を引用しない。学習基盤とデータ整備の節は構造の範囲に留める。",
+              "primary_url": "https://arxiv.org/pdf/2609.19969v1"
+            },
+            {
+              "title": "Conditional Memory via Scalable Lookup / Engram (Cheng et al., 2026)",
+              "discovery_id": "EFF-D143",
+              "chronology": "2026年1月12日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "記号の埋め込みをトークナイザ圧縮、多頭ハッシュ、文脈付きゲート、多分岐統合で引き直し、O(1)参照で静的な記憶と計算を付け替える条件付き記憶を提案する。",
+                "混合専門家の計算と静的記憶の配分を入れ替える配分則を提案し、同規模・同FLOPsの混合専門家に対して27Bモデルで複数指標の改善を著者側が報告する。"
+              ],
+              "limitation": "配分曲線の点や学習費用の会計は未確認であり、数値は著者報告で独立再現はない。",
+              "primary_url": "https://arxiv.org/abs/2601.07372"
+            },
+            {
+              "title": "MoonshotAI/Kimi-Linear (GitHub)",
+              "discovery_id": "EFF-D028",
+              "chronology": "2025年10月29日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "KDAカーネル、推論基盤への統合経路、モデルチェックポイントを公開する。",
+                "本稿の評価では、公開チェックポイントが第三者による追試を可能にする一方、独立した追試はまだ欠けていると整理する。"
+              ],
+              "limitation": "コードの取得や監査、独立した再現は行っていない。",
+              "primary_url": "https://github.com/MoonshotAI/Kimi-Linear"
+            },
+            {
+              "title": "Qwen/Qwen3.8-Flash-Next README (Hugging Face)",
+              "discovery_id": "EFF-D029",
+              "chronology": "2026年8月26日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "125B総・6B活性に51Bのホスト退避n-gram表を加える構成を固定する。",
+                "3層のゲート付き差分ネットに1層の疎な注意を置く層パターンと、単一の複数トークン予測層を記す。"
+              ],
+              "limitation": "カード本文は取得しておらず、構成の事実は後続報告による補強の範囲に限る。カード上の自己報告ベンチマーク値は提供者側の主張として隔離する。",
+              "primary_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+            },
+            {
+              "title": "QwenLM/Qwen3.8-Flash-Next GitHub (report + README source of truth)",
+              "discovery_id": "EFF-D127",
+              "chronology": "2026年8月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "プレビュー版の262K文脈と本番API版の1M文脈・道具呼び出しを区別し、版をまたいだ数値の混用を防ぐ。",
+                "SGLang・vLLM・TokenSpeed・KTransformersの実行行列と、課題の脚注にある正規化の扱いをリポジトリ水準で記す。"
+              ],
+              "limitation": "リポジトリは取得しておらず、脚注の本文と実行行列の詳細は未確認である。",
+              "primary_url": "https://github.com/QwenLM/Qwen3.8-Flash-Next"
+            },
+            {
+              "title": "KDA kernel implementation (FLA) + vLLM path",
+              "discovery_id": "EFF-D132",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "FLAのKDAカーネルを第三者が実行できる実装として提供する。",
+                "KDAカーネルとvLLM経路がKimi Linearの配備可能性を論文の外へ広げる。"
+              ],
+              "limitation": "カーネルのコード、数値、性能は確認しておらず、独立した実行も行っていない。",
+              "primary_url": "https://github.com/fla-org/flash-linear-attention/tree/main/fla/ops/kda"
+            },
+            {
+              "title": "DeepSeek-V3.2 report (2025)",
+              "discovery_id": "EFF-D125",
+              "chronology": "2025年12月2日 公開（参照記録: 2026年11月1日）",
+              "technical_points": [
+                "少数の頭でFP8実装可能なLightning Indexer（稲妻型索引器）と細粒度の上位kトークン選択を、多頭潜在注意のMQAモードの下で使い、V3.1-Terminusからの継続学習で唯一の構成変更とする疎な注意を述べる。",
+                "疎な注意を入れても2025年11月10日評価でV3.1-Terminusと同等のEloを保つと報告する。高計算の変種Specialeは2025年IMO/IOI/ICPC/CMO金メダル水準でGemini-3.0-Proと同等と主張する。"
+              ],
+              "limitation": "索引器の温め手順とベンチマーク表は抜粋の範囲で、本文のアブレーション全体は確認していない。",
+              "primary_url": "https://arxiv.org/pdf/2512.02556v1"
+            },
+            {
+              "title": "GLM-5 technical report (Z.ai, 2026)",
+              "discovery_id": "EFF-D128",
+              "chronology": "2026年2月17日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "744B総・40B活性の基盤モデルとして、DeepSeek由来の疎な注意を多頭潜在注意と簡素なゲート付き差分ネットワークとともに採用し、エージェント型コーディング向けの非同期強化学習基盤で学習したと記す。",
+                "報告内のRULERアブレーションが、長文脈の忠実度測定と注意効率の主張を結びつける。"
+              ],
+              "limitation": "疎な注意採用の詳細、強化学習基盤の設計、ベンチマーク表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2602.15763"
+            },
+            {
+              "title": "Introducing DeepSeek-V4.1-Flash (DeepSeek official launch)",
+              "discovery_id": "EFF-D031",
+              "chronology": "2026年9月10日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "552Bの混合専門家で、HBM上で4分の1、SSD上で8分の1のKV削減を告知する。",
+                "API提供と時間帯別の価格を告知する。"
+              ],
+              "limitation": "告知頁の本文は取得しておらず、技術報告のURLは未確認である。数値や価格は告知の範囲として扱う。",
+              "primary_url": "https://www.deepseek.com/en/news/deepseek-v4-1-flash"
+            },
+            {
+              "title": "deepseek-ai/Engram official implementation",
+              "discovery_id": "EFF-D144",
+              "chronology": "2026年1月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "公式リポジトリがデモ、論文PDF、評価図を公開する。",
+                "本稿の整理では、デモと評価図がホストオフロードとアドレス指定の振る舞いを論文外で確認できる資料となる。"
+              ],
+              "limitation": "リポジトリのコード、デモ、図の中身は確認しておらず、性能や正しさの独立確認はない。",
+              "primary_url": "https://github.com/deepseek-ai/Engram"
+            },
+            {
+              "title": "Fast Transformer Decoding: One Write-Head Is All You Need / MQA (Shazeer, 2019)",
+              "discovery_id": "EFF-D018",
+              "chronology": "2019年11月12日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "全クエリ頭で単一の鍵・値頭を共有する。",
+                "KVキャッシュの占有量を頭数分の1程度に減らすが、品質のコストを伴う。"
+              ],
+              "limitation": "品質低下の表の全体は確認しておらず、数値のトレードオフは引用しない。",
+              "primary_url": "https://arxiv.org/abs/1911.02150"
+            },
+            {
+              "title": "GQA: Training Generalized Multi-Query Transformers from Multi-Head Checkpoints (Ainslie et al., 2023)",
+              "discovery_id": "EFF-D019",
+              "chronology": "2023年5月31日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "クエリ頭をグループ化して共有KV頭を参照する。",
+                "MHAチェックポイントからの再学習で到達できるため、完全な再学習なしに配備でき、MLA以前の標準的なKV削減として広がった。"
+              ],
+              "limitation": "再学習費用の表の全体は確認しておらず、性能の数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2305.13245"
+            },
+            {
+              "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning (Dao, 2023)",
+              "discovery_id": "EFF-D021",
+              "chronology": "2023年7月17日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "並列性と作業分割を組み替え、初代の正確な注意と等価なまま、およそ2倍の高速化を報告する。",
+                "KVキャッシュの漸近的な性質は変えず、記憶容量の緩和はMQA・GQA・MLA・疎注意の系統が担うと区別する（本稿の整理）。"
+              ],
+              "limitation": "分割の詳細やA100・H100の表の全体は確認しておらず、数値は独立確認していない。",
+              "primary_url": "https://arxiv.org/abs/2307.08691"
+            },
+            {
+              "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (Shah et al., 2024)",
+              "discovery_id": "EFF-D022",
+              "chronology": "2024年7月10日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "Hopper世代の非同期実行を活かして注意の高速化を図る。",
+                "FP8の低精度経路を用い、精度を保ちつつさらなる高速化を図る。"
+              ],
+              "limitation": "非同期管路の細部やHopperのベンチマーク表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2407.08608"
+            },
+            {
+              "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao, 2023)",
+              "discovery_id": "EFF-D023",
+              "chronology": "2023年12月1日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "入力に応じた選択性を状態空間モデルへ導入する。",
+                "ハードウェアに配慮した並列走査で、Transformerと競合する線形時間の系列混合を大規模に示す。"
+              ],
+              "limitation": "走査の定式やスケーリング表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2312.00752"
+            },
+            {
+              "title": "Gated DeltaNet (Yang et al., 2024)",
+              "discovery_id": "EFF-D024",
+              "chronology": "2024年12月12日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "差分更新則にスカラーのゲートを加える。",
+                "差分則による記憶制御でMamba2型の再帰を改善し、Kimiの差分注意やQwen3.8-Flash-Nextの3対1ハイブリッドにもつながる。"
+              ],
+              "limitation": "ゲートのアブレーション表の全体は確認しておらず、性能数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2412.06464"
+            },
+            {
+              "title": "Mistral 7B (Jiang et al., 2023)",
+              "discovery_id": "EFF-D025",
+              "chronology": "2023年10月10日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "Mistral 7Bの報告はスライディングウィンドウ注意を提示する。",
+                "GQAと組み合わせて実用の局所注意の基準を確立した。"
+              ],
+              "limitation": "スライディングウィンドウのアブレーション表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2310.06825"
+            },
+            {
+              "title": "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention (Yuan et al., 2025)",
+              "discovery_id": "EFF-D026",
+              "chronology": "2025年2月17日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "圧縮・選択・スライディングウィンドウを階層的に組み合わせる疎な注意を、端から端まで学習する。",
+                "ハードウェアに寄り添うカーネルを備え、推論時だけの間引きと区別する。"
+              ],
+              "limitation": "カーネルの詳細や速度表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2502.11089"
+            },
+            {
+              "title": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models (Zhang et al., 2023)",
+              "discovery_id": "EFF-D109",
+              "chronology": "2023年6月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "ごく一部のトークンが注意の値の大半を占めるという観察に基づき、重いトークンと直近のトークンをKVキャッシュとして残す。",
+                "KVキャッシュの追い出し（eviction）類型に置かれ、トークン選択（NSA/DSA）・配置（ページ/基数木）・オフロード（退避）とは別に扱う。"
+              ],
+              "limitation": "重いトークンの分析やベンチマーク表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2306.14048"
+            },
+            {
+              "title": "Efficient Streaming Language Models with Attention Sinks (Xiao et al., 2023)",
+              "discovery_id": "EFF-D110",
+              "chronology": "2023年9月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "先頭のアテンションシンク（吸着）に対応するKVとスライディングウィンドウを保つことで、流れ作業の生成で窓だけの注意の性能を取り戻す。",
+                "アテンションシンクの現象は、KVを追い出すどの方式もシンクを勘定に入れなければ性能を落とすという制約を与える。"
+              ],
+              "limitation": "アテンションシンク（吸着）の生起に関する分析の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2309.17453"
+            },
+            {
+              "title": "SnapKV: LLM Knows What You Are Looking for Before Generation (Li et al., 2024)",
+              "discovery_id": "EFF-D111",
+              "chronology": "2024年4月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "プロンプト末尾の観察窓から頭ごとの重要なKV位置を選ぶ。",
+                "微調整なしで圧縮したキャッシュに対して復号する。"
+              ],
+              "limitation": "投票クラスタの分析や長文脈の表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2404.14469"
+            },
+            {
+              "title": "PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling (Cai et al., 2024)",
+              "discovery_id": "EFF-D112",
+              "chronology": "2024年6月4日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "層ごとに注意の性質が異なることを利用し、KVキャッシュの予算を層に沿ってピラミッド状に配分する。",
+                "本稿の整理では、層ごとの予算配分をV4.1の層をまたぐ共有の分析にも文脈づける。"
+              ],
+              "limitation": "論文本文の漏斗アルゴリズムや評価の全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+              "primary_url": "https://arxiv.org/abs/2406.02069"
+            },
+            {
+              "title": "LMCache (external KV-cache layer)",
+              "discovery_id": "EFF-D114",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "KVキャッシュの再利用、オフロード、分離を特定の推論基盤から外へ出す層として、複数の実行系にまたがる共有を狙う。",
+                "Mooncake級のバックエンドを持ち、実行基盤からの独立した再利用とオフロードを一つの構成で組み合わせる。"
+              ],
+              "limitation": "リポジトリは取得しておらず、対応する実行基盤の行列や細部は未確認である。",
+              "primary_url": "https://github.com/LMCache/LMCache"
+            },
+            {
+              "title": "HF transformers GLM5-next doc (hybrid sparse+linear, mHC, 30T)",
+              "discovery_id": "EFF-D083",
+              "chronology": "2026年8月26日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "GLM5-nextのハイブリッドな疎注意と線形注意、多様体制約付き超接続の構成を、30Tトークンでの学習として記す。",
+                "この実装は複数トークン予測の層を含まないため、複数トークン予測による受容の利得はこの移植にはそのまま移らない。"
+              ],
+              "limitation": "文書頁は取得しておらず、記述は要約の範囲に限られる。",
+              "primary_url": "https://raw.githubusercontent.com/huggingface/transformers/main/docs/source/en/model_doc/glm5_next.md"
+            }
+          ]
+        },
+        {
+          "package_id": "p5-decoding-testtime",
+          "theme_at_a_glance": [
+            {
+              "label": "草案と検証",
+              "text": "草案と検証の推測的復号、受容基準、多頭・特徴・動的木の草案、モデル自身の層で草案する文書を、分布を保つ条件とともに並べる。",
+              "discovery_ids": [
+                "EFF-D033",
+                "EFF-D034",
+                "EFF-D035",
+                "EFF-D036",
+                "EFF-D037",
+                "EFF-D039"
+              ]
+            },
+            {
+              "label": "試行の配分と切り詰め",
+              "text": "難しさに応じた探索と分布の修正、単純な問い集めと予算強制、学習による長い思考の切り詰めを、条件つきの報告として読む。",
+              "discovery_ids": [
+                "EFF-D148",
+                "EFF-D149",
+                "EFF-D150"
+              ]
+            },
+            {
+              "label": "振り返りと費用",
+              "text": "考え過ぎによる山と谷、費用を入れた効用と早期停止、リポジトリが記す共有索引と複数トークン予測の報告を置く。",
+              "discovery_ids": [
+                "EFF-D151",
+                "EFF-D129"
+              ]
+            }
+          ],
+          "narrative_sections": [
+            {
+              "heading": "推測的復号の考え方と発展",
+              "paragraphs": [
+                {
+                  "text": "推測的復号は、軽い草案が先に複数トークンを出し、本体がまとめて検証する方式である。LeviathanらとChenらの研究は、草案と検証の手順が対象モデルの分布を保つことを受容基準つきで定式化し、草案の受容率が速度を左右するという枠組みを作った。対象モデルを再学習せずに分布を保てる点が特徴だが、受容基準の証明や速度表の全体は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D033",
+                    "EFF-D034"
+                  ]
+                },
+                {
+                  "text": "その後は草案の作り方が分化した。Medusaは凍結した基幹に軽い複数の出力頭を足し、木構造の検証で候補をまとめて確かめる。EAGLEは特徴の水準で草案を作り、木構造の注意で候補を扱う。基幹を微調整しないため出力分布を保つ範囲が保たれ、量子化やコンパイルと組み合わせられる。EAGLE-2は文脈に応じた受容モデルで草案の木を動的に変え、2.5倍から5倍の短縮を報告する。いずれも貪欲生成での無損失性や木の作り・受容表の全体は確認しておらず、報告倍率は著者側の節の範囲で、バッチの大きさへの敏感性や品質との絡みは未確定である。vLLMの文書は、モデル自身の複数トークン予測層が草案を担い、別の草案モデルを必要としない対象モデル内蔵型の経路を記す。本文は取得しておらず、記述は要約と後続の実行記録による補強に限る。",
+                  "discovery_ids": [
+                    "EFF-D035",
+                    "EFF-D036",
+                    "EFF-D037",
+                    "EFF-D039"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "テスト時計算の配分と切り詰め",
+              "paragraphs": [
+                {
+                  "text": "推論時にどれだけ計算を使うかも、効率の軸になる。Snellらの研究は、難易度に応じて検証器による探索と分布の修正を配分する計算最適な方法が、単純なベスト・オブ・エヌより探索効率を4倍以上改善すると報告し、FLOPsを揃えた比較では、基礎モデルが非自明な成功率を持つ領域で、小さいモデルにテスト時計算を足す方が14倍大きいモデルを上回る場合を示した。検証器の学習詳細や修正モデルのアブレーションは確認していない。",
+                  "discovery_ids": [
+                    "EFF-D148"
+                  ]
+                },
+                {
+                  "text": "s1は、約5万9千件の問いから約1千件を選ぶ問い集めと、思考を途中で切るか「Wait」を足して延ばす予算強制を提案する。Qwen2.5-32B-Instructを問い集めで教師あり微調整し、予算強制を組み合わせたs1-32Bは、競技数学でo1-previewを最大27%上回り、テスト時計算の延長でAIME24が50%から57%へ伸びたと報告する。モデル・データ・コードは公開されているが、アブレーション表は構造の範囲で確認していない。",
+                  "discovery_ids": [
+                    "EFF-D149"
+                  ]
+                },
+                {
+                  "text": "ThinkPruneは、長く考えるモデルを強化学習で訓練し、厳しいトークン上限を超えた出力を報酬計算の前に捨て、たとえ正解でも報酬を0にする。上限を4千から3千へ段階的に絞り、AIME22/23で相対的な正答率低下が10%以内の地点を選ぶ。R1-Distill-Qwen-1.5Bでは、予算を変えても精度を保ちながら生成長がおよそ半分になると報告する。特定のモデルと数学の種目を超える一般化や強化学習の費用計算は未確認である。",
+                  "discovery_ids": [
+                    "EFF-D150"
+                  ]
+                },
+                {
+                  "text": "逆に、長く考えるほど精度が下がる局面もある。考え過ぎの研究は、延長された推論で精度が山を作った後に下がり、正解を捨てる反転が起きることを示す。8千トークン条件の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件は0.71から1.05で1をまたぐ。費用を入れた効用では、1万6千トークンの費用が500トークンの32倍になり、費用に敏感な設定では早期停止が同程度（comparable）の精度で大きな節約をもたらすと報告する。反転機構の因果分析や全体のアブレーションは未確認である。",
+                  "discovery_ids": [
+                    "EFF-D151"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timeline": [
+            {
+              "label": "2022–2023年",
+              "text": "分布を保つ推測的復号と受容基準の定式化が提示される。",
+              "discovery_ids": [
+                "EFF-D033",
+                "EFF-D034"
+              ]
+            },
+            {
+              "label": "2024年",
+              "text": "多頭草案と木構造検証、特徴水準の草案、動的な草案木、計算最適なテスト時計算の配分が報告される。",
+              "discovery_ids": [
+                "EFF-D035",
+                "EFF-D036",
+                "EFF-D037",
+                "EFF-D148"
+              ]
+            },
+            {
+              "label": "2025年",
+              "text": "問い集めと予算強制による単純なテスト時拡張、学習による長い思考の切り詰めが報告される。",
+              "discovery_ids": [
+                "EFF-D149",
+                "EFF-D150"
+              ]
+            },
+            {
+              "label": "2026年",
+              "text": "考え過ぎによる精度低下と費用を意識した早期停止が報告される。",
+              "discovery_ids": [
+                "EFF-D151"
+              ]
+            }
+          ],
+          "synthesis": {
+            "heading": "速さと質を試行の側から調整する",
+            "paragraphs": [
+              {
+                "text": "推測的復号は、本体の分布を保つ受容基準の下で、草案の当たりやすさによって復号の待ち時間を減らす。テスト時計算は、生成量そのものを増減させて精度と費用の折り合いを取る。両者は同じ「生成を速く・効率的にする」話に見えても、制御する対象が違う。対象モデル内蔵型の複数トークン予測は前者に、予算強制や早期停止は後者に属する。",
+                "discovery_ids": [
+                  "EFF-D033",
+                  "EFF-D036",
+                  "EFF-D149",
+                  "EFF-D151"
+                ]
+              },
+              {
+                "text": "条件として、木の作りや受容表、検証器の学習詳細、特定モデルを超える一般化、学習費用、反転機構の因果分析は確認していない。受容率や倍率は著者側の報告範囲で、独立再現はない。適応的なテスト時計算の分類や実運用での努力量制御の結びつけは本稿の対象外であり、未確認のまま残す。",
+                "discovery_ids": [
+                  "EFF-D036",
+                  "EFF-D148",
+                  "EFF-D150",
+                  "EFF-D039"
+                ]
+              }
+            ]
+          },
+          "reader_claim_boundary": [
+            {
+              "text": "本節は要旨・節・文書の範囲で、推測的復号とテスト時計算の違いを整理する。木の作り、受容表、検証器の学習詳細、特定のモデルや数学種目を超える一般化、学習費用、反転機構の因果分析、アブレーション表の全体は確認していない。倍率や成績は著者側の報告であり、独立再現ではない。",
+              "discovery_ids": [
+                "EFF-D036",
+                "EFF-D148",
+                "EFF-D150",
+                "EFF-D151",
+                "EFF-D039"
+              ]
+            }
+          ],
+          "technical_notes": [
+            {
+              "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty (ICML'24)",
+              "discovery_id": "EFF-D036",
+              "chronology": "2025年3月4日公開（v3 PDF、題名はICML'24表記、参照記録: 2026年11月1日）",
+              "technical_points": [
+                "特徴の水準で単一の復号層による草案を作り、木構造の注意で候補を検証する。",
+                "草案精度およそ0.8対Medusaの0.6、貪欲MT-benchで3倍（13B/70B）、Lookahead比2倍、Medusa比1.6倍、システムスループット2倍、RTX 3090上のLLaMA2-Chat 13Bで160 tok/s対HF基準24 tok/sを報告する。"
+              ],
+              "limitation": "題名はICML'24表記だが、参照したPDFはv3（2025-03-04公開、2026-11-01参照）。木の構造や学習データのアブレーションは節の範囲で、バッチサイズへの敏感性は未確認である。",
+              "primary_url": "https://arxiv.org/pdf/2401.15077v3"
+            },
+            {
+              "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters (Snell et al., 2024)",
+              "discovery_id": "EFF-D148",
+              "chronology": "2024年8月6日 公開（参照記録: 2026年11月1日）",
+              "technical_points": [
+                "難易度に応じて検証器による探索と分布の修正を配分する計算最適な方法が、単純なベスト・オブ・エヌより探索効率を4倍以上改善すると報告する。",
+                "FLOPsを揃えた比較で、基礎モデルが非自明な成功率を持つ領域では、小さいモデルにテスト時計算を足す方が14倍大きいモデルを上回る場合を示す。"
+              ],
+              "limitation": "検証器の学習詳細や修正モデルのアブレーションは未確認である。",
+              "primary_url": "https://arxiv.org/pdf/2408.03314v1"
+            },
+            {
+              "title": "ThinkPrune: Pruning Long Chain-of-Thought of LLMs via Reinforcement Learning (Hou et al., 2025)",
+              "discovery_id": "EFF-D150",
+              "chronology": "2025年4月2日 公開（参照記録: 2026年11月1日）",
+              "technical_points": [
+                "強化学習で長く考えるモデルを訓練し、厳しいトークン上限を超えた出力を報酬計算の前に捨て、正解でも報酬を0にする。上限を4千から3千へ段階的に絞り、AIME22/23で相対正答率の低下が10%以内の地点を選ぶ。",
+                "R1-Distill-Qwen-1.5Bでは、予算を変えても数学の精度を保ちながら生成長がおよそ半分になると報告する。評価はQwen2.5-Mathハーネス、温度0.6、top-p 0.95、試行数がAIME/AMCで64、MATH/OlympiadBenchで16、最大32768トークンである。"
+              ],
+              "limitation": "特定のモデルと数学種目を超える一般化や強化学習の費用計算は未確認である。",
+              "primary_url": "https://arxiv.org/pdf/2504.01296v1"
+            },
+            {
+              "title": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling (2026)",
+              "discovery_id": "EFF-D151",
+              "chronology": "2026年4月12日 公開（参照記録: 2026年11月1日）",
+              "technical_points": [
+                "延長された推論では精度が山を作った後に下がり、正解を捨てる反転が起こると報告する。8千トークン条件の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件は0.71から1.05で1をまたぐ。",
+                "費用を入れた効用は計算量を罰し、1万6千トークンの費用が500トークンの32倍になる。費用に敏感なλ=1.0の設定では、同程度（comparable）の精度で早期停止が大きな節約をもたらすと報告する。"
+              ],
+              "limitation": "反転機構の因果分析は節の範囲で、全体のアブレーションは未確認である。",
+              "primary_url": "https://arxiv.org/pdf/2604.10739v1"
+            },
+            {
+              "title": "vLLM speculative decoding with Multi-Token Prediction (documentation)",
+              "discovery_id": "EFF-D039",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "モデル自身の複数トークン予測層が草案を担う対象モデル内蔵型の推測復号を記す。",
+                "本稿では、vLLM文書が記す対象モデル内蔵型の経路を、GLM-5.3-FlashのDeepSeek型複数トークン予測を提供する配備経路として位置づける（文書頁本文は未取得で、下流記録により補強）。"
+              ],
+              "limitation": "文書頁の本文は取得しておらず、記述は要約と後続の実行記録による補強の範囲に限る。",
+              "primary_url": "https://docs.vllm.ai/en/latest/features/speculative_decoding/mtp"
+            },
+            {
+              "title": "Fast Inference from Transformers via Speculative Decoding (Leviathan et al., 2023)",
+              "discovery_id": "EFF-D033",
+              "chronology": "2022年11月28日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "草案を作って検証する推測的復号を定式化し、対象モデルを再学習せずに分布を保つ手法を示した。",
+                "速度は草案の受容率が左右する。"
+              ],
+              "limitation": "受容基準の証明や速度表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2211.17192"
+            },
+            {
+              "title": "Accelerating Large Language Model Decoding with Speculative Sampling (Chen et al., 2023)",
+              "discovery_id": "EFF-D034",
+              "chronology": "2023年2月2日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "受容基準を含む推測的サンプリングを定式化した。",
+                "受容基準が対象分布の保存を保証することを示し、別の研究とともに分野の共同の起点となった。"
+              ],
+              "limitation": "証明やベンチマーク表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2302.01318"
+            },
+            {
+              "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads (Cai et al., 2024)",
+              "discovery_id": "EFF-D035",
+              "chronology": "2024年1月13日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "凍結した基幹モデルに軽い複数の草案出力頭を加える。",
+                "木構造の検証で候補をまとめて確かめ、別の草案モデルを不要にし、貪欲生成では無損失性を保つ。"
+              ],
+              "limitation": "木の構成や速度表の全体は確認しておらず、数値は引用しない。非貪欲生成の品質は論文の限定的な範囲に従い、一律の無損失性を主張しない。",
+              "primary_url": "https://arxiv.org/abs/2401.10774"
+            },
+            {
+              "title": "EAGLE-2: Faster Inference with Dynamic Draft Trees (2024)",
+              "discovery_id": "EFF-D037",
+              "chronology": "2024年6月13日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "文脈に依存する受容のモデル化で草案の木を動的に変える。",
+                "2.5倍から5倍の短縮を報告する。"
+              ],
+              "limitation": "受容モデルの詳細や表の全体は確認しておらず、数値は独立確認していない。",
+              "primary_url": "https://arxiv.org/abs/2406.16858"
+            },
+            {
+              "title": "s1: Simple test-time scaling (Muennighoff et al., 2025)",
+              "discovery_id": "EFF-D149",
+              "chronology": "2025年3月1日 公開（参照記録: 2026年11月1日）",
+              "technical_points": [
+                "約5万9千件の問いから約1千件を、難易度・多様性・品質の基準と採点用（評価用）プロンプトで選び、予算強制によって思考を途中で切るか「Wait」を足して延ばす方法を提案する。",
+                "Qwen2.5-32B-Instructを問い集めで教師あり微調整し、予算強制を組み合わせたモデルは競技数学でo1-previewを最大27%上回り、テスト時計算の延長でAIME24が50%から57%へ伸びたと報告する。"
+              ],
+              "limitation": "アブレーション表は構造の範囲で確認していない。",
+              "primary_url": "https://arxiv.org/pdf/2501.19393v3"
+            },
+            {
+              "title": "zai-org/GLM-5 GitHub (IndexShare, MTP, deployment matrix)",
+              "discovery_id": "EFF-D129",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "リポジトリは共有索引（IndexShare）の計算削減と複数トークン予測の受容改善（+20%）を報告する。",
+                "SGLang・vLLM・KTransformers・Ascendを含む配備行列を記す（いずれもリポジトリの報告範囲）。"
+              ],
+              "limitation": "リポジトリは取得しておらず、共有索引や複数トークン予測の数値はリポジトリ報告を超えて確認していない。IndexPoolの解決は未確認であり、性能の事実としては引用しない。",
+              "primary_url": "https://github.com/zai-org/GLM-5"
+            }
+          ]
+        },
+        {
+          "package_id": "p6-precision-local",
+          "theme_at_a_glance": [
+            {
+              "label": "学習後量子化",
+              "text": "突出要素の分離、二次情報による重みのみの整形、活性の難しさの移し替え、顕著さの保護を、別々の道筋として置く。",
+              "discovery_ids": [
+                "EFF-D041",
+                "EFF-D042",
+                "EFF-D043",
+                "EFF-D044"
+              ]
+            },
+            {
+              "label": "微調整・刈り込み・低ビット",
+              "text": "量子化モデルの低ランク微調整、一発の疎化、1ビット・三値重みのネイティブ低ビット学習、微小塊の数値形式を並べる。",
+              "discovery_ids": [
+                "EFF-D045",
+                "EFF-D046",
+                "EFF-D047",
+                "EFF-D135",
+                "EFF-D136",
+                "EFF-D137"
+              ]
+            },
+            {
+              "label": "容れ物と実行環境",
+              "text": "GGUFは容れ物であり量子化手法ではないこと、ローカル実行基盤、マージ済み移植の存在、異種実行（第3章参照）の文書、ローカル量子化の案内を扱う。",
+              "discovery_ids": [
+                "EFF-D048",
+                "EFF-D050",
+                "EFF-D165",
+                "EFF-D052",
+                "EFF-D164"
+              ]
+            },
+            {
+              "label": "見出しの範囲",
+              "text": "見出しは設計目標の要約であり、無損失を一律に主張しない。精度保持は手法・ビット幅・モデル規模・タスク・校正/評価条件に依存する（詳細は各技術ノートと主張の境界）。",
+              "discovery_ids": [
+                "EFF-D041",
+                "EFF-D042",
+                "EFF-D045",
+                "EFF-D046",
+                "EFF-D047",
+                "EFF-D135",
+                "EFF-D137",
+                "EFF-D164"
+              ]
+            }
+          ],
+          "narrative_sections": [
+            {
+              "heading": "量子化の分け方",
+              "paragraphs": [
+                {
+                  "text": "学習後の量子化は、何をどれだけ低精度にするかで分かれる。LLM.int8()は、推論時に現れる外れ値の特徴次元をFP16のまま残し、残りをINT8で計算して、限られた記憶で100B以上の推論を可能にした。GPTQは近似二次情報を用いて重みだけを一度に量子化し、小さなパープレキシティのコストで3ビットから4ビットの重みを実現する。SmoothQuantは活性の量子化の難しさを層ごとの平滑化で重みへ移し、再学習なしでINT8の重みと活性の両方を扱う。AWQは活性統計から顕著な重みを保護し、小さな校正集合で4ビットの重みのみの量子化を行う。いずれも層ごとの誤差、平滑化係数、顕著さや端末上の表の全体は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D041",
+                    "EFF-D042",
+                    "EFF-D043",
+                    "EFF-D044"
+                  ]
+                },
+                {
+                  "text": "量子化と学習・適応の接点も別の系統である。QLoRAは凍結した基幹モデルを4ビットのNormalFloat形式で持ち、低ランクの適応行列だけを学習することで、大きなモデルの微調整を単一GPUで行いやすくする。SparseGPTは最適脳外科医法の系統で、再学習なしに一度の処理で50%から60%の非構造疎化を行う。BitNetは二値の重みを持つTransformerを端から端まで学習し、高精度と競合するスケーリングを報告してネイティブ低ビット学習の方向を開いた。BitNet b1.58は三値の重み{-1, 0, 1}を使い、3B規模でFP16・BF16と同等のパープレキシティとタスク性能を保ちつつ、遅延・記憶・スループット・エネルギーで利点があると報告する。産業的な普及が研究を超えて進んでいるかは未確認であり、方向の証拠として扱う。",
+                  "discovery_ids": [
+                    "EFF-D045",
+                    "EFF-D046",
+                    "EFF-D047",
+                    "EFF-D135"
+                  ]
+                },
+                {
+                  "text": "数値形式の側では、Open Compute Projectのマイクロスケーリング仕様1.0が、32要素のブロックごとにE8M0の共有スケールを置く形式を標準化し、MXFP4は4.25実効ビットのE2M1要素を表す。マイクロスケーリングの論文は、ブロックごとのスケールを持つ狭い形式を、推論と学習の双方でFP32の置き換えとして評価し、8ビット未満の生成モデル学習でも精度低下を小さく抑えると報告する。MX形式と、学習後に当てはめる量子化形式は区別して扱う。仕様書の細部や包括的なベンチマーク一式は確認していない。並行して、Qwen系のプレビュー版と本番版の区別、およびDeepSeek V4系のFP8混合精度学習とFP4大域KVは、精度と形式が配置条件に直結する例として前章・次章で扱う。",
+                  "discovery_ids": [
+                    "EFF-D136",
+                    "EFF-D137"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "容れ物と実行環境",
+              "paragraphs": [
+                {
+                  "text": "GGUFは量子化アルゴリズムではなく、テンソルの配置、メタデータのスキーマ、メモリマップ可能な読み込みを定める容れ物の仕様である。GGUFに格納されるk量子化などの一族は、テンソルに適用されるアルゴリズムであり、容れ物そのものの性質ではない。llama.cppはGGMLの来歴、GGUFの実行系、k量子化の一族、CPUとGPUへの分割実行を担う参照実装として位置づけられる。そのQwen3.8-Flash-Next向け実装のマージされた変更（PR 27742）は、2026年8月27日に65件のコミットで取り込まれた存在が記録されている。ここではマージ存在・変更範囲の確認のみを扱い、検証結果の正しさや性能、独立した再構築・測定は主張しない。",
+                  "discovery_ids": [
+                    "EFF-D048",
+                    "EFF-D050",
+                    "EFF-D165"
+                  ]
+                },
+                {
+                  "text": "実行環境の側では、vLLMのAscend向け文書が、量子化されたGLM-5.3-Flash（320B総・18B活性）をMTPの推測設定と道具・推論の解析器つきで動かす手順を記す。NPU基盤への対応は配備経路がCUDA以外にも広がることを示すが、文書本文は取得しておらず要約の範囲に留める。UnslothのGLM-5.3-Flash向け案内は、UD-IQ1_Sの1ビットで93.09GBからBF16の約642GBまでのGGUFが利用可能で、量子化ごとの正答率とKLの表、1ビットで約100GB、3ビットで128から150GBの記憶目安、llama.cppとUnsloth Desktopの経路を示す。数値はUnsloth側の測定であり、独立した量子化品質の検証はない。同案内はUnslothのllama.cpp分岐でMTPを実装し、ベンダー測定で3.3倍高速と主張するが、こちらも独立確認待ちである。",
+                  "discovery_ids": [
+                    "EFF-D052",
+                    "EFF-D164"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timeline": [
+            {
+              "label": "2022年",
+              "text": "8ビット推論の外れ値分離、重みのみの学習後量子化、活性難易度の移し替えが報告される。",
+              "discovery_ids": [
+                "EFF-D041",
+                "EFF-D042",
+                "EFF-D043"
+              ]
+            },
+            {
+              "label": "2023年",
+              "text": "顕著さ保護、量子化モデルの低ランク微調整、一発の疎化、1ビット学習、微小塊形式の仕様と評価が並ぶ。",
+              "discovery_ids": [
+                "EFF-D044",
+                "EFF-D045",
+                "EFF-D046",
+                "EFF-D047",
+                "EFF-D136",
+                "EFF-D137"
+              ]
+            },
+            {
+              "label": "2024年",
+              "text": "三値重みの1.58ビット形式が報告される。",
+              "discovery_ids": [
+                "EFF-D135"
+              ]
+            },
+            {
+              "label": "2026年",
+              "text": "NPU向け配備文書と、Qwen3.8対応のマージ済み移植の記録が現れる。",
+              "discovery_ids": [
+                "EFF-D052",
+                "EFF-D165"
+              ]
+            }
+          ],
+          "synthesis": {
+            "heading": "手法と容れ物を混同しない",
+            "paragraphs": [
+              {
+                "text": "量子化は、学習後の重みのみか、重みと活性の両方か、量子化に対応した学習か、ネイティブ低ビット学習かで分かれる。さらに、数値形式の標準、ファイルの容れ物、実行時のカーネルと配置は別の層である。GGUFは容れ物、k量子化はテンソルに施す算法、llama.cppは実行環境、vLLMやAscendはサービング経路、というように層を分けると、何が軽くなったのかを見失わない。",
+                "discovery_ids": [
+                  "EFF-D041",
+                  "EFF-D048",
+                  "EFF-D050",
+                  "EFF-D136",
+                  "EFF-D164"
+                ]
+              },
+              {
+                "text": "条件として、コードの監査、独立した再構築・測定、量子化品質の独立検証、工業的普及の有無、仕様書や評価表の全体は確認していない。Qwen3.8の移植はマージされた存在だけを扱い、正しさや性能を主張しない。UnslothやvLLM Ascendの記述は提供者側の文書に基づき、数値は独立確認のない報告として扱う。",
+                "discovery_ids": [
+                  "EFF-D165",
+                  "EFF-D164",
+                  "EFF-D052",
+                  "EFF-D047"
+                ]
+              }
+            ]
+          },
+          "reader_claim_boundary": [
+            {
+              "text": "本節は要旨・仕様・提供者文書の範囲で、量子化とローカル実行の層を分ける。外れ値の生起、層ごとの誤差、平滑化係数、顕著さ、最適化解法、訓練安定性、普及の有無、仕様書の細部、評価一式、実装監査、版の結びつけ、表の条件の全体は確認していない。容れ物を量子化手法と呼ばず、移植の正しさや速度は主張しない。",
+              "discovery_ids": [
+                "EFF-D041",
+                "EFF-D047",
+                "EFF-D048",
+                "EFF-D164",
+                "EFF-D165"
+              ]
+            },
+            {
+              "text": "見出し「精度を落とさず軽く持つ」は設計目標の要約であり、無損失を一律に主張しない。精度保持の条件と限界は各技術ノートに記す。",
+              "discovery_ids": [
+                "EFF-D041",
+                "EFF-D042",
+                "EFF-D046",
+                "EFF-D135",
+                "EFF-D137",
+                "EFF-D164"
+              ]
+            }
+          ],
+          "technical_notes": [
+            {
+              "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale (Dettmers et al., 2022)",
+              "discovery_id": "EFF-D041",
+              "chronology": "2022年8月15日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "推論時に現れる外れ値の特徴次元をFP16のまま分離する。",
+                "残りをINT8で計算して、限られた記憶で100B以上の推論を可能にする。"
+              ],
+              "limitation": "外れ値の生起に関する分析やベンチマーク表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2208.07339"
+            },
+            {
+              "title": "QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)",
+              "discovery_id": "EFF-D045",
+              "chronology": "2023年5月23日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "凍結した基幹モデルを4ビットのNormalFloat形式で量子化する。",
+                "低ランクの適応行列と組み合わせて、大きなモデルの微調整を単一GPUで行いやすくする。"
+              ],
+              "limitation": "最適化や記憶の分析の全体は確認しておらず、性能数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2305.14314"
+            },
+            {
+              "title": "SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot (Frantar & Alistarh, 2023)",
+              "discovery_id": "EFF-D046",
+              "chronology": "2023年1月3日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "最適脳外科医法の系統を用いて、再学習なしに一度の処理で50%から60%の非構造疎化を行う。",
+                "再学習なしの半分の範囲を定める一方、疎化後の再学習による回復の側は本稿の取得範囲で薄い。"
+              ],
+              "limitation": "解法の導出やパープレキシティ表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2301.00774"
+            },
+            {
+              "title": "BitNet: Scaling 1-bit Transformers for Large Language Models (Wang et al., 2023)",
+              "discovery_id": "EFF-D047",
+              "chronology": "2023年10月17日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "二値の重みを持つTransformerを端から端までネイティブに学習する。",
+                "高精度と競合するスケーリングの振る舞いを示し、ネイティブ低ビット学習の方向を開いた。"
+              ],
+              "limitation": "学習安定性の分析の全体は確認しておらず、研究を超えた産業的な配備の有無は未確認である。",
+              "primary_url": "https://arxiv.org/abs/2310.11453"
+            },
+            {
+              "title": "GGUF specification (ggml project)",
+              "discovery_id": "EFF-D048",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "テンソルの配置、メタデータのスキーマ、メモリマップ可能な読み込みを定める容れ物の仕様を示す。",
+                "本稿の整理では、GGUFに格納されるk量子化等はテンソルに適用される算法であり、容れ物そのものの性質ではない。"
+              ],
+              "limitation": "仕様頁は取得しておらず、記述は確立された役割と関連記録による補強の範囲に限る。",
+              "primary_url": "https://github.com/ggerganov/ggml/blob/master/docs/gguf.md"
+            },
+            {
+              "title": "llama.cpp (GGML history, GGUF runtime, k-quants, CPU/GPU split)",
+              "discovery_id": "EFF-D050",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "GGMLの来歴、GGUFの実行系、k量子化の一族、CPUとGPUへの分割実行を担う参照実装として位置づけられる。",
+                "Qwen3.8の移植PRやGLM向けの分岐が示すように、2026年の混合専門家モデルをローカルで動かす初期の担い手として記録される。"
+              ],
+              "limitation": "コードの取得や監査は行っておらず、実装の正しさは移植頁の検証報告に依存する。",
+              "primary_url": "https://github.com/ggerganov/llama.cpp"
+            },
+            {
+              "title": "llama.cpp Qwen3.8-Flash-Next implementation port (merged PR 27742)",
+              "discovery_id": "EFF-D165",
+              "chronology": "2026年8月27日 公開（参照記録: 2026年11月1日）",
+              "technical_points": [
+                "llama.cppの変更PR 27742は、Unsloth側の寄稿により2026年8月27日19時32分31秒UTCに65件のコミットでマージされた。",
+                "マージされた変更の表題と範囲は、Qwen3.8-Flash-Next向けのqwen4exp実装を追加するものと記録されている。"
+              ],
+              "limitation": "ここではマージ存在・変更範囲の確認のみを扱い、検証結果の正しさや性能は独立に確認せず主張しない。提供者側の検証報告は事実として採用していない。",
+              "primary_url": "https://github.com/ggml-org/llama.cpp/pull/27742"
+            },
+            {
+              "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers (Frantar et al., 2022)",
+              "discovery_id": "EFF-D042",
+              "chronology": "2022年10月4日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "近似二次情報を用いて重みだけを一度に学習後量子化する。",
+                "小さなパープレキシティのコストで3ビットから4ビットの重みを実現する。"
+              ],
+              "limitation": "層ごとの誤差分析の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2210.17323"
+            },
+            {
+              "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models (Xiao et al., 2022)",
+              "discovery_id": "EFF-D043",
+              "chronology": "2022年11月8日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "層ごとの平滑化で活性の量子化の難しさを重みへ移す。",
+                "再学習なしにINT8の重みと活性の両方を扱う。"
+              ],
+              "limitation": "平滑化係数の導出や表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2211.10438"
+            },
+            {
+              "title": "AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration (Lin et al., 2023)",
+              "discovery_id": "EFF-D044",
+              "chronology": "2023年6月1日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "活性統計から特定した顕著な重みを保護する。",
+                "小さな校正集合から強い4ビットの重みのみの量子化を行う。"
+              ],
+              "limitation": "顕著さの分析や端末上の表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2306.00978"
+            },
+            {
+              "title": "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits (Ma et al., 2024)",
+              "discovery_id": "EFF-D135",
+              "chronology": "2024年2月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "三値の重み{-1, 0, 1}を使い、3B規模でFP16・BF16と同等のパープレキシティとタスク性能を保ちつつ、遅延・記憶・スループット・エネルギーで利点があると報告する。",
+                "1.58ビットのスケーリング則と学習法を定め、学習後に当てはめる4ビット未満の方式に対するネイティブ低ビットの対応物となる。"
+              ],
+              "limitation": "スケーリング則の導出は未確認で、研究を超えた産業配備の有無も未確認である。",
+              "primary_url": "https://arxiv.org/abs/2402.17764"
+            },
+            {
+              "title": "OCP Microscaling (MX) Specification v1.0",
+              "discovery_id": "EFF-D136",
+              "chronology": "2023年9月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "32要素ブロックのマイクロスケーリングとE8M0の共有スケールを標準化する。",
+                "MXFP4が4.25実効ビットのE2M1要素を表すことを定める。"
+              ],
+              "limitation": "仕様PDFは取得しておらず、要素や形式の詳細は確立された水準の記述に限る。",
+              "primary_url": "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf"
+            },
+            {
+              "title": "Microscaling Data Formats for Deep Learning (Rouhani et al., 2023)",
+              "discovery_id": "EFF-D137",
+              "chronology": "2023年10月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "ブロックごとのスケールを持つ狭い形式を、推論と学習の双方でFP32の置き換えとして評価する。",
+                "8ビット未満の生成モデル学習でも精度低下を小さく抑えると報告する。"
+              ],
+              "limitation": "包括的なベンチマーク一式の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2310.10537"
+            },
+            {
+              "title": "vLLM Ascend GLM-5.3-Flash deployment tutorial",
+              "discovery_id": "EFF-D052",
+              "chronology": "2026年8月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "量子化されたGLM-5.3-Flash（320B総・18B活性）を、複数トークン予測の推測設定つきで動かす手順を記す。",
+                "道具と推論の解析器を備え、NPU基盤への対応がCUDA以外の配備経路を示す（本稿の整理）。"
+              ],
+              "limitation": "手順頁は取得しておらず、記述は要約と補強の範囲に限る。",
+              "primary_url": "https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/GLM5.3-Flash.html"
+            },
+            {
+              "title": "Unsloth GLM-5.3-Flash local quantization authority (GGUF table, memory-fit guidance)",
+              "discovery_id": "EFF-D164",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "UD-IQ1_Sの93.09GBからBF16の約642GBまでGGUFが利用可能で、量子化ごとの正答率とKLの表、1ビット約100GB・3ビット128から150GBの記憶目安、llama.cppと専用アプリの経路を示す。",
+                "専用のllama.cpp分岐で複数トークン予測を実装し、ベンダー測定（B200、UD-IQ1_S、n=2の複数トークン予測最良値）で3.3倍高速と主張するが、独立確認待ちであり、ベンチマーク表は事実として引用しない。"
+              ],
+              "limitation": "GGUFの品質数値は提供者側の測定で独立検証がなく、分岐の変更内容も文書の説明を超えて監査していない。",
+              "primary_url": "https://unsloth.ai/docs/models/glm-5.3-flash"
+            }
+          ]
+        },
+        {
+          "package_id": "p7-serving-routing",
+          "theme_at_a_glance": [
+            {
+              "label": "KVの置き場と再利用",
+              "text": "区画単位のKV記憶管理、接頭辞の木構造と再利用、要求をまたぐブロック単位の共有を、粒度の違いとして読む。",
+              "discovery_ids": [
+                "EFF-D053",
+                "EFF-D054",
+                "EFF-D055",
+                "EFF-D113"
+              ]
+            },
+            {
+              "label": "カーネルと基盤",
+              "text": "復号カーネル、機種向け最適化、製品の実行基盤、共有カーネル、旗艦モデル向け文書を配置の事実として置く。",
+              "discovery_ids": [
+                "EFF-D056",
+                "EFF-D057",
+                "EFF-D058",
+                "EFF-D066",
+                "EFF-D078"
+              ]
+            },
+            {
+              "label": "前後段の分離とスケジューリング",
+              "text": "前処理と復号の分け置き、グッドプット（遅延制約を満たす処理量）、KVの共有プール、チャンク化した前処理と復号の同居を、費用と遅延の折り合いとして扱う。",
+              "discovery_ids": [
+                "EFF-D059",
+                "EFF-D060",
+                "EFF-D061",
+                "EFF-D062"
+              ]
+            },
+            {
+              "label": "連鎖と振り分け",
+              "text": "連鎖と止め手による使い分け、好みデータで学ぶ振り分け、分布ずれによる脆さを、条件と反例つきで並べる。",
+              "discovery_ids": [
+                "EFF-D154",
+                "EFF-D155",
+                "EFF-D157"
+              ]
+            }
+          ],
+          "narrative_sections": [
+            {
+              "heading": "KV管理・再利用・カーネル",
+              "paragraphs": [
+                {
+                  "text": "KVキャッシュの置き方は、サービングのスループットと遅延を大きく左右する。PagedAttentionはKVを非連続のブロックで管理し、断片化を減らして連続バッチ処理を可能にした。ブロック単位の管理は、その後の接頭辞キャッシュ、分離、オフロードの土台になる。vLLMの自動接頭辞キャッシュはブロックのハッシュで要求をまたいでKVを再利用し、SGLangのRadixAttentionは接頭辞を木構造で整理して複数の呼び出しをまたいで共有する。SGLangの論文は、構造化された複数回呼び出しのプログラムで接頭辞を再利用する仕組みと、制約付き生成のための圧縮有限状態機械を提示する。ブロックハッシュと木構造は粒度と管理方法が異なり、一方が他方を包含するわけではない。設計やスケジューリング、実装の詳細、文書の版結びは確認していない。",
+                  "discovery_ids": [
+                    "EFF-D053",
+                    "EFF-D054",
+                    "EFF-D055",
+                    "EFF-D113"
+                  ]
+                },
+                {
+                  "text": "カーネルと実行基盤の側では、FlashMLAが多頭潜在注意に最適化した復号カーネルであり、V4.1系向けに疎なバックエンドの変種がvLLMで使われる。DeepSeek-ecosystemのFlashMLA-ETAPはH20上でFlashMLA比2.78倍を報告し、安定性を勘定した報告の型を示すが、測定方法の全体は確認しておらず数値は独立検証されていない。TensorRT-LLMはNVIDIAの製品カーネルスタックとしてQwen3.8-Flash-Nextへの対応を記し、FlashInferはページ管理・潜在注意・疎注意・推測復号を覆う共有カーネル基盤を提供する。vLLMのDeepSeek V4.1向け文書は、疎なFlashMLAバックエンド、専門家のFP8送受信経路、DSparkの推測復号クラスを記す。いずれもリポジトリや文書の本文、コード、計測手順、対応版の細部は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D056",
+                    "EFF-D057",
+                    "EFF-D058",
+                    "EFF-D066",
+                    "EFF-D078"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "前後段の分離とスケジューリング",
+              "paragraphs": [
+                {
+                  "text": "前処理と復号では計算と記憶の性格が違うため、両者を別の機械プールに分ける発想が生まれる。Splitwiseは前処理と復号を異なる機械群に分け、各段の計算・記憶特性に合うハードウェアへ割り当てる。段を分けるとKVの移転が必要になり、その費用はDistServeやMooncakeなどの分離設計が支払う。DistServeは締切を意識した配置でグッドプットを最適化し、生のスループットではなく遅延制約を満たす処理量を重視する。MooncakeはKVをCPU・DRAM・SSDにまたがる共有プールとして扱い、RDMAで移す分散アーキテクチャを提案する。SARATHIは復号の段をチャンク化した前処理と同居させ、前処理が復号の遅延を押し上げないようにしてパイプラインの泡を埋める。続編のSarathi-Serve（2024年3月4日公開、arXiv:2403.02310）はスループットと遅延のトレードオフへ話を広げる。配置・グッドプット・取決め・評価の全体は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D059",
+                    "EFF-D060",
+                    "EFF-D061",
+                    "EFF-D062"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "ルーティングとカスケード",
+              "paragraphs": [
+                {
+                  "text": "生成そのものを一律に行わない選択肢として、モデルの連鎖と振り分けがある。FrugalGPTは、採点、経路選択、停止判定を組み合わせ、プロンプトの調整や近似、複数モデルの連鎖を使い分ける。論文の表ではデータセットに応じて精度を揃えつつ50%から98%の費用削減を報告し、例としてOVERRULINGでGPT-4比で精度を1%上げつつ費用を73%下げたとされる（表のデータセット条件つき）。価格は入力無料・出力従量のモデルと入出力双方従量のモデルで異なり、価格順位はデータセット依存であるため、古い価格のまま普遍化できない。RouteLLMは、強モデルと弱モデルの間を、好みデータから学んだ勝率予測で振り分ける。6万5千件のArena対比較と12万件のNectar由来の判定データを集め、MMLU・MT-Bench・GSM8Kで評価し、データ汚染の確認も行うが、節約表や経路設計の詳細は未確認である。振り分けの脆さを扱う研究は、分布がずれると好みベースの経路が脆くなり、経路の利得は経路と課題の整合に条件づけられると示す。本稿の対象では、2026年の二次的な統一解説は用いておらず、定式や価格の古さは未確定として残す。",
+                  "discovery_ids": [
+                    "EFF-D154",
+                    "EFF-D155",
+                    "EFF-D157"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timeline": [
+            {
+              "label": "2023年",
+              "text": "ページ単位のKV管理、構造化プログラムの接頭辞再利用、前後段の分離、連鎖による費用削減が提示される。",
+              "discovery_ids": [
+                "EFF-D053",
+                "EFF-D055",
+                "EFF-D059",
+                "EFF-D154"
+              ]
+            },
+            {
+              "label": "2024年",
+              "text": "グッドプットを意識した分離、KV共有プール、チャンク前処理と復号の同居、好みデータによる振り分けが報告される。",
+              "discovery_ids": [
+                "EFF-D060",
+                "EFF-D061",
+                "EFF-D062",
+                "EFF-D155"
+              ]
+            },
+            {
+              "label": "2025年",
+              "text": "MLA復号カーネルの機種別最適化の報告が加わる。",
+              "discovery_ids": [
+                "EFF-D057"
+              ]
+            },
+            {
+              "label": "2026年",
+              "text": "経路の脆さを扱う分析が示される。",
+              "discovery_ids": [
+                "EFF-D157"
+              ]
+            }
+          ],
+          "synthesis": {
+            "heading": "単体で費用や速さを決めない",
+            "paragraphs": [
+              {
+                "text": "サービングの効率は、KVの記憶管理、接頭辞の再利用、復号カーネル、前後段の分離、スケジューリング、モデルの振り分けが重なって決まる。ページ管理や接頭辞共有は記憶の断片化と重複を減らし、分離は段ごとの特性に装置を合わせる代わりにKV移転の費用を生む。連鎖や振り分けは生成を減らすが、価格の古さと分布のずれに弱い。どれか一つを「高速化」や「費用削減」の代表として扱わない。",
+                "discovery_ids": [
+                  "EFF-D053",
+                  "EFF-D059",
+                  "EFF-D154",
+                  "EFF-D157"
+                ]
+              },
+              {
+                "text": "条件として、KV設計やスケジューリング、カーネルのコードと計測、対応版、配置・グッドプット・評価の全体、連鎖の定式や価格の古さ、振り分けの節約表は確認していない。速度や費用の数値は独立確認がなく、構成単体で費用や速さを決めない。脆さの条件を外して利得だけを引用しない。",
+                "discovery_ids": [
+                  "EFF-D057",
+                  "EFF-D061",
+                  "EFF-D062",
+                  "EFF-D154"
+                ]
+              }
+            ]
+          },
+          "reader_claim_boundary": [
+            {
+              "text": "本節は要旨・文書・リポジトリ記述の範囲で、KV管理、カーネル、分離、振り分けの役割を分ける。コードや計測手順、版の結びつけ、配置・グッドプット・評価表の全体、連鎖の定式や価格の古さ、振り分けの節約表は確認していない。速度や費用の数値は独立確認のない報告であり、単体で速さや費用を決めない。",
+              "discovery_ids": [
+                "EFF-D053",
+                "EFF-D057",
+                "EFF-D061",
+                "EFF-D062",
+                "EFF-D154"
+              ]
+            }
+          ],
+          "technical_notes": [
+            {
+              "title": "Efficient Memory Management for LLM Serving with PagedAttention (Kwon et al., SOSP'23)",
+              "discovery_id": "EFF-D053",
+              "chronology": "2023年9月12日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "KVキャッシュを非連続のブロックで管理し、断片化を減らす。",
+                "連続バッチ処理を高いスループットで可能にする。"
+              ],
+              "limitation": "ブロック表の設計やスループット表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2309.06180"
+            },
+            {
+              "title": "SGLang + RadixAttention (sgl-project)",
+              "discovery_id": "EFF-D054",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "KVの接頭辞を基数木で整理して複数の要求をまたいで再利用し、ページ管理を接頭辞対応の共有へ拡張する。",
+                "Qwen3.8-Flash-NextやV4.1系の配備経路で初期から使われる実行基盤として記録される。"
+              ],
+              "limitation": "リポジトリは取得しておらず、仕組みの記述はSGLang論文（Zhengら、2023年、arXiv:2312.07104）の範囲に限る。",
+              "primary_url": "https://github.com/sgl-project/sglang"
+            },
+            {
+              "title": "FlashMLA (DeepSeek MLA decode kernel)",
+              "discovery_id": "EFF-D056",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "多頭潜在注意に最適化した復号カーネルとして、注意の仕組みと対になるカーネル側を担う。",
+                "疎なバックエンドの変種が、V4.1系の復号を推論基盤上で支える。"
+              ],
+              "limitation": "カーネルのコードやベンチマーク表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://github.com/deepseek-ai/FlashMLA"
+            },
+            {
+              "title": "Splitwise: Efficient Generative LLM Inference Using Phase Splitting (Patel et al., 2023)",
+              "discovery_id": "EFF-D059",
+              "chronology": "2023年11月29日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "前処理と復号を異なる機械群に分ける。",
+                "各段の計算と記憶の性格に合うハードウェアへ割り当て、段間のKV移転を伴う。"
+              ],
+              "limitation": "配置の分析や費用表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2311.18677"
+            },
+            {
+              "title": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen et al., 2023)",
+              "discovery_id": "EFF-D154",
+              "chronology": "2023年5月9日 公開（参照記録: 2026年11月1日）",
+              "technical_points": [
+                "採点、経路選択、停止判定を組み合わせ、プロンプトの調整や近似、複数モデルの連鎖を使い分ける。論文の表では、精度を揃えつつデータセットに応じて50%から98%の費用削減を報告し、OVERRULINGでGPT-4比で精度を1%上げつつ費用を73%下げた例を示す。",
+                "入力無料・出力従量と入出力双方従量で価格構造が異なり、予算制約がなくてもモデル選択が効くこと、価格順位がデータセット依存であることを示す。"
+              ],
+              "limitation": "連鎖の最適化の定式は未確認で、価格は構成上古くなる。",
+              "primary_url": "https://arxiv.org/pdf/2305.05176v1"
+            },
+            {
+              "title": "RouteLLM: Learning to Route LLMs with Preference Data (Ong et al., 2024)",
+              "discovery_id": "EFF-D155",
+              "chronology": "2024年6月26日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "強モデル（GPT-4）と弱モデル（Mixtral-8x7B）の間を、好みデータから学んだ Bradley-Terry の勝率予測で問いごとに振り分ける。",
+                "6万5千件のArena対比較（64モデル）と12万件のNectar由来GPT-4判定データ（収集費用700ドル）で訓練し、MMLU・MT-Bench・GSM8Kで評価し、データ汚染の確認も行う。"
+              ],
+              "limitation": "節約や結果の表は未抽出で、経路設計のアブレーションも未確認である。好みデータの古さが経路の一般化を制限する点を残す。",
+              "primary_url": "https://arxiv.org/abs/2406.18665"
+            },
+            {
+              "title": "Router-LLM fragility analysis (EACL 2026 Findings)",
+              "discovery_id": "EFF-D157",
+              "chronology": "2026年3月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "好みに基づく経路は分布がずれると脆くなる。",
+                "振り分けの利得は経路と課題の整合に条件づけられる。"
+              ],
+              "limitation": "会議予稿の要約範囲であり、著者情報や本文の全体は確認していない。脆さの条件は要約の範囲に限る。",
+              "primary_url": "https://aclanthology.org/2026.findings-acl.1199.pdf"
+            },
+            {
+              "title": "SGLang: Efficient Execution of Structured Language Model Programs (Zheng et al., 2023)",
+              "discovery_id": "EFF-D055",
+              "chronology": "2023年12月18日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "構造化された複数回呼び出しのプログラムで接頭辞を再利用する基数注意と、制約付き生成のための圧縮有限状態機械を導入する。",
+                "プログラム水準の再利用が、エージェント型の複数呼び出しで生じる提供の無駄に直接働く。"
+              ],
+              "limitation": "スケジューラ設計や速度表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2312.07104"
+            },
+            {
+              "title": "vLLM Automatic Prefix Caching (documentation)",
+              "discovery_id": "EFF-D113",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "ブロックのハッシュを通じて要求をまたいでKVブロックを再利用する、ブロック粒度の接頭辞共有を記す。",
+                "ハッシュによるブロック粒度は、基数木による接頭辞管理と構造が異なり、どちらかが他方を包含しない。"
+              ],
+              "limitation": "文書頁は取得しておらず、仕組みの記述は確立された役割の範囲に限る。",
+              "primary_url": "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+            },
+            {
+              "title": "FlashMLA-ETAP: MLA inference on H20 (2025)",
+              "discovery_id": "EFF-D057",
+              "chronology": "2025年6月19日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "H20上での多頭潜在注意の推論で、FlashMLA比2.78倍を報告する。",
+                "安定性を勘定に入れた報告の型を、提供者に近い数値が比較される際の基準として提示する（本稿の整理）。"
+              ],
+              "limitation": "測定方法の全体は確認しておらず、数値は独立検証されていない。",
+              "primary_url": "https://arxiv.org/abs/2506.01969"
+            },
+            {
+              "title": "TensorRT-LLM (NVIDIA production kernel stack)",
+              "discovery_id": "EFF-D058",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "NVIDIAの製品カーネルスタックとして、Qwen3.8-Flash-Nextへの初期対応を提供する。",
+                "vLLMやSGLangの経路と並ぶQwen系の配備可能性の一翼を担う。"
+              ],
+              "limitation": "リポジトリは取得しておらず、対応版の詳細は未確認である。",
+              "primary_url": "https://github.com/NVIDIA/TensorRT-LLM"
+            },
+            {
+              "title": "FlashInfer (AI kernels for LLM serving)",
+              "discovery_id": "EFF-D066",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "ページ管理、多頭潜在注意、疎注意、推測復号の経路を覆う共有カーネル基盤を提供する。",
+                "共有基盤が、複数のサービング技法を一つのスタックで組み合わせる理由を説明する。"
+              ],
+              "limitation": "カーネルのコードや対応範囲の行列は確認しておらず、性能数値は引用しない。",
+              "primary_url": "https://github.com/flashinfer-ai/FlashInfer"
+            },
+            {
+              "title": "vLLM deepseek_v41 model code docs",
+              "discovery_id": "EFF-D078",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "FlashMLAの疎なバックエンドと専門家のFP8送受信経路を記す。",
+                "DSparkの推測復号クラスをV4.1系のサービング向けに記す。"
+              ],
+              "limitation": "文書頁は別途取得しておらず、記述は処方の記録と要約による補強の範囲に限る。",
+              "primary_url": "https://docs.vllm.ai/en/latest/api/vllm/models/deepseek_v41/"
+            },
+            {
+              "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized LLM Serving (Zhong et al., 2024)",
+              "discovery_id": "EFF-D060",
+              "chronology": "2024年1月18日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "前処理と復号を分離する。",
+                "遅延の制約を意識した配置で、生のスループットではなくグッドプット（遅延制約を満たす処理量）を最適化する。"
+              ],
+              "limitation": "配置のアルゴリズムやグッドプットの表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2401.09670"
+            },
+            {
+              "title": "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving (Qin et al., 2024)",
+              "discovery_id": "EFF-D061",
+              "chronology": "2024年6月24日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "KVキャッシュをCPU・DRAM・SSDにまたがる共有プールへ分離し、RDMAで移す。",
+                "KVを分散資源として扱う。"
+              ],
+              "limitation": "分離の手順や評価の本文全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+              "primary_url": "https://arxiv.org/abs/2407.00079"
+            },
+            {
+              "title": "SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills (Agrawal et al., 2023)",
+              "discovery_id": "EFF-D062",
+              "chronology": "2023年8月31日（SARATHI）と2024年3月4日（Sarathi-Serve）公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "SARATHIは復号の段をチャンク化した前処理と同居させ、前処理が復号の遅延を押し上げないようにしてパイプラインの泡を埋める。",
+                "続編のSarathi-Serve（2024年3月4日公開、arXiv:2403.02310）が、サービングのスループットと遅延のトレードオフへ議論を広げる。"
+              ],
+              "limitation": "チャンク化のアルゴリズムやトレードオフ分析、評価の本文全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典（SARATHI）のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+              "primary_url": "https://arxiv.org/abs/2308.16369"
+            }
+          ]
+        },
+        {
+          "package_id": "p8-specialization-jev",
+          "theme_at_a_glance": [
+            {
+              "label": "特化という選択",
+              "text": "すべてを生成で解かず、型付きの決定を直接返す特化モデルの考え方を、提供者の説明と限界つきで置く。",
+              "discovery_ids": [
+                "EFF-D070",
+                "EFF-D071"
+              ]
+            },
+            {
+              "label": "名称と上限の読み方",
+              "text": "別名が版付き識別子に解けること、履歴上の1.13系の配信版、利用上限と学習への扱いを、実測と混同せずに読む。",
+              "discovery_ids": [
+                "EFF-D141"
+              ]
+            }
+          ],
+          "narrative_sections": [
+            {
+              "heading": "生成を避けるという設計選択",
+              "paragraphs": [
+                {
+                  "text": "すべての課題を自由な文章生成で解くのではなく、機械が直接使える型付きの決定を返す特化モデルという選択肢がある。TypeSafeの公開告知は、自動化に焦点を当てた新しいスタックとして、新しいモデル構成、効率のための並列サンプラ、Reinforcement Learning for Calibrated Decisions（RLCD）と呼ぶ学習法を掲げる。しかしRLCDの内部手順は開示されておらず、構成の詳細はサンプラと出力の意味の範囲に限られる。告知は応答時間70から500ミリ秒、ホームページ上の193.6倍高速・444.6倍安価といった提供者側の主張を示すが、ページ自身が上位の利得や評価環境、比較対象の偏りに関する注意を記しており、独立した再現はない。これらは提供者の表明として扱い、実測の性能や価格として引用しない。",
+                  "discovery_ids": [
+                    "EFF-D070"
+                  ]
+                },
+                {
+                  "text": "概念の文書は、System Oneモデルをソフトウェアが直接使える速く構造化された決定を作るモデル群と説明し、較正は予測群の単位で測られ、個々の回答の正しさを保証しないと注意する。またJevが受け付ける入力はテキストのみと記される。これらは提供者文書の記述であり、振る舞いの較正品質や日本語を含む多言語の精度を独立に確かめたものではない。API仕様の詳細と較正の実測は本稿の対象外であり、保存版にない項目は現在版・過去へ投影しない。",
+                  "discovery_ids": [
+                    "EFF-D071"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "Jev 1.13の別名・利用上限・適用条件",
+              "paragraphs": [
+                {
+                  "text": "Jevの公式モデルページは、2026年9月20日20時50分53秒UTCに配信された保存版では1.13.0のみを示し、二つの別名がいずれも1.13.0に解ける。別名は版付きモデル識別子に解決される名前である。参照記録日（2026年11月6日）には1.14.0へのずれが観測されるが、これは対象時点の後であり、過去の配信版へ投影しない。",
+                  "discovery_ids": [
+                    "EFF-D141"
+                  ]
+                },
+                {
+                  "text": "同じページの利用上限は、毎秒25万トークン・毎分1200リクエストというプラットフォーム側の上限であり、測定された処理能力ではない。またJevは顧客データで微調整やLoRA適応を行わず、共有の重みを使い、領域の違いは状態で扱うと記される。振る舞いが文書の上限を守るかは独立に確認されておらず、非英語やCJKでは精度が明示的に弱く、自前の内容で試すよう注意されている。",
+                  "discovery_ids": [
+                    "EFF-D141"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timeline": [
+            {
+              "label": "2026年9月15日",
+              "text": "System OneモデルとJevの公開告知が出される。",
+              "discovery_ids": [
+                "EFF-D070"
+              ]
+            },
+            {
+              "label": "2026年9月20日",
+              "text": "Jev 1.13.0のみのモデルページ配信版が記録され、別名はいずれも1.13.0に解ける。",
+              "discovery_ids": [
+                "EFF-D141"
+              ]
+            },
+            {
+              "label": "2026年9月21日",
+              "text": "概念文書と公開告知の保存版が配信される。",
+              "discovery_ids": [
+                "EFF-D071",
+                "EFF-D070"
+              ]
+            }
+          ],
+          "synthesis": {
+            "heading": "条件つきで読む特化",
+            "paragraphs": [
+              {
+                "text": "特化モデルは、分類・経路選択・構造化された確率的決定のように、トークン生成を必要としない課題を切り出す選択肢になる。ただし提供者の速度・価格・精度の主張は独立に再現されておらず、RLCDの内部も非開示である。Jev 1.13の別名と利用上限は提供者文書の記述で、上限は処理能力の実測ではない。非英語の弱さ、較正の群単位の注意、API仕様や較正実測の未取得を条件として保つ。",
+                "discovery_ids": [
+                  "EFF-D070",
+                  "EFF-D071",
+                  "EFF-D141"
+                ]
+              },
+              {
+                "text": "本稿では、公開された提供者文書の範囲を超えて性能や適用範囲を一般化しない。現在の版のずれを過去の記述に混ぜず、未取得の契約や較正の内容を推測で補わない。",
+                "discovery_ids": [
+                  "EFF-D070",
+                  "EFF-D071",
+                  "EFF-D141"
+                ]
+              }
+            ]
+          },
+          "reader_claim_boundary": [
+            {
+              "text": "本節は提供者文書の保存版と公開告知の範囲に限定される。速度・価格・精度の独立再現はなく、RLCDの内部手順は非開示である。較正の品質や非英語の精度は独立に確認されておらず、API仕様の詳細と較正の実測は本稿の対象外であり、保存版にない項目は現在版・過去へ投影しない。",
+              "discovery_ids": [
+                "EFF-D070",
+                "EFF-D071",
+                "EFF-D141"
+              ]
+            },
+            {
+              "text": "Jevの別名と版の記述は2026年9月20日に配信された1.13.0のみの保存版に基づき、参照記録日（2026年11月6日）の1.14.0へのずれは対象時点の後であり、過去に投影しない。毎秒25万トークン・毎分1200リクエストはプラットフォームの利用上限であり、処理能力の実測ではない。",
+              "discovery_ids": [
+                "EFF-D141"
+              ]
+            }
+          ],
+          "technical_notes": [
+            {
+              "title": "Introducing System One Models & Jev (TypeSafe launch, 2026-09-15)",
+              "discovery_id": "EFF-D070",
+              "chronology": "2026年9月15日の公開告知に基づく提供者ブログの2026年9月21日03時30分22秒UTC配信版（参照記録: 2026年11月6日）",
+              "technical_points": [
+                "自動化に焦点を当てた新しいスタックとして、新しいモデル構成、効率のための並列サンプラ、Reinforcement Learning for Calibrated Decisions（RLCD）と呼ぶ学習法を掲げる。RLCDの内部手順は開示されておらず、名前だけが示される。",
+                "応答時間70から500ミリ秒、ホームページ上の193.6倍高速・444.6倍安価などの提供者側の主張を示す。ページ自身が上位の利得、評価環境、比較対象の偏りに関する注意を記している。"
+              ],
+              "limitation": "速度・価格・正確さの独立した再現はなく、RLCDの内部は非開示である。2026年9月21日の保存版（公開告知は9月15日）に基づく提示であり、その後の版へ投影しない。",
+              "primary_url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev"
+            },
+            {
+              "title": "TypeSafe docs: System One concepts + Introduction",
+              "discovery_id": "EFF-D071",
+              "chronology": "2026年9月21日04時13分55秒UTC配信の提供者文書の保存版（文書更新日は2026年9月17日、参照記録: 2026年11月6日）",
+              "technical_points": [
+                "System Oneモデルを、ソフトウェアが直接使える速く構造化された決定を作るモデル群と説明する。",
+                "較正は予測群の単位で測られ、個々の回答が正しいことを保証しないと注意する。Jevが受け付ける入力はテキストのみと記す。"
+              ],
+              "limitation": "振る舞いの較正品質や非英語の精度は独立に確認されていない。API仕様の詳細と較正の実測は本稿の対象外であり、保存版に現れない項目は現在版・過去へ投影しない。",
+              "primary_url": "https://docs.typesafe.ai/concepts/system-one"
+            },
+            {
+              "title": "Jev 1.13 official Models page (docs.typesafe.ai/models)",
+              "discovery_id": "EFF-D141",
+              "chronology": "2026年9月20日20時50分53秒UTC配信の提供者モデルページ保存版（1.13.0のみの時期、参照記録: 2026年11月6日）",
+              "technical_points": [
+                "別名は版付きのモデル識別子に解決される名前である。保存版の時期は1.13.0のみで、二つの別名はいずれも1.13.0に解ける。参照記録日（2026年11月6日）には1.14.0へのずれが観測されるが、対象時点の後であり過去へ投影しない。",
+                "毎秒25万トークン・毎分1200リクエストはプラットフォーム側の利用上限であり、測定された処理能力ではない。Jevは顧客データで微調整やLoRA適応を行わず、共有の重みを使い、領域の違いは状態で扱うと記す。"
+              ],
+              "limitation": "文書の上限を守る振る舞いは独立に確認されておらず、非英語やCJKでは精度が明示的に弱く、自前の内容で試すよう注意されている。2026年9月20日の配信版（1.13.0のみ）に限定し、参照記録日（2026年11月6日）の1.14.0へのずれは対象時点の後として過去へ投影しない。",
+              "primary_url": "https://docs.typesafe.ai/models"
+            }
+          ]
+        },
+        {
+          "package_id": "p9-capstones-measurement",
+          "theme_at_a_glance": [
+            {
+              "label": "旗艦の配置と来歴",
+              "text": "V4.1系モデルカード、V3.2の発表、Qwenのブログとn-gram表、GLMのカードと文書を、版と条件つきで並べる。",
+              "discovery_ids": [
+                "EFF-D030",
+                "EFF-D032",
+                "EFF-D081",
+                "EFF-D126",
+                "EFF-D145",
+                "EFF-D130",
+                "EFF-D131"
+              ]
+            },
+            {
+              "label": "ベンチマークの分類と妥当性",
+              "text": "広い知識、科学、試験、コード、課題解決、道具呼び出し、対話、長文脈の指標を、分割・版・評価スキャフォールド・検証の条件とともに読む。",
+              "discovery_ids": [
+                "EFF-D088",
+                "EFF-D089",
+                "EFF-D090",
+                "EFF-D091",
+                "EFF-D092",
+                "EFF-D093",
+                "EFF-D094",
+                "EFF-D095",
+                "EFF-D096",
+                "EFF-D098"
+              ]
+            },
+            {
+              "label": "効率計測の型",
+              "text": "シナリオと到着過程、遅延境界、出力速度・初動・間隔・要求処理、評価ハーネス、透明性報告を、数値を比べる前提として置く。",
+              "discovery_ids": [
+                "EFF-D118",
+                "EFF-D119",
+                "EFF-D121",
+                "EFF-D122"
+              ]
+            }
+          ],
+          "narrative_sections": [
+            {
+              "heading": "2026年型フラッグシップの配置と来歴",
+              "paragraphs": [
+                {
+                  "text": "DeepSeek-V4.1-Flashのモデルカードは、552Bの基幹に196BのEngram表を加える構成、符号化（前処理）8B・復号（デコード）16Bを活性化する方式、CSA2の疎な注意、FP4のKVをトークン当たり890バイトで持つ設計、SWAの有界再生、DSparkの草案を記す。MXFP4の専門家、MXFP8、FP4 KVといった精度・形式の結びつけは配信要件を決め、B200級の装置条件に依存する。ただし履歴上のREADME範囲で確認された内容であり、現在のカードのずれや図ごとの特定は未確定である。",
+                  "discovery_ids": [
+                    "EFF-D030"
+                  ]
+                },
+                {
+                  "text": "V3.2-Expの公式発表の告知本文は2025年9月29日の日付と告知内容の範囲で確認され、V3.1-Terminusを土台としてDeepSeekのDSAを初採用し、長文脈の学習と推論を速く効率化すると告知した。アプリ・ウェブ・APIで提供され、オープンな公開としてHugging Faceの重み、GitHubの技術報告、TileLangとCUDAのカーネルを記し、API価格を50%以上下げたことも示す。ここでは発表の告知範囲だけを扱い、索引器の式や同等性の検証手順は別の技術報告に属する。別系統のV3.2-Exp告知・API文書は検索要約の範囲で、本文は確認していない補足記録として扱う。",
+                  "discovery_ids": [
+                    "EFF-D032",
+                    "EFF-D126"
+                  ]
+                },
+                {
+                  "text": "Qwen側では、公式ブログが4方面の改良として微小ブロックの疎な注意、Muonの割り当て、スケーリング則の再調整を掲げるが、ブログ本文は取得しておらず、提供者の枠組みとして扱う。リポジトリが示すn-gram表は層ごとに51Bの表をホスト側でハッシュして参照するものである。本稿の系譜整理ではEngramからの派生を述べた記述は探索範囲で見つかっていないとし、両者を計算と記憶の圧力への並行・未解決の応答として扱う（網羅的な探索は主張しない）。GLM-5.3-Flashのモデルカードは2602.15763系のタグ、MIT許諾、fp8版のglm5_next構成タグとBF16版を示すが、カード本文は取得しておらず、性能・改良の文言は二次情報として数値に使わない。Z.aiの開発者文書はGLM-5.3比で注意計算を3.01分の1、KVを4.44分の1と記すが、測定条件は未取得であり、Hugging Faceのtransformers GLM5-next文書にある同種の提供者相対値（3.0倍・4.4倍）とは同一測定条件か未確認として併記するに留める。",
+                  "discovery_ids": [
+                    "EFF-D081",
+                    "EFF-D145",
+                    "EFF-D130",
+                    "EFF-D131"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "ベンチマークの分類と妥当性",
+              "paragraphs": [
+                {
+                  "text": "評価の土台として、まず知識・科学・試験・コード・課題解決の指標を整理する。MMLU-Proは選択肢を増やして推論を重視する方向へ改訂され、GPQAは専門家が作る科学の問題集でDiamond・Main・Extendedの分割を持つ。Humanity's Last Examは既存試験の飽和への応答として作られ、公開・非公開の試験設計を採る。LiveCodeBenchは時系列窓つきで問題を継続的に集め、コード生成・修正・実行を覆う。SWE-benchは実在するGitHub課題をPythonリポジトリで解かせ、テストで検証するが、課題の破損や仕様不足といった妥当性の限界が、検証済み版やPro版の再設計を動機づけた。",
+                  "discovery_ids": [
+                    "EFF-D088",
+                    "EFF-D089",
+                    "EFF-D090",
+                    "EFF-D091",
+                    "EFF-D092"
+                  ]
+                },
+                {
+                  "text": "新しい課題集では、飽和と汚染への対処が前面に出る。SWE-bench Proは41リポジトリにまたがる1865問を人手で検証し、公開・商用・非公開の分割と汚染対策を備える。論文（v2全文HTMLを参照）は公開セットで最先端モデルの正答率が45%未満にとどまり、SWE-bench Verifiedの70%超と差が出ることを報告し、追補のSWE-Bench Pro Verified（arXiv:2609.08149）は731問で改ざん対策と機械支援のふるい分けを加えるとされるが、本文は本稿の取得範囲外である。Terminal-Bench 2.0は最終コンテナ状態を結果重視のテストで確かめる89問の端末課題を持ち、最先端モデルでも65%未満と報告する。名前が同じでも版が違えば契約が違うという例である。BFCLは道具・関数呼び出しをライブ更新の順位表で測り、解析器依存が測定対象の一部になる。tau-benchは道具・モデル・利用者の相互作用を反復試行のpass^k一貫性で測る。RULERは検索・多段・集約・質問応答を伸びる文脈長で評価し、公称の文脈長と実効文脈長を区別する。いずれも本文・課題集・採点手順の全体は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D093",
+                    "EFF-D094",
+                    "EFF-D095",
+                    "EFF-D096",
+                    "EFF-D098"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "効率計測と報告の型",
+              "paragraphs": [
+                {
+                  "text": "効率の数値を比べるには、モデル名だけでなく、シナリオと到着過程、遅延境界、システム構成、ハーネス、版を結びつける必要がある。MLPerf Inferenceはサーバ・単一ストリーム・複数ストリーム・オフラインの監査対象シナリオを定め、到着過程と遅延境界、システム同一性の規則を持つ。シナリオの結びつけがなければ、二つの推論数値は比較できない。",
+                  "discovery_ids": [
+                    "EFF-D118"
+                  ]
+                },
+                {
+                  "text": "生成の計測では、GenAI-Perfが出力トークンのスループット、初回トークンまでの時間、トークン間遅延、要求スループットを、指定した同時数や負荷の下で測り、画面の表に加えてCSVやJSONで記録する。文書はGenAI-Perfを新しい計測のためにAIPerfへ置き換える途上にあるとし、本稿の参照範囲ではAIPerfの単独製品面を確認できていない。精度側の評価では、EleutherAIの評価ハーネスが課題を標準化し、ハーネスの同一性を数値の一部にする。HELMはシナリオと指標と適応の透明な報告を重ね、広い主張の再現性の錨にする。いずれもリポジトリや課題設定の全体、計測手順の細部は確認していない。",
+                  "discovery_ids": [
+                    "EFF-D119",
+                    "EFF-D121",
+                    "EFF-D122"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timeline": [
+            {
+              "label": "2023–2024年",
+              "text": "科学・コード・実務課題の評価セットが再設計され、分割・時系列窓・検証済み版の考え方が整う。",
+              "discovery_ids": [
+                "EFF-D089",
+                "EFF-D092",
+                "EFF-D088",
+                "EFF-D091",
+                "EFF-D090",
+                "EFF-D096",
+                "EFF-D098",
+                "EFF-D122"
+              ]
+            },
+            {
+              "label": "2025年",
+              "text": "V3.2-Expの発表とAPI価格の引き下げ、SWE-bench Proの提案が示される。",
+              "discovery_ids": [
+                "EFF-D032",
+                "EFF-D126",
+                "EFF-D093"
+              ]
+            },
+            {
+              "label": "2026年",
+              "text": "V4.1系カード、QwenとGLMの告知・文書、Terminal-Bench 2.0などが並ぶ。",
+              "discovery_ids": [
+                "EFF-D030",
+                "EFF-D081",
+                "EFF-D145",
+                "EFF-D130",
+                "EFF-D131",
+                "EFF-D094"
+              ]
+            }
+          ],
+          "synthesis": {
+            "heading": "順位ではなく条件を読む",
+            "paragraphs": [
+              {
+                "text": "2026年型の旗艦は、注意、精度、復号、提供の工夫を集めた実装であり、単独の頂点ではない。V4.1系のモデルカード、V3.2の発表、Qwenのブログとn-gram表、GLMのカードと文書は、それぞれ異なる文書面と条件で記述されている。比較する際は、報告の範囲、版、精度形式、評価スキャフォールド、分割、ハーネスを揃え、公開・商用・非公開の数値を混ぜない。横断的な順位づけや条件を無視した比較は行わない。",
+                "discovery_ids": [
+                  "EFF-D030",
+                  "EFF-D032",
+                  "EFF-D081",
+                  "EFF-D130"
+                ]
+              },
+              {
+                "text": "条件として、旗艦の報告は要旨やモデルカード、文書の範囲に留まり、図ごとの数値、評価スキャフォールド設定、ハーネスや版の結びつけは未確認である。評価セットの本文・課題集・採点手順の全体も確認しておらず、数値の比較は行わない。計測道具の後継の単独の姿や、提供者相対の比率の測定条件も未確定として残す。",
+                "discovery_ids": [
+                  "EFF-D030",
+                  "EFF-D093",
+                  "EFF-D119",
+                  "EFF-D131"
+                ]
+              }
+            ]
+          },
+          "reader_claim_boundary": [
+            {
+              "text": "本節はモデルカード、発表、ブログ、開発者文書、論文の要旨・節の範囲に限定される。履歴READMEや図ごとの特定、評価スキャフォールド・ハーネス・版の結びつけ、測定条件、課題集や採点手順の全体は確認していない。公開・商用・非公開の数値を混ぜず、横断的な順位づけは行わない。",
+              "discovery_ids": [
+                "EFF-D030",
+                "EFF-D032",
+                "EFF-D093",
+                "EFF-D119"
+              ]
+            },
+            {
+              "text": "V3.2-Expの発表は告知の範囲で扱い、索引器の式や同等性の検証手順は別資料に属する。SWE-bench Pro、Terminal-Bench、RULER等の原典URLは出典一覧のとおり参照した版を用いる。後継の計測道具の単独の姿は未確認のまま残す。本版で扱わない他系統のモデルは機構の寄与が未確認のため対象外とする。",
+              "discovery_ids": [
+                "EFF-D032",
+                "EFF-D093",
+                "EFF-D094",
+                "EFF-D098",
+                "EFF-D119"
+              ]
+            }
+          ],
+          "technical_notes": [
+            {
+              "title": "deepseek-ai/DeepSeek-V4.1-Flash model card (Hugging Face)",
+              "discovery_id": "EFF-D030",
+              "chronology": "2026年9月10日公開（履歴README、commit dba1be0、参照記録: 2026年11月1日）",
+              "technical_points": [
+                "552Bの基幹に196BのEngram表を加えるチェックポイントとして、符号化（前処理）8B・復号（デコード）16Bを活性化する構成、CSA2の疎な注意、トークン当たり890バイトのFP4 KV、SWAの有界再生、DSparkの草案を記す。",
+                "MXFP4の専門家、MXFP8、FP4 KVといった精度・形式の結びつけが配備要件を決め、FP4経路ではB200級の装置条件に依存する。"
+              ],
+              "limitation": "履歴上のREADME（commit dba1be0）の範囲で確認された内容で、現在のカードのずれや図ごとの特定は未確認である。",
+              "primary_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/dba1be0a40aa45a94ad051997016db3960a90277/README.md"
+            },
+            {
+              "title": "Introducing DeepSeek-V3.2-Exp (DeepSeek official launch, 2025-09-29)",
+              "discovery_id": "EFF-D032",
+              "chronology": "2025年9月29日の公式発表（告知本文の日付、参照記録: 2026年9月22日）",
+              "technical_points": [
+                "公式発表の告知本文は2025年9月29日の告知として、V3.1-Terminusを土台にDeepSeekのDSAを初採用し、長文脈の学習と推論を効率化すると記す。アプリ・ウェブ・APIで提供される。",
+                "オープンな公開としてHugging Faceの重み、GitHubの技術報告、TileLangとCUDAのカーネルを記し、API価格を50%以上下げたことを示す。"
+              ],
+              "limitation": "発表の告知範囲だけを扱い、索引器の式や同等性の検証手順は別の技術報告に属する。掲載URLは公式発表頁のURLであり、書誌側の正規URLがトップページのみの件は修正を保留している。",
+              "primary_url": "https://www.deepseek.com/en/news/v3-2-exp/"
+            },
+            {
+              "title": "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks? (Deng et al.)",
+              "discovery_id": "EFF-D093",
+              "chronology": "2025年9月21日公開（書誌同定はarXiv:2509.16941、本文はv2全文HTML、参照記録: 2026年9月22日）",
+              "technical_points": [
+                "41リポジトリにまたがる1865問を人手で検証し、公開・商用・非公開の分割と汚染対策、人手による補強を備える課題集を提案する。",
+                "論文（v2全文HTMLを参照）は公開セットで最先端モデルの正答率が45%未満、SWE-bench Verifiedで70%超と報告する。追補のSWE-Bench Pro Verified（arXiv:2609.08149）は731問で改ざん対策と機械支援のふるい分けを加えるとされるが、本文は本稿の取得範囲外である。"
+              ],
+              "limitation": "本文の節単位の確認は未了で、公開・商用・非公開の数値を混ぜてはならず、図ごとの評価スキャフォールドの特定も未確認である。掲載URLは本稿が参照した原典（書誌同定）のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+              "primary_url": "https://arxiv.org/abs/2509.16941"
+            },
+            {
+              "title": "GenAI-Perf — NVIDIA Triton Inference Server (tooling docs)",
+              "discovery_id": "EFF-D119",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "出力トークンのスループット、初回トークンまでの時間、トークン間遅延、要求スループットを、指定した同時数や負荷の下で測り、画面の表に加えてCSVやJSONで記録する。",
+                "取得した文書はGenAI-Perfを新しい計測のためにAIPerfへ置き換える途上にあり、本稿の参照範囲ではAIPerfの単独製品面を確認できていない。"
+              ],
+              "limitation": "リポジトリの取得や複製は行っておらず、指標の意味は文書に依存する。後継製品の同一性は未確認である。",
+              "primary_url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html"
+            },
+            {
+              "title": "Qwen3.8-Flash-Next official blog (Qwen)",
+              "discovery_id": "EFF-D081",
+              "chronology": "2026年8月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "公式ブログは4方面の改良として、微小ブロックの疎な注意を掲げる。",
+                "同じブログは直交化更新の割り当てとスケーリング則の再調整も掲げる（提供者のブログ記述、本文未取得）。"
+              ],
+              "limitation": "ブログ本文は取得しておらず、記述は要約と後続の技術報告による補強の範囲に限る。提供者の改良表現は測定事実として引用しない。",
+              "primary_url": "https://qwen.ai/blog?id=qwen3.8-flash-next"
+            },
+            {
+              "title": "DeepSeek-V3.2-Exp launch + API docs (DSA debut, 50%+ price cut)",
+              "discovery_id": "EFF-D126",
+              "chronology": "2025年9月29日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "V3.2-Expの発表は、疎な注意（DSA）の採用、API価格の50%以上の引き下げ、アプリ・ウェブ・APIでの提供を告知する。",
+                "Hugging Faceの重み、GitHubの技術報告、TileLangとCUDAのカーネルのオープンな公開を記す。"
+              ],
+              "limitation": "発表とAPI文書は検索の要約の範囲で、本文は確認していない。数値や価格は告知・要約の水準として扱う。",
+              "primary_url": "https://deepseek.com/en/news/v3-2-exp"
+            },
+            {
+              "title": "QwenLM/Qwen3.8-Flash-Next (GitHub repository)",
+              "discovery_id": "EFF-D145",
+              "chronology": "2026年8月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "Qwen3.8-Flash-Nextは層ごとに51Bのn-gram表をホスト側ハッシュで参照する（構成は技術報告と移植範囲で裏づけ）。",
+                "本稿の系譜整理では、Engramからの派生を述べた記述は探索範囲で見つかっておらず、両者を並行・未解決の応答として扱う。"
+              ],
+              "limitation": "網羅的な派生記述の探索は主張せず、Qwen側の由来文書は対象時点の後に現れる可能性がある。リポジトリは取得していない。",
+              "primary_url": "https://github.com/QwenLM/Qwen3.8-Flash-Next"
+            },
+            {
+              "title": "zai-org/GLM-5.3-Flash model card (Hugging Face)",
+              "discovery_id": "EFF-D130",
+              "chronology": "2026年8月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "チェックポイントの同一性として、2602.15763系の来歴タグと、glm5_next構成タグを持つfp8版を固定する。",
+                "MIT許諾とBF16版の兄弟を記す。"
+              ],
+              "limitation": "カード頁は取得しておらず、同一性の事実は要約の範囲に限る。カード上の改良やベンチマークの文言は二次情報として扱い、事実としては引用しない。",
+              "primary_url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+            },
+            {
+              "title": "Z.ai developer docs: GLM-5.3-Flash overview",
+              "discovery_id": "EFF-D131",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "Z.aiの開発者文書は、GLM-5.3-FlashについてGLM-5.3比で注意計算を3.01分の1、KVを4.44分の1と記す。",
+                "Hugging Faceのtransformers GLM5-next文書にある3.0倍・4.4倍の同種の提供者相対値とは、同一測定条件か未確認として併記する。"
+              ],
+              "limitation": "文書頁は取得しておらず、測定条件は未確認である。数値は提供者相対の比率として扱う。",
+              "primary_url": "https://docs.z.ai/guides/vlm/glm-5.3-flash"
+            },
+            {
+              "title": "MMLU-Pro (Wang et al., 2024)",
+              "discovery_id": "EFF-D088",
+              "chronology": "2024年6月13日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "選択肢を増やして推論を重視する方向へMMLUを改訂する。",
+                "広い知識の種目として設計されたベンチマークである。"
+              ],
+              "limitation": "課題の作製詳細や選択肢数の表の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2406.01574"
+            },
+            {
+              "title": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark (Rein et al., 2023)",
+              "discovery_id": "EFF-D089",
+              "chronology": "2023年11月29日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "専門家が作る科学の質問集である。",
+                "Diamond・Main・Extendedの分割を持ち、分割ごとに作製の厳しさが異なる。"
+              ],
+              "limitation": "作製手順の本文は確認しておらず、数値は引用しない。分割とハーネスを明記しない点数は比較できない。",
+              "primary_url": "https://arxiv.org/abs/2311.12022"
+            },
+            {
+              "title": "Humanity's Last Exam (Phan et al., 2025)",
+              "discovery_id": "EFF-D090",
+              "chronology": "2025年1月24日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "既存の試験が飽和した後の受け皿として作られた先端向けの試験である。",
+                "公開・非公開の試験設計を採る。"
+              ],
+              "limitation": "質問収集の手順の本文は確認しておらず、本稿では数値を引用しない。",
+              "primary_url": "https://arxiv.org/abs/2501.14249"
+            },
+            {
+              "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of LLMs for Code (Jain et al., 2024)",
+              "discovery_id": "EFF-D091",
+              "chronology": "2024年3月15日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "時系列の窓つきで問題を継続的に集め、汚染に対抗する。",
+                "コード生成・修正・実行を覆い、引用には時系列窓の固定を要する。"
+              ],
+              "limitation": "公開手順の本文は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2403.07974"
+            },
+            {
+              "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (Jimenez et al., 2023)",
+              "discovery_id": "EFF-D092",
+              "chronology": "2023年10月10日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "実在するGitHubの課題をPythonリポジトリで解かせ、テストに基づく検証で評価する。",
+                "課題の破損や仕様不足といった基礎セットの妥当性の限界が、検証済み版やPro版の再設計を動機づける。"
+              ],
+              "limitation": "課題収集の手順の本文は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2310.06770"
+            },
+            {
+              "title": "Terminal-Bench 2.0: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces (Merrill et al.)",
+              "discovery_id": "EFF-D094",
+              "chronology": "2026年1月17日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "Terminal-Bench 2.0は、最終コンテナ状態を結果重視のテストで確かめる89問の難しい端末課題でエージェントを評価する。",
+                "最先端モデルでも正答率は65%未満と報告する（論文要旨・身元記録の範囲）。"
+              ],
+              "limitation": "2.0の本文全体と1.x系の元のIDは未確認である。名前が同じでも版が違えば契約が異なるため、版の区別を保つ。掲載URLは本稿が参照した原典のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+              "primary_url": "https://arxiv.org/abs/2601.11868"
+            },
+            {
+              "title": "BFCL / Berkeley Function-Calling Leaderboard (Gorilla repo)",
+              "discovery_id": "EFF-D095",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "道具・関数呼び出しをライブ更新の順位表で評価する。",
+                "解析器への依存が測定対象の一部になる。"
+              ],
+              "limitation": "リポジトリと論文は確認しておらず、数値は引用しない。",
+              "primary_url": "https://github.com/ShishirPatil/gorilla"
+            },
+            {
+              "title": "tau-bench: A Benchmark for Tool-Agent-User Interaction (Yao et al., 2024)",
+              "discovery_id": "EFF-D096",
+              "chronology": "2024年6月20日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "道具・エージェント・利用者の相互作用を測る。",
+                "反復試行にわたるpass^kの一貫性の意味論を用いる。"
+              ],
+              "limitation": "シミュレータや課題設計の全体は確認しておらず、数値は引用しない。",
+              "primary_url": "https://arxiv.org/abs/2406.12045"
+            },
+            {
+              "title": "RULER: What is the Real Context Size of Your Long-Context Language Models? (Hsieh et al., 2024)",
+              "discovery_id": "EFF-D098",
+              "chronology": "2024年4月9日 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "検索、多段、集約、質問応答を伸びる文脈長で評価する。",
+                "公称の文脈長と実効の文脈長を区別する。"
+              ],
+              "limitation": "課題群や採点手順の本文全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+              "primary_url": "https://arxiv.org/abs/2404.06654"
+            },
+            {
+              "title": "MLPerf Inference (MLCommons LLM methodology)",
+              "discovery_id": "EFF-D118",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "サーバ、単一ストリーム、複数ストリーム、オフラインの監査対象シナリオを定める。",
+                "到着過程、遅延境界、システム同一性の規則を持ち、二つの推論数値を比較する前提になる。"
+              ],
+              "limitation": "仕様頁は取得しておらず、シナリオの詳細は確立された水準の記述に限る。",
+              "primary_url": "https://mlcommons.org/benchmarks/inference/"
+            },
+            {
+              "title": "EleutherAI lm-evaluation-harness",
+              "discovery_id": "EFF-D121",
+              "chronology": "公開日は特定されていない（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "精度側の評価課題を標準化する。",
+                "ハーネスの同一性を報告されるすべての数値の一部にする。"
+              ],
+              "limitation": "リポジトリや課題設定は確認しておらず、数値は引用しない。",
+              "primary_url": "https://github.com/EleutherAI/lm-evaluation-harness"
+            },
+            {
+              "title": "HELM (Stanford CRFM holistic evaluation)",
+              "discovery_id": "EFF-D122",
+              "chronology": "2022年11月 公開（参照記録: 2026年9月22日）",
+              "technical_points": [
+                "シナリオをまたいで複数の指標を透明に報告する。",
+                "本稿の整理では、シナリオ・指標・適応の三つを明示する報告を、提供者のベンチマーク表にも求める基準とする。"
+              ],
+              "limitation": "リポジトリや論文本文は確認しておらず、数値は引用しない。",
+              "primary_url": "https://github.com/stanford-crfm/helm"
+            }
+          ]
+        }
+      ],
+      "cross_family_synthesis": {
+        "heading": "4系列の設計判断を条件つきで並べる",
+        "paragraphs": [
+          {
+            "text": "ここではGLM、Qwen、DeepSeek、Kimiの4系統を、注意とKV削減、学習と精度、推論加速とサービング経路、公開と計測の条件という4つの観点で並べる。いずれも順位づけや点数化を目的にせず、報告されている設計判断と文書の性格を対比する。条件の異なる数値を直接比較して勝敗を決めることはしない。",
+            "discovery_ids": [
+              "EFF-D128",
+              "EFF-D008",
+              "EFF-D123",
+              "EFF-D027"
+            ]
+          },
+          {
+            "text": "系譜については、KimiのKDAがゲート付き差分ネットワークを拡張したものとして説明され、Qwen3.8-Flash-Nextがゲート付き差分ネットと疎な注意を交互に混ぜ、GLM-5がDeepSeek由来の疎な注意を採用したと報告される一方、Qwen側のホストn-gram表とEngramの間には派生を述べた記述が見つかっていない。機構の広がりと由来の断定を分け、未解決の関係は並行として扱う。",
+            "discovery_ids": [
+              "EFF-D024",
+              "EFF-D027",
+              "EFF-D008",
+              "EFF-D128",
+              "EFF-D143",
+              "EFF-D145"
+            ]
+          }
+        ],
+        "comparison_rows": [
+          {
+            "dimension": "注意とKV削減の設計",
+            "glm": "疎な注意と潜在注意、簡素なゲート付き差分を組み合わせ、ハイブリッドな疎・線形構成の文書も整備する（報告・文書の範囲）",
+            "qwen": "ゲート付き差分ネットと疎な注意を交互に混ぜ、ホスト側n-gram表と単一の複数トークン予測層を併用する（報告範囲）",
+            "deepseek": "DSA、CSA/CSA2、圧縮KV・共有・SWA有界再生・FP4 KVを各文書の範囲で並べる（報告範囲）",
+            "kimi": "KDAと完全注意を交互配置し、区画アルゴリズムと専用カーネルを公開する（論文・リポジトリ範囲）",
+            "discovery_ids": [
+              "EFF-D128",
+              "EFF-D083",
+              "EFF-D008",
+              "EFF-D029",
+              "EFF-D123",
+              "EFF-D125",
+              "EFF-D027",
+              "EFF-D028",
+              "EFF-D132"
+            ]
+          },
+          {
+            "dimension": "学習・精度・最適化の設計",
+            "glm": "報告は大規模モデル（744B総・40B活性）で疎な注意・潜在注意・簡素なゲート付き差分と非同期強化学習基盤を記し、カードはfp8版とBF16版、許諾を記す（要旨・カード範囲）",
+            "qwen": "ホスト側のn-gram表を加えた構成で、直交化更新の割り当てとスケーリング則の再調整、3軸評価を報告する（著者報告）",
+            "deepseek": "大規模混合専門家をFP8混合精度で学習し、FP4大域KV学習と符号化・復号構成へ拡張、更新に直交化手法を用いたと報告する（要旨・節範囲）",
+            "kimi": "KDAを差分ネットワークの拡張として提示し、同一条件の比較でKV削減と復号短縮を報告する。報告書の許諾は非商用・改変不可（節範囲）",
+            "discovery_ids": [
+              "EFF-D128",
+              "EFF-D130",
+              "EFF-D131",
+              "EFF-D008",
+              "EFF-D081",
+              "EFF-D006",
+              "EFF-D007",
+              "EFF-D123",
+              "EFF-D027"
+            ]
+          },
+          {
+            "dimension": "推論加速とサービング経路",
+            "glm": "リポジトリが共有索引と複数トークン予測の報告、実行基盤の配備行列を記し、Ascend向け文書が量子化モデルの動かし方を示す（未取得文書・提供者報告）",
+            "qwen": "リポジトリが複数の実行基盤の対応行列を記し、製品カーネル基盤が対応を表明する（文書・リポジトリ範囲）",
+            "deepseek": "復号カーネル、FP8行列積、専門家並列通信、推論基盤のモデル文書、複数トークン予測の文書がそれぞれ経路を記す（コード未監査）",
+            "kimi": "KDAカーネルと推論基盤の経路、公開チェックポイントをリポジトリが提供する（数値・実装監査は未実施）",
+            "discovery_ids": [
+              "EFF-D129",
+              "EFF-D052",
+              "EFF-D127",
+              "EFF-D058",
+              "EFF-D056",
+              "EFF-D065",
+              "EFF-D064",
+              "EFF-D078",
+              "EFF-D039",
+              "EFF-D028",
+              "EFF-D132"
+            ]
+          },
+          {
+            "dimension": "公開・計測・再利用の条件",
+            "glm": "報告は要旨範囲、モデルカードは身元情報、開発者文書の比率は測定条件未取得で、性能の独立確認はない",
+            "qwen": "著者報告の比率は条件付きで隔離し、カード本文や実行行列の脚注は未取得、独立追試は残る",
+            "deepseek": "モデルカードは履歴README範囲、技術報告は図ごとの特定が未抽出、発表頁は告知範囲に限定される",
+            "kimi": "課題ごとの表は節範囲で独立追試は未了、リポジトリとカーネルの数値・実装は未確認である",
+            "discovery_ids": [
+              "EFF-D128",
+              "EFF-D130",
+              "EFF-D131",
+              "EFF-D008",
+              "EFF-D029",
+              "EFF-D127",
+              "EFF-D030",
+              "EFF-D032",
+              "EFF-D123",
+              "EFF-D027",
+              "EFF-D028",
+              "EFF-D132"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # Re:Phase next-session implementation plan
 
+**CURRENT 2026-12-23:** [Reader integration map confirmed](rephase-1-reader-integration-assessment.md). Human Commit Point. On continuation implement [§3](../notes/rephase-1-reader-integration-20261222/astra-closeout-resolution.md) in a new isolated copy; test R2 input semantics, scanner, rendering and replay on both routes. Earlier entries are history.
+
+**CURRENT 2026-12-22:** [Reader proposals and evidence](rephase-1-reader-publication-assessment.md). Human Commit Point. Next after continuation: [bounded reader compatibility scope §4](../notes/rephase-1-reader-publication-20261221/astra-closeout-resolution.md). Use the intact 4daf Draft worktree and existing citations. No generated surface or PDF yet. Prior entries are history.
+
 **CURRENT 2026-12-21:** [Both Drafts complete](rephase-1-draft-basis-scaling-assessment.md). Resume after Human continuation at [reader-publication-validation, §5](../notes/rephase-1-draft-basis-scaling-repair-20261206/astra-closeout-resolution.md) on the retained 4daf working copy. Preview pending. Human Commit Point; prior instructions below are history.
 
 **CURRENT 2026-12-05 Architecture approval retention BOUNDED_AUTHOR_COMPLETE / NEXT_DRAFT_READY (docs-only author/checker):**

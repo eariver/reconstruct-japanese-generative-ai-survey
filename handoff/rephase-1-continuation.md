@@ -1,5 +1,13 @@
 # J-GAS reconstruction — Re:Phase continuation
 
+## 2026-12-23 — 本文・出典の入力設計を確認
+
+[完了判断全文と実装範囲 §3](../notes/rephase-1-reader-integration-20261222/astra-closeout-resolution.md)・[R2入力と照合結果](../outputs/rephase-1-reader-integration-assessment.md)。次は承認済みの作業データを保持した独立copyで既存の両生成経路を修復する。両版DRAFT_COMPLETE、Preview保留。Human Commit Point。以下は履歴。
+
+## 2026-12-22 — 原稿案の作成と出典照合
+
+[W34・SP原稿案](../outputs/reader-publication-20261221/README.md)・[完了判断全文](../notes/rephase-1-reader-publication-20261221/astra-closeout-resolution.md)・[出典確認](../notes/rephase-1-reader-publication-20261221/source-choice-check.md)。両版DRAFT_COMPLETE、Preview保留。次は§4の既存生成経路の修復範囲を確定する。PDF用TeX環境も未整備。Human Commit Point。以下は履歴。
+
 ## 2026-12-21 — W34・SPともDRAFT_COMPLETE
 
 [必読：完了判断全文と次の作業 §5](../notes/rephase-1-draft-basis-scaling-repair-20261206/astra-closeout-resolution.md)・[独立確認](../notes/rephase-1-draft-basis-scaling-repair-20261206/independent-terminal-draft-review.md)・[両版の本文と記録](../outputs/draft-complete-4daf304f/README.md)。新しい4dafの作業環境で両Stateの履歴は7行。次は読者向け制作・検証。Architecture承認済み、Preview保留。Human Commit Pointで停止。以下は履歴。

@@ -2,11 +2,21 @@
 
 External architecture review and reconstruction workspace for `eariver/japanese-generative-ai-survey`. Production remains read-only until the Human explicitly authorizes a change.
 
-## Re:Phase 1 — 内部Draft完成（2026-12-21）
+## Re:Phase 1 — 本文と出典の対応（2026-12-23）
+
+[W34・特集の実装用入力案と照合結果](outputs/rephase-1-reader-integration-assessment.md)をまとめました。週刊の比較表22行と特集の比較表16セルについて、根拠の対応と下記原稿案からの修正点を確認できます。
+
+## 読者向け原稿案（2026-12-22）
+
+**[週刊 W34](outputs/reader-publication-20261221/W34.md) · [特集：効率化の設計地図](outputs/reader-publication-20261221/SP.md)**
+
+両稿の出典と本文を点検しました。正式な組版に進む前に、候補一覧と引用元の対応を生成処理に反映する必要があります。[照合結果と残る課題](outputs/rephase-1-reader-publication-assessment.md)
+
+## 内部Draft完成（2026-12-21）
 
 **[W34本文](outputs/draft-complete-4daf304f/W34.md) · [SP本文](outputs/draft-complete-4daf304f/SP.md) · [生成物と検証記録](outputs/draft-complete-4daf304f/README.md)**
 
-両版とも `DRAFT_COMPLETE`。次は読者向け原稿と刊行物の検証です。[修復・検証結果と次工程](outputs/rephase-1-draft-basis-scaling-assessment.md)を参照してください。
+両版とも `DRAFT_COMPLETE`。[内部Draftの修復・検証結果](outputs/rephase-1-draft-basis-scaling-assessment.md)を参照してください。
 
 ## Architectureレビュー資料（承認時点の記録）
 

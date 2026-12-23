@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0",
+  "review_type": "author_independent_proposal_review",
+  "route": "SP-efficient-llm-2026",
+  "packet": "notes/rephase-1-reader-publication-20261221/sp/",
+  "reviewed_artifacts": {
+    "outputs/reader-publication-20261221/SP.md": {
+      "line_count": 1831,
+      "bytes": 185429,
+      "sha256": "38047cb8a19894394472bab4f243fd3d96eba0a36c7ff1a4bf4250f8515c340d"
+    },
+    "notes/rephase-1-reader-publication-20261221/sp/authored-data.json": {
+      "bytes": 238558,
+      "sha256": "1129784bf6f26bdc5f6b3c360b435cb5caed16a010b9f83b60d76a6b205d5a4e"
+    },
+    "notes/rephase-1-reader-publication-20261221/sp/source-map.json": {
+      "bytes": 412241,
+      "sha256": "3aa989274c3a7e52e4fd26e13c2be706cd9597ad61f65a126de33cdf971acfb7"
+    },
+    "notes/rephase-1-reader-publication-20261221/sp/author-notes.md": {
+      "bytes": 17148,
+      "sha256": "ec61b118ec565057f54366b7809c486582a29969f5f4f89422007557758571b7"
+    },
+    "notes/rephase-1-reader-publication-20261221/reader-compatibility.md": {
+      "bytes": 23531,
+      "sha256": "d84a49373e87c14a5ef65ae7c73a3c7298f3682391f8096c7da3b3b1044deee9"
+    }
+  },
+  "authoritative_card_inputs": {
+    "candidate_work": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work",
+    "evidence_acceptance_sha256": "7f04e9adeddb327b085ede65de70638777a77a99810952bfdd44b6053a9a3327",
+    "draft_archive_sha256": "18868667b4eb23e80747c1765982e287305eb1622e0177bdd1e581eba3c10d9b",
+    "selected_card_count": 130,
+    "card_paths_existing": 130,
+    "card_sha_matches_evidence_acceptance": 130
+  },
+  "verdict": {
+    "status": "CHANGES_REQUIRED",
+    "reader_ready": false,
+    "summary": "Coverage, role/count trace, numerical fidelity and non-ranking table structure are largely sound, but concrete semantic/citation errors (D032 contradiction, CED order, Group DRO/grading prompt/pretraining/H2O/native-low-bit mistranslations, D145 title attribution, D030/D119 and 21-URL citation policy, multi-source D062/D093, D154/D150/D151 precision) require correction before reader-ready; unresolved 21-URL derivation contract blocker remains.",
+    "not_runtime_validation": true,
+    "not_approval": true
+  },
+  "scope_inspected": {
+    "text_read": [
+      "outputs/reader-publication-20261221/SP.md full",
+      "notes/rephase-1-reader-publication-20261221/sp/author-notes.md",
+      "notes/rephase-1-reader-publication-20261221/sp/authored-data.json payload and all note bodies",
+      "notes/rephase-1-reader-publication-20261221/sp/source-map.json metadata/obligations/records/technical_note_basis/unfillable_constraints",
+      "notes/rephase-1-reader-publication-20261221/reader-compatibility.md (text only, not rerun)",
+      "all 130 selected accepted card JSONs at source-map card_path (claims, limitations, sources/source_ids, entities, temporal, verification)",
+      "accepted Draft archive headlines/decks and block texts (for overlap check)",
+      "candidate-matrix-v2.json, architecture-v2.json, profile-completeness.json, materiality-ledger.json, evidence-accepted.json for counts/roles/status/obligations"
+    ],
+    "not_inspected": [
+      "raw publisher captures/PDF/HTML/Evidence supplement bodies (no new broad raw review)",
+      "unselected candidate cards",
+      "project runtime/import/validators/writers",
+      "Git history/status/HEAD",
+      "network/installs/TeX/PDF",
+      "live State/Gate/Preview/Freeze/Release"
+    ],
+    "script_checks": "stdlib-only read-only Python; SHA256/path/count/role/status/obligation/numeric-token/overlap/repetition/URL-classification checks",
+    "scratch": "/tmp/opencode/sp-review/"
+  },
+  "boundaries_observed": {
+    "no_git": true,
+    "no_network": true,
+    "no_project_imports": true,
+    "no_live_changes": true,
+    "no_fake_validation_or_approval": true,
+    "no_tex_or_pdf": true,
+    "no_subagents": true,
+    "only_new_packet_files": [
+      "notes/rephase-1-reader-publication-20261221/sp/independent-review.md",
+      "notes/rephase-1-reader-publication-20261221/sp/independent-review-machine.json"
+    ]
+  },
+  "verified_checks": {
+    "selected_dids": 130,
+    "packages": 9,
+    "roles": {
+      "PRIMARY": 14,
+      "supporting": 116,
+      "architecture_mapping_match": true,
+      "matrix_status_materiality_match": 130,
+      "package_assignment_match": 130
+    },
+    "technical_notes": 130,
+    "technical_points": 260,
+    "limitations": 130,
+    "titles_match_card_entity_canonical_name": 130,
+    "bibliography_entries": 130,
+    "bibliography_records_matched": 130,
+    "glance_rows": 29,
+    "narrative_sections": 22,
+    "narrative_paragraphs": 48,
+    "timeline_rows": 31,
+    "synthesis_blocks": 9,
+    "synthesis_paragraphs": 18,
+    "claim_boundary_paragraphs": 13,
+    "cross_family_dimensions": 4,
+    "final_summary_paragraphs": 3,
+    "draft_headline_deck_matches": "9/9",
+    "draft_block_paragraph_verbatim_or_prefix25_overlap": 0,
+    "numeric_tokens_in_notes_outside_own_card_except_localization": 0,
+    "numeric_tokens_in_sp_outside_selected_cards_except_localization": 0,
+    "internal_ids_or_lifecycle_labels_in_sp_prose": 0,
+    "obligations_total": 15,
+    "obligations_satisfied": 2,
+    "obligations_satisfied_ids": ["EFF-O01", "EFF-O07"],
+    "obligations_limitation": 13,
+    "obligations_match_profile_completeness": true,
+    "residual_limitations_match_profile_completeness": 5,
+    "discrepant_url_ids": 21,
+    "discrepant_breakdown": {
+      "wrong_identity_primary_url": 8,
+      "non_source_official_homepage": 1,
+      "single_or_multi_source_url_variant_mismatch": 12
+    }
+  },
+  "coverage_and_repetition_stats": {
+    "card_claims_total": 278,
+    "card_claims_by_class": {
+      "INFERENCE": 106,
+      "PRIMARY_FACT": 72,
+      "PROJECT_CLAIM": 42,
+      "AUTHOR_CLAIM": 38,
+      "VENDOR_CLAIM": 20
+    },
+    "cards_by_claim_count": {"2": 113, "3": 16, "4": 1},
+    "cards_by_limitation_count": {"1": 113, "2": 13, "3": 4},
+    "cards_with_second_claim_INFERENCE": 97,
+    "second_points_with_generic_editorial_or_meta_phrases": 56,
+    "second_points_without_digits": 84,
+    "exact_duplicate_point_strings": 0,
+    "exact_duplicate_limitation_strings": 0,
+    "repeated_sp_phrases": {
+      "参照URLはPDFで、書誌ページとの対応に確認課題が残る": 10,
+      "参照した書誌情報のURLは別資料を指すため原典URLの同定を保留する": 8,
+      "書誌同定の確認待ち": 9,
+      "書誌同定の確認中": 9,
+      "確認しておらず": 91,
+      "確認していない": 46,
+      "未確認": 37,
+      "本文は取得しておらず": 17,
+      "参照記録": 129,
+      "位置づけられる": 21,
+      "系譜": 18,
+      "文脈": 30,
+      "枠組み": 12
+    },
+    "note": "Counts are text/string checks, not semantic acceptance; 130 assigned-DID notes cover 130 selected DIDs once, not 260 independent source findings."
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "kind": "source_consumption_contradiction_and_duplicate_source",
+      "locations": ["SP.md:1424", "SP.md:1473-1478", "SP.md:1458", "SP.md:1507-1514", "SP.md:1812"],
+      "affected_dids": ["EFF-D032", "EFF-D126"],
+      "evidence": "D032 card claim-1/claim-2/verification say supplement Raw fully consumed; source_id supplement-src-d31c45e64b7cea4c URL https://www.deepseek.com/en/news/v3-2-exp/ accessed 2026-09-22T14:00:00Z; accepted primary https://www.deepseek.com/ is homepage only; limitation-2 puts non-Exp page excerpts separately. D126 card explicitly says search excerpts/full pages not consumed. SP.md says D032 page body not fetched and URL identity pending; p9 says sparse attention first introduced without DeepSeek qualifier.",
+      "recommended_safe_fix": "Correct D032 to Raw-consumed announcement-scope statement; cite exact source URL and accessed date; remove D032 not-fetched wording and URL-identity-pending wording; keep D126 distinct as search-excerpt record or remove duplicate; qualify first introduction as DeepSeek DSA debut; keep indexer equations/parity with D125."
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "kind": "parameter_order_error",
+      "locations": ["SP.md:539", "SP.md:602", "SP.md:1422", "SP.md:1466"],
+      "affected_dids": ["EFF-D123", "EFF-D030"],
+      "evidence": "D123 claim-1 CED 16B decode / 8B prefill active; D030 claim-1 CED 8B prefill / 16B decode active; SP.md has 16B/8B under 符号化・復号 in D123/p4 and 8B/16B in D030/p9.",
+      "recommended_safe_fix": "Standardize to 符号化（前処理）8B・復号（デコード）16B everywhere."
+    },
+    {
+      "id": "F3",
+      "severity": "high",
+      "kind": "terminology_semantic_mistranslation",
+      "locations": ["SP.md:137", "SP.md:204", "SP.md:230-232", "SP.md:311", "SP.md:539", "SP.md:765", "SP.md:948", "SP.md:971", "SP.md:978", "SP.md:999", "SP.md:1040"],
+      "affected_dids": ["EFF-D139", "EFF-D068", "EFF-D106", "EFF-D125", "EFF-D109", "EFF-D149", "EFF-D047", "EFF-D135"],
+      "evidence": "群ドロップアウト for Group DRO; 勾配付きの確認 for grading prompt; 学習前の効率 for pretraining efficiency; 素朴な低ビット for native low-bit; 雷のような索引器 for Lightning Indexer; 非侵襲 for non-intrusive; H2O P2 calls it selection/distinct from eviction although D109 claim-2 puts it in eviction category (3), distinct from selection/placement/offload; 退避 used for both eviction and offload.",
+      "recommended_safe_fix": "Use Group DRO（分布ロバスト最適化）, 採点用プロンプト, 事前学習（pretraining）の効率, ネイティブ低ビット, Lightning Indexer, 既存実装への変更を抑える; recast H2O as eviction/追い出し category distinct from token selection, placement, and offload; distinguish 追い出し/破棄 vs 退避/オフロード; gloss 滑走窓/吸着/検査点化/良品率/足場/日程/実況付き順位表."
+    },
+    {
+      "id": "F4",
+      "severity": "high",
+      "kind": "title_source_attribution_confusion",
+      "locations": ["SP.md:1516-1523", "SP.md:1817"],
+      "affected_dids": ["EFF-D145"],
+      "evidence": "Card D145 source is QwenLM/Qwen3.8-Flash-Next GitHub repository; Qwen N-gram vs Engram lineage assessment is an Evidence assessment label, not a Qwen document title; derivation absence is a searched negative and claim-2 is INFERENCE PARALLEL_OR_UNRESOLVED.",
+      "recommended_safe_fix": "Use actual repository title in note/bibliography; present parallel/unresolved lineage as 本稿の系譜整理/Evidence inference; retain searched-negative/non-exhaustive limitation."
+    },
+    {
+      "id": "F5",
+      "severity": "high",
+      "kind": "consumed_source_url_mismatch",
+      "locations": ["SP.md:1462-1469", "SP.md:1489-1496", "SP.md:1811", "SP.md:1814"],
+      "affected_dids": ["EFF-D030", "EFF-D119"],
+      "evidence": "D030 exact source raw README at dba1be0a40aa45a94ad051997016db3960a90277 accessed 2026-11-01T17:27:09Z, not card landing URL; D119 exact source docs.nvidia.com genai-perf README.html accessed 2026-09-22T14:00:00Z, not GitHub perf_analyzer URL.",
+      "recommended_safe_fix": "Cite exact accepted source URL with accessed date and commit dba1be0 for D030; cite docs URL for D119 and optionally separate repo locator; keep current-card drift/version limits; remove URL-correspondence bookkeeping boilerplate."
+    },
+    {
+      "id": "F6",
+      "severity": "high",
+      "kind": "twentyone_url_citation_and_contract_handling",
+      "locations": ["SP.md:159", "SP.md:169-170", "SP.md:232-233", "SP.md:577", "SP.md:595", "SP.md:604", "SP.md:658", "SP.md:793-794", "SP.md:869", "SP.md:878", "SP.md:887", "SP.md:896", "SP.md:950", "SP.md:1234", "SP.md:1324-1325", "SP.md:1333-1334", "SP.md:1477-1478", "SP.md:1486-1487", "SP.md:1594-1595", "SP.md:1621-1622", "SP.md:1458", "SP.md:1684", "SP.md:1691", "SP.md:1748", "SP.md:1800-1801", "SP.md:1812-1813", "SP.md:1825", "SP.md:1828"],
+      "affected_dids": ["EFF-D005", "EFF-D139", "EFF-D112", "EFF-D061", "EFF-D062", "EFF-D093", "EFF-D094", "EFF-D098", "EFF-D032", "EFF-D008", "EFF-D027", "EFF-D123", "EFF-D125", "EFF-D036", "EFF-D148", "EFF-D150", "EFF-D151", "EFF-D149", "EFF-D154", "EFF-D030", "EFF-D119"],
+      "evidence": "21 selected DIDs fail resolve_source_access_provenance; 9 currently have 主URL omitted as 書誌同定の確認待ち with source URL in parentheses and bibliography 書誌同定の確認中; 12 show accepted canonical/landing URL instead of exact consumed PDF/raw/docs source (10 PDF notes carry 参照URLはPDFで… bookkeeping limits; D030/D119 carry variant wording); dates day-match source accessed_at but URLs/versions/commits/source_ids are not paired.",
+      "recommended_safe_fix": "Use exact accepted card source URL(s), source-specific accessed date, version/commit, and source_id trace from the 21-entry table; for multi-source D062/D093 cite both; retain concise note that canonical/Discovery locators differ and amendment pending; never edit cards/Evidence or silently repin; do not claim valid authored.json while derivation blocker stands.",
+      "url_provenance_21": [
+        {"did": "EFF-D005", "category": "wrong_identity", "claim_source_ids": ["supplement-src-826dbb98ef8af92d"], "exact_source_urls": ["https://arxiv.org/abs/2209.05433"], "source_published_at": "2022-09-12T17:39:55Z", "source_accessed_at": "2026-09-22T14:00:00Z", "accepted_primary_url": "https://arxiv.org/abs/2206.06277"},
+        {"did": "EFF-D139", "category": "wrong_identity", "claim_source_ids": ["supplement-src-8aa19103ded60575"], "exact_source_urls": ["https://arxiv.org/abs/2305.10429"], "source_published_at": "2023-05-17T17:58:13Z", "source_accessed_at": "2026-09-22T14:00:00Z", "accepted_primary_url": "https://arxiv.org/abs/2308.01833"},
+        {"did": "EFF-D112", "category": "wrong_identity", "claim_source_ids": ["supplement-src-9a65c3c472fb23c9"], "exact_source_urls": ["https://arxiv.org/abs/2406.02069"], "source_published_at": "2024-06-04T07:51:30Z", "source_accessed_at": "2026-09-22T14:00:00Z", "accepted_primary_url": "https://arxiv.org/abs/2406.02032"},
+        {"did": "EFF-D061", "category": "wrong_identity", "claim_source_ids": ["supplement-src-08a78004c1c2fd3b"], "exact_source_urls": ["https://arxiv.org/abs/2407.00079"], "source_published_at": "2024-06-24T02:05:32Z", "source_accessed_at": "2026-09-22T14:00:00Z", "accepted_primary_url": "https://arxiv.org/abs/2411.01181"},
+        {"did": "EFF-D062", "category": "multi_source_variant", "claim_source_ids": ["supplement-src-324833e48fd79d22", "supplement-src-eef3e7d55c702106"], "exact_source_urls": ["https://arxiv.org/abs/2308.16369", "https://arxiv.org/abs/2403.02310"], "source_titles": ["SARATHI", "Sarathi-Serve"], "source_published_at": ["2023-08-31T00:03:02Z", "2024-03-04T18:47:08Z"], "source_accessed_at": "2026-09-22T14:00:00Z", "accepted_primary_url": "https://arxiv.org/abs/2308.16315"},
+        {"did": "EFF-D093", "category": "multi_source_variant", "claim_source_ids": ["supplement-src-2f561e2e32b9f5f6", "supplement-src-da141b8265766ca3"], "exact_source_urls": ["https://arxiv.org/abs/2509.16941", "https://arxiv.org/html/2509.16941v2"], "source_titles": ["SWE-Bench Pro identity", "SWE-Bench Pro full text v2"], "source_published_at": ["2025-09-21T06:28:17Z", "2025-09-21T06:28:17Z"], "source_accessed_at": "2026-09-22T14:00:00Z", "accepted_primary_url": "https://arxiv.org/abs/2503.01324"},
+        {"did": "EFF-D094", "category": "wrong_identity", "claim_source_ids": ["supplement-src-46c4106a61d8b9cb"], "exact_source_urls": ["https://arxiv.org/abs/2601.11868"], "source_published_at": "2026-01-17T01:29:30Z", "source_accessed_at": "2026-09-22T14:00:00Z", "accepted_primary_url": "https://arxiv.org/abs/2406.06750"},
+        {"did": "EFF-D098", "category": "wrong_identity", "claim_source_ids": ["supplement-src-85c7e505c911e2ee"], "exact_source_urls": ["https://arxiv.org/abs/2404.06654"], "source_published_at": "2024-04-09T23:41:27Z", "source_accessed_at": "2026-09-22T14:00:00Z", "accepted_primary_url": "https://arxiv.org/abs/2404.18532"},
+        {"did": "EFF-D032", "category": "non_source_homepage", "claim_source_ids": ["supplement-src-d31c45e64b7cea4c"], "exact_source_urls": ["https://www.deepseek.com/en/news/v3-2-exp/"], "source_published_at": null, "source_accessed_at": "2026-09-22T14:00:00Z", "accepted_primary_url": "https://www.deepseek.com/"},
+        {"did": "EFF-D008", "category": "variant_mismatch", "claim_source_ids": ["supplement-src-d711ecee9747087b"], "exact_source_urls": ["https://arxiv.org/pdf/2608.30320v1"], "source_published_at": "2026-08-31T06:35:07Z", "source_accessed_at": "2026-11-01T16:36:44Z", "accepted_primary_url": "https://arxiv.org/abs/2608.30320"},
+        {"did": "EFF-D027", "category": "variant_mismatch", "claim_source_ids": ["supplement-src-8f0c74d69a49bf6c"], "exact_source_urls": ["https://arxiv.org/pdf/2510.26692v2"], "source_published_at": "2025-11-01T12:05:18Z", "source_accessed_at": "2026-11-01T16:36:44Z", "accepted_primary_url": "https://arxiv.org/abs/2510.26692"},
+        {"did": "EFF-D123", "category": "variant_mismatch", "claim_source_ids": ["supplement-src-8ebcb3c969d5baaf"], "exact_source_urls": ["https://arxiv.org/pdf/2609.19969v1"], "source_published_at": "2026-09-17T09:43:10Z", "source_accessed_at": "2026-11-01T16:36:45Z", "accepted_primary_url": "https://arxiv.org/abs/2609.19969"},
+        {"did": "EFF-D125", "category": "variant_mismatch", "claim_source_ids": ["supplement-src-932f948f35a308ac"], "exact_source_urls": ["https://arxiv.org/pdf/2512.02556v1"], "source_published_at": "2025-12-02T09:25:14Z", "source_accessed_at": "2026-11-01T16:36:45Z", "accepted_primary_url": "https://arxiv.org/abs/2512.02556"},
+        {"did": "EFF-D036", "category": "variant_mismatch", "claim_source_ids": ["supplement-src-25c1f6c365fc812a"], "exact_source_urls": ["https://arxiv.org/pdf/2401.15077v3"], "source_published_at": "2025-03-04T13:58:39Z", "source_accessed_at": "2026-11-01T16:36:42Z", "accepted_primary_url": "https://arxiv.org/abs/2401.15077"},
+        {"did": "EFF-D148", "category": "variant_mismatch", "claim_source_ids": ["supplement-src-a37ddc72f19c9273"], "exact_source_urls": ["https://arxiv.org/pdf/2408.03314v1"], "source_published_at": "2024-08-06T17:35:05Z", "source_accessed_at": "2026-11-01T16:36:43Z", "accepted_primary_url": "https://arxiv.org/abs/2408.03314"},
+        {"did": "EFF-D150", "category": "variant_mismatch", "claim_source_ids": ["supplement-src-36187e872e8ea736"], "exact_source_urls": ["https://arxiv.org/pdf/2504.01296v1"], "source_published_at": "2025-04-02T01:59:26Z", "source_accessed_at": "2026-11-01T16:36:43Z", "accepted_primary_url": "https://arxiv.org/abs/2504.01296"},
+        {"did": "EFF-D151", "category": "variant_mismatch", "claim_source_ids": ["supplement-src-89bf74c7065d29cd"], "exact_source_urls": ["https://arxiv.org/pdf/2604.10739v1"], "source_published_at": "2026-04-12T17:20:35Z", "source_accessed_at": "2026-11-01T16:36:43Z", "accepted_primary_url": "https://arxiv.org/abs/2604.10739"},
+        {"did": "EFF-D149", "category": "variant_mismatch", "claim_source_ids": ["supplement-src-960dd079a3825c8c"], "exact_source_urls": ["https://arxiv.org/pdf/2501.19393v3"], "source_published_at": "2025-03-01T06:07:39Z", "source_accessed_at": "2026-11-01T16:36:43Z", "accepted_primary_url": "https://arxiv.org/abs/2501.19393"},
+        {"did": "EFF-D154", "category": "variant_mismatch", "claim_source_ids": ["supplement-src-6df8822a389e0f8b"], "exact_source_urls": ["https://arxiv.org/pdf/2305.05176v1"], "source_published_at": "2023-05-09T05:11:02Z", "source_accessed_at": "2026-11-01T16:36:44Z", "accepted_primary_url": "https://arxiv.org/abs/2305.05176"},
+        {"did": "EFF-D030", "category": "variant_mismatch", "claim_source_ids": ["supplement-src-ee795fde92025089"], "exact_source_urls": ["https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/dba1be0a40aa45a94ad051997016db3960a90277/README.md"], "source_published_at": "2026-09-10T08:18:10Z", "source_accessed_at": "2026-11-01T17:27:09Z", "accepted_primary_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"},
+        {"did": "EFF-D119", "category": "variant_mismatch", "claim_source_ids": ["supplement-src-6fe51b459a274631"], "exact_source_urls": ["https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html"], "source_published_at": null, "source_accessed_at": "2026-09-22T14:00:00Z", "accepted_primary_url": "https://github.com/triton-inference-server/perf_analyzer"}
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "high",
+      "kind": "multi_source_citation_incomplete",
+      "locations": ["SP.md:1327-1334", "SP.md:1165", "SP.md:1480-1487", "SP.md:1801", "SP.md:1813"],
+      "affected_dids": ["EFF-D062", "EFF-D093"],
+      "evidence": "D062 P2 says same-line follow-up without naming Sarathi-Serve/second URL; D093 P2 gives 731-instance follow-up without naming SWE-Bench Pro Verified arXiv 2609.08149 or noting identity-level body-unconsumed; full-text v2 HTML source URL absent from bibliography.",
+      "recommended_safe_fix": "Name Sarathi-Serve with URL/date/source_id and second bibliography line; name SWE-Bench Pro Verified and mark identity-level/body not captured or omit 731 detail; cite HTML v2 URL/source_id for full-text results."
+    },
+    {
+      "id": "F8",
+      "severity": "medium",
+      "kind": "measurement_harness_precision_and_typo",
+      "locations": ["SP.md:1169", "SP.md:1232", "SP.md:886", "SP.md:895", "SP.md:1539"],
+      "affected_dids": ["EFF-D154", "EFF-D150", "EFF-D151", "EFF-D131", "EFF-D083"],
+      "evidence": "OVERULING typo vs OVERRULING/GPT-4; D150 '数学評価用の実行系' omits Qwen2.5-Math harness and N=64/16 mapping; D151 同等 overstates comparable; D131 同じ測定 overstates INFERENCE and '別の文書面' lacks named D083 citation; D083 note does not display 3.0x/4.4x ratios.",
+      "recommended_safe_fix": "Fix OVERRULING and include dataset/baseline in note; name Qwen2.5-Math harness/N mapping; use 同程度（comparable）/λ=1.0; hedge D131 同種の提供者相対値 and name/cite HF transformers GLM5-next doc or drop cross-reference."
+    },
+    {
+      "id": "F9",
+      "severity": "medium",
+      "kind": "measurement_context_and_role_depth",
+      "locations": ["SP.md:575", "SP.md:601", "SP.md:617-618", "SP.md:707-708", "SP.md:1140", "SP.md:1063-1069"],
+      "affected_dids": ["EFF-D008", "EFF-D027", "EFF-D123", "EFF-D125", "EFF-D164", "EFF-D165"],
+      "evidence": "Primary notes omit some card-stated baseline/config/harness context (D008 baselines/all-14 vs 27B/8-of-14 vs 3.7; D027 48B/3B; D123 45T/1/4/1/8 optional; D125 Gemini-3.0-Pro/high-compute/2025-11-10; D164 B200/n=2); D165 primary note is existence-only by named instruction and safe, but coverage must not imply full technical validation.",
+      "recommended_safe_fix": "Add concise card-stated baseline/version/harness context where useful; explicitly label D165 as merged-existence/change-range-only and do not add PR validation numbers; keep announcement/historical scopes for D032/D030."
+    },
+    {
+      "id": "F10",
+      "severity": "medium",
+      "kind": "qualitative_table_overstatement",
+      "locations": ["SP.md:1659-1660"],
+      "affected_dids": ["EFF-D128", "EFF-D123", "EFF-D124", "EFF-D125"],
+      "evidence": "D128 consumed claim says 744B/40B foundation model with DSA/MLA/SimpleGDN/async RL, not explicit MoE/疎混合モデル; DeepSeek '疎な注意を段階的に拡張' is not a single explicit lineage in cards (separate DSA/CSA/CSA2 documents).",
+      "recommended_safe_fix": "Replace GLM 疎混合モデル with 大規模モデル（744B総・40B活性） or verified card wording; rephrase DeepSeek progression as separate documented mechanisms/versions or label editorial lineage."
+    },
+    {
+      "id": "F11",
+      "severity": "medium",
+      "kind": "absolute_headline_vs_bounds",
+      "locations": ["SP.md:27", "SP.md:962-964", "SP.md:971", "SP.md:978", "SP.md:999"],
+      "affected_dids": ["EFF-D135", "EFF-D042", "EFF-D046", "EFF-D137", "EFF-D164", "EFF-D045"],
+      "evidence": "Draft-bound §6 headline/deck 精度を落とさず軽く持つ is absolute; sources have bounds (BitNet b1.58 3B scale; GPTQ small perplexity cost; SparseGPT pruning not lossless recovery; MX minimal accuracy loss; Unsloth vendor-measured; QLoRA 4-bit fine-tuning). Phrase appears only title/TOC.",
+      "recommended_safe_fix": "Preserve fixed Draft headline/deck if derivability required; add explicit scope sentence after deck and in claim boundary/glance that headline is framing goal, not universal lossless guarantee, with task/bit-width/scale/vendor-measurement bounds; do not add absolute preservation claims in prose."
+    },
+    {
+      "id": "F12",
+      "severity": "medium",
+      "kind": "generic_second_points_and_coverage_inflation",
+      "locations": ["source-map.json technical_note_basis", "SP.md:81-1650"],
+      "affected_dids": ["EFF-D107", "EFF-D108", "EFF-D065", "EFF-D090", "EFF-D088", "EFF-D089", "EFF-D091", "EFF-D095", "EFF-D096", "EFF-D098", "EFF-D121", "EFF-D118", "EFF-D122"],
+      "evidence": "97/130 card second claims are INFERENCE; 56/130 second points use generic positioning/meta phrases; 130 notes/260 points vs 278 card claims and 113 cards with 2 claims; repeated benchmark meta-rules; extra card limitations/claims partly omitted (D032 limitation-2, D071 D142 API reference, D165 validation intentionally).",
+      "recommended_safe_fix": "Mark INFERENCE-derived points as 本稿の整理/位置づけ; consolidate repeated benchmark meta-rules in §9 methodology; use card-substantive second claims where available without adding unaccepted facts; describe coverage as 130 assigned-DID notes with variable depth, not 260 independent source findings."
+    },
+    {
+      "id": "F13",
+      "severity": "medium",
+      "kind": "boilerplate_limitation_duplication_and_unhelpful_terms",
+      "locations": ["SP.md (multiple notes/boundaries)", "SP.md:1375", "SP.md:1396", "SP.md:1458"],
+      "affected_dids": ["EFF-D005", "EFF-D139", "EFF-D112", "EFF-D061", "EFF-D062", "EFF-D093", "EFF-D094", "EFF-D098", "EFF-D032", "EFF-D070", "EFF-D071", "EFF-D141"],
+      "evidence": "Repeated URL-boilerplate counts (10+8+9+9); high 確認/未確認 repetition (91/46/37), 本文は取得しておらず 17; narrative/synthesis/boundary duplicate limitations; 監視対象/現在の版に留め internal/ambiguous phrasing; D071 says API details 取得していない though card limitation puts them in unselected D142.",
+      "recommended_safe_fix": "Replace URL-bookkeeping boilerplate with exact source citations; keep one source-specific limitation per note; consolidate global caveats in frontmatter/methodology; trim duplicated boundary/synthesis sentences; replace internal/ambiguous phrases with plain reader-facing wording and explicit reference date."
+    },
+    {
+      "id": "F14",
+      "severity": "low",
+      "kind": "minor_citation_editorial",
+      "locations": ["SP.md:1201-1207", "SP.md:1792", "SP.md:1813", "SP.md:863", "SP.md:1588-1595", "SP.md:94"],
+      "affected_dids": ["EFF-D054", "EFF-D055", "EFF-D157", "EFF-D036", "EFF-D094", "EFF-D002"],
+      "evidence": "D054 unnamed 対応する論文記録; D157 venue-as-organization/generic title; double period Scale AI et al..; EAGLE title ICML'24 vs v3 2025-03-04 chronology; Terminal-Bench title lacks 2.0 version clarity; card D002 verification date conflict 2022-03-12 vs source published_at 2022-03-29.",
+      "recommended_safe_fix": "Name D055 SGLang paper cross-reference; clarify D157 summary record/venue/authorship without inventing title; fix punctuation; clarify venue vs v3 date in D036 and 2.0 in D094; keep D002 accepted source date and optionally note card-internal conflict in source-map."
+    }
+  ],
+  "obligations_assessment": {
+    "statuses_match_profile_completeness": true,
+    "satisfied": ["EFF-O01", "EFF-O07"],
+    "limitation_count": 13,
+    "o10_present": true,
+    "o13_present": true,
+    "o14_present": true,
+    "o15_present": true,
+    "residual_limitations_present": true,
+    "notes": "Substantive coverage matches accepted statuses; O07 KTransformers D051 is covered in p3 not p6 (edition-wide okay; optional cross-reference); O13 retrieval precedents named only generically; O10 API details wording should say out-of-scope (D142 unselected) not unavailable."
+  },
+  "recommended_fix_order": [
+    "F1 D032/D126 source consumption and citation",
+    "F2 CED order",
+    "F3 semantic mistranslations and H2O eviction category",
+    "F4 D145 title/source attribution",
+    "F5/F6/F7 exact source URL/date/source_id citations for 21 discrepancies and multi-source D062/D093",
+    "F8 measurement/harness precision and typo",
+    "F10/F11 qualitative table and absolute headline bounds",
+    "F12/F13 generic points/duplication/prose cleanup",
+    "F9/F14 contextual/minor fixes; re-review changed text; no authored.json claim until authorized resolution"
+  ]
+}

@@ -1,0 +1,7 @@
+# Reader integration — bounded scope
+
+**2026-12-23 — GOOD_SCOPED_MAP / Human Commit Point.** Start with the [closeout](astra-closeout-resolution.md), [binding choices](astra-integration-resolution.md), [corrected consumer contract](consumer-contract.md) and [independent review §7](independent-integration-review.md). The two R2 input files are implementation proposals. Both States remain DRAFT_COMPLETE.
+
+Human continued after the [reader proposal closeout](../rephase-1-reader-publication-20261221/astra-closeout-resolution.md). This unit selects the exact integration contract for the two existing generated routes before isolated Core maintenance. The controlling manuscripts are the corrected W34 and SP proposals, including the SP [erratum](../rephase-1-reader-publication-20261221/sp/r3-erratum.md). Previous diagnostic D1 was a corrected transcription; its original review record remains historical.
+
+Read the 4daf working copy `.rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work` as data/source only. Preserve all 12,354 files, accepted authority and current proposals. No reconstruct Git or commit readback, canonical writes, repinning, network, installs, approval payloads, or new source implementation here. Use existing readers and review/receipt/replay mechanisms. Report exact code and data constraints, minimize new fields, require negative and positive oracles, and obtain independent confirmation. Stop at the coherent Human Commit Point.

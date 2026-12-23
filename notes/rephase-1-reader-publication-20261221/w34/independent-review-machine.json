@@ -1,0 +1,371 @@
+{
+  "artifact": "independent-w34-reader-publication-review",
+  "observed_at": "2026-12-21T23:14:51Z",
+  "verdict": "CHANGES_REQUIRED",
+  "reader_ready": false,
+  "blocking_count": 7,
+  "optional_count": 7,
+  "target": {
+    "path": "outputs/reader-publication-20261221/W34.md",
+    "lines": 176,
+    "bytes": 43300,
+    "sha256": "ccc2692d044cacce2bacf21758cf183f4db3833189119b4b51abf815192d9384"
+  },
+  "packet": {
+    "author_notes": {
+      "path": "notes/rephase-1-reader-publication-20261221/w34/author-notes.md",
+      "sha256": "7efdb0b61304f1670af279e763ea5c148913a5966bbc27534241897bc237064c"
+    },
+    "authored": {
+      "path": "notes/rephase-1-reader-publication-20261221/w34/authored.json",
+      "sha256": "ffe90ff9b8912676618ae17310241dc6a5d06c2fffecd3552660d706a4f99e66"
+    },
+    "source_map": {
+      "path": "notes/rephase-1-reader-publication-20261221/w34/source-map.json",
+      "sha256": "4e2f80e0dc3e01d7e3da21b98912f713cce42a0d6da57e8f5d9c8e8017a766c4"
+    }
+  },
+  "basis": {
+    "candidate_work": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work",
+    "tool_head": "4daf304f6e5f9682b4cb1724c3be313bc3202336",
+    "architecture_approval_result": "004269fbf09510942c0c510ed467c3af1b6651d8",
+    "architecture_reviewed_snapshot": "2454e54e82d438d1398c863bfd9dd6e7bccd134a",
+    "source_map_basis_hashes_verified": true,
+    "state": "DRAFT_COMPLETE",
+    "next_action": "stage:reader-publication-validation",
+    "architecture": "approved",
+    "publication_preview": "pending"
+  },
+  "source_reading_scope": {
+    "read": [
+      "outputs/reader-publication-20261221/W34.md (all 176 lines)",
+      "packet w34: author-notes.md, authored.json, source-map.json",
+      "sibling packet context: README.md, astra-resolution.md, entry-check.md, reader-compatibility.md (SP not reviewed)",
+      "candidate-work: production-state.json, architecture-v2.json, profile-synthesis-result.json, candidate-selection-v2.json, candidate-matrix-v2.json, materiality-ledger.json, evidence-accepted.json",
+      "all 45 active selected evidence cards (claims, limitations, sources, source IDs, URLs, verification, entities, artifact, temporal)",
+      "all 5 Draft result JSONs (blocks, evidence_refs, boundary_dispositions)",
+      "read-only code snippets in scripts/survey_weekly_derivation_v2.py and scripts/survey_weekly_semantic_publication_v2.py for blocker verification",
+      "targeted saved capture checks: c040 pricing/updates; c010 whats-new/docs/blog; c011 blog/files/computer/skills; c023 xAI/Amazon Bedrock; c030 2 pages; c003 2 pages; c006/c055 HTML; c066 xAI; DailyX raw 2026-08-22 topic 11 and grep across DailyX raw 2026-08-16..22; weekly-x corrected result/ledger"
+    ],
+    "not_read_recreated_or_executed": [
+      "no new source acquisition/network/install",
+      "no reconstruct Git/readback",
+      "no project import, pure-helper run, runtime writer, live validator, State/Draft/source mutation",
+      "no TeX/PDF build or visual review",
+      "no full raw-body reread of every claim for all 45 selected cards; targeted capture checks only"
+    ],
+    "sp_reviewed": false
+  },
+  "checks": {
+    "selected_cards_checked": 45,
+    "selected_primary": 24,
+    "selected_supporting": 21,
+    "verified_count": 30,
+    "partial_count": 15,
+    "all_selected_material": true,
+    "source_map_selected_claim_limitation_url_sourceid_hash_role_status_title_mismatches": 0,
+    "active_card_sha_matches_source_map_and_acceptance": 45,
+    "boundaries_checked": 97,
+    "boundaries_explicitly_stated": 97,
+    "boundaries_verbatim_equal_architecture_order": true,
+    "architecture_must_cover_requirements": 10,
+    "weekly_reader_requirements": 2,
+    "markdown_links_total": 56,
+    "markdown_links_unique": 53,
+    "all_reader_links_from_active_card_sources_or_canonical_url": true,
+    "drive_or_local_inventory_links_in_reader": 0,
+    "unused_accepted_source_urls": 5,
+    "selected_with_at_least_one_used_accepted_link": 45,
+    "selected_canonical_urls_present_in_accepted_sources": 45,
+    "selected_title_mismatches_vs_matrix_card": 0,
+    "hold_or_omitted_items_in_reader": 0,
+    "papers_author_claim_only": [
+      "w34-event-arxiv-2608-16096",
+      "w34-event-arxiv-2608-15127",
+      "w34-event-arxiv-2608-18389",
+      "w34-event-arxiv-2608-21100"
+    ],
+    "closing_heading_verbatim_architecture": true,
+    "closing_last_paragraph_verbatim_current_interpretation": true,
+    "authored_envelope_exact_six_keys": true,
+    "authored_cover_frontmatter_scope_notes_summary_in_md": true,
+    "forbidden_hold_mlflow_ids_absent_from_reader": true,
+    "title_date_conflict_check": {
+      "selected_title_mismatches_vs_matrix_card": 0,
+      "c066_page_aug26_vs_x_lead_aug21_handled": true,
+      "c003_stripe_openrouter_both_aug19": true,
+      "c011_blog_aug20_vs_skills_sidebar_aug26_unrelated": true,
+      "accepted_date_conflicts_found": false
+    }
+  },
+  "blocking": [
+    {
+      "id": "B-01",
+      "severity": "blocking",
+      "lines": [
+        32,
+        50
+      ],
+      "claims": [
+        "w34-event-c040",
+        "limitation-1"
+      ],
+      "finding": "Reader repeats unsupported secondary dollar amounts ($0.66/$1.98) for DeepSeek new tariffs despite accepted limitation saying they are secondary-reported and not extracted from captured first-party bytes.",
+      "current_text": "新しい単価の細目（$0.66/$1.98など）は二次情報の段階で、一次情報からは抽出できていないため、一次情報で確認した数字としては扱わない。",
+      "saved_capture_test": "T1: count 0.66 and 1.98 in candidate-work official captures w34-event-c040__api-docs-deepseek-com-quick-start-pricing.html and w34-event-c022__api-docs-deepseek-com-updates.html -> 0 hits each; 16:00/off-peak/half present in updates.",
+      "correction_language": "新しい単価の細目は二次情報の段階で、一次情報から確認できていないため、本稿では具体的な金額を示さず、一次情報で確認した数字としては扱わない。表50行目は現行の数値なし記述を維持。"
+    },
+    {
+      "id": "B-02",
+      "severity": "blocking",
+      "lines": [
+        28,
+        48
+      ],
+      "claims": [
+        "w34-event-c023",
+        "claim-1"
+      ],
+      "finding": "500K context is mistranslated as 50万トークンの入力 (input) in paragraph and table.",
+      "current_text": "広域推論、50万トークンの入力、4段階の推論の深さに対応するとした。 / 8月19日の一般提供。50万トークン、4段階の推論の深さ",
+      "saved_capture_test": "T3: w34-event-c023__x-ai-news-grok-4-6-amazon-bedrock.html contains '500k context window and configurable reasoning efforts (low, medium, high, xhigh)'; context is not input.",
+      "correction_language": "広域推論、50万トークンのコンテキスト（文脈長）、4段階の推論の深さに対応するとした。 / 8月19日の一般提供。50万トークンのコンテキスト、4段階の推論の深さ"
+    },
+    {
+      "id": "B-03",
+      "severity": "blocking",
+      "lines": [
+        60
+      ],
+      "claims": [
+        "w34-event-c010",
+        "claim-2"
+      ],
+      "finding": "Stablecoin wallets in accepted claim are interpolated as ドル連動資産の財布 (dollar-linked asset wallets); saved first-party captures use stablecoin.",
+      "current_text": "CoinbaseやStripe Privyのドル連動資産の財布",
+      "saved_capture_test": "T2: c010 docs capture has 'embedded stablecoin wallet operations' (2 stablecoin hits), blog has 'stablecoin wallets' (2 hits); whats-new has Coinbase/Stripe Privy wallets; dollar/fiat 0 hits.",
+      "correction_language": "CoinbaseやStripe Privyのステーブルコイン対応ウォレット（またはステーブルコイン用ウォレット）"
+    },
+    {
+      "id": "B-04",
+      "severity": "blocking",
+      "lines": [
+        62,
+        89
+      ],
+      "claims": [
+        "w34-event-c011",
+        "limitation-2"
+      ],
+      "finding": "Reader introduces an uncited secondary ZDR claim and asserts first-party bodies lack retention scope; saved captured first-party Files docs explicitly marks ZDR Not eligible, contradicting the accepted card premise.",
+      "current_text": "ファイルの保持範囲は一次情報に記載がない。二次情報ではZDR対象外とされるが、ここでは保持範囲を断定しない。 / ファイル保持範囲は一次情報になし",
+      "saved_capture_test": "T4: w34-event-c011__platform-claude-com-docs-en-build-with-claude-files.html contains 'Files API ZDR Not eligible' (ZDR 2 hits) and 'For ZDR eligibility across all features, see API and data retention'; blog contains Microsoft Foundry (4) and Vertex (1).",
+      "correction_language": "Reader-only immediate fix: ファイルの保持範囲については本稿では断定せず、提供元の文書で条件を確認する必要がある。Remove uncited secondary ZDR sentence. If upstream corrects accepted limitation using saved first-party docs, then state ZDR not eligible only after that accepted correction."
+    },
+    {
+      "id": "B-05",
+      "severity": "blocking",
+      "lines": [
+        124,
+        130,
+        135
+      ],
+      "claims": [
+        "w34-event-c006",
+        "w34-event-c055",
+        "w34-event-c004"
+      ],
+      "finding": "Reader-facing prose includes raw capture byte counts, internal mention count, and capture-process jargon.",
+      "current_text": "281,297バイトのJavaScriptアプリケーションの表示枠 / 2,717バイトはJavaScriptの表示枠だけ / 学習モードを含む12の言及 / 8月18日の初回観察",
+      "saved_capture_test": "T5: saved c006 HTML is 281297 bytes and contains script/no CVE; saved c055 MSRC HTML is 2717 bytes and contains script/no CVE-ID; c004 card claim-3 records 12 mentions as internal count. Byte sizes are evidence metadata, not reader facts.",
+      "correction_language": "line130: HTMLページは内容確認に使わず、機械可読のフィードだけを根拠にする（または byte数のみ削除）。line135: MSRCの取得文書はJavaScriptの表示枠だけでCVE情報を含まない。line124: 本文では学習モード、親の管理、18歳未満向けモデルの仕様、10代向け安全設計の青写真、年齢推定が挙げられる。8月18日に確認したページ内容に基づく週内の位置づけで、ページ公開日の記載によるものではない。"
+    },
+    {
+      "id": "B-06",
+      "severity": "blocking",
+      "lines": [
+        41,
+        168
+      ],
+      "packet_locations": [
+        "author-notes.md:34",
+        "source-map.json community_perspective.grounding"
+      ],
+      "claims": [
+        "w34-event-c066",
+        "claim-2",
+        "w34-event-c002",
+        "limitation-1"
+      ],
+      "finding": "Community section and packet trace claim only one social observation, no reaction data, and no public post URL in captured material; saved DailyX raw capture contains Grok Bot X post URL and time, plus other social observations in DailyX/weekly-x captures.",
+      "current_text": "提供元の発表を独立に再現した技術コミュニティの報告や、広範な導入・反応を裏付けるデータは確認できない。唯一の直接的なソーシャル観測は…2026年8月21日17時29分36秒UTCのX投稿の記述だ。…投稿本文の公開URLも確認できた資料からは確認できない。",
+      "saved_capture_test": "T6: sources/2026-W34/external/x/dailyx/raw/2026-08-22_0700.md lines 295-312 topic 11 has Primary X post https://x.com/elonmusk/status/2090853842552578523 (line 300), Posted at 2026-08-21 17:29:36 GMT (line 302), Primary source Grok Bot official post (line 303); DailyX 2026-08-16..20 raw includes other social observations/reactions; weekly-x corrected result records 10 ordinary-window / 47 total X URLs. These are not selected card accepted URLs and must not be added as reader Markdown links.",
+      "correction_language": "本稿で採り上げた証拠カードの範囲では…確認していない。保存されたDailyX記録には2026年8月21日17時29分36秒UTCのX投稿（公開URLの記載を含む）の記述があるが、本稿では時刻・内容の権威としては採用せず、告知の手掛かりに留める。…選択した証拠カードの範囲で確認できたことだけを記す。author-notes:34 と source-map community grounding も『DailyX記録にはURLと時刻があるが accepted card の source URL ではない』に訂正。"
+    },
+    {
+      "id": "B-07",
+      "severity": "blocking",
+      "lines": [
+        38,
+        39,
+        40,
+        107,
+        134,
+        157
+      ],
+      "claims": [
+        "profile temporal policy",
+        "w34-event-c022",
+        "w34-event-c039",
+        "w34-event-c045",
+        "w34-event-c102",
+        "w34-event-c002",
+        "w34-event-c020"
+      ],
+      "finding": "週末22時UTC is wrong weekday/boundary wording: window end is Friday 2026-08-21 18:00 America/New_York = 22:00 UTC. Other date-only lines omit start/end qualifier for 22:00 UTC.",
+      "current_text": "8月21日は日付だけで、週末22時UTCとの前後は確定できない。",
+      "correction_language": "8月21日は日付だけで、対象期間の終了境界である8月21日22時UTC（米国東部時間18時）との前後は確定できない。 line39/40/107 は対象期間終了の22時UTC、line134/157 は開始境界の8月14日22時UTC（米国東部時間18時）と統一し、『週末』を削除。"
+    }
+  ],
+  "optional": [
+    {
+      "id": "O-01",
+      "severity": "optional",
+      "lines": [
+        60,
+        88
+      ],
+      "finding": "本人確認の分離/ID分離 translates accepted credential isolation via AgentCore Identity as identity verification.",
+      "correction_language": "認証情報の分離（AgentCore Identity）と監査、など。"
+    },
+    {
+      "id": "O-02",
+      "severity": "optional",
+      "lines": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "finding": "Cover blockquote duplicates line 1 headline and exposes cover field labels 要約/主な論点 in reader-facing manuscript.",
+      "correction_language": "Cover headline/deck/anchors を一度だけ自然に配置し、重複 blockquote または カバー見出し 重複を削除。"
+    },
+    {
+      "id": "O-03",
+      "severity": "optional",
+      "lines": [
+        16,
+        18,
+        43,
+        52,
+        66,
+        80,
+        82,
+        83,
+        124,
+        126,
+        136,
+        143,
+        151,
+        155,
+        157,
+        168,
+        174
+      ],
+      "finding": "General disclaimers repeat per paragraph and table, reducing flow; retain claim-specific limits and move generic disclaimers to scope notes.",
+      "correction_language": "一般免責を冒頭に集約し、各項目は固有の未確認条件・日付限定だけを残す。"
+    },
+    {
+      "id": "O-04",
+      "severity": "optional",
+      "lines": [
+        17,
+        80,
+        168
+      ],
+      "finding": "Four-paper wording 論文は4本だけを著者報告として扱い is defensive/awkward; substance is correct and no bulk verification upgrade exists.",
+      "correction_language": "本稿で扱う論文は4本で、いずれも著者報告として扱い、製品発表や独立した検証と混ぜない。"
+    },
+    {
+      "id": "O-05",
+      "severity": "optional",
+      "lines": [
+        124,
+        137,
+        144,
+        145
+      ],
+      "finding": "Remaining capture-process phrasing in reader prose/table (RSS lead, 表示枠).",
+      "correction_language": "公開された論考本文を確認した。HTML表示枠は根拠に不使用。MSRCの表示文書は内容確認に不使用。"
+    },
+    {
+      "id": "O-06",
+      "severity": "optional",
+      "lines": [
+        38,
+        62,
+        107,
+        128
+      ],
+      "finding": "Minor precision improvements: multimodal omitted for DeepSeek vision; 同時提供 implies timing not in accepted claim; Antigravity IDE preview status omitted; 児童安全報告 loses CSAM specificity.",
+      "correction_language": "実験的なマルチモーダル画像理解モデル; Microsoft Foundryでも提供; JetBrains/VS/Zedはプレビュー; 既存のCSAM報告の例外。"
+    },
+    {
+      "id": "O-07",
+      "severity": "optional",
+      "lines": [
+        24,
+        26,
+        52
+      ],
+      "packet_locations": [
+        "source-map.json selected w34-event-c017 reader_links_used"
+      ],
+      "finding": "Trace nuance: c017 reader_links_used includes AWS cross-region URL used at line 26 for c030 rather than line 24; line 52 says all table prices are per 1M tokens though DeepSeek row has no numeric price; trace keeps raw byte boundary text.",
+      "correction_language": "Per-card link map を段落対応にするか注記。line52 は『表に示した単価は』と限定。trace の byte 数は reader 本文へ戻さない。"
+    }
+  ],
+  "author_blockers_statically_confirmed": {
+    "weekly_body_override_not_supported": {
+      "code_refs": [
+        "scripts/survey_weekly_derivation_v2.py:190-223",
+        "scripts/survey_weekly_derivation_v2.py:419-513",
+        "scripts/survey_weekly_semantic_publication_v2.py:139-145"
+      ],
+      "confirmed_by_reading_only": true,
+      "runtime_executed": false
+    },
+    "discovery_binding_mismatch": {
+      "root_accepted_records": 369,
+      "matrix_rows": 409,
+      "effective_event_discovery_records": 439,
+      "matrix_event_ids_in_root_accepted": 0,
+      "matrix_event_ids_in_effective": 409,
+      "selected_45_event_locator_kinds": {
+        "public_url": 17,
+        "drive_handoff": 16,
+        "local_inventory_path": 12
+      },
+      "selected_event_ids_in_root_accepted": 0,
+      "runtime_executed": false
+    },
+    "publication_slots_absent": {
+      "DRAFT_COMPLETE_json": false,
+      "VALIDATED_DRAFT_json": false,
+      "publication_v2_dir": false
+    }
+  },
+  "limits": [
+    "Editorial/source-fidelity review only; not semantic PASS, Human approval, audit, PDF/visual review, TeX validation or Stage/State advance.",
+    "Targeted saved-capture checks only; not full raw-body verification for every claim.",
+    "No canon/source/State/Draft/approval edits; only two new review files under w34 packet.",
+    "apply_patch unavailable; new files created with write tool; scratch only /tmp/opencode."
+  ],
+  "review_files": [
+    "notes/rephase-1-reader-publication-20261221/w34/independent-review.md",
+    "notes/rephase-1-reader-publication-20261221/w34/independent-review-machine.json"
+  ]
+}

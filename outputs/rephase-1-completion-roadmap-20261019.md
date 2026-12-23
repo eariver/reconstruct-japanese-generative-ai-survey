@@ -1,5 +1,9 @@
 # Reconstruction 完了ロードマップ — 2026-10-19 再計画
 
+**CURRENT 2026-12-23:** [入力設計と実データ照合](rephase-1-reader-integration-assessment.md)完了。[次工程](../notes/rephase-1-reader-integration-20261222/astra-closeout-resolution.md)は既存生成経路の限定修復。実PDF・品質検証は未完了。Human Commit Point。以下は履歴。
+
+**CURRENT 2026-12-22:** [原稿案と照合結果](rephase-1-reader-publication-assessment.md)。両版DRAFT_COMPLETEで[生成処理の課題](../notes/rephase-1-reader-publication-20261221/astra-closeout-resolution.md)を特定。次は出典と読者向け表現の統合、実際の組版・視覚検証はその後。全体NOT_READY。Human Commit Point。以下は履歴。
+
 **CURRENT 2026-12-21:** [W34・SP内部Draft完成](rephase-1-draft-basis-scaling-assessment.md)。Human Commit Point。次は[読者向け原稿・実PDF検証の準備](../notes/rephase-1-draft-basis-scaling-repair-20261206/astra-closeout-resolution.md)。全体NOT_READY、R4・採用・純削減は未確定。以下は履歴。
 
 **CURRENT 2026-12-05 Architecture承認保持 BOUNDED_AUTHOR_COMPLETE / NEXT_DRAFT_READY (docs-only author/checker):**

@@ -1,0 +1,562 @@
+{
+  "changes_required": [
+    {
+      "id": "R1-AUTHOR-CONFLICT",
+      "issue": "consumer contract allows Longform supporting-row author to inherit accepted primary entity organization, conflicting with controlling astra-integration-resolution §6.3 (do not attribute related work to primary paper organization; use verified source-specific attribution or Unknown). R2 fit flags conflict and selects Unknown, but contract text remains contradictory.",
+      "paths": [
+        "notes/rephase-1-reader-integration-20261222/consumer-contract.md:93",
+        "notes/rephase-1-reader-integration-20261222/consumer-contract.md:109",
+        "notes/rephase-1-reader-integration-20261222/longform-fit-r2.md:50"
+      ],
+      "severity": "blocking_precode",
+      "smallest_fix": "Amend consumer-contract Longform author rule to: primary row author = accepted entity organization or Unknown; supporting row author = verified source-specific attribution if present in accepted source, otherwise Unknown; never inherit primary entity organization and never parse title/URL/role. State D062/D093 supporting rows are Unknown; D157 keeps entity organization/venue EACL 2026 with authorship uncertainty in note limitation; no authored author field. No R2 input data change."
+    },
+    {
+      "id": "R2-WEEKLY-PREWRITE-SCAN",
+      "issue": "current Weekly writer writes reader-surface-input-v2.json (core.write_json at line 82) before scan_structured_reader_surface (line 84), so a rejected new surface remains in the canonical publication/v2 slot; Astra §6.4 requires scan before publication and no rejected accepted slot.",
+      "paths": [
+        "candidate-work/scripts/survey_weekly_semantic_publication_v2.py:76-90",
+        "notes/rephase-1-reader-integration-20261222/astra-integration-resolution.md:41"
+      ],
+      "severity": "blocking_precode",
+      "smallest_fix": "Add explicit writer change row/hook: derive surface, scan structured surface (and validate existing surface if present) before creating/writing canonical reader-surface-input-v2.json or publication directory; refuse blocking findings before any write; preserve existing absence/ownership/byte checks and legacy success output. No new import/schema; optionally group _identifier_tokens by unique DID/primary title alongside subject binder fix."
+    },
+    {
+      "id": "R3-BINDING-EMPTY-ARRAY-SEMANTICS",
+      "issue": "consumer wording \"IDs unique/nonempty within each array\" is ambiguous; actual R2 has one valid binding (p1-table-note, w34-event-c023) with limitation_ids=[] while claims/sources are present. Interpreting arrays as all nonempty would reject R2.",
+      "paths": [
+        "notes/rephase-1-reader-integration-20261222/consumer-contract.md:55",
+        "notes/rephase-1-reader-integration-20261222/weekly-input-r2.json:reader_body.packages[0].blocks[13].bindings[1]"
+      ],
+      "severity": "blocking_precode_parser_rule",
+      "smallest_fix": "Clarify parser rule in consumer/map: element IDs must be nonempty and unique within each array; combine claim_ids+limitation_ids to require at least one listed statement; source_ids must be nonempty; empty limitation_ids (and empty claim_ids only when limitation_ids is nonempty) allowed; every source_id must occur in source_ids of at least one listed statement; limitations without source_ids remain limitations not factual support. Keep join key (discovery_id,statement_id)/(discovery_id,source_id)."
+    }
+  ],
+  "checks": {
+    "ids_and_keys": {
+      "actual_sp_bibliography_keys_if_rendered_with_supporting_rows": 132,
+      "actual_w34_bibliography_keys_if_rendered": 102,
+      "collisions_under_scoped_keys": 0,
+      "empty_limitation_ids_binding": "p1-table-note bound to w34-event-c023 has limitation_ids=[]; parser must allow empty limitation_ids while requiring source_ids nonempty and >=1 claim/limitation statement",
+      "join_key_required": "citations (discovery_id,source_id); statement IDs (discovery_id,statement_id); supporting key uses [issue_id,discovery_id,source_id]",
+      "repeated_local_ids": {
+        "SP_claim_ids_repeated_across_cards": 3,
+        "SP_limitation_ids_repeated_across_cards": 3,
+        "SP_src1_repeated_across_cards": 105,
+        "W34_claim_ids_repeated_across_cards": 4,
+        "W34_limitation_ids_repeated_across_cards": 3
+      }
+    },
+    "inventory": {
+      "actual_files": 12354,
+      "expected_files": 12354,
+      "extra": 0,
+      "missing": 0,
+      "pass": true,
+      "sha_or_mode_mismatch": 0
+    },
+    "schemas_closure_hooks": {
+      "contract8_no_change_needed_for_reader_schemas": true,
+      "legacy_compat_verified": "old surfaces omit new optional fields; old literal TABLE branch; old one-row Longform bibliography/citations unchanged when source_selection/display_deck/deck_qualifier/reference_title absent; no Contract8/config/schema-fingerprint changes",
+      "longform_reader_input_in_pipeline": false,
+      "longform_reader_schema_pin_matches_consumer": true,
+      "longform_route_closure": 41,
+      "longform_writer_scan_before_mkdir": true,
+      "pipeline_contract_files": 76,
+      "reader_input_schemas_in_KNOWN_SCHEMA_SHAS": false,
+      "reader_surface_input_in_pipeline": false,
+      "reader_surface_schema_pin_matches_consumer": true,
+      "receipt_renewal_editorial_hooks": "renderer/scanner/schema changes require fresh commits/CURRENT proof/reviews/Gate/receipts; renewal content must pass effective discovery + authored choices; accepted_refs names unchanged",
+      "renewal_receipt_closure_per_route": 70,
+      "renewal_union": 73,
+      "route_closures_include_reader_schemas": true,
+      "semantic_review_schema_pin_matches_consumer": true,
+      "subject_binder_current_bug_confirmed": "survey_weekly_semantic_publication_v2.py:158-169 and _identifier_tokens:40 iterate bibliography rows; grouping by unique DID with primary row fix is necessary for supporting rows",
+      "weekly_import_closure_allows_existing_evidence_control_bound_module": true,
+      "weekly_import_closure_forbids_new_screening_import": true,
+      "weekly_route_closure": 36,
+      "weekly_writer_scan_order_gap": {
+        "file": "candidate-work/scripts/survey_weekly_semantic_publication_v2.py",
+        "issue": "surface is written before scanner; violates Astra §6.4 pre-write scan/accepted-slot requirement",
+        "scan_line": 84,
+        "write_surface_line": 82
+      }
+    },
+    "sp": {
+      "accepted_evidence_results": 160,
+      "architecture_roles": {
+        "PRIMARY": 14,
+        "supporting": 116
+      },
+      "cards": 160,
+      "cross_family": {
+        "cell_stmt_text_errors": 0,
+        "cells_checked_fully_supported": 16,
+        "cells_expected": 16,
+        "corrected_cells": [
+          "row1_qwen",
+          "row1_deepseek(D124 added)",
+          "row3_deepseek(D006 added)",
+          "row4_glm",
+          "row4_qwen"
+        ],
+        "paragraph_only": [
+          "EFF-D024",
+          "EFF-D143",
+          "EFF-D145"
+        ],
+        "row_counts": [
+          10,
+          9,
+          12,
+          12
+        ],
+        "row_only_union": 26,
+        "row_union_before_after": "25->26; whole 28->29",
+        "rows": 4,
+        "whole_comparison_union": 29
+      },
+      "dates": {
+        "D030_accessed_at": "2026-11-01T17:27:09Z",
+        "D030_urldate": "2026-11-01",
+        "D062_supporting_pub": "2024-03-04T18:47:08Z",
+        "D093_supporting_access": "2026-09-22T14:00:00Z",
+        "all_130_chronology_access_publication_dates_preserved": true,
+        "chosen_access_distribution": {
+          "2026-09-22": 115,
+          "2026-11-01": 12,
+          "2026-11-06": 3
+        }
+      },
+      "multi_source": {
+        "EFF-D062": {
+          "PRIMARY": [
+            "supplement-src-324833e48fd79d22",
+            "https://arxiv.org/abs/2308.16369"
+          ],
+          "SUPPORTING": [
+            "supplement-src-eef3e7d55c702106",
+            "https://arxiv.org/abs/2403.02310"
+          ]
+        },
+        "EFF-D093": {
+          "PRIMARY": [
+            "supplement-src-2f561e2e32b9f5f6",
+            "https://arxiv.org/abs/2509.16941"
+          ],
+          "SUPPORTING": [
+            "supplement-src-da141b8265766ca3",
+            "https://arxiv.org/html/2509.16941v2"
+          ]
+        },
+        "no_author_field": true,
+        "supporting_author_must_be_Unknown": true
+      },
+      "notes_equal_selected": true,
+      "notes_unique": 130,
+      "obligations": {
+        "LIMITATION": 13,
+        "SATISFIED": 2,
+        "all_130_selected_covered": true,
+        "architecture_pairs_unique": 15,
+        "total": 15
+      },
+      "p6": {
+        "accepted_draft_deck_unchanged": true,
+        "all_in_p6_assigned": true,
+        "display_deck_equals_SP_md_line_967": true,
+        "only_p6_has_display_deck_and_qualifier": true,
+        "qualifier_discovery_ids": [
+          "EFF-D042",
+          "EFF-D046",
+          "EFF-D135",
+          "EFF-D137",
+          "EFF-D164"
+        ],
+        "qualifier_equals_SP_md_line_969_and_source_map_p6_scope_boundary": true
+      },
+      "reference_titles": {
+        "D157_limitation_carries_authorship_uncertainty": true,
+        "EFF-D094": true,
+        "EFF-D145": true,
+        "EFF-D157": true,
+        "no_author_override_field": true,
+        "only_these_three": true
+      },
+      "selected_unique": 130,
+      "semantic_bounded_reading": "all 16 cells checked by statement IDs/texts and scope qualifiers; corrected cells supported; D145 display title/lineage caution and D157 venue/authorship limitation checked; p6 qualifier supported by D135/D042/D046/D137/D164; no loadbearing unsupported clause found",
+      "source_selection": {
+        "count": 21,
+        "exact_match_cards": 109,
+        "exact_single_primary": 19,
+        "mismatch_cards": 21,
+        "multi_source_editorial": 2,
+        "source_selection_errors": 0,
+        "task_manifest_raw_checks": "23 selected/selection source IDs checked against active tasks + r7 manifest raw SHA/server byte counts: 0 errors"
+      },
+      "source_urls": {
+        "selected_distinct_urls": 131,
+        "selected_source_entries": 132,
+        "shared_url_across_dids": [
+          "https://github.com/QwenLM/Qwen3.8-Flash-Next"
+        ],
+        "urls_pass_existing_longform_check": true
+      },
+      "technical_notes": 130
+    },
+    "state_prearch_authority": {
+      "PREARCH_kind": "PREARCHITECTURE_ACCEPTANCE_SUPERSESSION_V1",
+      "PREARCH_reason": "REVIEWED_ACCEPTED_UPSTREAM_CORRECTION",
+      "PREARCH_same_record_triplet": true,
+      "architecture_review": "approved",
+      "both_lifecycle_state": "DRAFT_COMPLETE",
+      "draft_checkpoint_implementation": "4daf304f6e5f9682b4cb1724c3be313bc3202336",
+      "history": 7,
+      "next_action": "stage:reader-publication-validation",
+      "publication_preview": "pending",
+      "reader_anchor_absent": true
+    },
+    "w34": {
+      "accepted_evidence_results": 409,
+      "bundle_binding_structural_errors": 0,
+      "cards": 409,
+      "cited_did_count": 45,
+      "cited_source_pairs": 57,
+      "distinct_cited_urls": 53,
+      "empty_deck_bindings_allowed_only_if_deck_exact": {
+        "all_decks_exact": true,
+        "all_empty": true,
+        "deck_evidence_refs_rederived": 72,
+        "packages": 5
+      },
+      "intake_classifier": {
+        "PUBLIC_EXACT_MATCH": 17,
+        "c017_cited_sources": [
+          "supplement-src-484167ecfcf7d422",
+          "supplement-src-072cdb8b71b5fa0e",
+          "supplement-src-abef8da865c1b169"
+        ],
+        "c017_locator": "https://developers.openai.com/api/docs/changelog",
+        "c017_primary_source_id": "supplement-src-484167ecfcf7d422",
+        "intake_BOUNDED_SOURCE_LOCAL_CAPTURE": 12,
+        "intake_DRIVE_RAW_DOWNLOAD": 16,
+        "public_entity_url_matches": 16,
+        "selected_in_every_claim": 45
+      },
+      "notes": [
+        "17 public exact includes 16 entity-URL matches plus c017 changelog-locator match; coverage-witness F02 \"17 locator-equal\" must not be read as 17 entity-URL matches"
+      ],
+      "package_assigned_did_counts": {
+        "P1-frontier-distribution-pricing": 12,
+        "P2-agent-platform-GA": 13,
+        "P3-enterprise-developer-surfaces": 8,
+        "P4-safety-security-governance": 8,
+        "P5-infra-economics-creative": 4
+      },
+      "package_block_counts": {
+        "P1-frontier-distribution-pricing": 15,
+        "P2-agent-platform-GA": 17,
+        "P3-enterprise-developer-surfaces": 11,
+        "P4-safety-security-governance": 11,
+        "P5-infra-economics-creative": 6
+      },
+      "package_local_coverage": "45/45 selected; primary in package-local bindings 45/45",
+      "reader_body_blocks_including_community": 61,
+      "reader_body_table_rows": 22,
+      "reader_body_tables": 5,
+      "root_effective": {
+        "disjoint_ids": true,
+        "effective_records": 439,
+        "ledger_rows": 439,
+        "matrix_minus_effective": 0,
+        "matrix_rows": 409,
+        "root_records": 369
+      },
+      "selected_unique": 45,
+      "semantic_bounded_reading": "corrected Grok/price/unit, c030 date precision, c066 social-only community, c087/c104/c105 scope, c15127 name/app-count removal, Copilot separation, Slack removal, c006/decision labels and all 22 table rows checked against named accepted card statements; no loadbearing unsupported clause found; all 45 DIDs cited package-locally in local IDs",
+      "six_key_envelope": "exact equality with authored.json/R1; final heading and required synthesis paragraph exact; cover/frontmatter/final_summary unchanged"
+    }
+  },
+  "data_coverage_verdict": "ACTUAL_DATA_COVERAGE_AND_ROLE_SHAPE_VERIFIED",
+  "exact_boundary": "No live validator/writer/test/TeX/PDF/semantic editorial PASS; no adoption/audit/quality/savings claim; no source or State bytes changed. Data and hook checks are pre-code only.",
+  "nonblocking_conditions": [
+    "Record R2 display-headline rule explicitly in implementation: verify accepted Draft result==spec headline/deck and rederive archive refs (72/72), but use authored reader_body package headline/deck as display text; all 5 empty deck_bindings allowed only because authored decks equal unchanged Draft decks; section_label remains existing Architecture plan value.",
+    "D093 supporting title contains literal \"<45%\"; existing render_bibliography prechecks and percent escaping pass, but glyph behavior is not runtime-tested here; keep as later visual check, do not add author/title override or edit accepted source metadata.",
+    "Coverage-witness F02 \"17 locator-equal\" wording: verified exact split is 16 entity-URL locator matches plus c017 changelog-locator match = 17 public exact, and 16 Drive + 12 local intake; do not interpret as 17 entity-URL equality.",
+    "Longform supporting-row visible related URL requires consumer §3.2 variant B note_supporting_url_label and schema/renderer/scanner update; no runtime tested and no new runtime cell metadata."
+  ],
+  "pins": {
+    "candidate-work/config/survey-production-v2.json": {
+      "bytes": 19097,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/config/survey-production-v2.json",
+      "sha256": "95fe3c283f54b356c02ebcb4964eea02282c239c93d7c7e748f28001fb4d8dc8"
+    },
+    "candidate-work/schemas/longform-reader-input-v2.schema.json": {
+      "bytes": 10624,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/schemas/longform-reader-input-v2.schema.json",
+      "sha256": "7bae9d2ac753c83521165c76c9e461ce40ac4e704d9b44d3518ae7b88fbd0643"
+    },
+    "candidate-work/schemas/reader-surface-input-v2.schema.json": {
+      "bytes": 5676,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/schemas/reader-surface-input-v2.schema.json",
+      "sha256": "8db11d4eb0dfa1a0c66beeab6ef5ad0b7008bda88f72a3e16df13a17dea4289c"
+    },
+    "candidate-work/schemas/reader-surface-semantic-review-v2.schema.json": {
+      "bytes": 4219,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/schemas/reader-surface-semantic-review-v2.schema.json",
+      "sha256": "e8598239d3ca00441f61110fd77a7b7edf063ac15a7a6a1c2efdb38e73d6699b"
+    },
+    "candidate-work/scripts/survey_editorial_staged_source_v2.py": {
+      "bytes": 136598,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/scripts/survey_editorial_staged_source_v2.py",
+      "sha256": "6c37db785b04e65176e38cbeb6eeca4f9e55330a32cb48de932e00f1e4a2b6a5"
+    },
+    "candidate-work/scripts/survey_longform_derivation_v2.py": {
+      "bytes": 70866,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/scripts/survey_longform_derivation_v2.py",
+      "sha256": "8548a2f816c8accd70581aa4fde2417d81de8260eeaeeab90b615991a4b62d1e"
+    },
+    "candidate-work/scripts/survey_longform_generated_v2.py": {
+      "bytes": 44642,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/scripts/survey_longform_generated_v2.py",
+      "sha256": "d80904d284ca4422719d164646783213d3bc798b68316eef0f36bb174729e0d8"
+    },
+    "candidate-work/scripts/survey_reader_surface_gate_v2.py": {
+      "bytes": 114436,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/scripts/survey_reader_surface_gate_v2.py",
+      "sha256": "8f03583261d55150daa2c37c9a3430751577f9194242f2ef5b124ecb84c1ff99"
+    },
+    "candidate-work/scripts/survey_versioned_renewal_history_v2.py": {
+      "bytes": 315610,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/scripts/survey_versioned_renewal_history_v2.py",
+      "sha256": "a9de2c97eb40e358cd06b59cedacc78f3880fab18bd6e6b281ca9e2f578156d9"
+    },
+    "candidate-work/scripts/survey_versioned_renewal_source_v2.py": {
+      "bytes": 144597,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/scripts/survey_versioned_renewal_source_v2.py",
+      "sha256": "b139f493f791cdcd2e3e2a298e97d92b379f62dff95a14c7412ecd63da2217ca"
+    },
+    "candidate-work/scripts/survey_weekly_derivation_v2.py": {
+      "bytes": 57323,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/scripts/survey_weekly_derivation_v2.py",
+      "sha256": "3bf9c2a443fe7d2d499646f7f2afc9c5243286b8c8809f4a094706add6054745"
+    },
+    "candidate-work/scripts/survey_weekly_semantic_publication_v2.py": {
+      "bytes": 8233,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/scripts/survey_weekly_semantic_publication_v2.py",
+      "sha256": "53315030a7bcf154675cbb8dee4f903bc7186e42dbb45da7d0e2ed57fef0f3f7"
+    },
+    "candidate-work/sources/2026-W34/discovery/discovery-accepted-v2.json": {
+      "bytes": 377589,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/sources/2026-W34/discovery/discovery-accepted-v2.json",
+      "sha256": "255fb12d71cf463e78b9be74fbb57d35d3beea2dbb47fa27cbd36b442133f22b"
+    },
+    "candidate-work/sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json": {
+      "bytes": 6784,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
+      "sha256": "a7c9b63170e97226b02206e97f264f6e46c718cbdf3c37a7c9ab22f5c5d85d04"
+    },
+    "candidate-work/sources/2026-W34/production-state.json": {
+      "bytes": 5467,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/sources/2026-W34/production-state.json",
+      "sha256": "9c105141b584e8d988273452f8ef8e4da82ae4820ddea47e50f88e96aa21fcab"
+    },
+    "candidate-work/sources/2026-W34/research/v2/acceptance-revisions/w34-repaired-20261112-r2/candidate/evidence-runs/2410e661f0e36c01354b4a395aa6bf1286affcb61f5c6b3cc949c08a0aaebbc8/evidence-accepted.json": {
+      "bytes": 126592,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/sources/2026-W34/research/v2/acceptance-revisions/w34-repaired-20261112-r2/candidate/evidence-runs/2410e661f0e36c01354b4a395aa6bf1286affcb61f5c6b3cc949c08a0aaebbc8/evidence-accepted.json",
+      "sha256": "eef77479b8d9c003ee8daae7eb882ea2aa63063ea10aea3e43d1f951c747427d"
+    },
+    "candidate-work/sources/2026-W34/research/v2/acceptance-revisions/w34-repaired-20261112-r2/checkpoint/record.json": {
+      "bytes": 6054,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/sources/2026-W34/research/v2/acceptance-revisions/w34-repaired-20261112-r2/checkpoint/record.json",
+      "sha256": "73ab28ea79da8bb13d7083d30eda7fa3188f060f0dbaa96a65e2407daae3ac48"
+    },
+    "candidate-work/sources/2026-W34/screening/input/event-discovery-v2.jsonl": {
+      "bytes": 1335444,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/sources/2026-W34/screening/input/event-discovery-v2.jsonl",
+      "sha256": "0a23be47dad8ddaf4f0a9c3261d97cc0006ac942bfd2321be2487289a34da31e"
+    },
+    "candidate-work/sources/SP-efficient-llm-2026/discovery/discovery-v2.jsonl": {
+      "bytes": 173299,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/sources/SP-efficient-llm-2026/discovery/discovery-v2.jsonl",
+      "sha256": "7074cef2bfc3b2dd034addbd778055bc2fed962e9845c756f32f9b3c848199d3"
+    },
+    "candidate-work/sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json": {
+      "bytes": 8859,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
+      "sha256": "90f10ffab9843d4c8f970ee2f5586282bb34cfaef96ea141c53b37ff1844961c"
+    },
+    "candidate-work/sources/SP-efficient-llm-2026/production-state.json": {
+      "bytes": 5623,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/sources/SP-efficient-llm-2026/production-state.json",
+      "sha256": "6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed"
+    },
+    "candidate-work/sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/candidate/evidence-runs/dddee8c75d0247d21266adefde1c9e14c6043c90b9aaaaffba1f674ce3db7249/evidence-accepted.json": {
+      "bytes": 49237,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/candidate/evidence-runs/dddee8c75d0247d21266adefde1c9e14c6043c90b9aaaaffba1f674ce3db7249/evidence-accepted.json",
+      "sha256": "7f04e9adeddb327b085ede65de70638777a77a99810952bfdd44b6053a9a3327"
+    },
+    "candidate-work/sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/checkpoint/record.json": {
+      "bytes": 6300,
+      "path": ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/checkpoint/record.json",
+      "sha256": "2a528ed533010da6acc9efaef0e24fb59be62417724b00919e0c2f6983fec9f5"
+    },
+    "notes/rephase-1-draft-basis-scaling-repair-20261206/stage-advance-preparation-20261220T163700Z/raw-advance-SP/post-inventory.json": {
+      "bytes": 3246789,
+      "path": "notes/rephase-1-draft-basis-scaling-repair-20261206/stage-advance-preparation-20261220T163700Z/raw-advance-SP/post-inventory.json",
+      "sha256": "619648ea08a5b34bf6944f5a8a2cba01f8ccdde2f45900650a8ad70d50f26a16"
+    },
+    "notes/rephase-1-reader-integration-20261222/README.md": {
+      "bytes": 1126,
+      "path": "notes/rephase-1-reader-integration-20261222/README.md",
+      "sha256": "d4ba476f52a524ac084fcdd747d69ed08b5a3c31cbcd6ee5ee2dd791c9fe9de5"
+    },
+    "notes/rephase-1-reader-integration-20261222/astra-integration-resolution.md": {
+      "bytes": 14999,
+      "path": "notes/rephase-1-reader-integration-20261222/astra-integration-resolution.md",
+      "sha256": "4e5b38e95f36bf15ec74e9cd79224540e08b88bd51d71f80e8f9dfe6c164e841"
+    },
+    "notes/rephase-1-reader-integration-20261222/authority-replay-map.md": {
+      "bytes": 32076,
+      "path": "notes/rephase-1-reader-integration-20261222/authority-replay-map.md",
+      "sha256": "7d3c4c74e9c78d39f374f892011ac111b6c8ea09fc4c6d79a2e68ccce7945e9d"
+    },
+    "notes/rephase-1-reader-integration-20261222/consumer-contract.md": {
+      "bytes": 29439,
+      "path": "notes/rephase-1-reader-integration-20261222/consumer-contract.md",
+      "sha256": "f3aec0689998a7dde35cbb275f471e705684bef0329b5f7bf0f0f758241586b4"
+    },
+    "notes/rephase-1-reader-integration-20261222/coverage-witness-machine.json": {
+      "bytes": 168602,
+      "path": "notes/rephase-1-reader-integration-20261222/coverage-witness-machine.json",
+      "sha256": "c78b9c37383a46eede7ef41c6cd2f5cde913111a4727036d039b1afc4a63cba8"
+    },
+    "notes/rephase-1-reader-integration-20261222/coverage-witness-report.md": {
+      "bytes": 23888,
+      "path": "notes/rephase-1-reader-integration-20261222/coverage-witness-report.md",
+      "sha256": "4d43de491992c4745ba421e22f19b2f38683ed065e6a07ce849e97ed9247b325"
+    },
+    "notes/rephase-1-reader-integration-20261222/longform-fit-machine.json": {
+      "bytes": 286503,
+      "path": "notes/rephase-1-reader-integration-20261222/longform-fit-machine.json",
+      "sha256": "83f9a944deb0a3fda8718011c5fccb32919588094c23773ee5f985c81f3bab77"
+    },
+    "notes/rephase-1-reader-integration-20261222/longform-fit-r2-machine.json": {
+      "bytes": 118084,
+      "path": "notes/rephase-1-reader-integration-20261222/longform-fit-r2-machine.json",
+      "sha256": "2b9f8b6317e0e22423716efd41f4ee5847175001682a364f101925bbe61172c1"
+    },
+    "notes/rephase-1-reader-integration-20261222/longform-fit-r2.md": {
+      "bytes": 7018,
+      "path": "notes/rephase-1-reader-integration-20261222/longform-fit-r2.md",
+      "sha256": "6f6de1f1b781872a6576806501fd4851dfc92028b4194feee3e4ef65f39e2867"
+    },
+    "notes/rephase-1-reader-integration-20261222/longform-fit.md": {
+      "bytes": 7268,
+      "path": "notes/rephase-1-reader-integration-20261222/longform-fit.md",
+      "sha256": "a5ad24a9480ff9ec7adf6c535903cc9ca8dc7d4796965c7399efb31d6d2b0f18"
+    },
+    "notes/rephase-1-reader-integration-20261222/longform-input-proposal.json": {
+      "bytes": 223551,
+      "path": "notes/rephase-1-reader-integration-20261222/longform-input-proposal.json",
+      "sha256": "2e100784cbe72c4f693cc0c15aa4db127e1942cc8a03b96a8f1f250dc614b1b8"
+    },
+    "notes/rephase-1-reader-integration-20261222/longform-input-r2.json": {
+      "bytes": 223592,
+      "path": "notes/rephase-1-reader-integration-20261222/longform-input-r2.json",
+      "sha256": "0947cf7ede5b067d9e74e1ad54e3e6b819564ed26b1041862451f48b54f95af8"
+    },
+    "notes/rephase-1-reader-integration-20261222/mechanical-caller-profile-facts.json": {
+      "bytes": 37070,
+      "path": "notes/rephase-1-reader-integration-20261222/mechanical-caller-profile-facts.json",
+      "sha256": "834e86213db67c91a93cb14eb1df29b8abcce4800a3224c20b8fdf8bc3bbe112"
+    },
+    "notes/rephase-1-reader-integration-20261222/weekly-fit-machine.json": {
+      "bytes": 190371,
+      "path": "notes/rephase-1-reader-integration-20261222/weekly-fit-machine.json",
+      "sha256": "85026ab92dfc27b9acc4a63914cb7d49ad8e2c6f4013eb449445b90b72e3c6dc"
+    },
+    "notes/rephase-1-reader-integration-20261222/weekly-fit-r2-machine.json": {
+      "bytes": 327032,
+      "path": "notes/rephase-1-reader-integration-20261222/weekly-fit-r2-machine.json",
+      "sha256": "6fdb7804c0a704893b25ed8617736a824e8a58c96d8f05493a8792d7c85df587"
+    },
+    "notes/rephase-1-reader-integration-20261222/weekly-fit-r2.md": {
+      "bytes": 20898,
+      "path": "notes/rephase-1-reader-integration-20261222/weekly-fit-r2.md",
+      "sha256": "1e749785ec72536a3ae219f46a5261fca7832c88146b804e0eb8e31ee7eb9643"
+    },
+    "notes/rephase-1-reader-integration-20261222/weekly-fit.md": {
+      "bytes": 50416,
+      "path": "notes/rephase-1-reader-integration-20261222/weekly-fit.md",
+      "sha256": "1d4324a750e5dc10eac2df5f3f153a6a9b58d2629c8bad2295d0641c2ab8e8d1"
+    },
+    "notes/rephase-1-reader-integration-20261222/weekly-input-proposal.json": {
+      "bytes": 109994,
+      "path": "notes/rephase-1-reader-integration-20261222/weekly-input-proposal.json",
+      "sha256": "f2565e52e6bd76222551917012385f13239c3f5f9e2a6aa20e5572be33d10c24"
+    },
+    "notes/rephase-1-reader-integration-20261222/weekly-input-r2.json": {
+      "bytes": 103295,
+      "path": "notes/rephase-1-reader-integration-20261222/weekly-input-r2.json",
+      "sha256": "f3fe96fea26d0786c7dd262654674dcb4a601db9d7cdc25167e39880c4e735fb"
+    },
+    "notes/rephase-1-reader-publication-20261221/astra-closeout-resolution.md": {
+      "bytes": 8407,
+      "path": "notes/rephase-1-reader-publication-20261221/astra-closeout-resolution.md",
+      "sha256": "6ac481d6407b1b0edcb5880990b7c15bbfda4fb0918b367fd532d57ef14d90f2"
+    },
+    "notes/rephase-1-reader-publication-20261221/source-choice-check.md": {
+      "bytes": 9883,
+      "path": "notes/rephase-1-reader-publication-20261221/source-choice-check.md",
+      "sha256": "ed1c8235b0c70634dfaa2b3ddced2ea188a745cb71edd6647e961cd6405e2d16"
+    },
+    "notes/rephase-1-reader-publication-20261221/sp/r3-erratum.md": {
+      "bytes": 6868,
+      "path": "notes/rephase-1-reader-publication-20261221/sp/r3-erratum.md",
+      "sha256": "6324190141732d962a8d141e55b876b3c818014395d5b70ca48b068947c81743"
+    },
+    "notes/rephase-1-reader-publication-20261221/sp/source-map.json": {
+      "bytes": 780407,
+      "path": "notes/rephase-1-reader-publication-20261221/sp/source-map.json",
+      "sha256": "2de60f347cc8e13f03e46c2b66e781b549c6224b91d79caa5d6161395f7e78c4"
+    },
+    "notes/rephase-1-reader-publication-20261221/w34/source-map.json": {
+      "bytes": 326744,
+      "path": "notes/rephase-1-reader-publication-20261221/w34/source-map.json",
+      "sha256": "49920bd852bcc2aa8ffc8331a4e897e2813c49393f2ee4986338c044de3daf80"
+    },
+    "outputs/reader-publication-20261221/SP.md": {
+      "bytes": 199135,
+      "path": "outputs/reader-publication-20261221/SP.md",
+      "sha256": "07072b3aac0bfff1f53df22e6d53b3b71b4820152fe41a7aeed446b32fdc49b6"
+    },
+    "outputs/reader-publication-20261221/W34.md": {
+      "bytes": 46906,
+      "path": "outputs/reader-publication-20261221/W34.md",
+      "sha256": "67e3990266c7a295682de58034eadc740b25aaa4c366fef01fc41a2d007a19dc"
+    }
+  },
+  "review": "notes/rephase-1-reader-integration-20261222/independent-integration-review.md",
+  "reviewed_at_utc": "2026-12-23T00:59:45Z",
+  "reviewer_mode": "independent pre-code documentary/data review; stdlib read-only; no Git/network/project import/runtime/tests/State/accepted-input/source edits/subagents",
+  "schema": "reader-integration-independent-review-machine-1",
+  "scope_boundary": {
+    "not_performed": [
+      "Git/status/log/HEAD",
+      "network/install",
+      "project imports",
+      "runtime/writers/live validators/tests",
+      "TeX/PDF/visual review",
+      "State/accepted-input/source/manuscript edits",
+      "subagents",
+      "semantic/quality/audit/adoption/savings PASS claim"
+    ],
+    "performed": [
+      "file/hash/field/membership/coverage data checks",
+      "bounded semantic reading of explicit statements/cells/corrected rows",
+      "source/closure/import/authority read-only inspection"
+    ]
+  },
+  "verdict": "CHANGES_REQUIRED"
+}
