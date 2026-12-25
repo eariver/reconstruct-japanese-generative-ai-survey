@@ -1,0 +1,343 @@
+{
+  "schema": "rephase-1-reader-final-surfaces-v1",
+  "reviewed_utc": "2026-12-25T13:34:19Z",
+  "verdict": "FINAL_SURFACES_VERIFIED_PASS",
+  "scope": "Read-only stdlib python3 -B; no project/runner imports, no execution, no Git commands, no network, no subagents; no runtime/old-copy/prior-packet edits. Filesystem/content postcondition only; not formal semantic/schema/TeX/PDF/State approval.",
+  "baseline": {
+    "worktree_inventory": {
+      "rel": "notes/rephase-1-reader-repair-20261223/real-prep-v3/inventories/operational-baseline-worktree-inventory.json",
+      "bytes": 3850183,
+      "sha256": "5b1ef7a20d22e699ec9384d5194136cf36e1cbd7adc17b2f4040891056ef41fa",
+      "count": 12361,
+      "dirs": 272,
+      "total_bytes": 350064800,
+      "inventory_sha256": "961f5827e56e8cb9771b39162ecab6299df50b8f14623881cd3adbdcb6d1e5cb"
+    },
+    "git_inventory": {
+      "rel": "notes/rephase-1-reader-repair-20261223/real-prep-v3/inventories/operational-baseline-git-inventory.json",
+      "bytes": 826214,
+      "sha256": "cbeca4222b623ff1c6921c77af60a6cedc161b8777868c35e3f1d19ab1c15d04",
+      "count": 3897,
+      "dirs": 279,
+      "total_bytes": 84020076,
+      "inventory_sha256": "ace0a84632c9c72eeadbd73a007d295b265ee007d2203acb2b095b68494e1620"
+    }
+  },
+  "final_inventory": {
+    "non_git_worktree": {
+      "files": 12363,
+      "dirs": 276,
+      "total_bytes": 350422247,
+      "inventory_sha256": "837a5f705c2bb54dc2a123d88203d0ad8bf3e30c95995292848b106c1eb932fd",
+      "content_digest": "82277e8b2d35276b5f9bc43c21315268ab4032de9518cabc0e7ff92dab7b8833",
+      "dirs_digest": "57d5af99db067553f5a51c4e129ec289d77405202cf4c9f9cc3920dcb53c977e",
+      "nodes_digest_current_observation": "bb1b4738c813c3f3f1d4206f20ce3ee2c4f68a4889fdd32ed1c3c135a6e30d00",
+      "content_digest_definition": "jdigest({'files': files rows with bytes/sha256/mode/nlink, 'dirs': sorted dirs, 'dir_modes': dir->mode}) using compact sorted UTF-8 JSON; stable across copies (excludes dev/ino/mtime). inventory_sha256 is jdigest(files) matching supervisor/run-evidence convention."
+    },
+    "git": {
+      "files": 3897,
+      "dirs": 279,
+      "total_bytes": 84020076,
+      "inventory_sha256": "ace0a84632c9c72eeadbd73a007d295b265ee007d2203acb2b095b68494e1620",
+      "content_digest": "46cfedb72b27c0d47e50b175c72e1963e383d7fe9c9afa00e149075268beaa90",
+      "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+      "nodes_digest_current_observation": "4c4f9685c3a5a672d3e812ef30e376c3653733c4278acd413f9d76a075fa6d30",
+      "strictly_equals_baseline_files_and_dirs": true,
+      "index_sha256": "afa7d6e64c57c99633839f7fe57095aaf9408682cc98257de90c3e821a488996",
+      "index_bytes": 2658670,
+      "index_mode": "0o664",
+      "all_files_nlink_one": true,
+      "dir_modes_all": "0o775"
+    },
+    "combined": {
+      "files": 16260,
+      "dirs": 555,
+      "total_bytes": 434442323,
+      "content_digest": "64d13b0ccd94a98940be2e2e463f53c142a6ce15942415678564579935154196",
+      "content_digest_definition": "jdigest({'worktree': worktree content object, 'git': git content object})"
+    },
+    "pre_run_corrected_reconstruction": {
+      "files": 12362,
+      "dirs": 274,
+      "total_bytes": 350321112,
+      "inventory_sha256": "f5ee20c2b50f99088d8b7604ac5df9e24eb361516af88ec2cd6c63e8dcca8af7",
+      "equals_pinned_copy_identity": true
+    },
+    "checks": {
+      "no_symlinks_or_nonregular": true,
+      "no_pycache_or_pyc": true,
+      "all_non_git_files_nlink_one": true,
+      "all_dirs_mode": "0o775",
+      "all_baseline_file_modes_nlink_unchanged": true
+    }
+  },
+  "changed_paths_vs_baseline": {
+    "added_files": [
+      {
+        "path": "sources/2026-W34/execution/reader-repair/weekly-input-r3.json",
+        "bytes": 103352,
+        "sha256": "e4c8d970c12f4f5684da86967fd17b2af3521c0fc66739601b3c97b5039266e6",
+        "mode": "0o664",
+        "nlink": 1
+      },
+      {
+        "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+        "bytes": 101135,
+        "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a",
+        "mode": "0o664",
+        "nlink": 1
+      },
+      {
+        "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+        "bytes": 256255,
+        "sha256": "a475848ba0828a1d2398ed03889148390891b52a3fd7783e2415cbfb2be0b3b0",
+        "mode": "0o644",
+        "nlink": 1
+      }
+    ],
+    "removed_files": [
+      {
+        "path": "sources/2026-W34/execution/reader-repair/weekly-input-r2.json",
+        "bytes": 103295,
+        "sha256": "f3fe96fea26d0786c7dd262654674dcb4a601db9d7cdc25167e39880c4e735fb",
+        "still_preserved_in_old_copy": true
+      }
+    ],
+    "added_dirs": [
+      "sources/2026-W34/publication",
+      "sources/2026-W34/publication/v2",
+      "sources/SP-efficient-llm-2026/publication",
+      "sources/SP-efficient-llm-2026/publication/v2"
+    ],
+    "removed_dirs": [],
+    "changed_baseline_files": [],
+    "unchanged_baseline_files": 12360,
+    "baseline_total_files": 12361,
+    "old_copy_final_inventory": {
+      "files": 12363,
+      "dirs": 276,
+      "total_bytes": 350422133,
+      "inventory_sha256": "f057ed6d77604293ac00cfe1309fb29c2957c0139008ee78f4a28a11cd9e5bbf",
+      "git_index_sha256": "0e215bf76af76e26aac01f6f38aaf16c097ae93974e7ceebbaf667a9805552df",
+      "preserved": true
+    },
+    "final_vs_old_run": {
+      "added_files": ["sources/2026-W34/execution/reader-repair/weekly-input-r3.json"],
+      "removed_files": ["sources/2026-W34/execution/reader-repair/weekly-input-r2.json"],
+      "changed_files": ["sources/2026-W34/publication/v2/reader-surface-input-v2.json"],
+      "sp_surface_byte_identical": true
+    }
+  },
+  "surfaces": {
+    "W34_final": {
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "bytes": 101135,
+      "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a",
+      "mode": "0o664",
+      "nlink": 1,
+      "canonical_core_json_roundtrip": true,
+      "previous_run01": {
+        "path": ".rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work/sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+        "bytes": 101078,
+        "sha256": "6c2dde6e754b52c052d63f54c72dff7493ac96b50c9ac79fa4aa2b79d3bf7ff1"
+      },
+      "byte_delta": 57,
+      "edits": [
+        {
+          "path": "/packages[1]/blocks[14]/text",
+          "old": "2028年初頭の800MW",
+          "new": "2028年の800MW",
+          "old_bytes": 21,
+          "new_bytes": 15,
+          "old_count_in_old_surface": 1,
+          "new_count_in_new_surface": 2
+        },
+        {
+          "path": "/packages[4]/blocks[1]/text",
+          "old": "土台やベンチマークを変えると堅牢性の順位は移らないという",
+          "new": "ある土台やベンチマークでの堅牢性の順位は、別の土台やベンチマークにはそのまま当てはめられないという",
+          "old_bytes": 84,
+          "new_bytes": 147,
+          "old_count_in_old_surface": 1,
+          "new_count_in_new_surface": 1
+        }
+      ],
+      "byte_replacements_reproduce_final_exactly": true,
+      "json_leaf_diff_paths": ["/packages[1]/blocks[14]/text", "/packages[4]/blocks[1]/text"],
+      "json_leaf_diff_count": 2,
+      "each_new_leaf_equals_old_leaf_with_replacement": true,
+      "stdout_log": {
+        "bytes": 241,
+        "sha256": "8368bbfd1c4e4437c9ea3e14d862dbc8a355bea3e26bf4dca5fc8fdacc3aac6d",
+        "json": {"issue_id": "2026-W34", "status": "SURFACE_MATERIALIZED", "structured_surface": "sources/2026-W34/publication/v2/reader-surface-input-v2.json", "surface_sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"}
+      }
+    },
+    "SP_retained": {
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "bytes": 256255,
+      "sha256": "a475848ba0828a1d2398ed03889148390891b52a3fd7783e2415cbfb2be0b3b0",
+      "mode": "0o644",
+      "nlink": 1,
+      "byte_identical_to_old_run01": true,
+      "old_path": ".rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work/sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "old_stdout_sha256": "ce4a9dce7589b75812df7b67ba4c86c9bfd42be4793c4fa39e6b75245335b7ed"
+    },
+    "inputs": {
+      "W34_R3": {
+        "path": "sources/2026-W34/execution/reader-repair/weekly-input-r3.json",
+        "bytes": 103352,
+        "sha256": "e4c8d970c12f4f5684da86967fd17b2af3521c0fc66739601b3c97b5039266e6",
+        "mode": "0o664",
+        "equals_packet_weekly_input_r3": true,
+        "old_R2_removed": true,
+        "R2_R3_leaf_diff_paths": ["/reader_body/packages[1]/blocks[14]/text", "/reader_body/packages[4]/blocks[1]/text"],
+        "R2_R3_literal_replacements_reproduce_R3_exact": true
+      },
+      "SP_R2": {
+        "path": "sources/SP-efficient-llm-2026/execution/reader-repair/longform-input-r2.json",
+        "bytes": 223592,
+        "sha256": "0947cf7ede5b067d9e74e1ad54e3e6b819564ed26b1041862451f48b54f95af8",
+        "mode": "0o664",
+        "byte_identical_old_and_new": true
+      }
+    }
+  },
+  "run_evidence": {
+    "run_dir": "notes/rephase-1-reader-repair-20261223/weekly-correction-v2/run-w34-r3-01",
+    "status": "REAL_SURFACE_ONLY_PASS_W34",
+    "plan_sha256": "7ae3cd4a4161eb10d9f925a9402b35eb7638e1c7f29a1d3389b9cc7ff7aa1d7d",
+    "script_sha256": "1833cb01bddc5962b1b96ec26acc0733971827989a640862c72bca8cc7b67b7c",
+    "confirmation_sha256": "81b90555f27e51ec579ea79bd5475650c1a5f797ec4ebc26d6a7029bfde5f48a",
+    "data_preflight_sha256": "61b9f87cca6f3c3572f2d94f711c7cca6bbb68a9f0e132c90f0897c0009357da",
+    "run_evidence_file": {"bytes": 4666, "sha256": "f9a440c290ea734ab9b22137208c1b5cb9b31ad867d9457d95672a8c982469a1"},
+    "supervision_file": {"bytes": 2887, "sha256": "a77e85d8f2f856df5553f95e516907dc0af3f2ebdec714de0832b2df7204eab9"},
+    "stdout_file": {"bytes": 241, "sha256": "8368bbfd1c4e4437c9ea3e14d862dbc8a355bea3e26bf4dca5fc8fdacc3aac6d"},
+    "stderr_file": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    "raw_marker": {
+      "bytes": 860,
+      "sha256": "871407e6f41a4abec5ac06f68c49d011df2588bbe3c6fa4c38ebb5a185b64b3e",
+      "matches_run_evidence_sha": true,
+      "created_utc": "2026-12-25T13:21:50Z",
+      "plan_sha256": "7ae3cd4a4161eb10d9f925a9402b35eb7638e1c7f29a1d3389b9cc7ff7aa1d7d",
+      "argv_matches_supervision_and_plan": true
+    },
+    "post": {
+      "count": 12363,
+      "dirs": 276,
+      "inventory_sha256": "837a5f705c2bb54dc2a123d88203d0ad8bf3e30c95995292848b106c1eb932fd",
+      "total_bytes": 350422247,
+      "equals_actual": true
+    },
+    "expected_two_text_changes_match": true,
+    "git_unchanged": true,
+    "sp_surface_unchanged": true,
+    "supervision": {
+      "argv_cwd_env_match_plan": true,
+      "returncode": 0,
+      "exit_status": 0,
+      "exception": null,
+      "timed_out": false,
+      "term_sent": false,
+      "kill_sent": false,
+      "leader_reaped": true,
+      "group_gone_after_reap": true,
+      "group_cleanup_failed": false,
+      "residual_members_key_present": false,
+      "started_utc": "2026-12-25T13:21:52Z",
+      "ended_utc": "2026-12-25T13:26:50Z",
+      "elapsed_mono_sec": 297.8481563060195,
+      "timeout_sec": 1200,
+      "term_grace_sec": 5,
+      "events": ["starting", "spawned", "leader_exit_observed", "leader_reaped", "group_observed_gone_after_reap"],
+      "mono_strictly_increasing": true,
+      "record_matches_run_evidence_child": true
+    },
+    "no_failure_or_refusal_files": true
+  },
+  "state_source_pins": {
+    "expected782": {
+      "path": "notes/rephase-1-reader-repair-20261223/source-epoch/expected782.json",
+      "bytes": 196567,
+      "sha256": "23afb2afaefea1dc5aa9b6607659a1548f0f05b8f32919e48a0d227c1902195f",
+      "all_782_source_rows_match_current": true
+    },
+    "auxiliary_pins_verified": {
+      "expected777_manifest": {"bytes": 195378, "sha256": "873b84aa3965fee4f60ea4d84fec0c62a1a39f07684a418db6af092a8d9090c5"},
+      "post_inventory": {"bytes": 3246789, "sha256": "619648ea08a5b34bf6944f5a8a2cba01f8ccdde2f45900650a8ad70d50f26a16"},
+      "git_only_retained_inventory": {"bytes": 12008, "sha256": "e97f2b83a92b144e9564f4ac31b0c1774e731773f4dabdba4fb7de0e2d02d755"},
+      "weekly_input_r2": {"bytes": 103295, "sha256": "f3fe96fea26d0786c7dd262654674dcb4a601db9d7cdc25167e39880c4e735fb"},
+      "longform_input_r2": {"bytes": 223592, "sha256": "0947cf7ede5b067d9e74e1ad54e3e6b819564ed26b1041862451f48b54f95af8"}
+    },
+    "issues": {
+      "2026-W34": {
+        "state_bytes": 5467,
+        "state_sha256": "9c105141b584e8d988273452f8ef8e4da82ae4820ddea47e50f88e96aa21fcab",
+        "profile_sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1",
+        "approval_gate_sha256": "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065",
+        "lifecycle_state": "DRAFT_COMPLETE",
+        "next_action": "stage:reader-publication-validation",
+        "checkpoint_provenance_non_none_all_match": 8,
+        "checkpoint_provenance_none": ["validation", "publication_preview", "freeze", "release"],
+        "checkpoint_hashes": {
+          "discovery": "3c64e40bde778b6b6ecdcf73e2403079373a79cc47bee764ed8eb5cea0de92cf",
+          "screening": "4d3221d347d15a6b041703ce2cf3133546636e3066e37a02cf67f5fcbc7d4611",
+          "evidence_materiality_completeness": "73ab28ea79da8bb13d7083d30eda7fa3188f060f0dbaa96a65e2407daae3ac48",
+          "selection": "5d7fb813344a60697c01d751e40f30ba170a784412d813f139c62a9b849bf143",
+          "architecture": "8e2142a7b02b0b96ec5b30321ae33797ecab403e32963b0e5d3718327b034dca",
+          "draft": "a7c9b63170e97226b02206e97f264f6e46c718cbdf3c37a7c9ab22f5c5d85d04"
+        },
+        "guard_absent": true
+      },
+      "SP-efficient-llm-2026": {
+        "state_bytes": 5623,
+        "state_sha256": "6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed",
+        "profile_sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45",
+        "approval_gate_sha256": "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54",
+        "lifecycle_state": "DRAFT_COMPLETE",
+        "next_action": "stage:reader-publication-validation",
+        "checkpoint_provenance_non_none_all_match": 8,
+        "checkpoint_provenance_none": ["validation", "publication_preview", "freeze", "release"],
+        "checkpoint_hashes": {
+          "discovery": "5b9910c97bcbfaa4ef14ee72e59b7db0ae2e26086d2043ff470b871ba8042770",
+          "screening": "481d965f689c2dd9fde2c7e115df2d34ba2e21adc95c7d20f4bdc099728c725c",
+          "evidence_materiality_completeness": "2a528ed533010da6acc9efaef0e24fb59be62417724b00919e0c2f6983fec9f5",
+          "selection": "636e2c6c10e400fa4d26895c66b02bcefa174d91b24dc85ad7c898e73cf178c5",
+          "architecture": "02469e639e310fbe64de2686b0d349fa8d876bc33ff39d2af92c8bfb83e79e66",
+          "draft": "90f10ffab9843d4c8f970ee2f5586282bb34cfaef96ea141c53b37ff1844961c"
+        },
+        "guard_absent": true
+      }
+    },
+    "human_decision_sha256": "be9672a2b1e6a2ecce10e17fa3f5a9f891bd97d69e76ec0e49ba2170d8ac9423"
+  },
+  "packet_pins": {
+    "notes/rephase-1-reader-repair-20261223/weekly-input-r3.json": {"bytes": 103352, "sha256": "e4c8d970c12f4f5684da86967fd17b2af3521c0fc66739601b3c97b5039266e6"},
+    "notes/rephase-1-reader-repair-20261223/weekly-correction/copy-identity.json": {"bytes": 4741, "sha256": "352cf6f06602905cb710d30415c4d71bf3583f3d6f9222be83414ebd29a26f11"},
+    "notes/rephase-1-reader-repair-20261223/weekly-correction/sp-provenance.json": {"bytes": 2498, "sha256": "938ed550a5a9da824c18359617ca0e9de21497020f2b5c2b6595f22f2c0661dc"},
+    "notes/rephase-1-reader-repair-20261223/weekly-correction/expected-w34-surface-diff.json": {"bytes": 4206, "sha256": "9098deb25e52629d2784ff2174bca644be88de7c452615618216c63234f63211"},
+    "notes/rephase-1-reader-repair-20261223/weekly-correction-v2/plan.json": {"bytes": 14543, "sha256": "7ae3cd4a4161eb10d9f925a9402b35eb7638e1c7f29a1d3389b9cc7ff7aa1d7d"},
+    "notes/rephase-1-reader-repair-20261223/weekly-correction-v2/code/weekly_correction_v2.py": {"bytes": 58555, "sha256": "1833cb01bddc5962b1b96ec26acc0733971827989a640862c72bca8cc7b67b7c"},
+    "notes/rephase-1-reader-repair-20261223/weekly-correction-v2/independent-confirmation.json": {"bytes": 598, "sha256": "81b90555f27e51ec579ea79bd5475650c1a5f797ec4ebc26d6a7029bfde5f48a"},
+    "notes/rephase-1-reader-repair-20261223/weekly-correction-v2/data-preflight-W34.json": {"bytes": 13963, "sha256": "61b9f87cca6f3c3572f2d94f711c7cca6bbb68a9f0e132c90f0897c0009357da"}
+  },
+  "display_pack_observed": {
+    "path": "outputs/reader-surfaces-0ba0018d",
+    "manifest_bytes": 17246,
+    "manifest_sha256": "93f6ab3fe5e8e66e4e5ed0126dbb19bca36c5322bfa2d2feacf421bcbbd994bb",
+    "snapshot_files_byte_exact_to_final": true,
+    "files": {
+      "sources/2026-W34/execution/reader-repair/weekly-input-r3.json": {"bytes": 103352, "sha256": "e4c8d970c12f4f5684da86967fd17b2af3521c0fc66739601b3c97b5039266e6", "mode": "0o664"},
+      "sources/SP-efficient-llm-2026/execution/reader-repair/longform-input-r2.json": {"bytes": 223592, "sha256": "0947cf7ede5b067d9e74e1ad54e3e6b819564ed26b1041862451f48b54f95af8", "mode": "0o664"},
+      "sources/2026-W34/publication/v2/reader-surface-input-v2.json": {"bytes": 101135, "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a", "mode": "0o664"},
+      "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json": {"bytes": 256255, "sha256": "a475848ba0828a1d2398ed03889148390891b52a3fd7783e2415cbfb2be0b3b0", "mode": "0o644"}
+    },
+    "created_or_modified_by_this_review": false
+  },
+  "qualifications": [
+    "Filesystem/content postcondition only; no project schema/gate import or validator, no semantic/visual review, no TeX/PDF build, no State/approval/publication/audit advancement.",
+    "Baseline stored inventories lack inode/mtime; live inode separation and nodes_digest are current observations, not historical baseline fields.",
+    "Forward stable identity is compact content_digest plus baseline pins; nodes_digest not required across copies.",
+    "Old run remains REAL_SURFACE_ONLY_FAILED and is preserved; only corrected W34 R3 run passed its literal postcondition.",
+    "Display pack outputs/reader-surfaces-0ba0018d observed byte-exact but not created/modified here; no formal approval."
+  ]
+}

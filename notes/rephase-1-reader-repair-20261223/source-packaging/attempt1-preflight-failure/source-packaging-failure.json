@@ -1,0 +1,107 @@
+{
+ "commands": [
+  {
+   "argv": [
+    "rev-parse",
+    "HEAD"
+   ],
+   "cwd": "/tmp/opencode/reader-packaging-work/git-cwd",
+   "exit": 0,
+   "extra_env_keys": [],
+   "label": "author-rev-parse-head",
+   "raw_exit": "raw/author-rev-parse-head.exit.txt",
+   "raw_stderr": "raw/author-rev-parse-head.stderr.bin",
+   "raw_stdout": "raw/author-rev-parse-head.stdout.bin",
+   "stderr_bytes": 0,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_bytes": 41,
+   "stdout_sha256": "1620e129a38055043ef9ade577d86287bf5dc76d49d1b88472001df077a443d3",
+   "worktree": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work"
+  },
+  {
+   "argv": [
+    "rev-parse",
+    "HEAD^{tree}"
+   ],
+   "cwd": "/tmp/opencode/reader-packaging-work/git-cwd",
+   "exit": 0,
+   "extra_env_keys": [],
+   "label": "author-rev-parse-tree",
+   "raw_exit": "raw/author-rev-parse-tree.exit.txt",
+   "raw_stderr": "raw/author-rev-parse-tree.stderr.bin",
+   "raw_stdout": "raw/author-rev-parse-tree.stdout.bin",
+   "stderr_bytes": 0,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_bytes": 41,
+   "stdout_sha256": "7e7f22f0b33da4bde435e161ea9e7f7d752c802951b4f1ce0e1fb4a83e741531",
+   "worktree": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work"
+  },
+  {
+   "argv": [
+    "rev-parse",
+    "HEAD^"
+   ],
+   "cwd": "/tmp/opencode/reader-packaging-work/git-cwd",
+   "exit": 0,
+   "extra_env_keys": [],
+   "label": "author-rev-parse-parent",
+   "raw_exit": "raw/author-rev-parse-parent.exit.txt",
+   "raw_stderr": "raw/author-rev-parse-parent.stderr.bin",
+   "raw_stdout": "raw/author-rev-parse-parent.stdout.bin",
+   "stderr_bytes": 0,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_bytes": 41,
+   "stdout_sha256": "085e739c8a9d362bc5f1c92ade46d148523a810f28636c1ea9235304c6850078",
+   "worktree": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work"
+  },
+  {
+   "argv": [
+    "rev-parse",
+    "HEAD^^^{tree}"
+   ],
+   "cwd": "/tmp/opencode/reader-packaging-work/git-cwd",
+   "exit": 0,
+   "extra_env_keys": [],
+   "label": "author-rev-parse-parent-tree",
+   "raw_exit": "raw/author-rev-parse-parent-tree.exit.txt",
+   "raw_stderr": "raw/author-rev-parse-parent-tree.stderr.bin",
+   "raw_stdout": "raw/author-rev-parse-parent-tree.stdout.bin",
+   "stderr_bytes": 0,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_bytes": 41,
+   "stdout_sha256": "d3aa9b4ab3e0fb4e9268320d5efc83e0504043f95f2ef5bc842a50e44604111e",
+   "worktree": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work"
+  }
+ ],
+ "error": "author parent tree mismatch",
+ "schema": "reader-repair-source-packaging-failure-v1",
+ "stage": "author_verify",
+ "stage_data": {
+  "author_stat_before_count": 12359,
+  "author_stat_before_digest": "a114ea2d93f610e388aa49a928eda6ff923d0ba26949abf5ee9e97e358839b8f",
+  "pins": {
+   "combined_final_verify": {
+    "bytes": 127261,
+    "sha256": "042681c6e26b1443848a451554a8d89861a0d19a9951c3825e2bd4b57226ce7c"
+   },
+   "combined_source_records_match_mismatch": 0,
+   "expected782": {
+    "bytes": 196567,
+    "sha256": "23afb2afaefea1dc5aa9b6607659a1548f0f05b8f32919e48a0d227c1902195f"
+   },
+   "expected782_path": "notes/rephase-1-reader-repair-20261223/source-epoch/expected782.json",
+   "old777": {
+    "bytes": 195378,
+    "sha256": "873b84aa3965fee4f60ea4d84fec0c62a1a39f07684a418db6af092a8d9090c5"
+   },
+   "old777_path": "notes/rephase-1-draft-basis-scaling-repair-20261206/source-epoch-20261213T170522Z/expected777-manifest.json",
+   "old_manifest": {
+    "bytes": 210996,
+    "sha256": "819e2921e29e53eabe86953de916a12883ba1ea18803f315712d833fd4088ef3"
+   }
+  }
+ },
+ "status": "FAIL",
+ "traceback": "Traceback (most recent call last):\n  File \"/tmp/opencode/reader-packaging-work/run_reader_packaging.py\", line 1081, in <module>\n    main()\n    ~~~~^^\n  File \"/tmp/opencode/reader-packaging-work/run_reader_packaging.py\", line 309, in main\n    check(rc == 0 and out.decode().strip() == AUTHOR_PARENT_TREE, 'author parent tree mismatch')\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/opencode/reader-packaging-work/run_reader_packaging.py\", line 89, in check\n    raise RuntimeError(msg)\nRuntimeError: author parent tree mismatch\n",
+ "utc": "2026-12-24T14:56:45Z"
+}

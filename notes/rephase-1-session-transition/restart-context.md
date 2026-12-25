@@ -1,5 +1,7 @@
 # Restart context and recovery
 
+**CURRENT 2026-12-25:** [完了判断全文](../rephase-1-reader-repair-20261223/astra-closeout-resolution.md)（root作成中）・[§§13–16](../rephase-1-reader-repair-20261223/astra-resolution.md)・[独立post調査](../rephase-1-reader-repair-20261223/independent-real-post-review.md)・独立final surfaces／documentary binding（実在まで保留）・[評価](../../outputs/rephase-1-reader-repair-assessment.md)・[表示](../../outputs/reader-surfaces-0ba0018d/README.md)。最終surfaceはW34 R3（B1/B2修正済み）、SP R2はrun01のindex stat-cacheのみのliteral postfailure後byte-exact保持。作業先 `.rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work`（tool 0ba0018d、12,363ファイル）。両版DRAFT_COMPLETE、Preview保留。次は独立の正式pre-TeX exact semantic review、その後Git index cache・receipt replay・PDF等のguard付きsource pass（surface再実行なし）。TinyTeXはPATH外に可視・smoke未実施。通常Git・readback・commit・pushなし。Human Commit Point。以下は履歴。
+
 **CURRENT 2026-12-23:** [統合判断と次工程 §3](../rephase-1-reader-integration-20261222/astra-closeout-resolution.md)と[独立レビュー §7](../rephase-1-reader-integration-20261222/independent-integration-review.md)を参照。W34/SPともDRAFT_COMPLETE。新しいR2入力案を使い別copyで修復。Human Commit Point。以下は履歴。
 
 **CURRENT 2026-12-22:** [必読：現状と次工程 §4](../rephase-1-reader-publication-20261221/astra-closeout-resolution.md)。[原稿案](../../outputs/reader-publication-20261221/README.md)と4dafの受理済み作業データは区別する。12,354ファイルの一致を確認、Stateは両版DRAFT_COMPLETE。Reader生成は出典不整合、PDFはTeX環境未整備。Human Commit Point。以下は履歴。

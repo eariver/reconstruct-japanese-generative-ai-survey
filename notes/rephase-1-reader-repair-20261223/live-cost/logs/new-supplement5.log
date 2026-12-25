@@ -1,0 +1,19 @@
+test_supplement_raw_loader_and_writer_zero_write_refusal (tests.test_reader_integration_live.ReaderLiveSupplementFixtureTests.test_supplement_raw_loader_and_writer_zero_write_refusal) ... FAIL
+
+======================================================================
+FAIL: test_supplement_raw_loader_and_writer_zero_write_refusal (tests.test_reader_integration_live.ReaderLiveSupplementFixtureTests.test_supplement_raw_loader_and_writer_zero_write_refusal)
+----------------------------------------------------------------------
+ValueError: Discovery ID target-source source URL 'https://example.invalid/target-source-authority' does not match canonical bibliography URL 'https://example.invalid/target-source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 570, in test_supplement_raw_loader_and_writer_zero_write_refusal
+    with self.assertRaisesRegex(ValueError, "bytes changed|changed"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "bytes changed|changed" does not match "Discovery ID target-source source URL 'https://example.invalid/target-source-authority' does not match canonical bibliography URL 'https://example.invalid/target-source'"
+
+----------------------------------------------------------------------
+Ran 1 test in 35.641s
+
+FAILED (failures=1)

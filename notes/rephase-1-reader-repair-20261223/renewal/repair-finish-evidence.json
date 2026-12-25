@@ -1,0 +1,102 @@
+{
+  "schema": "reader-repair-renewal-finish-evidence-v1",
+  "recorded_at_utc": "2026-12-23T16:01:00Z",
+  "owned_files": [
+    {
+      "path": ".rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_versioned_renewal_source_v2.py",
+      "bytes": 144916,
+      "sha256": "dbfba349d680c8a1e5b93a5b0d210ed4d3c49a97dd5ac987c31ba0f071982146"
+    },
+    {
+      "path": ".rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_renewal.py",
+      "bytes": 95535,
+      "sha256": "3826ce7f9e66728b19613c522eade6dd45cf05b9577b220b0adad182f17d4a8a"
+    }
+  ],
+  "current_helper_pins": [
+    {
+      "path": "scripts/survey_evidence_v2.py",
+      "bytes": 172426,
+      "sha256": "7485767dae4e51d4a1a78c2b71fe09930697e68c1ab268fc4a16be2da62a1638"
+    },
+    {
+      "path": "scripts/survey_weekly_derivation_v2.py",
+      "bytes": 131109,
+      "sha256": "a2c86ba2b8616a15e38d36f00d8c86dac8c4c36cd6289263cdb079bd521bd62a"
+    },
+    {
+      "path": "scripts/survey_longform_derivation_v2.py",
+      "bytes": 107106,
+      "sha256": "fdf5a2b54cf6788cfa18ef653fa4f37bf0d66e2e11fa4aa80f9007e9426f368c"
+    }
+  ],
+  "runs": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp/opencode JGAS_READER_INTEGRATION_INPUTS=/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-integration-20261222 python3 -B -m unittest tests.test_reader_integration_renewal -v",
+      "tests": 10,
+      "result": "OK",
+      "elapsed_seconds_reported": 21.156,
+      "exit_code": 0,
+      "log": "logs/renewal-repair-tests-20261223T155749Z.log",
+      "log_sha256": "92724271322a955b0db2962576b8dcc8e041f86d85dd745da988a647a93ed38f"
+    },
+    {
+      "command": "same suite with JGAS_READER_INTEGRATION_INPUTS unset",
+      "tests": 10,
+      "result": "OK (skipped=4)",
+      "elapsed_seconds_reported": 0.867,
+      "exit_code": 0,
+      "log": "logs/renewal-repair-tests-source-only-20261223T155900Z.log",
+      "log_sha256": "fb0f7713b48aa6f3644be867c93156357017df9c9dcb706f201a0557a10adefb"
+    },
+    {
+      "classes": ["TestPhaseSScope", "TestPhaseSCheckpoints"],
+      "tests": 8,
+      "result": "OK",
+      "elapsed_seconds_reported": 40.644,
+      "exit_code": 0,
+      "log": "logs/phase-s-repair-scope-checkpoints-20261223T155834Z.log",
+      "log_sha256": "aae2610c1b761b01badef3757e4d9220588e2506f3c6bd228b597fafccb36575"
+    },
+    {
+      "classes": ["TestPhaseSLayerB"],
+      "tests": 6,
+      "result": "OK",
+      "elapsed_seconds_reported": 39.531,
+      "exit_code": 0,
+      "log": "logs/phase-s-repair-layerb-20261223T155834Z.log",
+      "log_sha256": "3533bba60fbadcc1eb9bdc8c7b3028a304d8cececc3fec70c1960410dde6e29f"
+    },
+    {
+      "classes": ["TestPhaseSFamilies"],
+      "tests": 1,
+      "result": "OK",
+      "elapsed_seconds_reported": 2.843,
+      "exit_code": 0,
+      "log": "logs/phase-s-repair-families-20261223T155834Z.log",
+      "log_sha256": "0c81879dccf17a3dc4ad4e46b1988f210fa98ca5837e4c4710e3ef0b19780f8b"
+    }
+  ],
+  "preserved_failed_run": {
+    "log": "logs/renewal-repair-tests-20261223T155640Z.log",
+    "log_sha256": "bd66be2ae470232bd782bea7172da2764e5c6196015bfad1b80744f3184fa00b",
+    "tests": 10,
+    "result": "FAILED (failures=1, errors=1)",
+    "cause": "Synthetic longform supplement IDs lacked required 16-hex pattern; archive-mutation test did not mirror the mutated archive into ordered projection. Tests fixed; production code unchanged by these two test fixes."
+  },
+  "coverage": [
+    "Weekly renewal now passes accepted_discovery_sha256 from the session-pinned typed Discovery marker and calls weekly.validate_weekly_archive_authorization(architecture, archive, ordered, issue_id=...) unconditionally before weekly projection.",
+    "Portable Weekly legacy/new fixture coverage verifies exact archive package/block correspondence, duplicate/extra/cross-package negatives, legacy six-key authored projection, structured TABLE/community, foreign binding refusal and exact bibliography keys.",
+    "Portable Longform fixture covers explicit source_selection, supporting author Unknown, display_deck/deck_qualifier, reference_title and declared-supplement omission/foreign-source refusal.",
+    "Session-dispatch tests use source-only temp roots with real _Session, typed graph/marker pins, source-pin SHA forwarding, no accepted_refs rows for screening-acceptance/candidate-selection, State/HEAD/live validators blocked, and bridge-return pinned file recheck.",
+    "Opt-in real R2 tests pass with JGAS_READER_INTEGRATION_INPUTS absolute packet: actual 369->439/409/45/57 (45+12) Weekly and 165/160/130/132 (130+2) Longform parity, exact archive validation, wrong marker/root/root-record/marker-SHA refusals.",
+    "Proof rejection tests cover stale reader closure rejection for legacy synthetic refs and opt-in real R2 authored refs using mocked proof/basis loaders, family/closure derivation, and historical verification; no full positive publication proof or editorial seed is claimed.",
+    "PhaseS Scope, Checkpoints, LayerB and Families subsets passed on current candidate source using /tmp/opencode scratch."
+  ],
+  "limitations": [
+    "No real live APIs, project writer, reconstruct Git/status/log/readback/commit, network or subagents were used.",
+    "Tests exercise synthetic portable fixtures plus optional read-only actual R2 data; they do not establish a live publication, TeX/PDF/semantic/visual PASS, adoption, or savings.",
+    "Proof-level rejection tests patch proof/basis loading and closure/family/history boundaries; full positive renewal proof validation against an editorial predecessor fixture remains outside this source-only unit.",
+    "Source-only run skips the four optional real-R2 tests by design; the real-R2 run passed all 10 tests with the explicit absolute packet path."
+  ]
+}

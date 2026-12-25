@@ -1,0 +1,159 @@
+{
+  "baseline_equals_checked_w34_post": {
+    "count": 12362,
+    "inventory_sha256": "53ca458b0283ac80af0074f92312a0e61e8b39030609cf81c0487c81960edb54",
+    "total_bytes": 350165878
+  },
+  "children_launched": [],
+  "fresh_entrypoints_match_plan": true,
+  "marker_created": false,
+  "pypdf_isolated_env": {
+    "command": [
+      "python3",
+      "-B",
+      "-c",
+      "import json,sys,site,pypdf; print(json.dumps({'executable':sys.executable,'version':getattr(pypdf,'__version__',None),'file':getattr(pypdf,'__file__',None),'userbase':site.getuserbase()}))"
+    ],
+    "env_subset": {
+      "HOME": "/tmp/opencode/reader-real-v5-run-reader-r2-01/iso-home",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUSERBASE": "/home/eariver/.local",
+      "TMPDIR": "/tmp/opencode/reader-real-v5-run-reader-r2-01/iso-tmp"
+    },
+    "probe": {
+      "executable": "/usr/bin/python3",
+      "file": "/home/eariver/.local/lib/python3.14/site-packages/pypdf/__init__.py",
+      "userbase": "/home/eariver/.local",
+      "version": "6.16.2"
+    },
+    "product_imports": [],
+    "scratch": "/tmp/opencode/reader-real-v5-run-reader-r2-01",
+    "visible": true
+  },
+  "schema": "rephase-1-reader-real-prep-v5-sp-data-v1",
+  "sp_dirs_absent": true,
+  "sp_entrypoint": {
+    "behavior": {
+      "expected_dirs": [
+        "sources/SP-efficient-llm-2026/publication",
+        "sources/SP-efficient-llm-2026/publication/v2"
+      ],
+      "expected_output_mode": "0o644",
+      "post_modes": {
+        "child_umask": "0o002",
+        "dirs": "0o775",
+        "file": "0o644",
+        "source_basis": "_write_bytes_exclusive os.open(...,0o644) under umask 0002; mkdir 0777&~0002=0775"
+      }
+    },
+    "bytes": 37671,
+    "canonical_output": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+    "flags": [
+      "--input",
+      "--materialize-surface-only",
+      "--repo-root",
+      "--semantic-review",
+      "--state"
+    ],
+    "materialize_surface_store_true": true,
+    "script": "scripts/survey_longform_semantic_publication_v2.py",
+    "sha256": "386f30a558be8366d972738e410dc2bbc38c6bff2738fab46ea3ad50f3ce2a3e",
+    "source_markers": {
+      "\"publication\" / \"v2\"": [
+        339
+      ],
+      "SURFACE_MATERIALIZED": [
+        490
+      ],
+      "_write_bytes_exclusive(surface_path": [
+        455
+      ],
+      "os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)": [
+        138
+      ],
+      "publication_root.mkdir(parents=True, exist_ok=True)": [
+        453,
+        594
+      ],
+      "structured_surface": [
+        489
+      ],
+      "surface_sha256": [
+        490,
+        524,
+        614
+      ]
+    },
+    "status": "SURFACE_MATERIALIZED",
+    "stdout_schema": [
+      "issue_id",
+      "status",
+      "structured_surface",
+      "surface_sha256"
+    ]
+  },
+  "sp_output_absent": true,
+  "sp_planned_command": {
+    "allowed_new_dirs": [
+      "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work/sources/SP-efficient-llm-2026/publication",
+      "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work/sources/SP-efficient-llm-2026/publication/v2"
+    ],
+    "allowed_new_dirs_rel": [
+      "sources/SP-efficient-llm-2026/publication",
+      "sources/SP-efficient-llm-2026/publication/v2"
+    ],
+    "argv": [
+      "python3",
+      "-m",
+      "scripts.survey_longform_semantic_publication_v2",
+      "--repo-root",
+      "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work",
+      "--state",
+      "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work/sources/SP-efficient-llm-2026/production-state.json",
+      "--input",
+      "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work/sources/SP-efficient-llm-2026/execution/reader-repair/longform-input-r2.json",
+      "--materialize-surface-only"
+    ],
+    "canonical_output": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work/sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+    "canonical_output_rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+    "child_umask": "0o002",
+    "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work",
+    "env_template": {
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "HOME": "{scratch}/iso-home",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUSERBASE": "/home/eariver/.local",
+      "TMPDIR": "{scratch}/iso-tmp"
+    },
+    "expected_post_modes": {
+      "child_umask": "0o002",
+      "dirs": "0o775",
+      "file": "0o644"
+    },
+    "expected_status": "SURFACE_MATERIALIZED",
+    "expected_stdout_json_keys": [
+      "issue_id",
+      "status",
+      "structured_surface",
+      "surface_sha256"
+    ],
+    "issue_id": "SP-efficient-llm-2026",
+    "marker": "run_dir/raw-marker-SP.json",
+    "route": "longform",
+    "term_grace_sec": 5,
+    "timeout_sec": 1200
+  },
+  "states_inputs_source782_git_unchanged": true,
+  "status": "SP_DATA_PASS",
+  "utc": "2026-12-25T12:20:23Z",
+  "w34_output_sha256": "6c2dde6e754b52c052d63f54c72dff7493ac96b50c9ac79fa4aa2b79d3bf7ff1"
+}

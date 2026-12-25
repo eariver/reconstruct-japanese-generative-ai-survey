@@ -1,0 +1,133 @@
+{
+  "review": "independent-source-recheck-integrated-corrections",
+  "date": "2026-12-24",
+  "verdict": "CHANGES_REQUIRED",
+  "scope": {
+    "candidate_copy": ".rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work",
+    "reviewed_source_files": {
+      "schemas/longform-reader-input-v2.schema.json": "5ec24c97614c8fc2bf1a85b1d48fb68657fbf0d3cbc6a6a6f04d284a5df17de1",
+      "schemas/reader-surface-input-v2.schema.json": "cea487fe781e39d92ce652e44ae6eefcdb7d9eff7e171e1efcbe2536be7a2441",
+      "scripts/survey_evidence_v2.py": "7485767dae4e51d4a1a78c2b71fe09930697e68c1ab268fc4a16be2da62a1638",
+      "scripts/survey_weekly_derivation_v2.py": "a2c86ba2b8616a15e38d36f00d8c86dac8c4c36cd6289263cdb079bd521bd62a",
+      "scripts/survey_weekly_semantic_publication_v2.py": "caf9b4691431cfbcbae5103c77e9a54c6c84e18c7ef3f19d9a89714181767a6c",
+      "scripts/survey_longform_derivation_v2.py": "fdf5a2b54cf6788cfa18ef653fa4f37bf0d66e2e11fa4aa80f9007e9426f368c",
+      "scripts/survey_longform_generated_v2.py": "3717c4f1c93a8cf1b6fe1f84e56235abbe8f381eda8951a8400dfd99cdf82312",
+      "scripts/survey_reader_surface_gate_v2.py": "1fda4ed21405a21fb3d2dc5ff2529cca2d658debb993e8cf37591294ad612923",
+      "scripts/survey_versioned_renewal_source_v2.py": "dbfba349d680c8a1e5b93a5b0d210ed4d3c49a97dd5ac987c31ba0f071982146",
+      "tests/test_reader_integration_weekly.py": "eb555d3a863572ea9d087e8b013a5e8145739abbf8c68e8d60373f5413eaa176",
+      "tests/test_reader_integration_longform.py": "9ec7b034beed6c30479dc51196b48b7883da28bd967a5788b6a3c4c3b510f7f7",
+      "tests/test_reader_integration_renewal.py": "3826ce7f9e66728b19613c522eade6dd45cf05b9577b220b0adad182f17d4a8a",
+      "tests/test_reader_integration_scanner.py": "041d204efef72c52abc2feb9b6f89e77c786b8245e7effcf53350e5583f3bc42"
+    },
+    "reviewed_notes": {
+      "notes/rephase-1-reader-repair-20261223/astra-resolution.md": "5130e37b653fec641324a03618d1e0183383bd387641f3e1227d23c718f3fe80",
+      "notes/rephase-1-reader-repair-20261223/renewal/repair-finish-evidence.json": "c0b843275aec8935ab8ac1121b7ca2ecca20ee68b91a639c8b72ba5b70edc81c",
+      "notes/rephase-1-reader-repair-20261223/weekly/correction/correction-notes.md": "ca837f1ca9dc67f86dd5a79b0dac6ca1659d07400e9f215a140bec5bc5a9722e",
+      "notes/rephase-1-reader-repair-20261223/longform/correction/evidence.md": "8ce9d190717fc4634279a52458372cd6ac7d3f1eb42ed2ea7ef63790852d599d"
+    },
+    "forbidden_actions": {
+      "git_readback": false,
+      "project_imports": false,
+      "tests_executed": false,
+      "network": false,
+      "workspace_writes_except_new_review": true,
+      "pycache_create_or_remove": false,
+      "subagents": false
+    }
+  },
+  "resolved_checks": [
+    "F1 portable tests no longer use author absolute paths or parents[4]; actual R2 is explicit env-gated and clean skips; Weekly source-only reported 9 OK (skipped=1), Longform clean 14 OK (skipped=4), Longform actual 14 OK. Renewal source-only log was not a clean-clone run (see R4).",
+    "F2 weekly archive guard exists and is called in live load_derivation, renewal weekly, and start of build_reader_input; archive/Draft/result/block/deck/cross-package checks and negatives present; actual R2 passes.",
+    "F3 content bridge requires accepted_discovery_sha256, validates accepted Discovery marker content, reads bound root JSONL and requires caller root_records exact equality; forged root/wrong marker negatives present; renewal passes pinned marker SHA.",
+    "F4 longform base-source selection requires exact task-bound source_id plus metadata; no URL/class fallback; test coverage added.",
+    "F5 longform surface coverage and weekly bibliography citation closure implemented; tests/actual R2 pass.",
+    "F6 writer freshness compares surface/records/accepted_refs/state/profile and has authority pin helper; local context-mock tests exist (but pin set incomplete; see R2).",
+    "F7 scanner clean controls for actual R2 and fixtures plus explicit scan-before-write tests; latest logs count skips explicitly.",
+    "Renewal helper source signatures checked and match current callers: resolve_evidence_screening_basis_content accepts required accepted_discovery_sha256; weekly archive/prepare/build signatures; longform _longform_records_content/_validate_archive_authorization/build/validate; evidence/architecture/drafting/discovery/x content helper signatures."
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "P1",
+      "title": "Detached Longform renewal projects records before archive/Draft authorization",
+      "files": [
+        {"path": "scripts/survey_versioned_renewal_source_v2.py", "lines": "1488-1550"},
+        {"path": "scripts/survey_longform_derivation_v2.py", "lines": "1951-1964"},
+        {"path": "tests/test_reader_integration_renewal.py", "lines": "1690-1702"}
+      ],
+      "evidence": [
+        "survey_versioned_renewal_source_v2.py:1488-1498 builds selected_ids from archive specs and :1499-1503 calls lf_mod._longform_records_content before per-package Draft package/result checks (:1508-1549) and before lf_mod._validate_archive_authorization (:1550).",
+        "Live longform path validates Draft/archive correspondence (_validate_archive_authorization at :1951) before _longform_records_core projection at :1964.",
+        "Renewal session dispatch test mocks both _longform_records_content and _validate_archive_authorization (:1690-1702), so the ordering is unobserved."
+      ],
+      "correction": "Construct ordered and validate Draft/result/archive plus _validate_archive_authorization before calling _longform_records_content; derive selected_ids only from the authorized ordered specs; add an unmocked ordering negative test."
+    },
+    {
+      "id": "R2",
+      "priority": "P1",
+      "title": "Weekly writer freshness pins omit new reader-body authority inputs",
+      "files": [
+        {"path": "scripts/survey_weekly_semantic_publication_v2.py", "lines": "101-138, 178-219, 260"},
+        {"path": "scripts/survey_weekly_derivation_v2.py", "lines": "2268-2290, 2302-2315, 2337-2343"},
+        {"path": "tests/test_reader_integration_weekly.py", "lines": "1401-1463"}
+      ],
+      "evidence": [
+        "_capture_authority_pins pins authored_path/state_path/archive_path/profile_path and context accepted_refs only.",
+        "For reader_body, load_derivation resolves screening-acceptance (:2302) and candidate-selection (:2303) and reads Evidence package/tasks/cards/supplement Raw via bridge/projection but does not add screening/candidate-selection/checkpoints/package/tasks/Raw to accepted_refs (:2337-2343).",
+        "Fresh derivation catches drift before the fresh read, but _verify_authority_pins at :216 and :260 cannot detect drift in those omitted authority files during the semantic-review/publication window.",
+        "Writer drift test mocks load_derivation and tampers archive only before load; no post-fresh on-disk screening/selection/checkpoint/package/Raw drift test exists."
+      ],
+      "correction": "Pin all route authority files actually read/validated (screening acceptance/package/batches, candidate-selection, checkpoint records, Evidence package/tasks/contracts/supplement Raw, direct schema/prompt files), recheck at both publication checkpoints, and add zero-write post-fresh drift tests for these files."
+    },
+    {
+      "id": "R3",
+      "priority": "P1/P2",
+      "title": "Renewal session pin/reverify omits transitively read accepted inputs",
+      "files": [
+        {"path": "scripts/survey_versioned_renewal_source_v2.py", "lines": "1219-1261, 372-376, 1277, 1466, 1558"},
+        {"path": "scripts/survey_longform_derivation_v2.py", "lines": "426-443"},
+        {"path": "tests/test_reader_integration_renewal.py", "lines": "1626-1702"}
+      ],
+      "evidence": [
+        "Renewal session pins Evidence package/contracts/prompt/supplement manifest/tasks/results/cards and Screening package/profile/discovery/contracts/batches/results (:1219-1259), but not authority_supplement Raw files, X-intake raw/policy files, or reader schemas/prompts.",
+        "Longform _load_longform_task_context (:426-443) calls evidence._supplement_entries_for_package, which validates supplement Raw files directly from disk; Discovery/X and route validators also read files outside sess.read.",
+        "_Session.reverify (:372-376) only checks files loaded through sess; drift in transitively read files after validation is undetected.",
+        "test_session_rechecks_pinned_input_after_bridge mutates only root JSONL; session tests mock bridge/Discovery/X/content helpers."
+      ],
+      "correction": "Pin every accepted file read/validated transitively (including supplement Raw, X-intake/raw/policy and reader schema/prompt files), reverify after bridge/content/route phases, and add a negative mutating a supplement Raw file after bridge/content."
+    },
+    {
+      "id": "R4",
+      "priority": "P1-evidence",
+      "title": "Renewal full-route evidence is mock-only and stale; latest skip counts are correct but live route coverage is unestablished",
+      "files": [
+        {"path": "tests/test_reader_integration_renewal.py", "lines": "285-521, 1559-1761, 1824-1842"},
+        {"path": "notes/rephase-1-reader-repair-20261223/renewal/repair-finish-evidence.json", "lines": "coverage/limitations"},
+        {"path": "notes/rephase-1-reader-repair-20261223/renewal/test-evidence.json", "lines": "stale 7-test suite"}
+      ],
+      "evidence": [
+        "Actual-R2 renewal tests call content helpers through _load_actual_r2; they do not call load_renewal_accepted_authority or exercise the typed graph/session route.",
+        "RenewalSessionSyntheticTests patches _session_from_basis, _verify_prior_receipt_match, _trace_checkpoint_graph, _validate_scope_o17, Discovery/X validators, Evidence bridge, all content validators, and Weekly/Longform archive/prepare/build/validate helpers, returning synthetic_surface values; it tests argument forwarding and root-JSONL reverify only.",
+        "Proof-rejection tests patch basis/proof loaders, family, closure names and historian verification; no positive full renewal proof validation exists.",
+        "Current 10-test file/logs have no RenewalFreshFixtureTests; old 7-test log/test-evidence and implementation notes claim fresh bootstrap parity/old-proof validation absent from current suite; repair-finish-evidence repeats stale fresh-bootstrap coverage while latest logs are 10 OK env-set and 10 OK skipped=4 env-unset.",
+        "Renewal 'source-only' log ran from candidate-work (traceback/DeprecationWarning path), not a clean source-only clone; Weekly/Longform clean-clone logs exist separately."
+      ],
+      "correction": "Add or explicitly schedule a real session/typed-graph/route positive and negative test (or bounded real PREARCH run); remove/annotate stale FreshFixture/test-evidence claims; run renewal source-only portability in a clean copy if claimed; report skipped counts separately from executed coverage."
+    },
+    {
+      "id": "R5",
+      "priority": "P2-legacy",
+      "title": "Legacy Weekly synthetic boundary fixture incompatible with new F2 rule; final existing-suite run not green",
+      "files": [
+        {"path": "tests/test_survey_increment_b_weekly_derivation_v2.py", "lines": "test_historical_visible_omission_projection_matrix"},
+        {"path": "notes/rephase-1-reader-repair-20261223/weekly/correction/correction-notes.md", "lines": "Qualifications"},
+        {"path": "notes/rephase-1-reader-repair-20261223/weekly/correction/logs/existing-focused-20261224T015200Z.log", "lines": "FAILED errors=3"}
+      ],
+      "evidence": [
+        "Old synthetic test appends a non-authentic result-only CLAIM_BOUNDARY block now refused by validate_weekly_archive_authorization; correction notes say root disposition/update is needed.",
+        "Final Weekly existing-focused run failed in temporary workspace because git ls-files found no repo; earlier 29-test log predates corrections. Longform existing derivation 31 OK, but publication integration has 3 OK/10 errors from pre-existing .latexmkrc fixture omission."
+      ],
+      "correction": "Update/waive legacy synthetic expectation with root disposition and run existing Weekly regression on final source; keep fixture errors qualified."
+    }
+  ]
+}

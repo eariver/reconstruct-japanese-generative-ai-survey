@@ -1,0 +1,26 @@
+setUpClass (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 214, in setUpClass
+    cls.longform_fixture = _prepare_draft_complete_fixture(cls, "THEMATIC", "reader-live-longform")
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 150, in _prepare_draft_complete_fixture
+    witness = helper._full_route_witness(profile, tag)
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_dm022_full_lifecycle_v2.py", line 746, in _full_route_witness
+    out, _, decision_path = self._prepare_and_decide(chain, state_abs, revision_id, [discovery_id])
+                            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_dm022_full_lifecycle_v2.py", line 516, in _prepare_and_decide
+    out = high.prepare_revision(root, state_abs, request_path, revision_id)
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_prearchitecture_acceptance_v2.py", line 661, in prepare_revision
+    built_pkg = low.build_revision_package_from_paths(repo_root, request_abs, state_copy, rev_root / "candidate")
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_research_authority_v2.py", line 3477, in build_revision_package_from_paths
+    raise ResearchAuthorityError("request.affected_ids must be a subset of non-DROP Discovery IDs")
+scripts.survey_research_authority_v2.ResearchAuthorityError: request.affected_ids must be a subset of non-DROP Discovery IDs
+
+----------------------------------------------------------------------
+Ran 0 tests in 30.160s
+
+FAILED (errors=1)

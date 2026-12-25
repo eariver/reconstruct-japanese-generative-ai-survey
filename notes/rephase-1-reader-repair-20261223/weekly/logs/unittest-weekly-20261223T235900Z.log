@@ -1,0 +1,54 @@
+/tmp/opencode/reader-repair-test-workspace-20261223/tests/test_reader_integration_weekly.py:723: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  self.assertIn("\section{Community check}", main_text)
+test_fixture_selection_and_binding_negatives (tests.test_reader_integration_weekly.ReaderIntegrationWeeklyFixtureTests.test_fixture_selection_and_binding_negatives) ... ok
+test_live_derivation_legacy_and_reader_body_surface (tests.test_reader_integration_weekly.ReaderIntegrationWeeklyFixtureTests.test_live_derivation_legacy_and_reader_body_surface) ... ok
+test_actual_r2_derived_bridge_and_projection_counts (tests.test_reader_integration_weekly.ReaderIntegrationWeeklyR2Tests.test_actual_r2_derived_bridge_and_projection_counts) ... ok
+test_actual_r2_negative_mutations_fail_closed (tests.test_reader_integration_weekly.ReaderIntegrationWeeklyR2Tests.test_actual_r2_negative_mutations_fail_closed) ... ok
+test_writer_full_publication_reader_body_surface_and_subject_binder (tests.test_reader_integration_weekly.ReaderIntegrationWeeklyWriterTests.test_writer_full_publication_reader_body_surface_and_subject_binder) ... FAIL
+test_writer_scan_before_creation_and_reuse_refusals (tests.test_reader_integration_weekly.ReaderIntegrationWeeklyWriterTests.test_writer_scan_before_creation_and_reuse_refusals) ... ok
+
+======================================================================
+FAIL: test_writer_full_publication_reader_body_surface_and_subject_binder (tests.test_reader_integration_weekly.ReaderIntegrationWeeklyWriterTests.test_writer_full_publication_reader_body_surface_and_subject_binder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-repair-test-workspace-20261223/tests/test_reader_integration_weekly.py", line 722, in test_writer_full_publication_reader_body_surface_and_subject_binder
+    self.assertIn("\begin{tabularx}", main_text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\x08egin{tabularx}' not found in '% Generated from the reviewed Core v2 complete reader input. Do not hand-edit.\n\\documentclass[lualatex,a4paper,10pt]{jlreq}\n\\usepackage{jgaisurvey}\n\\addbibresource{references.bib}\n\n\\surveysetup{2026-W37}{Japanese Generative AI Technical Survey}{2026-09-11}{Window: 2026-09-04 18:00 - 2026-09-11 18:00 America/New\\_York}\n\\surveycoverstory{Weekly tested method}{Source-based survey}{Target Model}\n\\surveyrepository{eariver/japanese-generative-ai-survey}\n\\surveybuildvalue{LuaLaTeX / jlreq / LuaTeX-ja}\n\\surveycoverlabels{Editorial cutoff}{Repository}{Build}\n\\surveystrapline{一次情報・論文・OSS・X上の技術反応を分離し、検証可能なEvidence chainとして編成する}\n\\surveyeditiondescriptor{週刊Technical Survey}\n\n\\begin{document}\n\\surveycover\n\\clearpage\n\\section*{This week}\nA bounded technical survey.\n\n\\begin{claimboundary}[Evidence / scope boundary]\n\\noindent One accepted primary source.\\par\n\\end{claimboundary}\n\\clearpage\n\\twocolumn\n\\section{Display headline}\n\\label{pkg:pkg-001}\n\\sectionkicker{Primary source}\n\\noindent\\textbf{The source authors report the tested method.} \\cite{w2026-W37target-source}\\par\\medskip\n\\noindent Display corrected paragraph for the accepted source. \\cite{w2026-W37target-source}\\par\\medskip\n\\noindent\n\\begin{tabularx}{\\linewidth}{@{}XX@{}}\n\\toprule\nObject & Detail \\\\\n\\midrule\nTarget model & Reported result \\cite{w2026-W37target-source} \\\\\n\\bottomrule\n\\end{tabularx}\n\\par\\medskip\n\\section{Community check}\n\\noindent Scoped editorial caution. \\cite{w2026-W37target-source}\\par\\medskip\n\\clearpage\n\\onecolumn\n\\section{今週の総括}\n\\label{sec:issue-summary}\n\\sectionkicker{WEEKLY SYNTHESIS}\n\\noindent The edition surveys one source.\\par\\medskip\n\\noindent The claims remain attributed.\\par\\medskip\n\\noindent The accepted source authors describe the tested method.\\par\\medskip\n\\clearpage\n\\onecolumn\n\\printbibliography[title={References / Source Notes}]\n\\end{document}\n'
+
+----------------------------------------------------------------------
+Ran 6 tests in 38.520s
+
+FAILED (failures=1)
+{
+  "issue_id": "2026-W37",
+  "structured_surface": "sources/2026-W37/publication/v2/reader-surface-input-v2.json",
+  "surface_sha256": "c04b442caa801ee678119d2864f0d1dc9b3f2859895d39b004200be7a4a9c3f2",
+  "status": "SURFACE_MATERIALIZED"
+}
+{
+  "issue_id": "2026-W37",
+  "source_root": "sources/2026-W37",
+  "survey_root": "surveys/weekly/2026-W37",
+  "source_manifest": "sources/2026-W37/publication/v2/validated-source-manifest.json",
+  "main_tex": "surveys/weekly/2026-W37/main.tex",
+  "bibliography": "surveys/weekly/2026-W37/references.bib",
+  "style": "surveys/weekly/2026-W37/jgaisurvey.sty",
+  "subject_result": "sources/2026-W37/publication/v2/quality/subject-entity-property-binding.json",
+  "identifier_tokens": [
+    "2026-W37",
+    "Target Model"
+  ]
+}
+{
+  "issue_id": "2026-W37",
+  "structured_surface": "sources/2026-W37/publication/v2/reader-surface-input-v2.json",
+  "surface_sha256": "c04b442caa801ee678119d2864f0d1dc9b3f2859895d39b004200be7a4a9c3f2",
+  "status": "SURFACE_MATERIALIZED"
+}
+{
+  "issue_id": "2026-W37",
+  "structured_surface": "sources/2026-W37/publication/v2/reader-surface-input-v2.json",
+  "surface_sha256": "c04b442caa801ee678119d2864f0d1dc9b3f2859895d39b004200be7a4a9c3f2",
+  "status": "SURFACE_MATERIALIZED"
+}

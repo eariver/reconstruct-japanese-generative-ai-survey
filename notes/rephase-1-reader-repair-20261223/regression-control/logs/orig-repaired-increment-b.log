@@ -1,0 +1,97 @@
+test_accepted_weekly_chain_probe (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_accepted_weekly_chain_probe) ... ok
+test_accepted_weekly_current_state_probe (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_accepted_weekly_current_state_probe) ... ok
+test_accepted_weekly_two_pass_publication (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_accepted_weekly_two_pass_publication) ... ERROR
+test_bib_special_text_is_escaped_and_url_is_preserved (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_bib_special_text_is_escaped_and_url_is_preserved) ... ok
+test_historical_visible_omission_projection_matrix (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_historical_visible_omission_projection_matrix) ... ERROR
+test_receipt_basis_controls_reject_dirty_and_committed_changes (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_receipt_basis_controls_reject_dirty_and_committed_changes) ... ERROR
+test_unbraced_repository_includes_are_rejected (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_unbraced_repository_includes_are_rejected) ... ok
+test_weekly_closing_source_must_be_exact_accepted_profile_value (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_weekly_closing_source_must_be_exact_accepted_profile_value) ... FAIL
+
+======================================================================
+ERROR: test_accepted_weekly_two_pass_publication (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_accepted_weekly_two_pass_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/tests/test_survey_increment_b_weekly_derivation_v2.py", line 445, in test_accepted_weekly_two_pass_publication
+    weekly_publication.main()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/scripts/survey_weekly_semantic_publication_v2.py", line 250, in main
+    weekly._verify_head_bytes(root, core.repository_commit_sha(root), weekly.current_closure(root))
+                                                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/scripts/survey_weekly_derivation_v2.py", line 2406, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/scripts/survey_weekly_derivation_v2.py", line 171, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/scripts/survey_weekly_derivation_v2.py", line 140, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-repaired-incb/jgas-weekly-b-b7oqp6x_/.latexmkrc
+
+======================================================================
+ERROR: test_historical_visible_omission_projection_matrix (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_historical_visible_omission_projection_matrix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/tests/test_survey_increment_b_weekly_derivation_v2.py", line 963, in test_historical_visible_omission_projection_matrix
+    baseline = project(source)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/tests/test_survey_increment_b_weekly_derivation_v2.py", line 958, in project
+    return weekly.build_reader_input(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        ISSUE, value["profile"], value["architecture"], value["authored"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        value["synthesis"], value["ordered"], value["records"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/scripts/survey_weekly_derivation_v2.py", line 1786, in build_reader_input
+    validate_weekly_archive_authorization(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        architecture,
+        ^^^^^^^^^^^^^
+    ...<3 lines>...
+        issue_id=issue_id,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/scripts/survey_weekly_derivation_v2.py", line 1322, in validate_weekly_archive_authorization
+    raise ValueError(
+        f"Draft Result has non-authentic result-only CLAIM_BOUNDARY block for {pid}: {bid}"
+    )
+ValueError: Draft Result has non-authentic result-only CLAIM_BOUNDARY block for pkg-001: result-only-claim-boundary
+
+======================================================================
+ERROR: test_receipt_basis_controls_reject_dirty_and_committed_changes (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_receipt_basis_controls_reject_dirty_and_committed_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/tests/test_survey_increment_b_weekly_derivation_v2.py", line 906, in test_receipt_basis_controls_reject_dirty_and_committed_changes
+    closure = weekly.current_closure(self.root)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/scripts/survey_weekly_derivation_v2.py", line 2406, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/scripts/survey_weekly_derivation_v2.py", line 171, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/scripts/survey_weekly_derivation_v2.py", line 140, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-repaired-incb/jgas-weekly-b-waiihih3/.latexmkrc
+
+======================================================================
+FAIL: test_weekly_closing_source_must_be_exact_accepted_profile_value (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_weekly_closing_source_must_be_exact_accepted_profile_value)
+----------------------------------------------------------------------
+ValueError: Draft ordered package projection must be non-empty
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/tests/test_survey_increment_b_weekly_derivation_v2.py", line 1075, in test_weekly_closing_source_must_be_exact_accepted_profile_value
+    with self.assertRaisesRegex(ValueError, "lacks current_interpretation"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "lacks current_interpretation" does not match "Draft ordered package projection must be non-empty"
+
+----------------------------------------------------------------------
+Ran 8 tests in 48.878s
+
+FAILED (failures=1, errors=3)
+{
+  "issue_id": "2026-W37",
+  "structured_surface": "sources/2026-W37/publication/v2/reader-surface-input-v2.json",
+  "surface_sha256": "136c0dd8a2bf4c5b4323993ff3882524c760d902f2a463b93bcd6fe95a948635",
+  "status": "SURFACE_MATERIALIZED"
+}

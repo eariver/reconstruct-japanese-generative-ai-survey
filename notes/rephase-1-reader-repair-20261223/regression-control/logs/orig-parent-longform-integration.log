@@ -1,0 +1,300 @@
+test_alias_directive_and_lifecycle_containment (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_alias_directive_and_lifecycle_containment) ... ERROR
+test_alias_outside_sentinel_never_opened (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_alias_outside_sentinel_never_opened) ... ok
+test_dependency_snapshot_seams_and_receipt_faults (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_dependency_snapshot_seams_and_receipt_faults) ... ERROR
+test_gate_and_both_admission_backstops (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_gate_and_both_admission_backstops) ... ERROR
+test_heading_delimiter_subprocess_and_gate_cli (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_heading_delimiter_subprocess_and_gate_cli) ... ERROR
+test_healthy_frozen_released_readback (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_healthy_frozen_released_readback) ... ERROR
+test_mechanical_only_change_rebinds_without_reader_drift (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_mechanical_only_change_rebinds_without_reader_drift) ... ok
+test_pass2_missing_surface_refuses_without_silent_pass1 (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_pass2_missing_surface_refuses_without_silent_pass1) ... ERROR
+test_pure_serializer_scanner_and_review_probes (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_pure_serializer_scanner_and_review_probes) ... ok
+test_receipt_replay_tamper_matrix_and_tool_guards (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_receipt_replay_tamper_matrix_and_tool_guards) ... ERROR
+test_snapshot_drift_partial_retention_and_canonical_replay (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_snapshot_drift_partial_retention_and_canonical_replay) ... ERROR
+test_two_pass_initial_reviewer_gating (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_two_pass_initial_reviewer_gating) ... ERROR
+test_valid_initial_operation_same_reader_with_mechanical_rebind (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_valid_initial_operation_same_reader_with_mechanical_rebind) ... ERROR
+
+======================================================================
+ERROR: test_alias_directive_and_lifecycle_containment (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_alias_directive_and_lifecycle_containment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 348, in main
+    "closure": generated.current_closure(root),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 593, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 200, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 165, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-rmn8ynb_/.latexmkrc
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 1028, in test_alias_directive_and_lifecycle_containment
+    surface_path = self._pass1(chain, state_path)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 312, in _pass1
+    self.assertEqual(longform_publication.main(), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 351, in main
+    raise SystemExit(f"Longform current implementation basis invalid: {exc}") from exc
+SystemExit: Longform current implementation basis invalid: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-rmn8ynb_/.latexmkrc
+
+======================================================================
+ERROR: test_dependency_snapshot_seams_and_receipt_faults (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_dependency_snapshot_seams_and_receipt_faults)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 348, in main
+    "closure": generated.current_closure(root),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 593, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 200, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 165, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-3s1wzk6g/.latexmkrc
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 1384, in test_dependency_snapshot_seams_and_receipt_faults
+    surface_path = self._pass1(chain, state_path)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 312, in _pass1
+    self.assertEqual(longform_publication.main(), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 351, in main
+    raise SystemExit(f"Longform current implementation basis invalid: {exc}") from exc
+SystemExit: Longform current implementation basis invalid: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-3s1wzk6g/.latexmkrc
+
+======================================================================
+ERROR: test_gate_and_both_admission_backstops (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_gate_and_both_admission_backstops)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 348, in main
+    "closure": generated.current_closure(root),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 593, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 200, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 165, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-5mb7yig0/.latexmkrc
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 706, in test_gate_and_both_admission_backstops
+    surface_path = self._pass1(chain, state_path)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 312, in _pass1
+    self.assertEqual(longform_publication.main(), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 351, in main
+    raise SystemExit(f"Longform current implementation basis invalid: {exc}") from exc
+SystemExit: Longform current implementation basis invalid: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-5mb7yig0/.latexmkrc
+
+======================================================================
+ERROR: test_heading_delimiter_subprocess_and_gate_cli (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_heading_delimiter_subprocess_and_gate_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 348, in main
+    "closure": generated.current_closure(root),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 593, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 200, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 165, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-w6uxd9yy/.latexmkrc
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 1810, in test_heading_delimiter_subprocess_and_gate_cli
+    surface_path = self._pass1(chain, state_path)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 312, in _pass1
+    self.assertEqual(longform_publication.main(), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 351, in main
+    raise SystemExit(f"Longform current implementation basis invalid: {exc}") from exc
+SystemExit: Longform current implementation basis invalid: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-w6uxd9yy/.latexmkrc
+
+======================================================================
+ERROR: test_healthy_frozen_released_readback (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_healthy_frozen_released_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 348, in main
+    "closure": generated.current_closure(root),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 593, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 200, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 165, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-9h3nudzx/.latexmkrc
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 785, in test_healthy_frozen_released_readback
+    paths = self._advance_to_validated_draft(chain, state_path)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 525, in _advance_to_validated_draft
+    surface_path = self._pass1(chain, state_path)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 312, in _pass1
+    self.assertEqual(longform_publication.main(), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 351, in main
+    raise SystemExit(f"Longform current implementation basis invalid: {exc}") from exc
+SystemExit: Longform current implementation basis invalid: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-9h3nudzx/.latexmkrc
+
+======================================================================
+ERROR: test_pass2_missing_surface_refuses_without_silent_pass1 (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_pass2_missing_surface_refuses_without_silent_pass1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 348, in main
+    "closure": generated.current_closure(root),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 593, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 200, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 165, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-m44on2sl/.latexmkrc
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 937, in test_pass2_missing_surface_refuses_without_silent_pass1
+    surface_path = self._pass1(chain, state_path)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 312, in _pass1
+    self.assertEqual(longform_publication.main(), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 351, in main
+    raise SystemExit(f"Longform current implementation basis invalid: {exc}") from exc
+SystemExit: Longform current implementation basis invalid: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-m44on2sl/.latexmkrc
+
+======================================================================
+ERROR: test_receipt_replay_tamper_matrix_and_tool_guards (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_receipt_replay_tamper_matrix_and_tool_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 348, in main
+    "closure": generated.current_closure(root),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 593, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 200, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 165, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-9nn980va/.latexmkrc
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 642, in test_receipt_replay_tamper_matrix_and_tool_guards
+    surface_path = self._pass1(chain, state_path)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 312, in _pass1
+    self.assertEqual(longform_publication.main(), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 351, in main
+    raise SystemExit(f"Longform current implementation basis invalid: {exc}") from exc
+SystemExit: Longform current implementation basis invalid: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-9nn980va/.latexmkrc
+
+======================================================================
+ERROR: test_snapshot_drift_partial_retention_and_canonical_replay (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_snapshot_drift_partial_retention_and_canonical_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 348, in main
+    "closure": generated.current_closure(root),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 593, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 200, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 165, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-a_cnrmdu/.latexmkrc
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 1238, in test_snapshot_drift_partial_retention_and_canonical_replay
+    surface_path = self._pass1(chain, state_path)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 312, in _pass1
+    self.assertEqual(longform_publication.main(), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 351, in main
+    raise SystemExit(f"Longform current implementation basis invalid: {exc}") from exc
+SystemExit: Longform current implementation basis invalid: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-a_cnrmdu/.latexmkrc
+
+======================================================================
+ERROR: test_two_pass_initial_reviewer_gating (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_two_pass_initial_reviewer_gating)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 348, in main
+    "closure": generated.current_closure(root),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 593, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 200, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 165, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-36cr944u/.latexmkrc
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 567, in test_two_pass_initial_reviewer_gating
+    surface_path = self._pass1(chain, state_path)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 312, in _pass1
+    self.assertEqual(longform_publication.main(), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 351, in main
+    raise SystemExit(f"Longform current implementation basis invalid: {exc}") from exc
+SystemExit: Longform current implementation basis invalid: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-36cr944u/.latexmkrc
+
+======================================================================
+ERROR: test_valid_initial_operation_same_reader_with_mechanical_rebind (tests.test_survey_longform_publication_integration_v2.LongformPublicationIntegrationV2Tests.test_valid_initial_operation_same_reader_with_mechanical_rebind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 348, in main
+    "closure": generated.current_closure(root),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 593, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 200, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_generated_v2.py", line 165, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-273d_soi/.latexmkrc
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 1862, in test_valid_initial_operation_same_reader_with_mechanical_rebind
+    surface_path = self._pass1(chain, state_path)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_longform_publication_integration_v2.py", line 312, in _pass1
+    self.assertEqual(longform_publication.main(), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/scripts/survey_longform_semantic_publication_v2.py", line 351, in main
+    raise SystemExit(f"Longform current implementation basis invalid: {exc}") from exc
+SystemExit: Longform current implementation basis invalid: .latexmkrc missing or unsafe: /tmp/opencode/reader-regression-control-20261223T160751Z/tmp-parent-lfi/jgas-lf2i-273d_soi/.latexmkrc
+
+----------------------------------------------------------------------
+Ran 13 tests in 158.794s
+
+FAILED (errors=10)

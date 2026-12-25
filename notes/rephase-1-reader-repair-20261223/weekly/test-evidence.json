@@ -1,0 +1,58 @@
+{
+  "environment": {
+    "bytecode": "PYTHONDONTWRITEBYTECODE=1 and python3 -B",
+    "tmpdir": "/tmp/opencode",
+    "git_scrub": "GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 GIT_CONFIG_NOSYSTEM=1",
+    "cwd": "/tmp/opencode/reader-repair-test-workspace-20261223",
+    "active_data_override": "JGAS_READER_REPAIR_ACTIVE_ROOT=<candidate-work absolute>"
+  },
+  "final_runs": [
+    {
+      "name": "new weekly reader integration suite",
+      "argv": [
+        "python3", "-B", "-m", "unittest", "-v", "tests.test_reader_integration_weekly"
+      ],
+      "exit": 0,
+      "result": "Ran 6 tests in 40.516s; OK",
+      "stdout_stderr_log": "notes/rephase-1-reader-repair-20261223/weekly/logs/unittest-weekly-final-20261224T005500Z.log",
+      "log_sha256": "a1e4d014aef729812df5f06c3e990119744a114ddfb709b75d558c989d0d8bfb"
+    },
+    {
+      "name": "existing focused weekly/bibliography/semantic regressions",
+      "argv": [
+        "python3", "-B", "-m", "unittest", "-v",
+        "tests.test_survey_weekly_evidence_authority_v2",
+        "tests.test_survey_increment_b_boundary_matrix_v2",
+        "tests.test_survey_semantic_publication_v2",
+        "tests.test_survey_bibliography_access_provenance_v2"
+      ],
+      "exit": 0,
+      "result": "Ran 29 tests in 53.324s; OK (skipped=2 pre-existing read-only fixture skips)",
+      "stdout_stderr_log": "notes/rephase-1-reader-repair-20261223/weekly/logs/unittest-existing-final-20261224T004700Z.log",
+      "log_sha256": "0260ec57f139fc11224cae07c738851963271c60a5c6276268b68ee42f16068a"
+    },
+    {
+      "name": "weekly AST import closure guard",
+      "argv": [
+        "python3", "-B", "-c",
+        "from scripts import survey_weekly_derivation_v2 as weekly; weekly._verify_actual_import_closure(); print('WEEKLY_IMPORT_CLOSURE_OK')"
+      ],
+      "exit": 0,
+      "result": "WEEKLY_IMPORT_CLOSURE_OK",
+      "stdout_stderr_log": "notes/rephase-1-reader-repair-20261223/weekly/logs/import-closure-20261224T004900Z.log",
+      "log_sha256": "e71b5dbf0558af7ef802dae937a305e374a9c2e702b8b15df18d345d09e3627a"
+    }
+  ],
+  "preserved_failed_or_intermediate_runs": [
+    "logs/unittest-weekly-20261223T233500Z.log (early developer run: inherited fixture test discovery + missing .latexmkrc + test mutation bugs; preserved)",
+    "logs/unittest-weekly-20261223T234500Z.log (early developer run: source_ids negative ordering bug; preserved)",
+    "logs/unittest-weekly-20261223T235000Z.log (passing after fixes)",
+    "logs/unittest-increment-b-weekly-20261223T235700Z.log (existing Increment B fixture: 2 errors due its unchanged fixture copy omitting root .latexmkrc; unrelated to owned changes, preserved)",
+    "logs/unittest-weekly-20261223T235900Z.log (test-string escape bug; preserved)",
+    "logs/unittest-weekly-20261223T235930Z.log (passing)",
+    "logs/unittest-weekly-20261224T002000Z.log (test pipe-table lookup bug; preserved)",
+    "logs/unittest-weekly-20261224T003000Z.log (passing)",
+    "logs/unittest-weekly-final-20261224T004500Z.log (passing)",
+    "logs/unittest-weekly-final-20261224T005500Z.log (passing final after import cleanup)"
+  ]
+}

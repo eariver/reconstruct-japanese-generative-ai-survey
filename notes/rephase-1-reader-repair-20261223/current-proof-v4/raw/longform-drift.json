@@ -1,0 +1,25 @@
+{
+ "expected782_bytes": 124524,
+ "expected782_sha256": "4171b5ea5a0611d9e3a24dacc533cb61d09838b6fc9ce9146409bb34f8237a0d",
+ "mutated_bytes": 124596,
+ "mutated_sha256": "2b9f28ceacc88cff5e8be71d78a57531750cab3728646ab2cb45d8da1299b72b",
+ "mutation": "append ASCII comment line only to fixture worktree target",
+ "offending_verify_call": "src.verify_renewal_source_proof(work, basis_rel, proof_rel)",
+ "original_bytes": 124524,
+ "original_sha256": "4171b5ea5a0611d9e3a24dacc533cb61d09838b6fc9ce9146409bb34f8237a0d",
+ "proof_file_sha256_after": "8d9e8adf0a1abff9e1c8687d6435848ec5fd68be29597ed0e4a0cd6279a3c275",
+ "proof_file_sha256_before": "8d9e8adf0a1abff9e1c8687d6435848ec5fd68be29597ed0e4a0cd6279a3c275",
+ "proof_file_unchanged": true,
+ "proof_rel": "sources/SP001/publication/v2/editorial-corrections/lf-boot-1/renewals/reader-current-proof-longform-20261225t112000z/renewal-source-proof.json",
+ "refusal": {
+  "code": "BASIS_CURRENT_TOOL_DRIFT",
+  "detail": "proof closure drift: scripts/survey_longform_derivation_v2.py",
+  "disposition": "REFUSED_PRE_WRITE",
+  "error_type": "RenewalSourceError",
+  "phase": "SOURCE",
+  "stack": "Traceback (most recent call last):\n  File \"/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/run_current_proof.py\", line 1049, in run_route\n    src.verify_renewal_source_proof(fix.work, basis_rel, proof_rel)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/longform/fixture-longform-20261225t112000z-vuun2ooc/work/scripts/survey_versioned_renewal_source_v2.py\", line 2017, in verify_renewal_source_proof\n    raise RenewalSourceError(\"BASIS_CURRENT_TOOL_DRIFT\", f\"proof closure drift: {row['name']}\")\nscripts.survey_versioned_renewal_source_v2.RenewalSourceError: BASIS_CURRENT_TOOL_DRIFT: proof closure drift: scripts/survey_longform_derivation_v2.py\n",
+  "str": "BASIS_CURRENT_TOOL_DRIFT: proof closure drift: scripts/survey_longform_derivation_v2.py"
+ },
+ "refused": true,
+ "target": "scripts/survey_longform_derivation_v2.py"
+}

@@ -1,0 +1,394 @@
+{
+ "review": "independent-delivery-review",
+ "date": "2026-12-25",
+ "utc_generated": "2026-12-24T15:24:36Z",
+ "verdict": "SCOPED_DELIVERY_CONFIRMED_WITH_RECORDED_QUALIFICATIONS",
+ "scope": {
+  "frozen_commit": "0ba0018d250c464823e4b35280742c005d290dfb",
+  "parent": "4daf304f6e5f9682b4cb1724c3be313bc3202336",
+  "parent_tree": "8166e6ca9ea638302a6a4b3b657fefa2429ccd73",
+  "tree": "2be0686eccb2d5371c8b6727096a4f9ad922e4b4",
+  "baseline_actual409": {
+   "head": "409b292756dd1277b9dfae87679934c0d2ce251c",
+   "tree": "8ce3699861505f32d1d60bdc185d4d4f635aedb2",
+   "tree_entries": 32155
+  },
+  "patch": {
+   "path": "notes/rephase-1-reader-repair-20261223/source-packaging/complete-reader-repair-409.patch",
+   "bytes": 6540625,
+   "sha256": "a55b2c751038bf74e09d1a951a72f693450a4154dd186744b8fcc4b0821e1724"
+  },
+  "manifest": {
+   "path": "notes/rephase-1-reader-repair-20261223/source-packaging/complete-reader-repair-manifest.json",
+   "bytes": 258515,
+   "sha256": "d628a26ed5c62bbbc70fdd9b3613f54cd6b931fa3f28c27d7c672642bf615925"
+  },
+  "review_markdown": {
+   "path": "notes/rephase-1-reader-repair-20261223/independent-delivery-review.md",
+   "bytes": 11968,
+   "sha256": "a33df5a5b15ca7415494263904d92b01301d93b7fb3ff2631fc457dc960afe93"
+  },
+  "isolated_worktrees": {
+   "author": ".rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work",
+   "gen": ".rephase-1-editorial-runtime/reader-packaging-20261224T144454Z/gen-copy/candidate-partial-b40de60",
+   "proof_base409": ".rephase-1-editorial-runtime/reader-packaging-20261224T144454Z/proof-base409/candidate-partial-b40de60",
+   "proof_full_copy": ".rephase-1-editorial-runtime/reader-packaging-20261224T144454Z/proof-copy/candidate-partial-b40de60",
+   "prior_base_source": ".rephase-1-editorial-runtime/draft-basis-scaling-packaging-20261213T173000Z/gen-copy/candidate-partial-b40de60"
+  },
+  "verification_method": {
+   "language": "stdlib-only Python 3.14.4 (python3 -B)",
+   "scratch": "/tmp/opencode/reader-delivery-review-20261225T000000Z",
+   "git_env": "sanitized per-call env (no inherited Git overrides): PATH=/usr/bin:/bin, HOME/TMPDIR scratch, LANG/LC_ALL=C, GIT_CONFIG_NOSYSTEM=1, GIT_CONFIG_GLOBAL=/dev/null, GIT_NO_LAZY_FETCH=1, GIT_OPTIONAL_LOCKS=0, GIT_TERMINAL_PROMPT=0, GIT_ALLOW_PROTOCOL=none, GIT_PAGER=cat",
+   "git_argv": "explicit --git-dir=<isolated>/.git --work-tree=<isolated>; cwd scratch git-cwd; one explicit GIT_INDEX_FILE read for existing gen-index",
+   "isolated_checks": "prechecked each .git real dir/realpath/config/hooks/shallow/no alternates/commondir before Git calls",
+   "forbidden_actions_performed": false,
+   "no_reconstruct_git_or_readback": true,
+   "no_network": true,
+   "no_project_import_or_tests_or_reader_runtime": true,
+   "no_subagents": true,
+   "no_git_apply": true,
+   "no_retry_of_failed_operations": true,
+   "writes_only_scratch_and_this_review_pair": true
+  },
+  "independent_checks": {
+   "total": 63,
+   "passed": 63,
+   "failed_checks": [],
+   "check_names": [
+    "isolation:author",
+    "isolation:gen",
+    "isolation:proof_base409",
+    "isolation:proof_full_copy",
+    "isolation:prior_base_source",
+    "object_inode_separation",
+    "worktree_inode_separation_all5",
+    "git_head:author",
+    "git_head:gen",
+    "git_head:proof_base409",
+    "git_head:proof_full_copy",
+    "git_head:prior_base_source",
+    "git_HEAD_detached:author",
+    "git_HEAD_detached:gen",
+    "git_HEAD_detached:proof_base409",
+    "git_HEAD_detached:proof_full_copy",
+    "git_HEAD_detached:prior_base_source",
+    "author_commit_raw_body_matches_pin",
+    "author_commit_git_object_sha1_matches_head",
+    "author_commit_parent_tree_headers",
+    "author_commit_identity_timestamp",
+    "author_commit_message_matches_template",
+    "author_parent_and_parent_tree",
+    "author_delta_exact_16_statuses",
+    "author_delta_oids_match_expected_final",
+    "author_tree_entry_count_12362",
+    "author_tree_all782_present_modes",
+    "author_committed_blobs_fetch_all782",
+    "author_worktree_and_committed_all782",
+    "author_worktree_inventory",
+    "expected782_file_pin",
+    "old777_file_pin",
+    "old777_vs_expected782_rows",
+    "independent_freeze_pins_16_source",
+    "old777_worktrees_verify_777",
+    "parent_tree_matches_old777_entries",
+    "manifest_file_rows_match_expected782_and_oids",
+    "author_blob_records_rows_match",
+    "combined_final_verify_source_records_match",
+    "gen_worktree_all782_physical",
+    "gen_target_tree_all782_entries_match_author_source",
+    "gen_target_tree_vs_base409_delta_153",
+    "gen_index_matches_target_tree",
+    "gen_temp_index_meta_stale_evidence_qualification",
+    "proof_worktree_all782_physical",
+    "three_copy_digest_equal",
+    "proof_git_dir_exact_vs_proof_copy_excluding_index",
+    "proof_index_bytes_differ_from_proof_copy_qualification",
+    "proof_index_remains_base409",
+    "base409_689_present_93_absent_629_same_60_modified",
+    "available_689_base_blobs_proof_db",
+    "available_689_base_blobs_gen_db",
+    "patch_file_pin",
+    "independent_git_diff_matches_saved_patch",
+    "independent_git_diff_check_warnings_preserved",
+    "patch_parsed_153_sections_headers",
+    "patch_in_memory_reconstruct_153_forward_reverse",
+    "base689_plus_patch_inmemory_reconstructs_all782",
+    "source_packaging_deliverables_hashes",
+    "proof_verification_file_matches_evidence_block",
+    "preserved_failures_and_scope_evidence",
+    "author_worktree_full_preservation_11577_non_source",
+    "author_tree_only_and_disk_only_counts"
+   ]
+  }
+ },
+ "results": {
+  "author_commit": {
+   "raw_object_bytes": 3298,
+   "raw_body_sha256": "4d53fff9bde1d2471d0b845b7a2251f4eca3c0e3a5091ba4738837bbaf869bc8",
+   "recomputed_git_object_sha1": "0ba0018d250c464823e4b35280742c005d290dfb",
+   "author_committer": "OpenCode Reader Repair Operator <opencode-reader-repair@example.invalid> 1798122979 +0900",
+   "message_bytes": 3006,
+   "message_matches_template": true,
+   "parent_only": true,
+   "parent_tree": "8166e6ca9ea638302a6a4b3b657fefa2429ccd73",
+   "tree": "2be0686eccb2d5371c8b6727096a4f9ad922e4b4",
+   "detached_head": true,
+   "tree_entries": 12362,
+   "tree_mode_counts": {
+    "100644": 12361,
+    "100755": 1
+   },
+   "parent_tree_entries": 12357
+  },
+  "delta16": {
+   "count": 16,
+   "M": 11,
+   "A": 5,
+   "D": 0,
+   "data_or_sources_paths": [],
+   "all_new_mode": "100644",
+   "M_paths": [
+    "schemas/longform-reader-input-v2.schema.json",
+    "schemas/reader-surface-input-v2.schema.json",
+    "scripts/survey_agent_control_v2.py",
+    "scripts/survey_evidence_v2.py",
+    "scripts/survey_longform_derivation_v2.py",
+    "scripts/survey_longform_generated_v2.py",
+    "scripts/survey_longform_semantic_publication_v2.py",
+    "scripts/survey_reader_surface_gate_v2.py",
+    "scripts/survey_versioned_renewal_source_v2.py",
+    "scripts/survey_weekly_derivation_v2.py",
+    "scripts/survey_weekly_semantic_publication_v2.py"
+   ],
+   "A_paths": [
+    "tests/test_reader_integration_live.py",
+    "tests/test_reader_integration_longform.py",
+    "tests/test_reader_integration_renewal.py",
+    "tests/test_reader_integration_scanner.py",
+    "tests/test_reader_integration_weekly.py"
+   ],
+   "oids_match_working_final": true
+  },
+  "expected782_old777_freeze": {
+   "expected782": {
+    "bytes": 196567,
+    "sha256": "23afb2afaefea1dc5aa9b6607659a1548f0f05b8f32919e48a0d227c1902195f",
+    "rows": 782
+   },
+   "old777": {
+    "bytes": 195378,
+    "sha256": "873b84aa3965fee4f60ea4d84fec0c62a1a39f07684a418db6af092a8d9090c5",
+    "rows": 777
+   },
+   "rows_comparison": {
+    "unchanged": 766,
+    "changed": 11,
+    "new": 5,
+    "removed": 0
+   },
+   "freeze_pins_16": {
+    "all_match_working_and_committed": true,
+    "equals_changed_plus_new": true
+   },
+   "old777_worktrees": {
+    "proof_full_copy": 777,
+    "prior_base_source": 777,
+    "all_bytes_sha_phys_match": true
+   },
+   "parent_tree_all_old777_entries_match_computed_oids": true
+  },
+  "committed_blobs_physical_modes_worktree": {
+   "author_worktree_files": 782,
+   "committed_blobs_fetched_distinct_oids": 782,
+   "all_committed_blob_bytes_sha_expected": true,
+   "all_working_bytes_sha_expected": true,
+   "all_working_modes_match": true,
+   "git_mode_counts": {
+    "100644": 781,
+    "100755": 1
+   },
+   "physical_mode_counts": {
+    "0o664": 781,
+    "0o775": 1
+   },
+   "exec_bits_match_git_modes": true,
+   "three_copy_record_digest": "a162ff1ec56f7e1083944c1d34364cd1ed39d12063621507d12c1988e806708e",
+   "source_packaging_manifest_rows_match": true,
+   "author_blob_records_rows_match": true,
+   "combined_source_records_match": true
+  },
+  "author_worktree_scope": {
+   "regular_files": 12359,
+   "symlinks": 0,
+   "nonregular": 0,
+   "total_bytes": 349737913,
+   "source_count": 782,
+   "non_source_count": 11577,
+   "non_source_digest": "41bc60d3afea92452b7c34eb483f1cff70d99a6439ceae5859d23b0271fa46d4",
+   "source_set_digest": "ee87425614c0f6355303526b3d14c3523f985f72c22229def2eb08404b2cbc80",
+   "tree_only_paths_absent": 45,
+   "disk_only_sources_data": 42,
+   "pycache_or_pyc": 0
+  },
+  "gen": {
+   "worktree_files": 782,
+   "worktree_all_match": true,
+   "head": "409b292756dd1277b9dfae87679934c0d2ce251c",
+   "head_tree": "8ce3699861505f32d1d60bdc185d4d4f635aedb2",
+   "target_tree": "2e7e3f14270c5881f041f601aef7213ba57a71e4",
+   "target_tree_entries": 32248,
+   "target_all_782_match_author_source": true,
+   "target_vs_base_diff": {
+    "total": 153,
+    "M": 60,
+    "A": 93,
+    "D": 0,
+    "equals_patch_paths": true
+   },
+   "gen_index": {
+    "logical_entries": 32248,
+    "matches_target_tree": true,
+    "actual_meta": {
+     "bytes": 5775041,
+     "sha256": "8e920ddeedd1f54e79d086b3d4266b2349aaaf36663019fa7b8bf341b106dd6a"
+    }
+   }
+  },
+  "proof": {
+   "worktree_files": 782,
+   "worktree_all_match": true,
+   "head": "409b292756dd1277b9dfae87679934c0d2ce251c",
+   "head_tree": "8ce3699861505f32d1d60bdc185d4d4f635aedb2",
+   "git_dir_files": 233,
+   "git_dir_exact_vs_proof_copy_excluding_index": true,
+   "proof_index_logical_entries": 32155,
+   "proof_index_matches_base409": true,
+   "proof_index_current_meta": {
+    "bytes": 5859953,
+    "sha256": "69632e062eac0a415edfc1f50b5dadd8d764a4ebe4c6ee7eb8199896a7c48620"
+   },
+   "proof_copy_index_meta": {
+    "bytes": 5859953,
+    "sha256": "7433e8b8404dc6bc922778da0bb0eb8c7fc4c4c30b93e8415f413efb15ddeaf7"
+   }
+  },
+  "base409_and_patch": {
+   "base_tree_entries": 32155,
+   "expected782_present_in_base": 689,
+   "expected782_absent_in_base": 93,
+   "among_689": {
+    "unchanged": 629,
+    "modified": 60
+   },
+   "base_source_blobs_available_proof_db": 689,
+   "base_source_blobs_available_gen_db": 689,
+   "patch_bytes": 6540625,
+   "patch_sha256": "a55b2c751038bf74e09d1a951a72f693450a4154dd186744b8fcc4b0821e1724",
+   "independent_readonly_git_diff_reproduces_patch_exact": true,
+   "diff_check_exit": 2,
+   "diff_check_warning_lines_preserved": [
+    "+        ",
+    "scripts/survey_versioned_renewal_source_v2.py:2242: new blank line at EOF.",
+    "scripts/survey_versioned_renewal_v2.py:3878: new blank line at EOF.",
+    "tests/test_survey_editorial_staged_source_v2.py:2675: new blank line at EOF.",
+    "tests/test_survey_editorial_staged_source_v2.py:2675: trailing whitespace.",
+    "tests/test_versioned_renewal_history_author_h_20261025.py:1021: new blank line at EOF."
+   ],
+   "patch_sections": 153,
+   "patch_sections_metadata_valid": true,
+   "in_memory_forward_reverse_153": true,
+   "base689_plus_patch_inmemory_all782": true,
+   "git_apply_launched_by_review": false
+  },
+  "separation": {
+   "object_db_file_counts": {
+    "author": 3863,
+    "gen": 232,
+    "proof_base409": 207,
+    "proof_full_copy": 207,
+    "prior_base_source": 207
+   },
+   "shared_object_inode_pair_counts_all_zero": true,
+   "shared_worktree_inode_pair_counts_all_zero": true,
+   "worktree_file_counts": {
+    "author": 12359,
+    "gen": 782,
+    "proof_base409": 782,
+    "proof_full_copy": 777,
+    "prior_base_source": 777
+   },
+   "all_isolated_config_checks": true,
+   "no_alternates_commondir_active_hooks": true,
+   "shallow_pinned": [
+    "774dd39a951c9ac3818e83dfffd4c7666efb0a20"
+   ]
+  },
+  "evidence_pins": {
+   "source_packaging_evidence_status": "PASS",
+   "deliverable_hashes_match": true,
+   "proof_verification_file_matches_evidence_block": true,
+   "attempt1_failure_preserved": true,
+   "attempt2_failure_preserved": true,
+   "source_packaging_evidence_root_failure_absent": true,
+   "hash_object_exit": 128,
+   "current_proof_data_empty": true,
+   "real_prep_inventories_empty": true,
+   "real_prep_stop_failure_record_present": true,
+   "preserved_failure_raw_hashes_match": true,
+   "combined_final_verify_meta": {
+    "bytes": 127261,
+    "sha256": "042681c6e26b1443848a451554a8d89861a0d19a9951c3825e2bd4b57226ce7c"
+   }
+  }
+ },
+ "qualifications": [
+  {
+   "id": "Q1",
+   "kind": "stale_evidence_metadata",
+   "detail": "source-packaging-evidence generation.temp_index_meta records 5774378 B / 7f281f48... while current gen-index is 5775041 B / 8e920d...; current gen-index logical 32248 entries match target tree, recorded value was captured pre-write-tree."
+  },
+  {
+   "id": "Q2",
+   "kind": "proof_index_bytes",
+   "detail": "PROOF index bytes (69632e06..., 5859953 B) differ from proof-copy index (7433e8b8..., 5859953 B); logical 32155 entries match base409 and remain at base, not target; proof .git otherwise exact copy (232 files excluding index / 233 total)."
+  }
+ ],
+ "deviations_and_failures": [
+  {
+   "id": "D1",
+   "kind": "operator_procedural_deviation",
+   "detail": "Packaging operator continued after attempt1 preflight/maintenance failure and attempt2 git apply --check --index failure (does not match index) without returning per astra-resolution section 7; preserved attempt1/attempt2 failure evidence; successful plain non-index check/apply is a separate observed result, not retroactive authorization or index success; failed commands not retried."
+  },
+  {
+   "id": "D2",
+   "kind": "auxiliary_failure",
+   "detail": "git hash-object-before-16 exited 128 due relative paths from scratch cwd; raw meta/stderr preserved (stderr sha256 3f8a4228...); blob OIDs independently verified by Python Git-blob SHA1 over working bytes; no retry."
+  },
+  {
+   "id": "D3",
+   "kind": "current_proof_v1_failure",
+   "detail": "CURRENT-proof v1 stopped before fixture commit/proof execution on harness relative .git path comparison (RuntimeError fixture git-dir mismatch: '.git\\n' ''); no positive/drift/restore output, current-proof/data empty; preserved raw files hashes match; no retry."
+  },
+  {
+   "id": "D4",
+   "kind": "real_prep_v1_failure",
+   "detail": "real-prep v1 stopped before copy on stale byte guard 349737913 != 349249197; actual author worktree is 349737913 B; no operational copy/prep output from that operation; setup-evidence/code hashes match; no retry."
+  },
+  {
+   "id": "D5",
+   "kind": "inherited_whitespace",
+   "detail": "diff --check exits 2 with five inherited diagnostics (four locations plus + context); plain git apply emitted five warning lines; preserved and not waived."
+  },
+  {
+   "id": "D6",
+   "kind": "later_runtime_observation",
+   "detail": "Later runtime directories observed during review: reader-current-v2-20261224T150800Z and reader-real-20261224T151555Z (names only); outside this v1 delivery scope; not modified, inspected for authority, or relied on."
+  }
+ ],
+ "binding": "Current binding is scoped independent read-only confirmation of frozen commit/parent/tree/exact 16 delta, expected782/old777/freeze pins, committed blobs and physical modes, GEN/PROOF content and separation, actual available 689 base blobs and in-memory DIRECT409 correspondence, subject to Q1/Q2 and recorded deviations/failures. It does not authorize retry/repackage/recommit, index-update claim, semantic/code acceptance, tests/reader runtime/PDF/build/Human approval/adoption or Production action.",
+ "limits": [
+  "No semantic/code review or test/reader/PDF/build execution performed.",
+  "No reconstruct Git/readback, network, project imports, subagents or git apply.",
+  "No retry of failed operational commands; no changes to source, State, DBs, approvals or runtime."
+ ]
+}

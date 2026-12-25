@@ -1,0 +1,37 @@
+test_historical_visible_omission_projection_matrix (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_historical_visible_omission_projection_matrix) ... ERROR
+
+======================================================================
+ERROR: test_historical_visible_omission_projection_matrix (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_historical_visible_omission_projection_matrix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/tests/test_survey_increment_b_weekly_derivation_v2.py", line 963, in test_historical_visible_omission_projection_matrix
+    baseline = project(source)
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/tests/test_survey_increment_b_weekly_derivation_v2.py", line 958, in project
+    return weekly.build_reader_input(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        ISSUE, value["profile"], value["architecture"], value["authored"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        value["synthesis"], value["ordered"], value["records"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/scripts/survey_weekly_derivation_v2.py", line 1786, in build_reader_input
+    validate_weekly_archive_authorization(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        architecture,
+        ^^^^^^^^^^^^^
+    ...<3 lines>...
+        issue_id=issue_id,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/scripts/survey_weekly_derivation_v2.py", line 1322, in validate_weekly_archive_authorization
+    raise ValueError(
+        f"Draft Result has non-authentic result-only CLAIM_BOUNDARY block for {pid}: {bid}"
+    )
+ValueError: Draft Result has non-authentic result-only CLAIM_BOUNDARY block for pkg-001: result-only-claim-boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 11.734s
+
+FAILED (errors=1)

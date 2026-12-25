@@ -1,0 +1,30 @@
+setUpClass (tests.test_reader_integration_live.ReaderLiveSupplementFixtureTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (tests.test_reader_integration_live.ReaderLiveSupplementFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 536, in setUpClass
+    cls.fixture = _prepare_draft_complete_fixture(
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cls, "WEEKLY", "reader-live-supplement", with_supplement=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 151, in _prepare_draft_complete_fixture
+    witness = helper._full_route_witness(profile, tag, discovery_id=fixture_did)
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_dm022_full_lifecycle_v2.py", line 737, in _full_route_witness
+    chain = self._chain_root(research_profile, discovery_id=discovery_id)
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 145, in patched_chain_root
+    built = _prepare_supplement_fixture(helper, chain)
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 102, in _prepare_supplement_fixture
+    evidence_mod.write_materiality_ledger(ledger_path, ledger)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_evidence_v2.py", line 3098, in write_materiality_ledger
+    raise ValueError(f"refusing to overwrite Materiality Ledger: {path}")
+ValueError: refusing to overwrite Materiality Ledger: /tmp/opencode/tmp2x_0rhcb/sources/2026-W33/materiality-ledger-v2.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.763s
+
+FAILED (errors=1)

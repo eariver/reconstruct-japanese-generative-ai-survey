@@ -1,0 +1,11 @@
+--- /tmp/opencode/reader-regression-control-20261223T160751Z/repaired-original/tests/test_survey_longform_publication_integration_v2.py	2026-12-14 02:23:22.928206733 +0900
++++ /tmp/opencode/reader-regression-control-20261223T160751Z/repaired-corrected/tests/test_survey_longform_publication_integration_v2.py	2026-12-24 01:13:35.223034868 +0900
+@@ -151,7 +151,7 @@
+         self.addCleanup(scratch.cleanup)
+         self.root = Path(scratch.name).resolve()
+         tracked = subprocess.run(
+-            ["git", "ls-files", "-z", "--", "config", "schemas", "scripts", "templates", "prompts", "docs", "data"],
++            ["git", "ls-files", "-z", "--", ".latexmkrc", "config", "schemas", "scripts", "templates", "prompts", "docs", "data"],
+             cwd=self.workspace, capture_output=True, check=True,
+         ).stdout
+         copied: set[str] = set()

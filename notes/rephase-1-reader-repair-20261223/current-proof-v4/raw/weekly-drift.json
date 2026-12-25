@@ -1,0 +1,25 @@
+{
+ "expected782_bytes": 144876,
+ "expected782_sha256": "03c37c60b37c2858dff0c4592ba92381cd8e23c0879a8d78be713e713fb4bd72",
+ "mutated_bytes": 144948,
+ "mutated_sha256": "74438750120799653cbf52d65c6818cc11e4550b692a4253e18aff8501fbd526",
+ "mutation": "append ASCII comment line only to fixture worktree target",
+ "offending_verify_call": "src.verify_renewal_source_proof(work, basis_rel, proof_rel)",
+ "original_bytes": 144876,
+ "original_sha256": "03c37c60b37c2858dff0c4592ba92381cd8e23c0879a8d78be713e713fb4bd72",
+ "proof_file_sha256_after": "d735f1308ad44389fea09ec4e76de7cd6bc83f1d614aa10db2065d7e5f371447",
+ "proof_file_sha256_before": "d735f1308ad44389fea09ec4e76de7cd6bc83f1d614aa10db2065d7e5f371447",
+ "proof_file_unchanged": true,
+ "proof_rel": "sources/2026-W37/publication/v2/editorial-corrections/wk-boot-1/renewals/reader-current-proof-weekly-20261225t112000z/renewal-source-proof.json",
+ "refusal": {
+  "code": "BASIS_CURRENT_TOOL_DRIFT",
+  "detail": "proof closure drift: scripts/survey_weekly_derivation_v2.py",
+  "disposition": "REFUSED_PRE_WRITE",
+  "error_type": "RenewalSourceError",
+  "phase": "SOURCE",
+  "stack": "Traceback (most recent call last):\n  File \"/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/run_current_proof.py\", line 1049, in run_route\n    src.verify_renewal_source_proof(fix.work, basis_rel, proof_rel)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/weekly/fixture-weekly-20261225t112000z-iswaxh5r/work/scripts/survey_versioned_renewal_source_v2.py\", line 2017, in verify_renewal_source_proof\n    raise RenewalSourceError(\"BASIS_CURRENT_TOOL_DRIFT\", f\"proof closure drift: {row['name']}\")\nscripts.survey_versioned_renewal_source_v2.RenewalSourceError: BASIS_CURRENT_TOOL_DRIFT: proof closure drift: scripts/survey_weekly_derivation_v2.py\n",
+  "str": "BASIS_CURRENT_TOOL_DRIFT: proof closure drift: scripts/survey_weekly_derivation_v2.py"
+ },
+ "refused": true,
+ "target": "scripts/survey_weekly_derivation_v2.py"
+}

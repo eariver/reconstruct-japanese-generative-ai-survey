@@ -1,0 +1,382 @@
+{
+  "baseline_checks": {
+    "git_only_45_absent": true,
+    "inputs_expected": 0,
+    "outputs_absent": true,
+    "retained_11577_ok": true,
+    "source_782_ok": true
+  },
+  "boundary": "Read-only inspection; no copy, no writer, no reconstruct Git, no network, no project imports, no subagents.",
+  "derived_totals": {
+    "derivation": "pinned 782 expected782 row bytes + pinned-sha/mode-verified 11577 retained row bytes in copy + pinned R2 input bytes",
+    "input_r2_rows_bytes_sum": 326887,
+    "input_rows": 2,
+    "operational_with_inputs_expected_bytes": 350064800,
+    "operational_with_inputs_expected_count": 12361,
+    "retained_11577_row_bytes_sum": 337153970,
+    "retained_rows": 11577,
+    "source_782_row_bytes_sum": 12583943,
+    "source_782_rows": 782,
+    "source_pre_input_expected_bytes": 349737913,
+    "source_pre_input_expected_count": 12359
+  },
+  "entrypoints": {
+    "SP": {
+      "behavior": {
+        "expected_dirs": [
+          "sources/SP-efficient-llm-2026/publication",
+          "sources/SP-efficient-llm-2026/publication/v2"
+        ],
+        "expected_output_mode": "0o644",
+        "post_modes": {
+          "child_umask": "0o002",
+          "dirs": "0o775",
+          "file": "0o644",
+          "source_basis": "_write_bytes_exclusive os.open(...,0o644) under umask 0o002 = 0644; mkdir default 0777&~0002 = 0775"
+        }
+      },
+      "bytes": 37671,
+      "canonical_output": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "flags": [
+        "--input",
+        "--materialize-surface-only",
+        "--repo-root",
+        "--semantic-review",
+        "--state"
+      ],
+      "invocation_form": [
+        "python3",
+        "-m",
+        "scripts.survey_longform_semantic_publication_v2",
+        "--repo-root",
+        "<abs-copy>",
+        "--state",
+        "<abs-state>",
+        "--input",
+        "<abs-input>",
+        "--materialize-surface-only"
+      ],
+      "materialize_surface_store_true": true,
+      "script": "scripts/survey_longform_semantic_publication_v2.py",
+      "sha256": "386f30a558be8366d972738e410dc2bbc38c6bff2738fab46ea3ad50f3ce2a3e",
+      "sha256_pin": "386f30a558be8366d972738e410dc2bbc38c6bff2738fab46ea3ad50f3ce2a3e",
+      "source_markers_line_numbers": {
+        "\"publication\" / \"v2\"": [
+          339
+        ],
+        "SURFACE_MATERIALIZED": [
+          490
+        ],
+        "_write_bytes_exclusive(surface_path": [
+          455
+        ],
+        "os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)": [
+          138
+        ],
+        "publication_root.mkdir(parents=True, exist_ok=True)": [
+          453,
+          594
+        ],
+        "structured_surface": [
+          489
+        ],
+        "surface_sha256": [
+          490,
+          524,
+          614
+        ]
+      },
+      "status": "SURFACE_MATERIALIZED",
+      "stdout_schema": [
+        "issue_id",
+        "status",
+        "structured_surface",
+        "surface_sha256"
+      ]
+    },
+    "W34": {
+      "behavior": {
+        "expected_dirs": [
+          "sources/2026-W34/publication",
+          "sources/2026-W34/publication/v2"
+        ],
+        "expected_output_mode": "0o664",
+        "post_modes": {
+          "child_umask": "0o002",
+          "core_lines": {
+            "def write_json": [
+              150
+            ],
+            "path.parent.mkdir(parents=True, exist_ok=True)": [
+              151
+            ],
+            "path.write_bytes(json_bytes(data))": [
+              152
+            ]
+          },
+          "core_script": "scripts/survey_production_v2.py",
+          "core_sha256": "cdc6474b3c46e42ba51559562f925a320f2b64aeefaa866602e218d7fc9052ce",
+          "dirs": "0o775",
+          "file": "0o664",
+          "source_basis": "survey_production_v2.write_json -> Path.write_bytes default 0666&~0002 = 0664; mkdir default 0777&~0002 = 0775"
+        }
+      },
+      "bytes": 15377,
+      "canonical_output": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "flags": [
+        "--input",
+        "--materialize-surface-only",
+        "--repo-root",
+        "--semantic-review",
+        "--state"
+      ],
+      "invocation_form": [
+        "python3",
+        "-m",
+        "scripts.survey_weekly_semantic_publication_v2",
+        "--repo-root",
+        "<abs-copy>",
+        "--state",
+        "<abs-state>",
+        "--input",
+        "<abs-input>",
+        "--materialize-surface-only"
+      ],
+      "materialize_surface_store_true": true,
+      "script": "scripts/survey_weekly_semantic_publication_v2.py",
+      "sha256": "a6dd62a69e7071ff1ba008ff876cc72dd31138a468dee14127402b361326364c",
+      "sha256_pin": "a6dd62a69e7071ff1ba008ff876cc72dd31138a468dee14127402b361326364c",
+      "source_markers_line_numbers": {
+        "SURFACE_MATERIALIZED": [
+          257
+        ],
+        "core.write_json(surface_path, surface)": [
+          253
+        ],
+        "publication/v2": [
+          219
+        ],
+        "publication_root.mkdir(parents=True, exist_ok=True)": [
+          252
+        ],
+        "structured_surface": [
+          256
+        ],
+        "surface_sha256": [
+          257,
+          274
+        ]
+      },
+      "status": "SURFACE_MATERIALIZED",
+      "stdout_schema": [
+        "issue_id",
+        "status",
+        "structured_surface",
+        "surface_sha256"
+      ]
+    }
+  },
+  "git_plan": {
+    "direct": [
+      "cat-file commit <oid> raw body -> recompute sha1('commit <len>\\0'+body)==oid",
+      "parse tree/parents from commit body",
+      "cat-file commit HEAD->4daf->004269->2454->deaa bounded exact parent/tree checks",
+      "recovery separate ref, no ancestry assumption",
+      "direct HEAD/refs file reads",
+      "ls-tree -r -z <tree> committed blob equality"
+    ],
+    "forbidden_not_run": [
+      "show",
+      "log",
+      "rev-list",
+      "merge-base",
+      "for-each-ref",
+      "symbolic-ref",
+      "rev-parse"
+    ]
+  },
+  "old_raw_refs_verified_before_start": {
+    "head_commit_body_oid_recomputed": "0ba0018d250c464823e4b35280742c005d290dfb",
+    "head_raw": "0ba0018d250c464823e4b35280742c005d290dfb\n",
+    "ls_tree_raw_bytes": 2495570,
+    "raw_index_bytes": 105873,
+    "raw_index_rel": "notes/rephase-1-reader-repair-20261223/source-epoch/raw-commands-index.json",
+    "raw_index_sha256": "9bd8798e84c1ec368d68f086f055b1177624ffcf966ca795b1c5bf9a404e47ba",
+    "ref_dict_occurrences_verified": 74,
+    "refs": {
+      "refs/heads/codex/rephase-candidate-recovery": "b40de600e9ed1f80cb278213ccf17aa5f3cd9de3",
+      "refs/heads/special/efficient-llm-2026-work": "004269fbf09510942c0c510ed467c3af1b6651d8",
+      "refs/heads/weekly/2026-W34-v2-work": "004269fbf09510942c0c510ed467c3af1b6651d8",
+      "refs/remotes/origin/special/efficient-llm-2026-work": "004269fbf09510942c0c510ed467c3af1b6651d8",
+      "refs/remotes/origin/weekly/2026-W34-v2-work": "004269fbf09510942c0c510ed467c3af1b6651d8"
+    },
+    "verified_before_start": true
+  },
+  "pins": {
+    ".rephase-1-editorial-runtime/draft-basis-scaling-real-20261213T172251Z/candidate-work/review-data-retained/git-only-retained-inventory-20261204T013614Z.json": {
+      "bytes": 12008,
+      "sha256": "e97f2b83a92b144e9564f4ac31b0c1774e731773f4dabdba4fb7de0e2d02d755"
+    },
+    "notes/rephase-1-draft-basis-scaling-repair-20261206/source-epoch-20261213T170522Z/expected777-manifest.json": {
+      "bytes": 195378,
+      "sha256": "873b84aa3965fee4f60ea4d84fec0c62a1a39f07684a418db6af092a8d9090c5"
+    },
+    "notes/rephase-1-draft-basis-scaling-repair-20261206/stage-advance-preparation-20261220T163700Z/raw-advance-SP/post-inventory.json": {
+      "bytes": 3246789,
+      "sha256": "619648ea08a5b34bf6944f5a8a2cba01f8ccdde2f45900650a8ad70d50f26a16"
+    },
+    "notes/rephase-1-reader-integration-20261222/independent-documentary-binding-machine.json": {
+      "bytes": 24865,
+      "sha256": "8a138f80af4d8e24999152c959455e722303dd821cdf184bfafee5e790957f0e"
+    },
+    "notes/rephase-1-reader-integration-20261222/independent-integration-review-recheck-machine.json": {
+      "bytes": 10125,
+      "sha256": "8c15c2ddadf5e01905985c63e1ee645223602f9648127c39ea525a61036dd5bb"
+    },
+    "notes/rephase-1-reader-integration-20261222/longform-input-r2.json": {
+      "bytes": 223592,
+      "sha256": "0947cf7ede5b067d9e74e1ad54e3e6b819564ed26b1041862451f48b54f95af8"
+    },
+    "notes/rephase-1-reader-integration-20261222/weekly-input-r2.json": {
+      "bytes": 103295,
+      "sha256": "f3fe96fea26d0786c7dd262654674dcb4a601db9d7cdc25167e39880c4e735fb"
+    },
+    "notes/rephase-1-reader-repair-20261223/source-epoch/expected782.json": {
+      "bytes": 196567,
+      "sha256": "23afb2afaefea1dc5aa9b6607659a1548f0f05b8f32919e48a0d227c1902195f"
+    }
+  },
+  "prior_attempts_preserved": {
+    "notes/rephase-1-reader-repair-20261223/real-prep-v2/STALE-ASSUMPTIONS.md": {
+      "bytes": 3398,
+      "preserved": true,
+      "sha256": "1e661fa39f5970ae8a505da3e187472ad939e269503eb3e41d50dc0f91a10861"
+    },
+    "notes/rephase-1-reader-repair-20261223/real-prep-v2/code/real_prep_v2.py": {
+      "bytes": 79152,
+      "preserved": true,
+      "sha256": "4c46f8e7675de5d67b421012dc57407d51abea30cbe429b71f16d423186322ae"
+    },
+    "notes/rephase-1-reader-repair-20261223/real-prep-v2/pre-run-inspection.json": {
+      "bytes": 11141,
+      "preserved": true,
+      "sha256": "216666769ffcb265c1f019326b74f6967a84962cdc25a7737c2a9bae4e137f31"
+    },
+    "notes/rephase-1-reader-repair-20261223/real-prep-v2/setup-evidence.json": {
+      "bytes": 4069,
+      "preserved": true,
+      "sha256": "2900fc2a47d29fc9804b8dc5d3b63278a17500d68c57ce3955ee2e11078f88c5"
+    },
+    "notes/rephase-1-reader-repair-20261223/real-prep/STOP-FAILURE.md": {
+      "bytes": 2400,
+      "preserved": true,
+      "sha256": "8a8b3636b03d4ccdf572c4264a17e1415ee09264e424dcf6e796fa028c02015e"
+    },
+    "notes/rephase-1-reader-repair-20261223/real-prep/code/operational_setup.py": {
+      "bytes": 64121,
+      "preserved": true,
+      "sha256": "f8952b4a38850742e00798df117f76f6898145b27f804a4ba31fe0296f130bef"
+    },
+    "notes/rephase-1-reader-repair-20261223/real-prep/setup-evidence.json": {
+      "bytes": 5191,
+      "preserved": true,
+      "sha256": "969143533edccd110c9a7199db622ecb15dd29520ed743563548ee8b8c56d36c"
+    },
+    "v2_partial_copy_preserved_present": {
+      "not_modified": true,
+      "path": ".rephase-1-editorial-runtime/reader-real-20261224T151555Z/candidate-work",
+      "present": true
+    }
+  },
+  "pypdf_visibility": {
+    "command": [
+      "python3",
+      "-B",
+      "-c",
+      "import json,sys,site,pypdf; print(json.dumps({'executable':sys.executable,'version':getattr(pypdf,'__version__',None),'file':getattr(pypdf,'__file__',None),'userbase':site.getuserbase(),'pythonpath_has_userbase':any('eariver/.local' in p for p in sys.path)}))"
+    ],
+    "env_subset": {
+      "HOME": "/tmp/opencode/reader-real-v3-inspect-20261224T153227Z/iso-home",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUSERBASE": "/home/eariver/.local",
+      "TMPDIR": "/tmp/opencode/reader-real-v3-inspect-20261224T153227Z/iso-tmp"
+    },
+    "probe_stdout": {
+      "executable": "/usr/bin/python3",
+      "file": "/home/eariver/.local/lib/python3.14/site-packages/pypdf/__init__.py",
+      "pythonpath_has_userbase": true,
+      "userbase": "/home/eariver/.local",
+      "version": "6.16.2"
+    },
+    "product_imports": [],
+    "scratch": "/tmp/opencode/reader-real-v3-inspect-20261224T153227Z",
+    "visible": true
+  },
+  "schema": "rephase-1-reader-real-prep-v3-inspection-v1",
+  "script_sha256": "c93d8af6859b1ebaac6b91208f16e7b408265ed30754f98642f623345afd99db",
+  "source_before": {
+    "git_bytes": 84020076,
+    "git_count": 3897,
+    "git_inventory_sha256": "ace0a84632c9c72eeadbd73a007d295b265ee007d2203acb2b095b68494e1620",
+    "head_raw": "0ba0018d250c464823e4b35280742c005d290dfb\n",
+    "worktree_bytes": 349737913,
+    "worktree_count": 12359,
+    "worktree_dirs": 270,
+    "worktree_inventory_sha256": "1598ac11360eef896e3e0cd4426bacc289baf5f76f87f778cc38779bdd758977"
+  },
+  "source_copy": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work",
+  "stale_assumptions_fixed": [
+    {
+      "fixed_by": "derived.source_pre_input_expected_bytes",
+      "meaning": "pre-input source worktree bytes (4daf baseline)",
+      "old_literal": 349249197
+    },
+    {
+      "fixed_by": "derived.operational_with_inputs_expected_bytes",
+      "meaning": "with-inputs operational baseline bytes",
+      "old_literal": 349576084
+    }
+  ],
+  "state_profile_data_observation_only": {
+    "SP": {
+      "input_dest_exists": false,
+      "input_rel": "sources/SP-efficient-llm-2026/execution/reader-repair/longform-input-r2.json",
+      "input_source_issue_id_data": "SP-efficient-llm-2026",
+      "input_source_pin_sha256": "0947cf7ede5b067d9e74e1ad54e3e6b819564ed26b1041862451f48b54f95af8",
+      "issue_id": "SP-efficient-llm-2026",
+      "output_rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "profile_rel": "sources/SP-efficient-llm-2026/production-profile.json",
+      "profile_sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45",
+      "profile_source_root_data": "sources/SP-efficient-llm-2026",
+      "profile_survey_root_data": "surveys/special/efficient-llm-2026",
+      "state_issue_id_data": "SP-efficient-llm-2026",
+      "state_lifecycle_data": "DRAFT_COMPLETE",
+      "state_mode": "0o664",
+      "state_rel": "sources/SP-efficient-llm-2026/production-state.json",
+      "state_sha256": "6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed"
+    },
+    "W34": {
+      "input_dest_exists": false,
+      "input_rel": "sources/2026-W34/execution/reader-repair/weekly-input-r2.json",
+      "input_source_issue_id_data": "2026-W34",
+      "input_source_pin_sha256": "f3fe96fea26d0786c7dd262654674dcb4a601db9d7cdc25167e39880c4e735fb",
+      "issue_id": "2026-W34",
+      "output_rel": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "profile_rel": "sources/2026-W34/production-profile.json",
+      "profile_sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1",
+      "profile_source_root_data": "sources/2026-W34",
+      "profile_survey_root_data": "surveys/weekly/2026-W34",
+      "state_issue_id_data": "2026-W34",
+      "state_lifecycle_data": "DRAFT_COMPLETE",
+      "state_mode": "0o664",
+      "state_rel": "sources/2026-W34/production-state.json",
+      "state_sha256": "9c105141b584e8d988273452f8ef8e4da82ae4820ddea47e50f88e96aa21fcab"
+    }
+  },
+  "status": "INSPECTION_PASS",
+  "utc": "2026-12-24T15:32:27Z",
+  "workspace": "/home/eariver/git/reconstruct-japanese-generative-ai-survey"
+}

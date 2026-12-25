@@ -1,0 +1,60 @@
+--- /tmp/opencode/reader-regression-control-20261223T160751Z/parent-original/tests/test_survey_increment_b_weekly_derivation_v2.py	2026-12-14 02:23:22.927206729 +0900
++++ /tmp/opencode/reader-regression-control-20261223T160751Z/parent-corrected/tests/test_survey_increment_b_weekly_derivation_v2.py	2026-12-24 01:13:50.915080972 +0900
+@@ -50,7 +50,7 @@
+         self.addCleanup(scratch.cleanup)
+         self.root = Path(scratch.name).resolve()
+         tracked = subprocess.run(
+-            ["git", "ls-files", "-z", "--", "config", "schemas", "scripts", "templates", "prompts", "docs", "data"],
++            ["git", "ls-files", "-z", "--", ".latexmkrc", "config", "schemas", "scripts", "templates", "prompts", "docs", "data"],
+             cwd=workspace, capture_output=True, check=True,
+         ).stdout
+         for raw in tracked.split(b"\0"):
+@@ -948,10 +948,11 @@
+             }],
+             "records": context["records"],
+         }
++        pid = source["ordered"][0]["plan"]["package_id"]
+         source["ordered"][0]["result"]["blocks"].append({
+-            "block_id": "result-only-claim-boundary", "block_type": "CLAIM_BOUNDARY",
++            "block_id": f"{pid}-boundaries", "block_type": "CLAIM_BOUNDARY",
+             "text": "The accepted source does not establish broader adoption.",
+-            "attribution_mode": "INFERENCE", "evidence_refs": [],
++            "attribution_mode": "NONE", "evidence_refs": [],
+         })
+ 
+         def project(value: dict) -> dict:
+@@ -964,7 +965,7 @@
+         weekly.validate_reader_input(self.root, baseline)
+         baseline_main = weekly.render_main(baseline)
+         self.assertNotEqual(core.sha256_object(baseline), core.sha256_object(context["surface"]))
+-        self.assertIn("result-only-claim-boundary",
++        self.assertIn(f"{pid}-boundaries",
+                       [block["block_id"] for block in baseline["packages"][0]["blocks"]])
+ 
+         target_path = self.source_root / "publication/v2/reader-surface-input-v2.json"
+@@ -1070,16 +1071,22 @@
+         architecture = core.load_json(chain["architecture_path"])
+         authored = core.load_json(chain["authored_path"])
+         synthesis = core.load_json(chain["synthesis_result_path"])
++        ordered = [{
++            "plan": architecture["packages"][0],
++            "spec": core.load_json(chain["archive_path"])["packages"][0],
++            "package": core.load_json(chain["draft_package_path"]),
++            "result": core.load_json(chain["draft_result_path"]),
++        }]
+         self.assertEqual(synthesis["publication_payload"], {})
+         synthesis["profile_payload"].pop("current_interpretation")
+         with self.assertRaisesRegex(ValueError, "lacks current_interpretation"):
+-            weekly.build_reader_input(ISSUE, profile, architecture, authored, synthesis, [], {})
++            weekly.build_reader_input(ISSUE, profile, architecture, authored, synthesis, ordered, {})
+         synthesis["profile_payload"]["current_interpretation"] = ""
+         with self.assertRaisesRegex(ValueError, "lacks current_interpretation"):
+-            weekly.build_reader_input(ISSUE, profile, architecture, authored, synthesis, [], {})
++            weekly.build_reader_input(ISSUE, profile, architecture, authored, synthesis, ordered, {})
+         synthesis["profile_payload"]["current_interpretation"] = "Unreviewed replacement."
+         with self.assertRaisesRegex(ValueError, "preserve exact approved synthesis paragraph"):
+-            weekly.build_reader_input(ISSUE, profile, architecture, authored, synthesis, [], {})
++            weekly.build_reader_input(ISSUE, profile, architecture, authored, synthesis, ordered, {})
+ 
+     def test_bib_special_text_is_escaped_and_url_is_preserved(self) -> None:
+         url = "https://example.invalid/a%20b?q=one&lang=ja#part"

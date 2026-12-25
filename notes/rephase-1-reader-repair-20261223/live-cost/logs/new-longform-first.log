@@ -1,0 +1,22 @@
+test_longform_fast_loader_single_state_low (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests.test_longform_fast_loader_single_state_low) ... ERROR
+
+======================================================================
+ERROR: test_longform_fast_loader_single_state_low (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests.test_longform_fast_loader_single_state_low)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 335, in test_longform_fast_loader_single_state_low
+    context = longform.load_derivation(root, state_path, authored)
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_longform_derivation_v2.py", line 2328, in load_derivation
+    context, _pins = _load_prearch_derivation_with_pins(root, state_path, authored_path)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_longform_derivation_v2.py", line 2267, in _load_prearch_derivation_with_pins
+    _did(item, "assigned Discovery ID")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_longform_derivation_v2.py", line 265, in _did
+    raise ValueError(f"{label} is not a supported Discovery ID: {value!r}")
+ValueError: assigned Discovery ID is not a supported Discovery ID: 'target-source'
+
+----------------------------------------------------------------------
+Ran 1 test in 58.283s
+
+FAILED (errors=1)

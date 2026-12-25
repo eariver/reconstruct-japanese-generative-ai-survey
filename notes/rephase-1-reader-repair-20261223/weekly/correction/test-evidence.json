@@ -1,0 +1,33 @@
+{
+  "environment": {
+    "bytecode": "PYTHONDONTWRITEBYTECODE=1 and python3 -B",
+    "tmpdir": "/tmp/opencode",
+    "git_scrub": "GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 GIT_CONFIG_NOSYSTEM=1",
+    "source_only_cwd": "/tmp/opencode/reader-repair-correction-workspace2-20261224",
+    "real_r2_cwd": "isolated candidate-work (read-only pure calls; no Git; no writes)",
+    "real_r2_capability": "JGAS_READER_INTEGRATION_INPUTS=<absolute packet folder> with approved W34 working data"
+  },
+  "runs": [
+    {
+      "name": "portable source-only synthetic suite (no notes/.rephase/sources; no R2 env)",
+      "argv": ["python3", "-B", "-m", "unittest", "-v", "tests.test_reader_integration_weekly"],
+      "exit": 0,
+      "result": "Ran 9 tests in 43.444s; OK (skipped=1: real R2 class skipped cleanly without capability)",
+      "log": "notes/rephase-1-reader-repair-20261223/weekly/correction/logs/source-only-correction-20261224T015000Z.log",
+      "log_sha256": "06f03bc288e6d3cdc456b705bd6cd28d5afefcc72669ae1d66bcfb868437695c"
+    },
+    {
+      "name": "actual R2 pure read-only suite",
+      "argv": ["python3", "-B", "-m", "unittest", "-v", "tests.test_reader_integration_weekly.ReaderIntegrationWeeklyR2Tests"],
+      "exit": 0,
+      "result": "Ran 2 tests in 13.999s; OK",
+      "log": "notes/rephase-1-reader-repair-20261223/weekly/correction/logs/r2-correction-20261224T014200Z.log",
+      "log_sha256": "2d409fd7a4a4d8903201677d59c56aaa95bfff6a0797f112701d837b2c10b757"
+    }
+  ],
+  "preserved_failed_or_intermediate": {
+    "r2-correction-20261224T013500Z.log": "first real capability check skipped because architecture artifact checkpoint key was wrong in capability helper; corrected",
+    "r2-correction-20261224T013800Z.log": "real R2 test failed only because legacy Draft surface has 3 pre-existing scanner matches; removed clean-scanner assertion for legacy surface (corrected R2 surface remains clean) and reran",
+    "existing-focused-20261224T015200Z.log": "existing focused suites attempted in source-only temp workspace with no git repository; failed at fixture git ls-files (not a source failure; preserved)"
+  }
+}

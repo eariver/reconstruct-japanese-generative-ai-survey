@@ -1,0 +1,87 @@
+test_actual_r2_longform_renewal_helper_parity_and_foreign_ids (tests.test_reader_integration_renewal.RenewalActualR2ParityTests.test_actual_r2_longform_renewal_helper_parity_and_foreign_ids) ... /home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_schema_v2.py:38: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for jsonschema's version.
+  _JSONSCHEMA_VERSION = getattr(jsonschema, "__version__", "unknown")
+ok
+test_actual_r2_weekly_foreign_and_missing_inputs_refused (tests.test_reader_integration_renewal.RenewalActualR2ParityTests.test_actual_r2_weekly_foreign_and_missing_inputs_refused) ... /home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_schema_v2.py:38: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for jsonschema's version.
+  _JSONSCHEMA_VERSION = getattr(jsonschema, "__version__", "unknown")
+ok
+test_actual_r2_weekly_renewal_helper_parity (tests.test_reader_integration_renewal.RenewalActualR2ParityTests.test_actual_r2_weekly_renewal_helper_parity) ... /home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_schema_v2.py:38: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for jsonschema's version.
+  _JSONSCHEMA_VERSION = getattr(jsonschema, "__version__", "unknown")
+ok
+test_longform_portable_new_source_selection_and_display_variants (tests.test_reader_integration_renewal.RenewalPortableSyntheticTests.test_longform_portable_new_source_selection_and_display_variants) ... /home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_schema_v2.py:38: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for jsonschema's version.
+  _JSONSCHEMA_VERSION = getattr(jsonschema, "__version__", "unknown")
+ERROR
+test_weekly_portable_reader_body_structured_table_and_community (tests.test_reader_integration_renewal.RenewalPortableSyntheticTests.test_weekly_portable_reader_body_structured_table_and_community) ... FAIL
+test_proof_rejects_legacy_reader_closure_drift (tests.test_reader_integration_renewal.RenewalProofRejectionTests.test_proof_rejects_legacy_reader_closure_drift) ... ok
+test_proof_rejects_r2_new_variant_closure_drift_opt_in (tests.test_reader_integration_renewal.RenewalProofRejectionTests.test_proof_rejects_r2_new_variant_closure_drift_opt_in) ... ok
+test_session_forwards_explicit_longform_source_and_deck_variants (tests.test_reader_integration_renewal.RenewalSessionSyntheticTests.test_session_forwards_explicit_longform_source_and_deck_variants) ... ok
+test_session_forwards_explicit_weekly_reader_body_variant (tests.test_reader_integration_renewal.RenewalSessionSyntheticTests.test_session_forwards_explicit_weekly_reader_body_variant) ... ok
+test_session_rechecks_pinned_input_after_bridge (tests.test_reader_integration_renewal.RenewalSessionSyntheticTests.test_session_rechecks_pinned_input_after_bridge) ... ok
+
+======================================================================
+ERROR: test_longform_portable_new_source_selection_and_display_variants (tests.test_reader_integration_renewal.RenewalPortableSyntheticTests.test_longform_portable_new_source_selection_and_display_variants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_renewal.py", line 1259, in test_longform_portable_new_source_selection_and_display_variants
+    records, surface = fixture.build()
+                       ~~~~~~~~~~~~~^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_renewal.py", line 1160, in build
+    records, _ = self.records(values)
+                 ~~~~~~~~~~~~^^^^^^^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_renewal.py", line 1152, in records
+    return longform._longform_records_content(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.root, self.matrix, self.ledger, self.discovery, self.acceptance,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.acceptance_path, self.ledger_path, {L_D1, L_D2, L_D3}, authored=values,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_longform_derivation_v2.py", line 984, in _longform_records_content
+    records = _project_longform_records_content(
+        root, matrix, card_sources, selected_ids,
+        acceptance=acceptance, acceptance_path=acceptance_path, issue_id=issue_id,
+        source_selections=normalized_selections,
+    )
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_longform_derivation_v2.py", line 879, in _project_longform_records_content
+    tasks_by_did, supplements = _load_longform_task_context(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        root, acceptance, acceptance_path, set(selections)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_longform_derivation_v2.py", line 441, in _load_longform_task_context
+    supplements = evidence._supplement_entries_for_package(
+        root, package, implementation_sha=None, screening_acceptance=None, discoveries=None
+    )
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_evidence_v2.py", line 706, in _supplement_entries_for_package
+    manifest = validate_evidence_authority_supplement(
+        repo_root,
+    ...<6 lines>...
+        discoveries=discoveries,
+    )
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_evidence_v2.py", line 546, in validate_evidence_authority_supplement
+    manifest = schema_gate.load_and_validate_json(
+        supplement_path,
+        repo_root / SUPPLEMENT_SCHEMA,
+        label="Evidence Authority Supplement",
+    )
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_schema_v2.py", line 262, in load_and_validate_json
+    validate_instance(value, schema_path, label=label)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_schema_v2.py", line 254, in validate_instance
+    raise SchemaConformanceError(f"{label} fails {schema_path}: {location}: {first.message}")
+scripts.survey_schema_v2.SchemaConformanceError: Evidence Authority Supplement fails /tmp/opencode/jgas-renewal-longform-mcmvt8jy/schemas/evidence-authority-supplement-v2.schema.json: $.sources[0].supplement_source_id: 'supplement-src-syn-0002' does not match '^supplement-src-[0-9a-f]{16}$'
+
+======================================================================
+FAIL: test_weekly_portable_reader_body_structured_table_and_community (tests.test_reader_integration_renewal.RenewalPortableSyntheticTests.test_weekly_portable_reader_body_structured_table_and_community)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_renewal.py", line 1227, in test_weekly_portable_reader_body_structured_table_and_community
+    with self.assertRaisesRegex(ValueError, "block coverage differs"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 10 tests in 21.081s
+
+FAILED (failures=1, errors=1)

@@ -1,0 +1,343 @@
+{
+  "child_umask": "0o002",
+  "confirmation_sha256": "db4e24f5b6b83e07f6fc3e0ca6efc3dd961c9452dac5ef7cdde04402aa36bff7",
+  "f1_baseline_binding": {
+    "git": {
+      "bytes": 826214,
+      "rel": "notes/rephase-1-reader-repair-20261223/real-prep-v3/inventories/operational-baseline-git-inventory.json",
+      "sha256": "cbeca4222b623ff1c6921c77af60a6cedc161b8777868c35e3f1d19ab1c15d04",
+      "verified_before_json_parse": true
+    },
+    "worktree": {
+      "bytes": 3850183,
+      "rel": "notes/rephase-1-reader-repair-20261223/real-prep-v3/inventories/operational-baseline-worktree-inventory.json",
+      "sha256": "5b1ef7a20d22e699ec9384d5194136cf36e1cbd7adc17b2f4040891056ef41fa",
+      "verified_before_json_parse": true
+    }
+  },
+  "f1_baseline_binding_verified_in_execute": true,
+  "f1_internal": {
+    "git": {
+      "dirs": 279,
+      "entries": 3897,
+      "inventory_sha256": "ace0a84632c9c72eeadbd73a007d295b265ee007d2203acb2b095b68494e1620",
+      "schema": "rephase-1-reader-real-prep-v3-baseline-git-v1",
+      "total_bytes": 84020076
+    },
+    "worktree": {
+      "dirs": 272,
+      "entries": 12361,
+      "inventory_sha256": "961f5827e56e8cb9771b39162ecab6299df50b8f14623881cd3adbdcb6d1e5cb",
+      "schema": "rephase-1-reader-real-prep-v3-baseline-worktree-v1",
+      "total_bytes": 350064800
+    }
+  },
+  "f2_entrypoints_match_plan": true,
+  "f2_fresh_entrypoints_match_plan": true,
+  "failure": {
+    "message": ".git changed during route",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-repair-20261223/real-prep-v5/code/real_supervisor_v5.py\", line 1349, in cmd_execute\n    psp = verify_route_post(pre_sp, sp, pins, bases, summary)\n  File \"/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-repair-20261223/real-prep-v5/code/real_supervisor_v5.py\", line 1399, in verify_route_post\n    raise PrepError(\".git changed during route\")\nPrepError: .git changed during route\n",
+    "type": "PrepError"
+  },
+  "failure_file": "notes/rephase-1-reader-repair-20261223/real-prep-v5/run-reader-r2-01/SP-failure.json",
+  "failure_file_basename": "SP-failure.json",
+  "failure_files": {
+    "SP": "SP-failure.json",
+    "SP-DATA": "SP-DATA-failure.json",
+    "W34": "W34-failure.json",
+    "execute": "execute-failure.json"
+  },
+  "failure_stage": "SP",
+  "markers": [
+    {
+      "path": "notes/rephase-1-reader-repair-20261223/real-prep-v5/run-reader-r2-01/raw-marker-W34.json",
+      "route": "W34",
+      "sha256": "55a94e9fb62b01690c4f2a0ed68fa2df23940c4de28094127623500f8359a70d"
+    },
+    {
+      "path": "notes/rephase-1-reader-repair-20261223/real-prep-v5/run-reader-r2-01/raw-marker-SP.json",
+      "route": "SP",
+      "sha256": "a2ad4c95a709980cd81dbd8ae8e6be79e98105b654f43dbfd8212ffa84c7424e"
+    }
+  ],
+  "plan_sha256": "0fd587da8f88fc5802c38b71f166f9f334e8167b55d2a55ffb43e2b70464fba2",
+  "pypdf_preflight": {
+    "command": [
+      "python3",
+      "-B",
+      "-c",
+      "import json,sys,site,pypdf; print(json.dumps({'executable':sys.executable,'version':getattr(pypdf,'__version__',None),'file':getattr(pypdf,'__file__',None),'userbase':site.getuserbase()}))"
+    ],
+    "env_subset": {
+      "HOME": "/tmp/opencode/reader-real-v5-run-reader-r2-01/iso-home",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUSERBASE": "/home/eariver/.local",
+      "TMPDIR": "/tmp/opencode/reader-real-v5-run-reader-r2-01/iso-tmp"
+    },
+    "probe": {
+      "executable": "/usr/bin/python3",
+      "file": "/home/eariver/.local/lib/python3.14/site-packages/pypdf/__init__.py",
+      "userbase": "/home/eariver/.local",
+      "version": "6.16.2"
+    },
+    "product_imports": [],
+    "scratch": "/tmp/opencode/reader-real-v5-run-reader-r2-01",
+    "visible": true
+  },
+  "routes": {
+    "SP": {
+      "child": {
+        "argv": [
+          "python3",
+          "-m",
+          "scripts.survey_longform_semantic_publication_v2",
+          "--repo-root",
+          "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work",
+          "--state",
+          "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work/sources/SP-efficient-llm-2026/production-state.json",
+          "--input",
+          "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work/sources/SP-efficient-llm-2026/execution/reader-repair/longform-input-r2.json",
+          "--materialize-surface-only"
+        ],
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work",
+        "ended_utc": "2026-12-25T12:21:19Z",
+        "env": {
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "HOME": "/tmp/opencode/reader-real-v5-run-reader-r2-01/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "/tmp/opencode/reader-real-v5-run-reader-r2-01/iso-tmp"
+        },
+        "events": [
+          {
+            "event": "starting",
+            "mono": 456699.975296057,
+            "utc": "2026-12-25T12:20:25Z"
+          },
+          {
+            "event": "spawned",
+            "mono": 456699.975905459,
+            "pgid": 1632319,
+            "pid": 1632319,
+            "utc": "2026-12-25T12:20:25Z"
+          },
+          {
+            "event": "leader_exit_observed",
+            "mono": 456754.846892638,
+            "si_code": 1,
+            "si_pid": 1632319,
+            "si_status": 0,
+            "utc": "2026-12-25T12:21:19Z"
+          },
+          {
+            "event": "leader_reaped",
+            "mono": 456754.855356874,
+            "returncode": 0,
+            "utc": "2026-12-25T12:21:19Z",
+            "wait_status": 0
+          },
+          {
+            "event": "group_observed_gone_after_reap",
+            "mono": 456754.86339965,
+            "utc": "2026-12-25T12:21:19Z"
+          }
+        ],
+        "exception": null,
+        "exit_status": 0,
+        "group_cleanup_failed": false,
+        "group_gone_after_reap": true,
+        "kill_disappeared": false,
+        "kill_sent": false,
+        "leader_exit_info": {
+          "si_code": 1,
+          "si_pid": 1632319,
+          "si_status": 0
+        },
+        "leader_exit_observed": true,
+        "leader_reaped": true,
+        "pgid": 1632319,
+        "pid": 1632319,
+        "returncode": 0,
+        "started_utc": "2026-12-25T12:20:25Z",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 267,
+        "stdout_sha256": "ce4a9dce7589b75812df7b67ba4c86c9bfd42be4793c4fa39e6b75245335b7ed",
+        "term_disappeared": false,
+        "term_grace_sec": 5,
+        "term_sent": false,
+        "timed_out": false,
+        "timeout_sec": 1200
+      },
+      "marker": {
+        "path": "notes/rephase-1-reader-repair-20261223/real-prep-v5/run-reader-r2-01/raw-marker-SP.json",
+        "sha256": "a2ad4c95a709980cd81dbd8ae8e6be79e98105b654f43dbfd8212ffa84c7424e"
+      },
+      "preflight": {
+        "bytes": 350165878,
+        "count": 12362,
+        "entrypoints_match_plan": true,
+        "equals_checked_w34_post": true,
+        "inventory_sha256": "53ca458b0283ac80af0074f92312a0e61e8b39030609cf81c0487c81960edb54",
+        "pre_nodes_count": 12636
+      },
+      "sp_data": {
+        "before_sp_marker": true,
+        "path": "notes/rephase-1-reader-repair-20261223/real-prep-v5/run-reader-r2-01/SP-DATA.json",
+        "sha256": "dbac4df103705f46bacf8ffa9cded50d2121b20d5f0a76d6bec1c1e55df4ffc2",
+        "status": "SP_DATA_PASS"
+      },
+      "status": "PREFLIGHT_RUNNING",
+      "supervision_record": "notes/rephase-1-reader-repair-20261223/real-prep-v5/run-reader-r2-01/SP-supervision.json"
+    },
+    "W34": {
+      "child": {
+        "argv": [
+          "python3",
+          "-m",
+          "scripts.survey_weekly_semantic_publication_v2",
+          "--repo-root",
+          "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work",
+          "--state",
+          "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work/sources/2026-W34/production-state.json",
+          "--input",
+          "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work/sources/2026-W34/execution/reader-repair/weekly-input-r2.json",
+          "--materialize-surface-only"
+        ],
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work",
+        "ended_utc": "2026-12-25T12:20:19Z",
+        "env": {
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "HOME": "/tmp/opencode/reader-real-v5-run-reader-r2-01/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "/tmp/opencode/reader-real-v5-run-reader-r2-01/iso-tmp"
+        },
+        "events": [
+          {
+            "event": "starting",
+            "mono": 456394.451745762,
+            "utc": "2026-12-25T12:15:19Z"
+          },
+          {
+            "event": "spawned",
+            "mono": 456394.452307571,
+            "pgid": 1632203,
+            "pid": 1632203,
+            "utc": "2026-12-25T12:15:19Z"
+          },
+          {
+            "event": "leader_exit_observed",
+            "mono": 456694.203688719,
+            "si_code": 1,
+            "si_pid": 1632203,
+            "si_status": 0,
+            "utc": "2026-12-25T12:20:19Z"
+          },
+          {
+            "event": "leader_reaped",
+            "mono": 456694.212031246,
+            "returncode": 0,
+            "utc": "2026-12-25T12:20:19Z",
+            "wait_status": 0
+          },
+          {
+            "event": "group_observed_gone_after_reap",
+            "mono": 456694.220217235,
+            "utc": "2026-12-25T12:20:19Z"
+          }
+        ],
+        "exception": null,
+        "exit_status": 0,
+        "group_cleanup_failed": false,
+        "group_gone_after_reap": true,
+        "kill_disappeared": false,
+        "kill_sent": false,
+        "leader_exit_info": {
+          "si_code": 1,
+          "si_pid": 1632203,
+          "si_status": 0
+        },
+        "leader_exit_observed": true,
+        "leader_reaped": true,
+        "pgid": 1632203,
+        "pid": 1632203,
+        "returncode": 0,
+        "started_utc": "2026-12-25T12:15:19Z",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 241,
+        "stdout_sha256": "6f42e64e67e08bb101cfe72fc128826302b52b0b9f5d9f4268699ebd57c7e19d",
+        "term_disappeared": false,
+        "term_grace_sec": 5,
+        "term_sent": false,
+        "timed_out": false,
+        "timeout_sec": 1200
+      },
+      "marker": {
+        "path": "notes/rephase-1-reader-repair-20261223/real-prep-v5/run-reader-r2-01/raw-marker-W34.json",
+        "sha256": "55a94e9fb62b01690c4f2a0ed68fa2df23940c4de28094127623500f8359a70d"
+      },
+      "new_dirs": [
+        "sources/2026-W34/publication",
+        "sources/2026-W34/publication/v2"
+      ],
+      "new_files": [
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json"
+      ],
+      "post": {
+        "bytes": 350165878,
+        "count": 12362,
+        "inventory_sha256": "53ca458b0283ac80af0074f92312a0e61e8b39030609cf81c0487c81960edb54",
+        "output": {
+          "bytes": 101078,
+          "mode": "0o664",
+          "rel": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+          "sha256": "6c2dde6e754b52c052d63f54c72dff7493ac96b50c9ac79fa4aa2b79d3bf7ff1"
+        }
+      },
+      "preflight": {
+        "baseline_match": true,
+        "bytes": 350064800,
+        "count": 12361,
+        "entrypoints_match_plan": true,
+        "inventory_sha256": "961f5827e56e8cb9771b39162ecab6299df50b8f14623881cd3adbdcb6d1e5cb",
+        "pre_nodes_count": 12633
+      },
+      "status": "PASS",
+      "stdout_json": {
+        "issue_id": "2026-W34",
+        "status": "SURFACE_MATERIALIZED",
+        "structured_surface": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+        "surface_sha256": "6c2dde6e754b52c052d63f54c72dff7493ac96b50c9ac79fa4aa2b79d3bf7ff1"
+      },
+      "supervision_record": "notes/rephase-1-reader-repair-20261223/real-prep-v5/run-reader-r2-01/W34-supervision.json"
+    }
+  },
+  "run_dir": "notes/rephase-1-reader-repair-20261223/real-prep-v5/run-reader-r2-01",
+  "schema": "rephase-1-reader-real-prep-v5-run-v1",
+  "scratch": "/tmp/opencode/reader-real-v5-run-reader-r2-01",
+  "script_sha256": "d410ad5a7230ac743b3af52dde8bc74e87edd8ffff30f5abb0f717e66d8f3115",
+  "sp_data": {
+    "before_sp_marker": true,
+    "path": "notes/rephase-1-reader-repair-20261223/real-prep-v5/run-reader-r2-01/SP-DATA.json",
+    "sha256": "dbac4df103705f46bacf8ffa9cded50d2121b20d5f0a76d6bec1c1e55df4ffc2",
+    "status": "SP_DATA_PASS"
+  },
+  "status": "REAL_SURFACE_ONLY_FAILED"
+}

@@ -1,0 +1,28 @@
+test_actual_r2_derived_bridge_and_projection_counts (tests.test_reader_integration_weekly.ReaderIntegrationWeeklyR2Tests.test_actual_r2_derived_bridge_and_projection_counts) ... FAIL
+test_actual_r2_negative_mutations_fail_closed (tests.test_reader_integration_weekly.ReaderIntegrationWeeklyR2Tests.test_actual_r2_negative_mutations_fail_closed) ... ok
+
+======================================================================
+FAIL: test_actual_r2_derived_bridge_and_projection_counts (tests.test_reader_integration_weekly.ReaderIntegrationWeeklyR2Tests.test_actual_r2_derived_bridge_and_projection_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_weekly.py", line 481, in test_actual_r2_derived_bridge_and_projection_counts
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [f for f in legacy_findings if f.severity == "BLOCKING" and f.disposition == "UNRESOLVED"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        [],
+        ^^^
+    )
+    ^
+AssertionError: Lists differ: [SurfaceFinding(finding_id='RSG-LEX-DISCOV[1509 chars]ED')] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+SurfaceFinding(finding_id='RSG-LEX-DISCOVERY-INTAKE-reader-surface-input-v2.json-1-1', rule_id='RSG-LEX-DISCOVERY-INTAKE', artifact='Structured Weekly Reader Surface', path='reader-surface-input-v2.json', field_or_block='package:3:block:9', locator='Line 1', text_span='Discovery observation', severity='BLOCKING', reason='Leaks internal Discovery observation terminology into reader prose', proposed_normalization='Attribute observations to public posts, repository activity, or changelogs', disposition='UNRESOLVED')
+
+Diff is 2414 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 2 tests in 13.876s
+
+FAILED (failures=1)

@@ -1,0 +1,235 @@
+{
+  "child_kind": "harmless stdlib python -B -c in /tmp/opencode scratch",
+  "git_commands": [],
+  "markers": [],
+  "project_imports": [],
+  "schema": "rephase-1-reader-real-prep-v5-supervisor-smoke-v1",
+  "scratch": "/tmp/opencode/reader-real-v5-smoke-20261225T120802Z",
+  "script_sha256": "d410ad5a7230ac743b3af52dde8bc74e87edd8ffff30f5abb0f717e66d8f3115",
+  "shape_helpers_checked": {
+    "inventory_pre_nodes": true,
+    "post": true,
+    "stdout": true
+  },
+  "status": "SUPERVISOR_SMOKE_PASS",
+  "success": {
+    "checks": {
+      "event_order_tail": [
+        "starting",
+        "spawned",
+        "leader_exit_observed",
+        "leader_reaped",
+        "group_observed_gone_after_reap"
+      ],
+      "no_post_reap_signal": true,
+      "record_file_matches_return": true
+    },
+    "record": {
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import sys; print('smoke-ok'); print('smoke-err', file=sys.stderr)"
+      ],
+      "cwd": "/tmp/opencode/reader-real-v5-smoke-20261225T120802Z",
+      "ended_utc": "2026-12-25T12:08:02Z",
+      "env": {
+        "HOME": "/tmp/opencode/reader-real-v5-smoke-20261225T120802Z/iso-home",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUSERBASE": "/home/eariver/.local",
+        "TMPDIR": "/tmp/opencode/reader-real-v5-smoke-20261225T120802Z/iso-tmp"
+      },
+      "events": [
+        {
+          "event": "starting",
+          "mono": 455957.717180111,
+          "utc": "2026-12-25T12:08:02Z"
+        },
+        {
+          "event": "spawned",
+          "mono": 455957.717791996,
+          "pgid": 1623075,
+          "pid": 1623075,
+          "utc": "2026-12-25T12:08:02Z"
+        },
+        {
+          "event": "leader_exit_observed",
+          "mono": 455957.769064429,
+          "si_code": 1,
+          "si_pid": 1623075,
+          "si_status": 0,
+          "utc": "2026-12-25T12:08:02Z"
+        },
+        {
+          "event": "leader_reaped",
+          "mono": 455957.785911561,
+          "returncode": 0,
+          "utc": "2026-12-25T12:08:02Z",
+          "wait_status": 0
+        },
+        {
+          "event": "group_observed_gone_after_reap",
+          "mono": 455957.799466153,
+          "utc": "2026-12-25T12:08:02Z"
+        }
+      ],
+      "exception": null,
+      "exit_status": 0,
+      "group_cleanup_failed": false,
+      "group_gone_after_reap": true,
+      "kill_disappeared": false,
+      "kill_sent": false,
+      "leader_exit_info": {
+        "si_code": 1,
+        "si_pid": 1623075,
+        "si_status": 0
+      },
+      "leader_exit_observed": true,
+      "leader_reaped": true,
+      "pgid": 1623075,
+      "pid": 1623075,
+      "returncode": 0,
+      "started_utc": "2026-12-25T12:08:02Z",
+      "stderr_bytes": 10,
+      "stderr_sha256": "b3bd56f7612b0f42c1ae244f564e5059d5235a8e9deec835938dcb4257a62159",
+      "stdout_bytes": 9,
+      "stdout_sha256": "5618eadecf51752db8007bedd4c7a79cb67d018ed98814f3868b96b9aa087611",
+      "term_disappeared": false,
+      "term_grace_sec": 1,
+      "term_sent": false,
+      "timed_out": false,
+      "timeout_sec": 5
+    },
+    "stderr_sha256": "b3bd56f7612b0f42c1ae244f564e5059d5235a8e9deec835938dcb4257a62159",
+    "stdout_sha256": "5618eadecf51752db8007bedd4c7a79cb67d018ed98814f3868b96b9aa087611"
+  },
+  "timeout_kill": {
+    "checks": {
+      "event_order_tail": [
+        "spawned",
+        "timeout_reached",
+        "term_to_group",
+        "term_grace_expired",
+        "kill_remaining_group",
+        "leader_exit_observed_after_kill",
+        "leader_reaped",
+        "group_observed_gone_after_reap"
+      ],
+      "no_post_reap_signal": true,
+      "record_file_matches_return": true
+    },
+    "record": {
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(30)"
+      ],
+      "cwd": "/tmp/opencode/reader-real-v5-smoke-20261225T120802Z",
+      "ended_utc": "2026-12-25T12:08:03Z",
+      "env": {
+        "HOME": "/tmp/opencode/reader-real-v5-smoke-20261225T120802Z/iso-home",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUSERBASE": "/home/eariver/.local",
+        "TMPDIR": "/tmp/opencode/reader-real-v5-smoke-20261225T120802Z/iso-tmp"
+      },
+      "events": [
+        {
+          "event": "starting",
+          "mono": 455957.800768169,
+          "utc": "2026-12-25T12:08:02Z"
+        },
+        {
+          "event": "spawned",
+          "mono": 455957.801395237,
+          "pgid": 1623076,
+          "pid": 1623076,
+          "utc": "2026-12-25T12:08:02Z"
+        },
+        {
+          "deadline_mono": 455958.101398222,
+          "event": "timeout_reached",
+          "mono": 455958.101766523,
+          "remaining": -0.0002796800108626485,
+          "utc": "2026-12-25T12:08:03Z"
+        },
+        {
+          "delivered": true,
+          "event": "term_to_group",
+          "mono": 455958.101866683,
+          "signal": 15,
+          "utc": "2026-12-25T12:08:03Z"
+        },
+        {
+          "event": "term_grace_expired",
+          "mono": 455958.623895798,
+          "remaining": -0.022081637987866998,
+          "utc": "2026-12-25T12:08:03Z"
+        },
+        {
+          "delivered": true,
+          "event": "kill_remaining_group",
+          "mono": 455958.633712085,
+          "signal": 9,
+          "utc": "2026-12-25T12:08:03Z"
+        },
+        {
+          "event": "leader_exit_observed_after_kill",
+          "mono": 455958.684044231,
+          "si_code": 2,
+          "si_pid": 1623076,
+          "si_status": 9,
+          "utc": "2026-12-25T12:08:03Z"
+        },
+        {
+          "event": "leader_reaped",
+          "mono": 455958.684093051,
+          "returncode": -9,
+          "utc": "2026-12-25T12:08:03Z",
+          "wait_status": 9
+        },
+        {
+          "event": "group_observed_gone_after_reap",
+          "mono": 455958.69619091,
+          "utc": "2026-12-25T12:08:03Z"
+        }
+      ],
+      "exception": null,
+      "exit_status": 9,
+      "group_cleanup_failed": false,
+      "group_gone_after_reap": true,
+      "kill_disappeared": false,
+      "kill_sent": true,
+      "leader_exit_info": {
+        "si_code": 2,
+        "si_pid": 1623076,
+        "si_status": 9
+      },
+      "leader_exit_observed": true,
+      "leader_reaped": true,
+      "pgid": 1623076,
+      "pid": 1623076,
+      "returncode": -9,
+      "started_utc": "2026-12-25T12:08:02Z",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "term_disappeared": false,
+      "term_grace_sec": 0.5,
+      "term_sent": true,
+      "timed_out": true,
+      "timeout_sec": 0.3
+    },
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "utc": "2026-12-25T12:08:03Z",
+  "writer": false
+}

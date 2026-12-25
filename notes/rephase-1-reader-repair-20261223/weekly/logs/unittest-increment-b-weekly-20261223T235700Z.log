@@ -1,0 +1,53 @@
+test_accepted_weekly_chain_probe (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_accepted_weekly_chain_probe) ... ok
+test_accepted_weekly_current_state_probe (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_accepted_weekly_current_state_probe) ... ok
+test_accepted_weekly_two_pass_publication (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_accepted_weekly_two_pass_publication) ... ERROR
+test_bib_special_text_is_escaped_and_url_is_preserved (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_bib_special_text_is_escaped_and_url_is_preserved) ... ok
+test_historical_visible_omission_projection_matrix (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_historical_visible_omission_projection_matrix) ... ok
+test_receipt_basis_controls_reject_dirty_and_committed_changes (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_receipt_basis_controls_reject_dirty_and_committed_changes) ... ERROR
+test_unbraced_repository_includes_are_rejected (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_unbraced_repository_includes_are_rejected) ... ok
+test_weekly_closing_source_must_be_exact_accepted_profile_value (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_weekly_closing_source_must_be_exact_accepted_profile_value) ... ok
+
+======================================================================
+ERROR: test_accepted_weekly_two_pass_publication (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_accepted_weekly_two_pass_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-repair-test-workspace-20261223/tests/test_survey_increment_b_weekly_derivation_v2.py", line 445, in test_accepted_weekly_two_pass_publication
+    weekly_publication.main()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/opencode/reader-repair-test-workspace-20261223/scripts/survey_weekly_semantic_publication_v2.py", line 168, in main
+    weekly._verify_head_bytes(root, core.repository_commit_sha(root), weekly.current_closure(root))
+                                                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/opencode/reader-repair-test-workspace-20261223/scripts/survey_weekly_derivation_v2.py", line 2074, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-repair-test-workspace-20261223/scripts/survey_weekly_derivation_v2.py", line 171, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-repair-test-workspace-20261223/scripts/survey_weekly_derivation_v2.py", line 140, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/jgas-weekly-b-oloh7p5o/.latexmkrc
+
+======================================================================
+ERROR: test_receipt_basis_controls_reject_dirty_and_committed_changes (tests.test_survey_increment_b_weekly_derivation_v2.IncrementBWeeklyDerivationV2Tests.test_receipt_basis_controls_reject_dirty_and_committed_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opencode/reader-repair-test-workspace-20261223/tests/test_survey_increment_b_weekly_derivation_v2.py", line 906, in test_receipt_basis_controls_reject_dirty_and_committed_changes
+    closure = weekly.current_closure(self.root)
+  File "/tmp/opencode/reader-repair-test-workspace-20261223/scripts/survey_weekly_derivation_v2.py", line 2074, in current_closure
+    return [_artifact(root, path.as_posix(), root / path) for path in CURRENT_CLOSURE]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/reader-repair-test-workspace-20261223/scripts/survey_weekly_derivation_v2.py", line 171, in _artifact
+    safe = _safe(root, path, name)
+  File "/tmp/opencode/reader-repair-test-workspace-20261223/scripts/survey_weekly_derivation_v2.py", line 140, in _safe
+    raise ValueError(f"{label} missing or unsafe: {raw}")
+ValueError: .latexmkrc missing or unsafe: /tmp/opencode/jgas-weekly-b-ijzuu98_/.latexmkrc
+
+----------------------------------------------------------------------
+Ran 8 tests in 36.477s
+
+FAILED (errors=2)
+{
+  "issue_id": "2026-W37",
+  "structured_surface": "sources/2026-W37/publication/v2/reader-surface-input-v2.json",
+  "surface_sha256": "136c0dd8a2bf4c5b4323993ff3882524c760d902f2a463b93bcd6fe95a948635",
+  "status": "SURFACE_MATERIALIZED"
+}

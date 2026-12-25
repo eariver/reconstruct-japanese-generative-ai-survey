@@ -1,0 +1,82 @@
+test_longform_fast_loader_single_state_low (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests.test_longform_fast_loader_single_state_low) ... ok
+test_prearch_loader_pin_rejections_for_five_authority_categories (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests.test_prearch_loader_pin_rejections_for_five_authority_categories) ... ok
+test_public_single_resolver_and_batch_restrictions_preserved (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests.test_public_single_resolver_and_batch_restrictions_preserved) ... ok
+test_weekly_fast_loader_legacy_and_reader_body_single_state_low (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests.test_weekly_fast_loader_legacy_and_reader_body_single_state_low) ... ok
+test_writer_full_prearch_positive_both_routes (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests.test_writer_full_prearch_positive_both_routes) ... ok
+test_writer_ready_entry_and_prepublish_and_guard_refusal (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests.test_writer_ready_entry_and_prepublish_and_guard_refusal) ... ok
+test_writer_zero_write_drift_refusals_all_five_categories (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests.test_writer_zero_write_drift_refusals_all_five_categories) ... ok
+setUpClass (tests.test_reader_integration_live.ReaderLiveSupplementFixtureTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (tests.test_reader_integration_live.ReaderLiveSupplementFixtureTests)
+----------------------------------------------------------------------
+AttributeError: 'SupplementCarryFocusedTests' object has no attribute 'test_weekly_supplement_adoption'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 534, in setUpClass
+    cls.fixture = _prepare_draft_complete_fixture(
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cls, "WEEKLY", "reader-live-supplement", with_supplement=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 149, in _prepare_draft_complete_fixture
+    witness = helper._full_route_witness(profile, tag, discovery_id=fixture_did)
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_dm022_full_lifecycle_v2.py", line 737, in _full_route_witness
+    chain = self._chain_root(research_profile, discovery_id=discovery_id)
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 143, in patched_chain_root
+    built = _prepare_supplement_fixture(helper, chain)
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 48, in _prepare_supplement_fixture
+    supp_helper = supp_tests.SupplementCarryFocusedTests(methodName="test_weekly_supplement_adoption")
+  File "/usr/lib/python3.14/unittest/case.py", line 434, in __init__
+    raise ValueError("no such test method in %s: %s" %
+          (self.__class__, methodName))
+ValueError: no such test method in <class 'tests.test_dm022_supplement_carry_v2.SupplementCarryFocusedTests'>: test_weekly_supplement_adoption
+
+----------------------------------------------------------------------
+Ran 7 tests in 74.480s
+
+FAILED (errors=1)
+{
+  "issue_id": "2026-W33",
+  "structured_surface": "sources/2026-W33/publication/v2/reader-surface-input-v2.json",
+  "surface_sha256": "6830905255190cb2ff0a77582fcfe715a6e48e66753806019ad5a0b4933015f6",
+  "status": "SURFACE_MATERIALIZED"
+}
+{
+  "issue_id": "2026-W33",
+  "source_root": "sources/2026-W33",
+  "survey_root": "surveys/weekly/2026-W33",
+  "source_manifest": "sources/2026-W33/publication/v2/validated-source-manifest.json",
+  "main_tex": "surveys/weekly/2026-W33/main.tex",
+  "bibliography": "surveys/weekly/2026-W33/references.bib",
+  "style": "surveys/weekly/2026-W33/jgaisurvey.sty",
+  "subject_result": "sources/2026-W33/publication/v2/quality/subject-entity-property-binding.json",
+  "identifier_tokens": [
+    "2026-W33",
+    "Synthetic verified model"
+  ]
+}
+{
+  "issue_id": "SP001",
+  "structured_surface": "sources/SP001/publication/v2/reader-surface-input-v2.json",
+  "surface_sha256": "3f209b87df3034e44cc23513cb55bcb4fc4595c3845ac733d1de1f1bbf93c2e3",
+  "status": "SURFACE_MATERIALIZED"
+}
+{
+  "issue_id": "SP001",
+  "source_root": "sources/SP001",
+  "survey_root": "surveys/special/SP001",
+  "source_manifest": "sources/SP001/publication/v2/validated-source-manifest.json",
+  "main_tex": "surveys/special/SP001/main.tex",
+  "bibliography": "surveys/special/SP001/references.bib",
+  "style": "surveys/special/SP001/jgaisurvey.sty"
+}
+{
+  "issue_id": "2026-W33",
+  "structured_surface": "sources/2026-W33/publication/v2/reader-surface-input-v2.json",
+  "surface_sha256": "6830905255190cb2ff0a77582fcfe715a6e48e66753806019ad5a0b4933015f6",
+  "status": "SURFACE_MATERIALIZED"
+}

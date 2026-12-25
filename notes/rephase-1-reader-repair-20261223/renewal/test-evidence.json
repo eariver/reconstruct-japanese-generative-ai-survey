@@ -1,0 +1,89 @@
+{
+  "schema": "reader-repair-renewal-test-evidence-v1",
+  "recorded_at_utc": "2026-12-23T15:17:00Z",
+  "environment": {
+    "python": "3.14",
+    "bytecode_disabled": true,
+    "invocation": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp/opencode python3 -B",
+    "scratch_root": "/tmp/opencode",
+    "root_git_used": false,
+    "candidate_work": ".rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work"
+  },
+  "new_suite": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp/opencode python3 -B -m unittest tests.test_reader_integration_renewal -v",
+    "cwd": "candidate-work",
+    "tests": 7,
+    "result": "OK",
+    "elapsed_seconds_reported": 41.37,
+    "exit_code": 0,
+    "log": "logs/renewal-tests-20261223T151501Z.log",
+    "log_sha256": "81b915936df0c8d3a602c1e2221d70f38ee92fee5d9b5330067694389397cd32",
+    "test_names": [
+      "RenewalActualR2ParityTests.test_actual_r2_longform_renewal_helper_parity_and_foreign_ids",
+      "RenewalActualR2ParityTests.test_actual_r2_weekly_foreign_and_missing_inputs_refused",
+      "RenewalActualR2ParityTests.test_actual_r2_weekly_renewal_helper_parity",
+      "RenewalFreshFixtureTests.test_existing_old_renewal_proof_refused_and_current_proof_valid",
+      "RenewalFreshFixtureTests.test_longform_renewal_fixture_parity_and_authored_wiring",
+      "RenewalFreshFixtureTests.test_renewal_missing_drifted_inputs_and_pin_recheck_refused",
+      "RenewalFreshFixtureTests.test_weekly_renewal_fixture_parity_wiring_and_state_free"
+    ],
+    "scope": [
+      "Actual immutable R2 inputs and saved 4daf working data read read-only through the same content helpers the renewal consumer uses; input hashes asserted unchanged per test.",
+      "Weekly actual R2: DERIVED root/effective 369/439, acceptance 409, selected 45, records 45, bibliography 57 (45 primary + 12 supporting), 53 URLs, 5 packages, 60 package blocks + 1 community block, 5 structured tables / 22 rows, c017 primary source, c096 actual access date.",
+      "Longform actual R2: DIRECT root/effective 165, acceptance 160, selected 130, records 130, 21 selections (19 single + 2 multi-source), bibliography 132 (130 primary + 2 supporting), 131 URLs, p6/display/title behavior via existing helper validation.",
+      "Longform negative: omitted declared supporting source, foreign source ID chosen from another card's declared supplement, missing effective record, wrong accepted marker path.",
+      "Weekly negative: missing root record, wrong marker path, wrong root path, dropped effective record, foreign binding source ID.",
+      "Fresh bootstrap fixtures: legacy Weekly and Longform renewal surfaces byte-equal canonical prior reviewed reader input; helper wiring/arguments observed; accepted/authored ref order preserved; no live State/HEAD/live validators called in fixture content pass, with live State path access rejected at historian read boundary.",
+      "Fresh fixture negative: missing/drifted root JSONL, drifted Screening acceptance, drifted Discovery marker, missing/drifted authored input, helper-read pinned file mutated after bridge returns, stale old-reader closure proof and stale reader digest proof refused; current proof verifies."
+    ]
+  },
+  "preserved_failed_run": {
+    "log": "logs/renewal-tests-20261223T151346Z.log",
+    "log_sha256": "6030834bab94cbd93165779ee67d73722c40b3f70eacff8ba0f194b2874f323d",
+    "tests": 7,
+    "result": "FAILED (errors=1)",
+    "elapsed_seconds_reported": 40.293,
+    "cause": "Test-local variable shadowing: marker was replaced by its parsed dict before marker_bytes = marker.read_bytes(); fixed in test only; product code unchanged.",
+    "preserved": true
+  },
+  "existing_renewal_source_regressions": [
+    {
+      "classes": ["TestPhaseSScope", "TestPhaseSCheckpoints"],
+      "command": "python3 -B with tests.test_versioned_renewal_source_phase_s imported from candidate-work; _scratch_base temporarily mapped to /tmp/opencode only in the invoking process",
+      "tests": 8,
+      "result": "OK",
+      "elapsed_seconds_reported": 40.758,
+      "exit_code": 0,
+      "log": "logs/existing-phase-s-scope-checkpoints-20261223T151607Z.log",
+      "log_sha256": "bc6be9254b94c545518048b538ab38d39e1763348b2e879c99cf6fc0c7da3335"
+    },
+    {
+      "classes": ["TestPhaseSLayerB"],
+      "command": "same fresh /tmp/opencode monkeypatched scratch only; no test file edits",
+      "tests": 6,
+      "result": "OK",
+      "elapsed_seconds_reported": 39.87,
+      "exit_code": 0,
+      "log": "logs/existing-phase-s-layerb-20261223T151607Z.log",
+      "log_sha256": "0552813e9e21e7023415db48640e5505b84ab7dc32ccabe38c63946e34c12e6a"
+    },
+    {
+      "classes": ["TestPhaseSFamilies"],
+      "command": "same fresh /tmp/opencode monkeypatched scratch only; no test file edits",
+      "tests": 1,
+      "result": "OK",
+      "elapsed_seconds_reported": 2.688,
+      "exit_code": 0,
+      "log": "logs/existing-phase-s-families-20261223T151607Z.log",
+      "log_sha256": "379a957055899d28083e275cca35a5a7f188d70bce5de8f1e193f40912ddee3c"
+    }
+  ],
+  "qualifications": [
+    "Focused scoped tests only; no live PREARCH actual-data renewal basis exists in this unit because saved 4daf has no prior editorial predecessor; actual R2 coverage is content-helper parity/negative, not a live renewal proof.",
+    "Fresh fixtures use legacy bootstrap authored inputs and independent scratch Git history; they establish legacy byte parity, helper wiring and drift/proof refusal. A new-format authored renewal fixture would require generating a new prior editorial publication set and was not created.",
+    "No TeX/PDF build, scanner full-surface operational pass, semantic review, Quality, human approval, publication or adoption is claimed.",
+    "Historical frozen-snapshot Author-S tests (tests/test_versioned_renewal_source_author_s_f1f2f3_20261025.py) were not rerun because that harness overlays a frozen snapshot rather than current integrated candidate source.",
+    "External jsonschema __version__ DeprecationWarning appears in test logs; tests still exit 0.",
+    "First monkeypatched PhaseS Families attempt exceeded /tmp quota after accumulated copies; the scratch root was cleaned and the recorded rerun passes."
+  ]
+}

@@ -1,0 +1,52 @@
+# Independent W34 generated reader-surface content review — 2026-12-25
+
+**Scope / authority:** §13 of [astra-resolution.md](astra-resolution.md). Read-only independent content review of the real materialized W34 surface as evidence only. No formal semantic record, approval, acceptance, PDF build, renderer execution, State change or advancement. No project imports, Git, network, execution of project code, subagents or runtime changes; stdlib `-B` data inspection only. Only this review and its machine companion were written.
+
+## 1. Subject and identity
+
+- Surface: `.rephase-1-editorial-runtime/reader-real-20261224T153250Z/candidate-work/sources/2026-W34/publication/v2/reader-surface-input-v2.json` — **101,078 bytes, SHA256 `6c2dde6e754b52c052d63f54c72dff7493ac96b50c9ac79fa4aa2b79d3bf7ff1`**.
+- `real-prep-v5/run-reader-r2-01/W34.stdout.log` — 241 bytes, SHA256 `6f42e64e67e08bb101cfe72fc128826302b52b0b9f5d9f4268699ebd57c7e19d`; `issue_id=2026-W34`, status **`SURFACE_MATERIALIZED`**, structured path/SHA match the file above. `W34.stderr.log` is 0 bytes. W34 child exit 0 in its supervision record (300.7s from 12:15:19Z to 12:20:19Z), not a semantic result.
+- Authored input: candidate-work `execution/reader-repair/weekly-input-r2.json` equals packet `weekly-input-r2.json` byte-for-byte (103,295 bytes, SHA256 `f3fe96fea26d0786c7dd262654674dcb4a601db9d7cdc25167e39880c4e735fb`); surface block/table text and six existing envelope keys equal the input exactly.
+- Contract pins read: `astra-integration-resolution.md` `4e5b38e9…`, `consumer-contract.md` `c098cce4…`, `independent-integration-review.md` `6adc497a…`, `weekly-fit-r2.md` `1e749785…`; accepted PREARCH evidence `evidence-accepted.json` `eef77479…`; matrix `f4469c85…`, selection `f3a5000f…`, ledger `f089cc4e…`.
+
+**Result:** structural/binding/coverage verification **PASS (0 discrepancies)**. Content review found **two bounded publication-blocking issues** (B1–B2 below) and minor nonblocking wording notes. Whole run remains `REAL_SURFACE_ONLY_FAILED` because of the separate SP postcondition; this review does not alter that state or review SP content.
+
+## 2. Counts and structural checks
+
+- Packages: **5**, exact approved order, 60 package blocks + 1 community block = **61 blocks** (PARAGRAPH 40, BULLET_LIST 16, TABLE 5). Community appears after packages in the surface and renderer path before `final_summary`; `closing_synthesis` equals Profile `current_interpretation` and `final_summary.paragraphs[2]`; `final_summary.heading` equals Architecture `publication_extensions.closing_summary.heading`; all 6 envelope keys equal authored input.
+- Tables: **5 tables, 4 columns, 22 rows, 88 nonempty cells**, no pipe strings/text fields; 35 row citation entries (12 rows ×1, 7 rows ×2, 3 rows ×3). Structured branch and row citations are present on every row.
+- Authored bindings: **103 binding objects**, exact four-key shape, 135 source refs; **0** malformed/foreign/duplicate IDs, **0** statement/source intersection failures, **0** listed-source unsupported, **0** missing package-local DIDs. 1 valid `limitation_ids: []` binding (`p1-table-note`/c023 claim-only); 0 empty `claim_ids`. 97/102 claims referenced (5 unused: four paper claim-4 artifact links + c16096 claim-1); **88/88 limitations** referenced.
+- Citations/bibliography: **167 citation entries** (incl. 32 deck citations), **57 distinct cited (DID, source) pairs = 45 primary + 12 supporting**, **57 bibliography rows / 57 unique keys / 53 distinct URLs**, 0 uncited rows, 0 unresolved/duplicate/mismatched `(discovery_id,key)` citations. Primary keys `w2026-W34<did>` and supporting keys `s`+SHA256 canonical `[issue_id,discovery_id,source_id]` all verified; per-DID order primary first then supporting by source ID. All 57 authors `Unknown`; all `urldate=2026-09-08`; all URLs equal exact accepted card source URLs; titles equal Matrix titles; 4 URLs repeat across distinct DIDs (changelog, DeepSeek updates, Alibaba table, OpenAI release notes) with no URL dedupe.
+- Deck trace: all 5 `deck_bindings` empty only because all 5 decks equal accepted Draft spec/result decks verbatim; all **72** `deck_evidence_refs` rederive to the 32 deck DIDs, all keys resolve to primary bibliography rows; display headlines are authored display text (accepted shorter headline plus appended subtitle), not Draft headline replacements.
+- Coverage/selection: **45 selected DIDs** all cited; package-local block/row coverage 12/12, 13/13, 8/8, 8/8, 4/4 = **45/45**, deterministic primary present package-locally 45/45. Matrix 409 rows all in effective raw Discovery (439), ledger (439) and accepted cards (409). Selected: 24 primary-story-anchor + 21 supporting-evidence; evidence status 30 VERIFIED + 15 PARTIAL, **0 NEEDS_MORE**; ledger downstream 41 MATERIAL + 4 CONTEXT (the four arXiv supporting papers; none HOLD). Unselected 364 (354 CONTEXT + 10 HOLD; 8 NEEDS_MORE) are not cited or in bibliography; no HOLD/NEEDS_MORE surfaced.
+- Primary classifier (effective raw + accepted cards): **17 PUBLIC_EXACT_MATCH** (16 entity-URL + c017 changelog locator), **16 INTAKE_PRIMARY/DRIVE**, **12 INTAKE_PRIMARY/LOCAL**, 0 refusals/ambiguities; all 45 primary sources occur in every accepted claim.
+- Attribution/labels: block modes **60 MIXED + 1 INFERENCE** (`p4-kev`; `p4-compare` table MIXED over aggregate rows); no authored `attribution_mode`; **18 editorial-labelled blocks**, all carrying ≥1 limitation ID (21 label occurrences: 注意 9, 整理 6, 判断 5, 確認範囲 1). No raw URL/TeX/`$`/pipe in prose/cells/bibliography titles. Bibliography titles have no raw URLs.
+
+## 3. Named risk cases checked
+
+- **Grok / Sol:** Sol uses $4 input / $0.40 cached / $20 output per 1M, 20%/33%, at least through 2026-11-21, split from July 30 Terra/Luna permanent reductions, AWS Sep 3 mirror excluded; unit note applies only to Sol. Grok states only identical pricing (no amounts/directions/unlabeled `$2/$6`), model pre-window Aug 12, Bedrock distribution-only delta and unpublished Bedrock latency/benchmarks; table rows and decision follow same boundaries.
+- **JetBrains:** c099/c100/c101 kept distinct; plan/rollout-detail limitation only on JetBrains (c099 lim2); c100/c101 only capture-date limitation; comparison row's unknown cell restricted to JetBrains; Slack approval-absence claim removed; decision cites only Messages/Teams.
+- **c15127:** no `AgentSysBench` name or 10-representative-app count; first sentence uses claim-2 evaluation wording (controlled deployments, production traces, workload generator, measurement toolkit); claim-3 figures retained with author-report/no-independent-reproduction limitations and affiliation attribution caveat.
+- **c017:** primary changelog source cited first; pricing and model page supporting; AWS reduced-pricing mirror and cross-region rows not cited/exposed; 3 bibliography rows for c017 with exact URLs/dates.
+- **c096:** actual source access timestamp `2026-09-08T23:00:00Z` retained as `urldate=2026-09-08`; shared release-notes URL not collapsed with c052; Apple-silicon-only / Work-Codex scope left unresolved, no Apple endorsement or automation claim.
+- **KEV:** c006 feed claims dateAdded 2026-08-17 / due 2026-08-20 / BOD 26-04; catalog-status-only and HTML-shell-unconsumed limitations visible; editorial caution label retained; paragraph INFERENCE and table row bindings correct; no exploitation/vendor-fix-completeness claim.
+- **Attribution:** provider/researcher/author distinctions visible (OpenAI/Adobe/Anthropic/AWS/xAI/Google/GitHub/Mistral vendor claims; Varonis researcher; CISA machine feed; paper author reports; editorial labels); no synthetic attribution mode or wrong organization inheritance.
+- **Community/HOLD:** community contains only 1 c066 scoped social-lead note (no broad absence, no X URL/source); 10 HOLD/8 NEEDS_MORE rows and all 364 unselected DIDs absent; 4 context papers are supporting background, not HOLD.
+
+## 4. Publication-blocking findings
+
+1. **B1 — unsupported date-precision clause (`p5-ports-pike`).** Text says 「2028年初頭の800MW」, but bound accepted statements (c026 claim-1/2, limitation-1) say only 「first 800MW 2028」 (retained DailyX line: `reported ~800 MW by 2028`; no “early”). The table row says 「2028年の800MW」. `初頭` is not in the bound statements and is an added factual precision. Remove it (align to 2028) or add an accepted statement before publication.
+2. **B2 — ambiguous/likely reversed claim summary (`p2-bullet-arxiv18389`).** Text says 「土台やベンチマークを変えると堅牢性の順位は移らないという」. Bound c18389 claim-3 says `robustness rankings do not transfer across scaffolds/benchmarks`. The Japanese phrase can read “the ranking stays the same/does not move” (opposite of non-transfer). Clarify to an unambiguous non-transfer/instability wording (e.g. 引き継がれない/一貫しない) or verify with the author; do not publish the ambiguous wording.
+
+## 5. Nonblocking editorial / wording notes
+
+- `p3-bullet-c100`: 「クラウドエージェントのセッション」 adds “cloud” not present in c100 bound statements (cloud sessions are explicit in c101); narrow or confirm.
+- `p2-alipay`: 「本人確認」 for c007 limitation-2 `identity` is more specific than the bound word; consider 「ID／本人確認」 or neutral wording.
+- `p5-compare` row 3: 「比較不能」 is stronger than c020 limitation-1 (`non-normalized units; not independently verified`); consider 「そのままでは単純比較できない」.
+- `p1-grok`: 「主要な配布経路」 paraphrases `first-class distribution channel`; no price/amount error, but “第一級/主要” nuance is editorial.
+- `final_summary` ¶1 (unchanged six-key envelope outside `reader_body`): 「どの支払い方法で」 is editorial synthesis not traced to the four named items; existing envelope trace labels it `claim_specifics`; consider narrowing. No reader_body binding applies.
+
+## 6. Actual limits
+
+- No project execution, imports, tests, validators, writers, renderer/TeX/PDF/visual run; no HTML/PDF rendered check; no independent schema engine run; no re-reading of captured publisher bodies; entailment is bounded human comparison of visible strings against retained accepted statements; no URL liveness/network check; no independent full working-data inventory check; no Git/status/HEAD/log/readback or `.git` postcondition investigation.
+- W34 child stdout/supervision shows exit 0 and materialization; overall run state is `REAL_SURFACE_ONLY_FAILED` from the separate SP postcondition and remains unchanged. No semantic record, approval, quality/audit/adoption/publication pass, State write or advancement is claimed.

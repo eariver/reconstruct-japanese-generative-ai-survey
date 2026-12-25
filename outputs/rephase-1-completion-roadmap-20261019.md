@@ -1,5 +1,7 @@
 # Reconstruction 完了ロードマップ — 2026-10-19 再計画
 
+**CURRENT 2026-12-25:** [読者surface修復評価](rephase-1-reader-repair-assessment.md)・[表示](reader-surfaces-0ba0018d/README.md)・[完了判断全文](../notes/rephase-1-reader-repair-20261223/astra-closeout-resolution.md)（root作成中）・[§§13–16](../notes/rephase-1-reader-repair-20261223/astra-resolution.md)・[独立post調査](../notes/rephase-1-reader-repair-20261223/independent-real-post-review.md)・独立final surfaces／documentary binding（実在まで保留）。最終surfaceはW34 R3（B1/B2修正済み）、SP R2はrun01のindex stat-cacheのみのliteral postfailure後byte-exact保持。作業copy `.rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work`（tool 0ba0018d、12,363ファイル）。両版DRAFT_COMPLETE、Preview保留。次は独立の正式pre-TeX exact semantic review、その後Git index cache・receipt replay・PDF等のguard付きsource pass（surface再実行なし）。TinyTeXはPATH外に可視・smoke未実施。通常Git・readback・commit・pushなし。Human Commit Point。以下は履歴。
+
 **CURRENT 2026-12-23:** [入力設計と実データ照合](rephase-1-reader-integration-assessment.md)完了。[次工程](../notes/rephase-1-reader-integration-20261222/astra-closeout-resolution.md)は既存生成経路の限定修復。実PDF・品質検証は未完了。Human Commit Point。以下は履歴。
 
 **CURRENT 2026-12-22:** [原稿案と照合結果](rephase-1-reader-publication-assessment.md)。両版DRAFT_COMPLETEで[生成処理の課題](../notes/rephase-1-reader-publication-20261221/astra-closeout-resolution.md)を特定。次は出典と読者向け表現の統合、実際の組版・視覚検証はその後。全体NOT_READY。Human Commit Point。以下は履歴。

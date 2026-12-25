@@ -1,0 +1,36 @@
+# Renewal correction — additive evidence correction (2026-12-23 UTC)
+
+Scope: additive correction to this renewal evidence directory for the two owned files in `.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work`. Earlier files (`implementation-notes.md`, `source-pins.json`, `test-evidence.json`, `repair-finish-evidence.json`) and all earlier logs remain byte-preserved as history. Where they conflict with this file, this file is authoritative for the current source and current runs; no earlier file was overwritten.
+
+## Current owned-file pins
+
+- `.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_versioned_renewal_source_v2.py` — 156491 bytes, 2242 lines, SHA256 `747e536b2af9d0e7cee51d2bd4f0910cdd49fa36f1b43dfa3c155d638a4b0863`.
+- `.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_renewal.py` — 77716 bytes, 1563 lines, SHA256 `c7151ece9f810cb6a0ae20a85b65ce0a4627edbcb714727f92a831baf3e1cc4a`.
+- No `__pycache__`/`.pyc` entries are present in candidate-work. Only these two owned files were edited in candidate-work.
+
+## What changed in this correction
+
+1. **Longform renewal ordering (R1):** the detached Longform branch builds and validates ordered Draft packages/results, calls archive authorization before projection, verifies the Evidence acceptance binding, then derives `selected_ids` only from authorized ordered specs and only then projects records. Actual seed test mutates the archive with an extra block, rehashes the logical prior fixture chain, and proves `block coverage differs` with `_longform_records_content` never called.
+2. **Renewal session pins/reverify (R3):** session pins now cover Supplement Raw paths, X manifest/profile/task/Raw inputs, Discovery marker/raw, Evidence/Screening package/contract/prompt/task/result/card/batch/result inputs, Edition View files, static config/schema/prompt dependencies, an explicit 39-module helper-code closure, and 77 referenced data/schema/prompt files; this static closure is pinned immediately after `_session_from_basis` before prior receipt/checkpoint/scope/history/content helpers run. `sess.reverify()` is called after Discovery, X, bridge, drafting, route prepare/records, and route validation points. A post-bridge X-Raw mutation and a post-bridge helper-code mutation both refuse with `pinned file changed during call`; restoring bytes gives a healthy control.
+3. **Actual renewal session/proof evidence (R4):** the mocked synthetic renewal session/proof tests were removed from the current test file. Four actual inert-seed tests now exercise the real session path:
+   - Weekly and Longform actual `load_renewal_accepted_authority` session returns the reviewed reader bytes and original refs; the real `verify_renewal_source_proof` returns `CURRENT_PROOF_VALID`; a mutated proof closure row is refused with `BASIS_CURRENT_TOOL_DRIFT`.
+   - Longform malformed archive negative refuses before record projection.
+   - Weekly post-bridge Raw drift and helper-code drift negative checks.
+4. **Portable tests retained:** optional real-R2 helper parity tests remain gated on absolute `JGAS_READER_INTEGRATION_INPUTS`; portable synthetic Weekly/Longform tests use temp roots and repository schema files with no fixed author paths, no parent-depth lookup, and clean skips when optional capabilities are absent.
+
+## Current runs (candidate-work unless stated)
+
+- `logs/renewal-correction-tests-20261223T164853Z.log` — env `JGAS_READER_INTEGRATION_INPUTS` set to the absolute R2 packet; `9 tests`, `OK`, `46.277s`, exit 0; log SHA256 `a388ac378f92f0f8ebe9463721a57b9c2f63964faa9f42324d471f5395476172`.
+- `logs/renewal-correction-tests-source-only-20261223T165020Z.log` — run from a clean source-only copy of candidate-work (766 files; no `.git`, `.rephase-1-editorial-runtime`, `notes`, or `sources`), env unset; `9 tests`, `OK (skipped=7)` in `0.683s`, exit 0; log SHA256 `030a84a50c07714bf82c83e3a0aba86feadba8674131728ec533db7e43b130f8`. Coverage: 2 portable tests executed; 3 optional real-R2 tests skipped by env gate; 4 seed tests skipped because the inert seed capability is absent. This is clean portability evidence, not executed coverage of skipped tests.
+- `logs/phase-s-focused-regressions-20261223T165014Z.log` — four existing PhaseS tests run separately with `/tmp/opencode` scratch only: Scope exact predicates Weekly (5.105s) and Longform (4.118s), LayerB full reused positive Weekly (7.875s), LayerB stale closure/U mismatch Weekly (3.814s); all `OK`, exit 0; log SHA256 `e6579264114c12cfd5da8139f5cfb6d82d2096e1588ba59eebb2813388dca5b1`.
+- Earlier logs `logs/renewal-correction-tests-20261223T164411Z.log`, `logs/renewal-correction-tests-source-only-20261223T164516Z.log`, and `logs/phase-s-focused-regressions-20261223T164549Z.log` are pre-final-refactor history (before the static pin closure was moved earlier); they are preserved and superseded by the 164853/165020/165014 logs above.
+- **Preserved non-passing full PhaseS attempt:** `logs/phase-s-after-renewal-correction-20261223T164021Z.log` (`18 tests`, `FAILED (errors=11)`, log SHA256 `d3d2ac0b58a4f2e0354890ff255c0b88d240fac5ca132903fce949715204d275`). The log records transient `OSError: [Errno 122] Disk quota exceeded` while copying Scratch fixtures, and two `TestPhaseSHighU` public-State validation errors about `publication set build-record toolchain executable must be an existing file`. This full run is not counted as passing and is not attributed to this edit; only the separately rerun four focused tests above are claimed.
+
+## Superseded historical claims / limitations
+
+- `repair-finish-evidence.json` claims a 10-test suite with mocked session dispatch and proof-rejection tests, and says full positive renewal proof validation was outside scope. Those statements describe the earlier pre-correction suite; the current suite has 9 tests, actual seed session/positive-proof both routes, and no mocked renewal-session positive. Its old claims must not be counted for current evidence.
+- `implementation-notes.md`, `test-evidence.json`, and `source-pins.json` are earlier 7-test/10-test history and contain stale coverage/pin/claim wording; this additive correction supersedes them for current counts, pins, and coverage.
+- Tests use inert synthetic PhaseS bootstrap seeds (actual isolated fixture Git and real validators/session/surface/proof code), not a live Production/State/approval, not a real PDF/TeX build, and not genuine Human review. No live API, project writer, reconstruct Git/readback/commit, network, subagents, or new candidate commit occurred.
+- Optional real-R2 tests exercise content-helper parity/negatives on real R2 packet data; they are not full renewal-session proof tests. Actual renewal proof tests run on the inert fixture seeds.
+- The bootstrap seeds have no `authority_supplement` manifest/Raw, so the actual seeded drift negative uses X Raw plus helper-code drift. Supplement Raw pinning is implemented in production code but no seeded authority_supplement drift test exists.
+- No full existing PhaseS suite pass and no broad existing test-suite pass is claimed; only the four focused PhaseS tests above and the renewal tests listed above passed.

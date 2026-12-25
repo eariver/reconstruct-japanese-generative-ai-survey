@@ -1,0 +1,85 @@
+{
+  "schema": "reader-repair-renewal-additive-correction-v1",
+  "recorded_at_utc": "2026-12-23T16:49:00Z",
+  "supersedes_historical_claims_in": [
+    "repair-finish-evidence.json",
+    "implementation-notes.md",
+    "test-evidence.json",
+    "source-pins.json"
+  ],
+  "owned_files": [
+    {
+      "path": ".rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/scripts/survey_versioned_renewal_source_v2.py",
+      "bytes": 156491,
+      "lines": 2242,
+      "sha256": "747e536b2af9d0e7cee51d2bd4f0910cdd49fa36f1b43dfa3c155d638a4b0863"
+    },
+    {
+      "path": ".rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_renewal.py",
+      "bytes": 77716,
+      "lines": 1563,
+      "sha256": "c7151ece9f810cb6a0ae20a85b65ce0a4627edbcb714727f92a831baf3e1cc4a"
+    }
+  ],
+  "current_runs": [
+    {
+      "log": "logs/renewal-correction-tests-20261223T164853Z.log",
+      "log_sha256": "a388ac378f92f0f8ebe9463721a57b9c2f63964faa9f42324d471f5395476172",
+      "tests": 9,
+      "result": "OK",
+      "elapsed_seconds_reported": 46.277,
+      "exit_code": 0,
+      "env": "JGAS_READER_INTEGRATION_INPUTS set to absolute notes/rephase-1-reader-integration-20261222 packet",
+      "coverage": "3 optional real-R2 helper parity tests, 2 portable synthetic tests, 4 actual inert-seed renewal tests (Weekly/Longform actual session+positive CURRENT proof+stale proof refusal, Longform malformed archive pre-projection refusal, Weekly post-bridge Raw and helper-code drift refusal)"
+    },
+    {
+      "log": "logs/renewal-correction-tests-source-only-20261223T165020Z.log",
+      "log_sha256": "030a84a50c07714bf82c83e3a0aba86feadba8674131728ec533db7e43b130f8",
+      "tests": 9,
+      "result": "OK (skipped=7)",
+      "elapsed_seconds_reported": 0.683,
+      "exit_code": 0,
+      "scope": "clean source-only copy of candidate-work: 766 files, no .git/.rephase-1-editorial-runtime/notes/sources; env unset; 2 portable tests executed; 3 optional R2 env skips; 4 seed capability skips"
+    },
+    {
+      "log": "logs/phase-s-focused-regressions-20261223T165014Z.log",
+      "log_sha256": "e6579264114c12cfd5da8139f5cfb6d82d2096e1588ba59eebb2813388dca5b1",
+      "tests": 4,
+      "result": "OK",
+      "exit_code": 0,
+      "cases": [
+        "TestPhaseSScope.test_scope_exact_predicates_weekly",
+        "TestPhaseSScope.test_scope_exact_predicates_longform",
+        "TestPhaseSLayerB.test_layerb_full_reused_positive_weekly",
+        "TestPhaseSLayerB.test_stale_closure_and_u_mismatch_weekly"
+      ]
+    }
+  ],
+  "preserved_nonpassing_run": {
+    "log": "logs/phase-s-after-renewal-correction-20261223T164021Z.log",
+    "log_sha256": "d3d2ac0b58a4f2e0354890ff255c0b88d240fac5ca132903fce949715204d275",
+    "tests": 18,
+    "result": "FAILED (errors=11)",
+    "observed_causes": [
+      "transient OSError [Errno 122] Disk quota exceeded during Scratch fixture copies",
+      "two TestPhaseSHighU public State validation errors: publication set build-record toolchain executable must be an existing file"
+    ],
+    "claim": "preserved only; not counted as passing and not attributed to this edit; focused four tests separately passed"
+  },
+  "implemented": [
+    "Longform renewal archive authorization before record projection; selected_ids derived only from authorized ordered specs",
+    "Session pin/reverify immediately after _session_from_basis (before prior/checkpoint/scope/history/content helpers) for supplement Raw, X manifest/profile/task/Raw, Discovery marker/raw, Evidence/Screening contract/package/task/result/card/batch/result inputs, views, schemas/prompts/config, 39 helper-code closure modules, 77 data dependency files",
+    "Actual inert-seed Weekly/Longform session+surface+positive CURRENT proof and stale-proof refusal tests",
+    "Actual Longform malformed archive pre-projection refusal test",
+    "Actual Weekly post-bridge Raw drift and helper-code drift refusal tests with restored healthy control",
+    "Clean source-only portability run and focused PhaseS regression run"
+  ],
+  "limitations": [
+    "Inert synthetic fixture tests use actual validators/session/proof code but are not live Production, genuine approval, PDF/TeX build, semantic/visual review, or adoption",
+    "Optional real-R2 tests are helper parity/negatives only, not full renewal-session proof on real R2",
+    "Bootstrap seeds lack authority_supplement manifest/Raw; supplement Raw pinning is implemented but actual seeded drift negative uses X Raw and helper-code drift",
+    "No full PhaseS suite or broad existing-suite pass is claimed; full PhaseS attempt preserved as EDQUOT/HighU environment failure",
+    "No live APIs, writer, reconstruct Git/readback/commit, network, subagents, or new candidate commit used"
+  ],
+  "history_note": "164411/164516/164549 logs are pre-final static-pin-placement history; 164853/165020/165014 logs are current"
+}

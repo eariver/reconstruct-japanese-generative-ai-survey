@@ -1,0 +1,822 @@
+{
+ "authorization": "notes/rephase-1-reader-repair-20261223/astra-resolution.md \u00a79 (with \u00a77/\u00a78 controls)",
+ "environment": {
+  "GIT_CONFIG_GLOBAL": "/dev/null",
+  "GIT_CONFIG_NOSYSTEM": "1",
+  "GIT_NO_LAZY_FETCH": "1",
+  "GIT_OPTIONAL_LOCKS": "0",
+  "HOME_unchanged": "/home/eariver",
+  "PYTHON": "3.14.4 /usr/bin/python3",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "PYTHONNOUSERSITE_present": false,
+  "PYTHONUSERBASE": "/home/eariver/.local",
+  "TMPDIR": ".rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/tmp",
+  "dependencies_visible_at_v3_precheck": {
+   "jsonschema": "4.23.0",
+   "pypdf": "6.16.2",
+   "user_site_base": "/home/eariver/.local"
+  },
+  "git_override_vars_present": [],
+  "python_B": true
+ },
+ "evidence_sha256": {
+  "data/longform-renewal-basis.json": {
+   "bytes": 26766,
+   "sha256": "3f880413bb653cfd1c3e2c3d0e2286a47cbde3f99213138f2b79179409d991df"
+  },
+  "data/longform-renewal-source-proof.json": {
+   "bytes": 25654,
+   "sha256": "8d9e8adf0a1abff9e1c8687d6435848ec5fd68be29597ed0e4a0cd6279a3c275"
+  },
+  "data/weekly-renewal-basis.json": {
+   "bytes": 26874,
+   "sha256": "4ad4bacbf017efe0d96cc75f1ca419f966c248640376064717c76fdfb729af1c"
+  },
+  "data/weekly-renewal-source-proof.json": {
+   "bytes": 25745,
+   "sha256": "d735f1308ad44389fea09ec4e76de7cd6bc83f1d614aa10db2065d7e5f371447"
+  },
+  "raw/longform-candidate-before.json": {
+   "bytes": 370,
+   "sha256": "573a5b80b7adf6f254a4182ddc7673f7bb89e10f0a91e2dec9cf54f7e1bfab56"
+  },
+  "raw/longform-closure-classification.json": {
+   "bytes": 48030,
+   "sha256": "eb7232e6673a83396cbcdcbd5cf8cf755f0f673002ab03afd9d314901e644dd4"
+  },
+  "raw/longform-drift-refusal.txt": {
+   "bytes": 108,
+   "sha256": "d48318bc5dd24ca10d001c82d8b78a0dc821e10ff84e5a6c1d06890a6bf71353"
+  },
+  "raw/longform-drift.json": {
+   "bytes": 2207,
+   "sha256": "2236e56d950176f35c682aff4f110054388ad5f4999f34467d69e0f24619b6bf"
+  },
+  "raw/longform-fixture.json": {
+   "bytes": 8520,
+   "sha256": "b70f1a6409450e2d73561c1f7ebcff003dff1d993b06c9c487f0933e398071fd"
+  },
+  "raw/longform-loaded-modules.json": {
+   "bytes": 4768,
+   "sha256": "c7405c11005df5b26205d6495c65e459ff10cbce0d01e2fb61d0ad2574118a3b"
+  },
+  "raw/longform-positive.json": {
+   "bytes": 1830,
+   "sha256": "33d8843d430eb3bc7e31419f7c246deb8e3d545eca204b7aa27f11ff3f5d3e13"
+  },
+  "raw/longform-post-checks.json": {
+   "bytes": 813,
+   "sha256": "d10ab197625e90b61a15de5efcfa850a94bd9d1c6b0660e9426a4c3da47b46c1"
+  },
+  "raw/longform-restore-positive.json": {
+   "bytes": 980,
+   "sha256": "1088bc07c27d3a5e8db9c9369c9e97a22a5f345cd1772bb2209a757d50c2be0c"
+  },
+  "raw/longform-run.log": {
+   "bytes": 244,
+   "sha256": "286b21e942b042a0f77a22e6cc1b2efc45c0d5eb61f23630bbdf498ea67bd8da"
+  },
+  "raw/longform-session.json": {
+   "bytes": 1562,
+   "sha256": "4de4304ea7b4cd11b87018ddcb8b39d9cb1ccd558faff632f4445b2fe198bfa1"
+  },
+  "raw/longform-summary.json": {
+   "bytes": 13314,
+   "sha256": "222d6b320d3b3d0afc684e822a6b007a25df19f9f316d141bb85ab3ef8fd3e24"
+  },
+  "raw/preflight-static.json": {
+   "bytes": 2722,
+   "sha256": "66c48544869416de837c010063d75d11fc369acca75eb6e24b8f876f202a7744"
+  },
+  "raw/weekly-candidate-before.json": {
+   "bytes": 370,
+   "sha256": "573a5b80b7adf6f254a4182ddc7673f7bb89e10f0a91e2dec9cf54f7e1bfab56"
+  },
+  "raw/weekly-closure-classification.json": {
+   "bytes": 48015,
+   "sha256": "1daa08e59b9139c94fad9548daf0df1d2f763fcad419484967ed6a8e21423b50"
+  },
+  "raw/weekly-drift-refusal.txt": {
+   "bytes": 106,
+   "sha256": "ab3596637de69feae8c0fb5c3ce79b11d1d7a031ae875511cec3df8b2e547d57"
+  },
+  "raw/weekly-drift.json": {
+   "bytes": 2196,
+   "sha256": "f47b7a7cc5ed698e7ac55905a8e8f2ef8c2ebe118c7396d4367176abc582c615"
+  },
+  "raw/weekly-fixture.json": {
+   "bytes": 8490,
+   "sha256": "6bff7a1c5f3d2ba1be9c480be7bf61cf53943d425e81e76fac035d2d6e41c95a"
+  },
+  "raw/weekly-loaded-modules.json": {
+   "bytes": 4756,
+   "sha256": "7744b9fd51c7a40ffbe6251cc018516c4a0d06fa669777ce6ac1b7fc1625de60"
+  },
+  "raw/weekly-positive.json": {
+   "bytes": 1831,
+   "sha256": "e7e542b9a7ef8f922316e1724ab34ba6e959fdf9474f808e8538fe0f0ef9ad18"
+  },
+  "raw/weekly-post-checks.json": {
+   "bytes": 809,
+   "sha256": "9a7fba5acdd33020a2201d60a9d690d178f5b02c25df61ffda902dcf10f2f4f3"
+  },
+  "raw/weekly-restore-positive.json": {
+   "bytes": 977,
+   "sha256": "eb1f91c918f5618529e03084881199fba19a7821435dfdc9eb48c80dc2f03364"
+  },
+  "raw/weekly-run.log": {
+   "bytes": 242,
+   "sha256": "3fa867b89bd21cb8aa2dba948a3c29ed7e2b06d33d629a4c9f8fa7ed5842b54d"
+  },
+  "raw/weekly-session.json": {
+   "bytes": 1525,
+   "sha256": "1ea912ba50046d822695eb2455e17412ef702f95e8eca9f1f4884a8b930206c4"
+  },
+  "raw/weekly-summary.json": {
+   "bytes": 13253,
+   "sha256": "4f315f16e630bc1ba1506e7904e920941a2365c4bce74ea35252f73d47886a2c"
+  }
+ },
+ "harness": {
+  "bytes": 58521,
+  "path": ".rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/run_current_proof.py",
+  "sha256": "e1505da69c9bc991d20c9132b56b5ad51f2dfaad193c0578071610fac893a22e"
+ },
+ "limits": [
+  "Synthetic inert PhaseS bootstrap seeds (2026-W37/wk-boot-1 and SP001/lf-boot-1), legacy authored input, not real W34/SP working data and not new-format R2 authorship.",
+  "R2 operational inputs were not read or consumed; no real publication/State/Gate mutation; no TeX/PDF build, semantic/visual review, genuine Human approval, or adoption.",
+  "No reconstruct Git/status/HEAD/readback, no network, no installs, no subagents, no config/HOME changes; fresh isolated fixture DB copies only."
+ ],
+ "manifest": {
+  "intended_files": 782,
+  "path": "notes/rephase-1-reader-repair-20261223/source-epoch/expected782.json",
+  "rows": 782,
+  "sha256": "23afb2afaefea1dc5aa9b6607659a1548f0f05b8f32919e48a0d227c1902195f"
+ },
+ "operation": "current-proof-v4",
+ "preflight_static": {
+  "path": "raw/preflight-static.json",
+  "script_path": ".rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/preflight_static.py",
+  "script_sha256": "d4ad41e2405a54c9741502a58e30520c360043b915a8905d754acab63b3ca911",
+  "sha256": "66c48544869416de837c010063d75d11fc369acca75eb6e24b8f876f202a7744"
+ },
+ "prior_failures_preserved": [
+  "notes/rephase-1-reader-repair-20261223/current-proof/FAILURE.md",
+  "notes/rephase-1-reader-repair-20261223/current-proof-v2/FAILURE.md",
+  "notes/rephase-1-reader-repair-20261223/current-proof-v3/FAILURE.md"
+ ],
+ "routes": {
+  "longform": {
+   "basis": {
+    "bytes": 26766,
+    "current_tool_epoch_closure_len": 70,
+    "current_tool_epoch_commit": "bb2645a5d49129cbc5fcc20552ea8c85f0d28ca4",
+    "file_sha256": "3f880413bb653cfd1c3e2c3d0e2286a47cbde3f99213138f2b79179409d991df",
+    "issue_id": "SP001",
+    "path": "sources/SP001/publication/v2/editorial-corrections/lf-boot-1/renewals/reader-current-proof-longform-20261225t112000z/renewal-basis.json",
+    "prior_record_ref": {
+     "path": "sources/SP001/publication/v2/publication-surface-revalidation-r1.json",
+     "sha256": "2bd14fc72491efb30bd0b137960c9b72058f86eb3e1c1bd0b17e068736f38c7e"
+    },
+    "prior_selected_ref": {
+     "path": "sources/SP001/publication/v2/editorial-corrections/lf-boot-1/publication/publication-set.json",
+     "sha256": "b890d1b8c0b998cf6983f2a45974ea0ee1cc3789a43b87f51b78995ae8a59940"
+    },
+    "publication_profile": "LONGFORM_SPECIAL",
+    "renewal_id": "reader-current-proof-longform-20261225t112000z",
+    "research_profile": "THEMATIC",
+    "reviewed_reader_ref": {
+     "path": "sources/SP001/publication/v2/editorial-corrections/lf-boot-1/reader-surface-input-v2.json",
+     "sha256": "e5105b317d65fb7d805520a3dbfe9b973141f241c02cb70c3a9e3dbd9a1a5c12"
+    },
+    "route": "LONGFORM_GENERATED_V1",
+    "self_sha256": "9f5c78f048aed25ba1e84f2e21d8ef04430a06b2d4d3b77ec9e66ebfe8e80c01"
+   },
+   "closure_scope": {
+    "control_roots": {
+     "directory_roots": [
+      ".github/workflows",
+      "config",
+      "schemas",
+      "scripts"
+     ],
+     "file_like_entries_count": 81,
+     "file_like_expected782_mismatches": [],
+     "literal_paths_count": 85,
+     "paths_sha256": "4598a2f8cb59ca606943597af737040d20bd8f3d8574a141b59dba0a050a80ad"
+    },
+    "current_family": "G76",
+    "g76_family_definition": {
+     "dm022_7_files_present": true,
+     "pipeline_list_length": 76,
+     "pipeline_unique": 76,
+     "quality_list_length": 3,
+     "renewal_7_files_present": true
+    },
+    "pipeline_contract_files": {
+     "all_in_expected782": true,
+     "count": 76,
+     "list_sha256": "a3ed87360ea3ca45b7a8963e28654e171029f22c0c833e625ce58727dc6b735d",
+     "quality_count": 3,
+     "unique": 76
+    },
+    "renewal_closure": {
+     "all_rows_match_expected782": true,
+     "basis_closure_equals_proof_expected_names": true,
+     "freeze_changed_paths_in_this_route_closure": [
+      {
+       "closure_sha256": "5ec24c97614c8fc2bf1a85b1d48fb68657fbf0d3cbc6a6a6f04d284a5df17de1",
+       "expected782_sha256": "5ec24c97614c8fc2bf1a85b1d48fb68657fbf0d3cbc6a6a6f04d284a5df17de1",
+       "match": true,
+       "path": "schemas/longform-reader-input-v2.schema.json"
+      },
+      {
+       "closure_sha256": "1d168549035bc232fde7732525e4d292163ce89a14fb2ac6ca6aa9fd009c5be3",
+       "expected782_sha256": "1d168549035bc232fde7732525e4d292163ce89a14fb2ac6ca6aa9fd009c5be3",
+       "match": true,
+       "path": "scripts/survey_agent_control_v2.py"
+      },
+      {
+       "closure_sha256": "7485767dae4e51d4a1a78c2b71fe09930697e68c1ab268fc4a16be2da62a1638",
+       "expected782_sha256": "7485767dae4e51d4a1a78c2b71fe09930697e68c1ab268fc4a16be2da62a1638",
+       "match": true,
+       "path": "scripts/survey_evidence_v2.py"
+      },
+      {
+       "closure_sha256": "4171b5ea5a0611d9e3a24dacc533cb61d09838b6fc9ce9146409bb34f8237a0d",
+       "expected782_sha256": "4171b5ea5a0611d9e3a24dacc533cb61d09838b6fc9ce9146409bb34f8237a0d",
+       "match": true,
+       "path": "scripts/survey_longform_derivation_v2.py"
+      },
+      {
+       "closure_sha256": "3717c4f1c93a8cf1b6fe1f84e56235abbe8f381eda8951a8400dfd99cdf82312",
+       "expected782_sha256": "3717c4f1c93a8cf1b6fe1f84e56235abbe8f381eda8951a8400dfd99cdf82312",
+       "match": true,
+       "path": "scripts/survey_longform_generated_v2.py"
+      },
+      {
+       "closure_sha256": "386f30a558be8366d972738e410dc2bbc38c6bff2738fab46ea3ad50f3ce2a3e",
+       "expected782_sha256": "386f30a558be8366d972738e410dc2bbc38c6bff2738fab46ea3ad50f3ce2a3e",
+       "match": true,
+       "path": "scripts/survey_longform_semantic_publication_v2.py"
+      },
+      {
+       "closure_sha256": "1fda4ed21405a21fb3d2dc5ff2529cca2d658debb993e8cf37591294ad612923",
+       "expected782_sha256": "1fda4ed21405a21fb3d2dc5ff2529cca2d658debb993e8cf37591294ad612923",
+       "match": true,
+       "path": "scripts/survey_reader_surface_gate_v2.py"
+      },
+      {
+       "closure_sha256": "747e536b2af9d0e7cee51d2bd4f0910cdd49fa36f1b43dfa3c155d638a4b0863",
+       "expected782_sha256": "747e536b2af9d0e7cee51d2bd4f0910cdd49fa36f1b43dfa3c155d638a4b0863",
+       "match": true,
+       "path": "scripts/survey_versioned_renewal_source_v2.py"
+      },
+      {
+       "closure_sha256": "03c37c60b37c2858dff0c4592ba92381cd8e23c0879a8d78be713e713fb4bd72",
+       "expected782_sha256": "03c37c60b37c2858dff0c4592ba92381cd8e23c0879a8d78be713e713fb4bd72",
+       "match": true,
+       "path": "scripts/survey_weekly_derivation_v2.py"
+      }
+     ],
+     "other_route": "WEEKLY_GENERATED_V2",
+     "other_route_count": 70,
+     "route": "LONGFORM_GENERATED_V1",
+     "row_count": 70,
+     "total_bytes": 3705154,
+     "union_count": 73,
+     "union_rows_match_expected782": true,
+     "union_total_bytes": 3730437
+    },
+    "replay_rows": {
+     "longform_receipt_current_closure_count": 41,
+     "note": "Route receipt replay closures (36 weekly / 41 longform) and staged replay code_deps (70/route) are distinct projections; only renewal closure rows are the proof dependency_closure.",
+     "staged_route_code_deps_count": 70,
+     "staged_route_code_deps_equals_renewal_closure_set": true,
+     "weekly_receipt_current_closure_count": 36
+    }
+   },
+   "drift_refusal": {
+    "expected782_sha256": "4171b5ea5a0611d9e3a24dacc533cb61d09838b6fc9ce9146409bb34f8237a0d",
+    "mutated_bytes": 124596,
+    "mutated_sha256": "2b9f28ceacc88cff5e8be71d78a57531750cab3728646ab2cb45d8da1299b72b",
+    "original_bytes": 124524,
+    "original_sha256": "4171b5ea5a0611d9e3a24dacc533cb61d09838b6fc9ce9146409bb34f8237a0d",
+    "proof_file_sha256_after": "8d9e8adf0a1abff9e1c8687d6435848ec5fd68be29597ed0e4a0cd6279a3c275",
+    "proof_file_sha256_before": "8d9e8adf0a1abff9e1c8687d6435848ec5fd68be29597ed0e4a0cd6279a3c275",
+    "proof_file_unchanged": true,
+    "refusal": {
+     "code": "BASIS_CURRENT_TOOL_DRIFT",
+     "detail": "proof closure drift: scripts/survey_longform_derivation_v2.py",
+     "error_type": "RenewalSourceError",
+     "str": "BASIS_CURRENT_TOOL_DRIFT: proof closure drift: scripts/survey_longform_derivation_v2.py"
+    },
+    "target": "scripts/survey_longform_derivation_v2.py"
+   },
+   "fixture": {
+    "commit_metadata": {
+     "author": "OpenCode Reader Current Proof Operator <opencode-reader-current-proof@example.invalid>",
+     "author_date": "2026-12-25T20:22:30+09:00",
+     "commit_date": "2026-12-25T20:22:30+09:00",
+     "committer": "OpenCode Reader Current Proof Operator <opencode-reader-current-proof@example.invalid>",
+     "head": "bb2645a5d49129cbc5fcc20552ea8c85f0d28ca4",
+     "parents": "721a04d85532d7855f3e54cc411f5847c787726e",
+     "subject": "reader current proof longform: isolated synthetic fixture exact 782 source snapshot from expected782 (not public)",
+     "tree": "75e88b111a18e99d08a9d8e58d4fc5177171c154"
+    },
+    "fixture_root": ".rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/longform/fixture-longform-20261225t112000z-vuun2ooc",
+    "git_independence": {
+     "active_hooks": [],
+     "alternates_absent": true,
+     "commondir_absent": true,
+     "config_worktree_absent": true,
+     "fixture_object_files_link_count_gt_one": 0,
+     "fixture_object_inodes_shared_with_seed": 0,
+     "git_dir_not_symlink": true,
+     "git_dir_verified": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/longform/fixture-longform-20261225t112000z-vuun2ooc/work/.git",
+     "origin_inert_example_invalid": true,
+     "toplevel_verified": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/longform/fixture-longform-20261225t112000z-vuun2ooc/work"
+    },
+    "head": "bb2645a5d49129cbc5fcc20552ea8c85f0d28ca4",
+    "issue_id": "SP001",
+    "parent": "721a04d85532d7855f3e54cc411f5847c787726e",
+    "proposal_namespace": "sources/SP001/publication/v2/editorial-corrections/lf-boot-1",
+    "seed": ".rephase-1-editorial-runtime/versioned-renewal-bootstrap-20261023T194449Z/bootstrap-longform",
+    "source_paths_count": 782,
+    "staged_changed_count": 126,
+    "staged_changed_paths_sha256": "6f268ba31bdcb98f7fec8b0c6de170ca900cfcaf396d9c84284cb8167cb2e7ff",
+    "tree": "75e88b111a18e99d08a9d8e58d4fc5177171c154",
+    "work": ".rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/longform/fixture-longform-20261225t112000z-vuun2ooc/work"
+   },
+   "loaded_modules": {
+    "fixture_work_realpath": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/longform/fixture-longform-20261225t112000z-vuun2ooc/work",
+    "key_modules": {
+     "scripts.survey_editorial_staged_source_v2": "scripts/survey_editorial_staged_source_v2.py",
+     "scripts.survey_longform_derivation_v2": "scripts/survey_longform_derivation_v2.py",
+     "scripts.survey_longform_generated_v2": "scripts/survey_longform_generated_v2.py",
+     "scripts.survey_production_v2": "scripts/survey_production_v2.py",
+     "scripts.survey_versioned_renewal_history_v2": "scripts/survey_versioned_renewal_history_v2.py",
+     "scripts.survey_versioned_renewal_source_v2": "scripts/survey_versioned_renewal_source_v2.py",
+     "scripts.survey_weekly_derivation_v2": "scripts/survey_weekly_derivation_v2.py"
+    },
+    "outside_fixture": [],
+    "phase_s_helper": {
+     "copy_path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/helpers/test_versioned_renewal_source_phase_s.py",
+     "copy_sha256": "b52692c34488c251678fc4723fe18fcac110b0f0d153b31e1ebb64ad2352112a",
+     "source_path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_versioned_renewal_source_phase_s.py",
+     "source_sha256": "b52692c34488c251678fc4723fe18fcac110b0f0d153b31e1ebb64ad2352112a"
+    },
+    "scripts_modules_count": 36,
+    "scripts_namespace_paths": [
+     "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/longform/fixture-longform-20261225t112000z-vuun2ooc/work/scripts"
+    ]
+   },
+   "positive": {
+    "CURRENT_PROOF_VALID": true,
+    "basis_file_sha256": "3f880413bb653cfd1c3e2c3d0e2286a47cbde3f99213138f2b79179409d991df",
+    "basis_rel": "sources/SP001/publication/v2/editorial-corrections/lf-boot-1/renewals/reader-current-proof-longform-20261225t112000z/renewal-basis.json",
+    "basis_self_sha256": "9f5c78f048aed25ba1e84f2e21d8ef04430a06b2d4d3b77ec9e66ebfe8e80c01",
+    "closure_len": 70,
+    "current_family": "G76",
+    "fixture_head": "bb2645a5d49129cbc5fcc20552ea8c85f0d28ca4",
+    "issue_id": "SP001",
+    "proof_file_sha256": "8d9e8adf0a1abff9e1c8687d6435848ec5fd68be29597ed0e4a0cd6279a3c275",
+    "proof_file_unchanged_during_positive": true,
+    "proof_rel": "sources/SP001/publication/v2/editorial-corrections/lf-boot-1/renewals/reader-current-proof-longform-20261225t112000z/renewal-source-proof.json",
+    "proof_self_sha256": "5afce9fa4bfc3e2f059b7adcfae83394d68794caf622498486dd1132f12065fd",
+    "records_len": 1,
+    "renewal_id": "reader-current-proof-longform-20261225t112000z",
+    "route": "LONGFORM_GENERATED_V1",
+    "surface_canonical_reader_digest": "e5105b317d65fb7d805520a3dbfe9b973141f241c02cb70c3a9e3dbd9a1a5c12",
+    "surface_json_sha256": "e5105b317d65fb7d805520a3dbfe9b973141f241c02cb70c3a9e3dbd9a1a5c12",
+    "wall_seconds": 1.8793169589480385
+   },
+   "post_checks": {
+    "candidate_pycache_or_pyc": [],
+    "candidate_source_782_unchanged": true,
+    "candidate_source_and_state_unchanged": true,
+    "data_copies": {
+     "basis": {
+      "bytes": 26766,
+      "path": "notes/rephase-1-reader-repair-20261223/current-proof-v4/data/longform-renewal-basis.json",
+      "sha256": "3f880413bb653cfd1c3e2c3d0e2286a47cbde3f99213138f2b79179409d991df"
+     },
+     "proof": {
+      "bytes": 25654,
+      "path": "notes/rephase-1-reader-repair-20261223/current-proof-v4/data/longform-renewal-source-proof.json",
+      "sha256": "8d9e8adf0a1abff9e1c8687d6435848ec5fd68be29597ed0e4a0cd6279a3c275"
+     }
+    },
+    "fixture_git_object_link_all_one": true,
+    "fixture_head_unchanged": true,
+    "fixture_pycache_or_pyc": [],
+    "fixture_source_782_matches_expected782_after_restore": true,
+    "fixture_source_status_clean_after_restore": true
+   },
+   "proof": {
+    "bytes": 25654,
+    "dependency_closure_len": 70,
+    "disposition": "REUSED_TARGETS",
+    "file_sha256": "8d9e8adf0a1abff9e1c8687d6435848ec5fd68be29597ed0e4a0cd6279a3c275",
+    "path": "sources/SP001/publication/v2/editorial-corrections/lf-boot-1/renewals/reader-current-proof-longform-20261225t112000z/renewal-source-proof.json",
+    "proof_file_sha_before_positive": "8d9e8adf0a1abff9e1c8687d6435848ec5fd68be29597ed0e4a0cd6279a3c275",
+    "reader_digest": "e5105b317d65fb7d805520a3dbfe9b973141f241c02cb70c3a9e3dbd9a1a5c12",
+    "self_sha256": "5afce9fa4bfc3e2f059b7adcfae83394d68794caf622498486dd1132f12065fd",
+    "trio_digest": "417a63ce85dd9b2a3f822cdddb227ce55fa0f2d9f73beaf9c5ec347786f98ee9"
+   },
+   "restore_positive": {
+    "CURRENT_PROOF_VALID": true,
+    "basis_file_sha256": "3f880413bb653cfd1c3e2c3d0e2286a47cbde3f99213138f2b79179409d991df",
+    "basis_file_unchanged": true,
+    "closure_len": 70,
+    "current_family": "G76",
+    "fixture_head": "bb2645a5d49129cbc5fcc20552ea8c85f0d28ca4",
+    "proof_file_sha256_after": "8d9e8adf0a1abff9e1c8687d6435848ec5fd68be29597ed0e4a0cd6279a3c275",
+    "proof_file_sha256_before": "8d9e8adf0a1abff9e1c8687d6435848ec5fd68be29597ed0e4a0cd6279a3c275",
+    "proof_rel": "sources/SP001/publication/v2/editorial-corrections/lf-boot-1/renewals/reader-current-proof-longform-20261225t112000z/renewal-source-proof.json",
+    "restored_bytes": 124524,
+    "restored_equals_original": true,
+    "restored_matches_expected782": true,
+    "restored_sha256": "4171b5ea5a0611d9e3a24dacc533cb61d09838b6fc9ce9146409bb34f8237a0d",
+    "route": "LONGFORM_GENERATED_V1",
+    "same_proof_no_reseal": true,
+    "target": "scripts/survey_longform_derivation_v2.py",
+    "wall_seconds": 1.8634144510142505
+   },
+   "session": {
+    "accepted_refs_equal_basis": true,
+    "accepted_refs_len": 11,
+    "authored_refs_equal_basis": true,
+    "authored_refs_len": 2,
+    "canonical_reader_bytes_match_reviewed": true,
+    "canonical_reader_digest": "e5105b317d65fb7d805520a3dbfe9b973141f241c02cb70c3a9e3dbd9a1a5c12",
+    "has_records": true,
+    "has_surface": true,
+    "new_format_authorship_exercised_by_seed": false,
+    "r2_reference_input_not_read_or_consumed": true,
+    "r2_reference_input_path": "notes/rephase-1-reader-integration-20261222/longform-input-r2.json",
+    "real_operational_input_used": false,
+    "records_len": 1,
+    "records_type": "dict",
+    "reviewed_reader_path": "sources/SP001/publication/v2/editorial-corrections/lf-boot-1/reader-surface-input-v2.json",
+    "reviewed_reader_sha256": "e5105b317d65fb7d805520a3dbfe9b973141f241c02cb70c3a9e3dbd9a1a5c12",
+    "seed_authoring_input_bytes": 5348,
+    "seed_authoring_input_has_reader_body": false,
+    "seed_authoring_input_keys": [
+     "cover",
+     "final_summary",
+     "frontmatter",
+     "issue_id",
+     "longform_revision",
+     "runner",
+     "schema_version"
+    ],
+    "seed_authoring_input_path": "sources/SP001/publication/v2/editorial-corrections/lf-boot-1/authoring-input.json",
+    "seed_authoring_input_sha256": "62112934cfd6cfd7a1ffebc81d847599f174e35db487e92db6e808f707eaea41",
+    "surface_keys": [
+     "bibliography",
+     "cover",
+     "cross_family_synthesis",
+     "final_summary",
+     "format",
+     "frontmatter",
+     "issue_id",
+     "issue_metadata",
+     "packages",
+     "publication_profile",
+     "research_profile",
+     "route",
+     "schema_version",
+     "visible_text"
+    ],
+    "synthetic_inert_seed": true
+   }
+  },
+  "weekly": {
+   "basis": {
+    "bytes": 26874,
+    "current_tool_epoch_closure_len": 70,
+    "current_tool_epoch_commit": "37198863be858f875fd34f421077371eb3630321",
+    "file_sha256": "4ad4bacbf017efe0d96cc75f1ca419f966c248640376064717c76fdfb729af1c",
+    "issue_id": "2026-W37",
+    "path": "sources/2026-W37/publication/v2/editorial-corrections/wk-boot-1/renewals/reader-current-proof-weekly-20261225t112000z/renewal-basis.json",
+    "prior_record_ref": {
+     "path": "sources/2026-W37/publication/v2/publication-surface-revalidation-r1.json",
+     "sha256": "652462887f6a7ce5835f7db83e8d702110209c9ca7ed408d7133baf007145ea6"
+    },
+    "prior_selected_ref": {
+     "path": "sources/2026-W37/publication/v2/editorial-corrections/wk-boot-1/publication/publication-set.json",
+     "sha256": "782c02bb13481384f13511ea1d08fab6dc9f25342d9cc6e5a02b60f0e7da06ff"
+    },
+    "publication_profile": "WEEKLY_MAGAZINE",
+    "renewal_id": "reader-current-proof-weekly-20261225t112000z",
+    "research_profile": "WEEKLY",
+    "reviewed_reader_ref": {
+     "path": "sources/2026-W37/publication/v2/editorial-corrections/wk-boot-1/reader-surface-input-v2.json",
+     "sha256": "b5c52c4083e07d275298a332b9de6db6f7d5e65925d560f54a580f980a40f6f5"
+    },
+    "route": "WEEKLY_GENERATED_V2",
+    "self_sha256": "50a705021f3f6a1d0ee6a20d88525a2fdcf2464e912ebe69680d74580a4adf9b"
+   },
+   "closure_scope": {
+    "control_roots": {
+     "directory_roots": [
+      ".github/workflows",
+      "config",
+      "schemas",
+      "scripts"
+     ],
+     "file_like_entries_count": 81,
+     "file_like_expected782_mismatches": [],
+     "literal_paths_count": 85,
+     "paths_sha256": "4598a2f8cb59ca606943597af737040d20bd8f3d8574a141b59dba0a050a80ad"
+    },
+    "current_family": "G76",
+    "g76_family_definition": {
+     "dm022_7_files_present": true,
+     "pipeline_list_length": 76,
+     "pipeline_unique": 76,
+     "quality_list_length": 3,
+     "renewal_7_files_present": true
+    },
+    "pipeline_contract_files": {
+     "all_in_expected782": true,
+     "count": 76,
+     "list_sha256": "a3ed87360ea3ca45b7a8963e28654e171029f22c0c833e625ce58727dc6b735d",
+     "quality_count": 3,
+     "unique": 76
+    },
+    "renewal_closure": {
+     "all_rows_match_expected782": true,
+     "basis_closure_equals_proof_expected_names": true,
+     "freeze_changed_paths_in_this_route_closure": [
+      {
+       "closure_sha256": "cea487fe781e39d92ce652e44ae6eefcdb7d9eff7e171e1efcbe2536be7a2441",
+       "expected782_sha256": "cea487fe781e39d92ce652e44ae6eefcdb7d9eff7e171e1efcbe2536be7a2441",
+       "match": true,
+       "path": "schemas/reader-surface-input-v2.schema.json"
+      },
+      {
+       "closure_sha256": "1d168549035bc232fde7732525e4d292163ce89a14fb2ac6ca6aa9fd009c5be3",
+       "expected782_sha256": "1d168549035bc232fde7732525e4d292163ce89a14fb2ac6ca6aa9fd009c5be3",
+       "match": true,
+       "path": "scripts/survey_agent_control_v2.py"
+      },
+      {
+       "closure_sha256": "7485767dae4e51d4a1a78c2b71fe09930697e68c1ab268fc4a16be2da62a1638",
+       "expected782_sha256": "7485767dae4e51d4a1a78c2b71fe09930697e68c1ab268fc4a16be2da62a1638",
+       "match": true,
+       "path": "scripts/survey_evidence_v2.py"
+      },
+      {
+       "closure_sha256": "4171b5ea5a0611d9e3a24dacc533cb61d09838b6fc9ce9146409bb34f8237a0d",
+       "expected782_sha256": "4171b5ea5a0611d9e3a24dacc533cb61d09838b6fc9ce9146409bb34f8237a0d",
+       "match": true,
+       "path": "scripts/survey_longform_derivation_v2.py"
+      },
+      {
+       "closure_sha256": "3717c4f1c93a8cf1b6fe1f84e56235abbe8f381eda8951a8400dfd99cdf82312",
+       "expected782_sha256": "3717c4f1c93a8cf1b6fe1f84e56235abbe8f381eda8951a8400dfd99cdf82312",
+       "match": true,
+       "path": "scripts/survey_longform_generated_v2.py"
+      },
+      {
+       "closure_sha256": "1fda4ed21405a21fb3d2dc5ff2529cca2d658debb993e8cf37591294ad612923",
+       "expected782_sha256": "1fda4ed21405a21fb3d2dc5ff2529cca2d658debb993e8cf37591294ad612923",
+       "match": true,
+       "path": "scripts/survey_reader_surface_gate_v2.py"
+      },
+      {
+       "closure_sha256": "747e536b2af9d0e7cee51d2bd4f0910cdd49fa36f1b43dfa3c155d638a4b0863",
+       "expected782_sha256": "747e536b2af9d0e7cee51d2bd4f0910cdd49fa36f1b43dfa3c155d638a4b0863",
+       "match": true,
+       "path": "scripts/survey_versioned_renewal_source_v2.py"
+      },
+      {
+       "closure_sha256": "03c37c60b37c2858dff0c4592ba92381cd8e23c0879a8d78be713e713fb4bd72",
+       "expected782_sha256": "03c37c60b37c2858dff0c4592ba92381cd8e23c0879a8d78be713e713fb4bd72",
+       "match": true,
+       "path": "scripts/survey_weekly_derivation_v2.py"
+      },
+      {
+       "closure_sha256": "a6dd62a69e7071ff1ba008ff876cc72dd31138a468dee14127402b361326364c",
+       "expected782_sha256": "a6dd62a69e7071ff1ba008ff876cc72dd31138a468dee14127402b361326364c",
+       "match": true,
+       "path": "scripts/survey_weekly_semantic_publication_v2.py"
+      }
+     ],
+     "other_route": "LONGFORM_GENERATED_V1",
+     "other_route_count": 70,
+     "route": "WEEKLY_GENERATED_V2",
+     "row_count": 70,
+     "total_bytes": 3678929,
+     "union_count": 73,
+     "union_rows_match_expected782": true,
+     "union_total_bytes": 3730437
+    },
+    "replay_rows": {
+     "longform_receipt_current_closure_count": 41,
+     "note": "Route receipt replay closures (36 weekly / 41 longform) and staged replay code_deps (70/route) are distinct projections; only renewal closure rows are the proof dependency_closure.",
+     "staged_route_code_deps_count": 70,
+     "staged_route_code_deps_equals_renewal_closure_set": true,
+     "weekly_receipt_current_closure_count": 36
+    }
+   },
+   "drift_refusal": {
+    "expected782_sha256": "03c37c60b37c2858dff0c4592ba92381cd8e23c0879a8d78be713e713fb4bd72",
+    "mutated_bytes": 144948,
+    "mutated_sha256": "74438750120799653cbf52d65c6818cc11e4550b692a4253e18aff8501fbd526",
+    "original_bytes": 144876,
+    "original_sha256": "03c37c60b37c2858dff0c4592ba92381cd8e23c0879a8d78be713e713fb4bd72",
+    "proof_file_sha256_after": "d735f1308ad44389fea09ec4e76de7cd6bc83f1d614aa10db2065d7e5f371447",
+    "proof_file_sha256_before": "d735f1308ad44389fea09ec4e76de7cd6bc83f1d614aa10db2065d7e5f371447",
+    "proof_file_unchanged": true,
+    "refusal": {
+     "code": "BASIS_CURRENT_TOOL_DRIFT",
+     "detail": "proof closure drift: scripts/survey_weekly_derivation_v2.py",
+     "error_type": "RenewalSourceError",
+     "str": "BASIS_CURRENT_TOOL_DRIFT: proof closure drift: scripts/survey_weekly_derivation_v2.py"
+    },
+    "target": "scripts/survey_weekly_derivation_v2.py"
+   },
+   "fixture": {
+    "commit_metadata": {
+     "author": "OpenCode Reader Current Proof Operator <opencode-reader-current-proof@example.invalid>",
+     "author_date": "2026-12-25T20:22:13+09:00",
+     "commit_date": "2026-12-25T20:22:13+09:00",
+     "committer": "OpenCode Reader Current Proof Operator <opencode-reader-current-proof@example.invalid>",
+     "head": "37198863be858f875fd34f421077371eb3630321",
+     "parents": "721a04d85532d7855f3e54cc411f5847c787726e",
+     "subject": "reader current proof weekly: isolated synthetic fixture exact 782 source snapshot from expected782 (not public)",
+     "tree": "75e88b111a18e99d08a9d8e58d4fc5177171c154"
+    },
+    "fixture_root": ".rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/weekly/fixture-weekly-20261225t112000z-iswaxh5r",
+    "git_independence": {
+     "active_hooks": [],
+     "alternates_absent": true,
+     "commondir_absent": true,
+     "config_worktree_absent": true,
+     "fixture_object_files_link_count_gt_one": 0,
+     "fixture_object_inodes_shared_with_seed": 0,
+     "git_dir_not_symlink": true,
+     "git_dir_verified": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/weekly/fixture-weekly-20261225t112000z-iswaxh5r/work/.git",
+     "origin_inert_example_invalid": true,
+     "toplevel_verified": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/weekly/fixture-weekly-20261225t112000z-iswaxh5r/work"
+    },
+    "head": "37198863be858f875fd34f421077371eb3630321",
+    "issue_id": "2026-W37",
+    "parent": "721a04d85532d7855f3e54cc411f5847c787726e",
+    "proposal_namespace": "sources/2026-W37/publication/v2/editorial-corrections/wk-boot-1",
+    "seed": ".rephase-1-editorial-runtime/versioned-renewal-bootstrap-20261023T194449Z/bootstrap-weekly",
+    "source_paths_count": 782,
+    "staged_changed_count": 126,
+    "staged_changed_paths_sha256": "6f268ba31bdcb98f7fec8b0c6de170ca900cfcaf396d9c84284cb8167cb2e7ff",
+    "tree": "75e88b111a18e99d08a9d8e58d4fc5177171c154",
+    "work": ".rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/weekly/fixture-weekly-20261225t112000z-iswaxh5r/work"
+   },
+   "loaded_modules": {
+    "fixture_work_realpath": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/weekly/fixture-weekly-20261225t112000z-iswaxh5r/work",
+    "key_modules": {
+     "scripts.survey_editorial_staged_source_v2": "scripts/survey_editorial_staged_source_v2.py",
+     "scripts.survey_longform_derivation_v2": "scripts/survey_longform_derivation_v2.py",
+     "scripts.survey_longform_generated_v2": "scripts/survey_longform_generated_v2.py",
+     "scripts.survey_production_v2": "scripts/survey_production_v2.py",
+     "scripts.survey_versioned_renewal_history_v2": "scripts/survey_versioned_renewal_history_v2.py",
+     "scripts.survey_versioned_renewal_source_v2": "scripts/survey_versioned_renewal_source_v2.py",
+     "scripts.survey_weekly_derivation_v2": "scripts/survey_weekly_derivation_v2.py"
+    },
+    "outside_fixture": [],
+    "phase_s_helper": {
+     "copy_path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/helpers/test_versioned_renewal_source_phase_s.py",
+     "copy_sha256": "b52692c34488c251678fc4723fe18fcac110b0f0d153b31e1ebb64ad2352112a",
+     "source_path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_versioned_renewal_source_phase_s.py",
+     "source_sha256": "b52692c34488c251678fc4723fe18fcac110b0f0d153b31e1ebb64ad2352112a"
+    },
+    "scripts_modules_count": 36,
+    "scripts_namespace_paths": [
+     "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-current-v4-20261225t112000z/weekly/fixture-weekly-20261225t112000z-iswaxh5r/work/scripts"
+    ]
+   },
+   "positive": {
+    "CURRENT_PROOF_VALID": true,
+    "basis_file_sha256": "4ad4bacbf017efe0d96cc75f1ca419f966c248640376064717c76fdfb729af1c",
+    "basis_rel": "sources/2026-W37/publication/v2/editorial-corrections/wk-boot-1/renewals/reader-current-proof-weekly-20261225t112000z/renewal-basis.json",
+    "basis_self_sha256": "50a705021f3f6a1d0ee6a20d88525a2fdcf2464e912ebe69680d74580a4adf9b",
+    "closure_len": 70,
+    "current_family": "G76",
+    "fixture_head": "37198863be858f875fd34f421077371eb3630321",
+    "issue_id": "2026-W37",
+    "proof_file_sha256": "d735f1308ad44389fea09ec4e76de7cd6bc83f1d614aa10db2065d7e5f371447",
+    "proof_file_unchanged_during_positive": true,
+    "proof_rel": "sources/2026-W37/publication/v2/editorial-corrections/wk-boot-1/renewals/reader-current-proof-weekly-20261225t112000z/renewal-source-proof.json",
+    "proof_self_sha256": "db05d581c3d7868dcc0c56b4c5ae97baf08359412c5c0a9e9f85ca35ded8decf",
+    "records_len": 1,
+    "renewal_id": "reader-current-proof-weekly-20261225t112000z",
+    "route": "WEEKLY_GENERATED_V2",
+    "surface_canonical_reader_digest": "b5c52c4083e07d275298a332b9de6db6f7d5e65925d560f54a580f980a40f6f5",
+    "surface_json_sha256": "b5c52c4083e07d275298a332b9de6db6f7d5e65925d560f54a580f980a40f6f5",
+    "wall_seconds": 1.9277989330003038
+   },
+   "post_checks": {
+    "candidate_pycache_or_pyc": [],
+    "candidate_source_782_unchanged": true,
+    "candidate_source_and_state_unchanged": true,
+    "data_copies": {
+     "basis": {
+      "bytes": 26874,
+      "path": "notes/rephase-1-reader-repair-20261223/current-proof-v4/data/weekly-renewal-basis.json",
+      "sha256": "4ad4bacbf017efe0d96cc75f1ca419f966c248640376064717c76fdfb729af1c"
+     },
+     "proof": {
+      "bytes": 25745,
+      "path": "notes/rephase-1-reader-repair-20261223/current-proof-v4/data/weekly-renewal-source-proof.json",
+      "sha256": "d735f1308ad44389fea09ec4e76de7cd6bc83f1d614aa10db2065d7e5f371447"
+     }
+    },
+    "fixture_git_object_link_all_one": true,
+    "fixture_head_unchanged": true,
+    "fixture_pycache_or_pyc": [],
+    "fixture_source_782_matches_expected782_after_restore": true,
+    "fixture_source_status_clean_after_restore": true
+   },
+   "proof": {
+    "bytes": 25745,
+    "dependency_closure_len": 70,
+    "disposition": "REUSED_TARGETS",
+    "file_sha256": "d735f1308ad44389fea09ec4e76de7cd6bc83f1d614aa10db2065d7e5f371447",
+    "path": "sources/2026-W37/publication/v2/editorial-corrections/wk-boot-1/renewals/reader-current-proof-weekly-20261225t112000z/renewal-source-proof.json",
+    "proof_file_sha_before_positive": "d735f1308ad44389fea09ec4e76de7cd6bc83f1d614aa10db2065d7e5f371447",
+    "reader_digest": "b5c52c4083e07d275298a332b9de6db6f7d5e65925d560f54a580f980a40f6f5",
+    "self_sha256": "db05d581c3d7868dcc0c56b4c5ae97baf08359412c5c0a9e9f85ca35ded8decf",
+    "trio_digest": "01bbc9ea4ac8f67bbd46d462fd17cbdc2258a8d034aac08d2c6d76eb54a6939a"
+   },
+   "restore_positive": {
+    "CURRENT_PROOF_VALID": true,
+    "basis_file_sha256": "4ad4bacbf017efe0d96cc75f1ca419f966c248640376064717c76fdfb729af1c",
+    "basis_file_unchanged": true,
+    "closure_len": 70,
+    "current_family": "G76",
+    "fixture_head": "37198863be858f875fd34f421077371eb3630321",
+    "proof_file_sha256_after": "d735f1308ad44389fea09ec4e76de7cd6bc83f1d614aa10db2065d7e5f371447",
+    "proof_file_sha256_before": "d735f1308ad44389fea09ec4e76de7cd6bc83f1d614aa10db2065d7e5f371447",
+    "proof_rel": "sources/2026-W37/publication/v2/editorial-corrections/wk-boot-1/renewals/reader-current-proof-weekly-20261225t112000z/renewal-source-proof.json",
+    "restored_bytes": 144876,
+    "restored_equals_original": true,
+    "restored_matches_expected782": true,
+    "restored_sha256": "03c37c60b37c2858dff0c4592ba92381cd8e23c0879a8d78be713e713fb4bd72",
+    "route": "WEEKLY_GENERATED_V2",
+    "same_proof_no_reseal": true,
+    "target": "scripts/survey_weekly_derivation_v2.py",
+    "wall_seconds": 1.9811783320037648
+   },
+   "session": {
+    "accepted_refs_equal_basis": true,
+    "accepted_refs_len": 11,
+    "authored_refs_equal_basis": true,
+    "authored_refs_len": 2,
+    "canonical_reader_bytes_match_reviewed": true,
+    "canonical_reader_digest": "b5c52c4083e07d275298a332b9de6db6f7d5e65925d560f54a580f980a40f6f5",
+    "has_records": true,
+    "has_surface": true,
+    "new_format_authorship_exercised_by_seed": false,
+    "r2_reference_input_not_read_or_consumed": true,
+    "r2_reference_input_path": "notes/rephase-1-reader-integration-20261222/weekly-input-r2.json",
+    "real_operational_input_used": false,
+    "records_len": 1,
+    "records_type": "dict",
+    "reviewed_reader_path": "sources/2026-W37/publication/v2/editorial-corrections/wk-boot-1/reader-surface-input-v2.json",
+    "reviewed_reader_sha256": "b5c52c4083e07d275298a332b9de6db6f7d5e65925d560f54a580f980a40f6f5",
+    "seed_authoring_input_bytes": 634,
+    "seed_authoring_input_has_reader_body": false,
+    "seed_authoring_input_keys": [
+     "cover",
+     "final_summary",
+     "frontmatter",
+     "issue_id",
+     "runner",
+     "schema_version"
+    ],
+    "seed_authoring_input_path": "sources/2026-W37/publication/v2/editorial-corrections/wk-boot-1/authoring-input.json",
+    "seed_authoring_input_sha256": "6cde6624f7a2c4f1cc69804e93c95e2f33ad1fcb7f7a7f21f93195a273ddbcc4",
+    "surface_keys": [
+     "bibliography",
+     "closing_synthesis",
+     "cover",
+     "final_summary",
+     "frontmatter",
+     "issue_id",
+     "issue_metadata",
+     "packages",
+     "publication_profile",
+     "research_profile",
+     "route",
+     "schema_version",
+     "visible_text"
+    ],
+    "synthetic_inert_seed": true
+   }
+  }
+ },
+ "scratch_root": ".rephase-1-editorial-runtime/reader-current-v4-20261225t112000z",
+ "status": "BOTH_ROUTES_POSITIVE_DRIFT_REFUSAL_RESTORE_POSITIVE"
+}

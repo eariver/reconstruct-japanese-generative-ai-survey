@@ -1,5 +1,7 @@
 # J-GAS reconstruction — Re:Phase continuation
 
+**CURRENT 2026-12-25 — 最終reader surface・Human Commit Point。** [完了判断全文](../notes/rephase-1-reader-repair-20261223/astra-closeout-resolution.md)（root作成中）・[実行判断 §§13–16](../notes/rephase-1-reader-repair-20261223/astra-resolution.md)・[独立post調査](../notes/rephase-1-reader-repair-20261223/independent-real-post-review.md)・独立final surfaces／documentary binding（実在まで保留）・[評価](../outputs/rephase-1-reader-repair-assessment.md)・[表示](../outputs/reader-surfaces-0ba0018d/README.md)。最終surfaceはW34 R3（B1/B2修正済み）、SP R2はrun01のindex stat-cacheのみのliteral postfailure後byte-exact保持。作業先 `.rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work`（tool 0ba0018d、12,363ファイル）。両版DRAFT_COMPLETE、Preview保留。次は独立の正式pre-TeX exact semantic review、その後Git index cache・receipt replay・PDF等のguard付きsource pass（surface再実行なし）。TinyTeXはPATH外に可視・smoke未実施。通常Git・readback・commit・pushなし。以下は履歴。
+
 ## 2026-12-23 — 本文・出典の入力設計を確認
 
 [完了判断全文と実装範囲 §3](../notes/rephase-1-reader-integration-20261222/astra-closeout-resolution.md)・[R2入力と照合結果](../outputs/rephase-1-reader-integration-assessment.md)。次は承認済みの作業データを保持した独立copyで既存の両生成経路を修復する。両版DRAFT_COMPLETE、Preview保留。Human Commit Point。以下は履歴。

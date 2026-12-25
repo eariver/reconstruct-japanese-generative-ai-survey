@@ -1,0 +1,54 @@
+{
+  "packet": "notes/rephase-1-reader-repair-20261223/longform/correction",
+  "candidate_work": ".rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work",
+  "real_r2_input_packet": "notes/rephase-1-reader-integration-20261222",
+  "real_r2_input": {
+    "path": "notes/rephase-1-reader-integration-20261222/longform-input-r2.json",
+    "bytes": 223592,
+    "sha256": "0947cf7ede5b067d9e74e1ad54e3e6b819564ed26b1041862451f48b54f95af8"
+  },
+  "owned_source_pins": [
+    {
+      "path": "scripts/survey_longform_derivation_v2.py",
+      "bytes": 107106,
+      "sha256": "fdf5a2b54cf6788cfa18ef653fa4f37bf0d66e2e11fa4aa80f9007e9426f368c"
+    },
+    {
+      "path": "scripts/survey_longform_generated_v2.py",
+      "bytes": 48891,
+      "sha256": "3717c4f1c93a8cf1b6fe1f84e56235abbe8f381eda8951a8400dfd99cdf82312"
+    },
+    {
+      "path": "schemas/longform-reader-input-v2.schema.json",
+      "bytes": 11117,
+      "sha256": "5ec24c97614c8fc2bf1a85b1d48fb68657fbf0d3cbc6a6a6f04d284a5df17de1"
+    },
+    {
+      "path": "tests/test_reader_integration_longform.py",
+      "bytes": 80166,
+      "sha256": "9ec7b034beed6c30479dc51196b48b7883da28bd967a5788b6a3c4c3b510f7f7"
+    },
+    {
+      "path": "scripts/survey_longform_semantic_publication_v2.py",
+      "bytes": 36224,
+      "sha256": "4d235a388955dcedd34d6a7dc5ac7761f9fc91de8bc723eb11f68cec6a229195",
+      "status": "unchanged"
+    }
+  ],
+  "corrections": {
+    "F1": "Portable tests use tests/test_reader_integration_longform.py and explicit JGAS_READER_INTEGRATION_INPUTS absolute packet gating; no parents[4]/reconstruct path; missing clone fixtures skip cleanly.",
+    "F4": "Base-source explicit selection requires exact task source_id membership plus url/source_class/title/published_at match; no URL/class fallback; claim/verification support and resolver time remain mandatory.",
+    "F5": "Longform surface validation now enforces package-local qualifier/deck/glance/narrative/timeline/synthesis/boundary/note coverage, cross-family selected-union coverage, bibliography cited-DID closure, primary URL equality, and no uncited subjects; render_main fails closed on the same coverage violations.",
+    "F7": "Actual R2 scanner clean control, all 21 positive selection assertions, portable scanner clean control, requested negatives, clean-clone smoke/missing-fixture skip checks, and existing derivation/scanner regression runs preserved."
+  },
+  "evidence_logs": [
+    "longform-portable-final-20261224T004000Z.log",
+    "longform-actual-r2-final-20261224T004000Z.log",
+    "longform-clean-clone-portable-final-20261224T004500Z.log",
+    "longform-clean-clone-missing-fixtures-final-20261224T004500Z.log",
+    "existing-longform-derivation-final-20261224T004500Z.log",
+    "existing-reader-surface-gate-final-20261224T005500Z.log",
+    "reader-integration-scanner-20261224T003000Z.log",
+    "existing-longform-publication-integration-final-20261224T005500Z.log"
+  ]
+}

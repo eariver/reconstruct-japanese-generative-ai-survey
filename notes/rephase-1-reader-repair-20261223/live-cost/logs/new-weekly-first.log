@@ -1,0 +1,18 @@
+setUpClass (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (tests.test_reader_integration_live.ReaderLivePrearchFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 204, in setUpClass
+    cls.weekly_fixture = _prepare_draft_complete_fixture(cls, "WEEKLY", "reader-live-weekly")
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-repair-20261223T135441Z/candidate-work/tests/test_reader_integration_live.py", line 133, in _prepare_draft_complete_fixture
+    testcase.addCleanup(helper.doCleanups)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+TypeError: TestCase.addCleanup() missing 1 required positional argument: 'function'
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.001s
+
+FAILED (errors=1)
