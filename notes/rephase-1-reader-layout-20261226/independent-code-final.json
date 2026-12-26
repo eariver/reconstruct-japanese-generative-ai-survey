@@ -1,0 +1,288 @@
+{
+  "schema": "rephase-1-reader-layout-independent-code-final-v1",
+  "packet": "notes/rephase-1-reader-layout-20261226",
+  "role": "independent technical reviewer per workspace AGENTS.md role contract and notes/rephase-1-reader-layout-20261226/astra-resolution.md §4",
+  "date_utc": "2026-12-26",
+  "boundaries": {
+    "git_commands": 0,
+    "project_imports": 0,
+    "tex_commands": 0,
+    "network": false,
+    "subagents": false,
+    "runtime_or_source_edits": 0,
+    "scratch": "/tmp/opencode/reader-layout-indep-review-20261226",
+    "wrote_only": [
+      "notes/rephase-1-reader-layout-20261226/independent-code-final.md",
+      "notes/rephase-1-reader-layout-20261226/independent-code-final.json"
+    ]
+  },
+  "verdict": "PASS_FOR_ISOLATED_TOOL_EPOCH",
+  "verdict_scope": "isolated development tool-epoch candidate; qualified by explicit limits; not visual acceptance and not formal source/Gate/State/Publication authority",
+  "visual_opinion_separate": true,
+  "visual_acceptance": "NOT_ASSESSED_BY_THIS_CODE_REVIEW",
+  "review_basis": {
+    "candidate_root": ".rephase-1-editorial-runtime/reader-layout-20261226T042637Z/candidate-work",
+    "baseline_root": ".rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work",
+    "resolution": "notes/rephase-1-reader-layout-20261226/astra-resolution.md",
+    "prior_independent_code": "notes/rephase-1-reader-layout-20261226/independent-code.md",
+    "weekly_recheck": "notes/rephase-1-reader-layout-20261226/weekly-recheck.md",
+    "special_recheck": "notes/rephase-1-reader-layout-20261226/special-recheck.md",
+    "special_final": "notes/rephase-1-reader-layout-20261226/special-final.md",
+    "renewal": "notes/rephase-1-reader-layout-20261226/renewal.md",
+    "prior_tests": "notes/rephase-1-reader-layout-20261226/tests/README.md",
+    "current_tests": "notes/rephase-1-reader-layout-20261226/tests-final/README.md",
+    "independent_visual_r1": "notes/rephase-1-reader-layout-20261226/independent-dev-visual.md"
+  },
+  "expected782_verification": {
+    "path": "notes/rephase-1-reader-repair-20261223/source-epoch/expected782.json",
+    "file_bytes": 196567,
+    "file_sha256": "23afb2afaefea1dc5aa9b6607659a1548f0f05b8f32919e48a0d227c1902195f",
+    "intended_files": 782,
+    "rows": 782,
+    "baseline_rows_match": 782,
+    "baseline_missing": 0,
+    "candidate_rows_match": 776,
+    "candidate_missing": 0,
+    "candidate_mismatch_rows": 6,
+    "candidate_mismatch_paths": [
+      "scripts/survey_longform_generated_v2.py",
+      "scripts/survey_weekly_derivation_v2.py",
+      "templates/survey/jgaisurvey.sty",
+      "tests/test_reader_integration_longform.py",
+      "tests/test_reader_integration_renewal.py",
+      "tests/test_reader_integration_weekly.py"
+    ],
+    "candidate_mismatches_equal_six_delta": true,
+    "baseline_restored_working_set": {
+      "files": 12365,
+      "dirs": 276,
+      "total_bytes": 350468565,
+      "omitted_prior_r3_output_files": 11,
+      "prior_r3_output_files_preserved_in_readonly_baseline": true
+    },
+    "candidate_worktree": {
+      "files": 12365,
+      "dirs": 276,
+      "total_bytes": 350497515,
+      "delta_bytes": 28950,
+      "symlinks": 0,
+      "nonregular": 0,
+      "pycache_or_pyc": 0
+    }
+  },
+  "six_delta_paths": [
+    {
+      "path": "templates/survey/jgaisurvey.sty",
+      "baseline_bytes": 6569,
+      "baseline_sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec",
+      "baseline_mode": "0o664",
+      "expected782_match_baseline": true,
+      "candidate_bytes": 6620,
+      "candidate_sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11",
+      "candidate_mode": "0o664",
+      "matches_latest_docs_and_tests_final_pins": true,
+      "summary": "shared style: xurl after biblatex, Urlmuskip=0mu, biburlbigskip=0mu, AtBeginBibliography raggedright; unchanged since weekly-recheck/special-final"
+    },
+    {
+      "path": "scripts/survey_weekly_derivation_v2.py",
+      "baseline_bytes": 144876,
+      "baseline_sha256": "03c37c60b37c2858dff0c4592ba92381cd8e23c0879a8d78be713e713fb4bd72",
+      "baseline_mode": "0o664",
+      "expected782_match_baseline": true,
+      "candidate_bytes": 146364,
+      "candidate_sha256": "6cd9736c2ef1de0b483f86d767bd3416e786ac536be2b2ad5166ff897751b884",
+      "candidate_mode": "0o664",
+      "matches_latest_docs_and_tests_final_pins": true,
+      "summary": "existing Weekly renderer: balanced multicols, full-width longtable tables, allowbreak{} whitespace-preserving cell breaks, guards, no twocolumn/onecolumn/non-cover clearpage"
+    },
+    {
+      "path": "scripts/survey_longform_generated_v2.py",
+      "baseline_bytes": 48891,
+      "baseline_sha256": "3717c4f1c93a8cf1b6fe1f84e56235abbe8f381eda8951a8400dfd99cdf82312",
+      "baseline_mode": "0o664",
+      "expected782_match_baseline": true,
+      "candidate_bytes": 53778,
+      "candidate_sha256": "e4e41418bba8beedf3a3909a049a8194edbd2bd076ba5528834e85b2b379cfc9",
+      "candidate_mode": "0o664",
+      "matches_latest_docs_and_tests_final_pins": true,
+      "summary": "existing Longform/Special renderer final V1: measured vbox boxes + SurveyFlushNote macro + height-capped breakable fallbacks, URL punctuation breaks, single ^ allowed/^^ refused, chapter guard, phantomsection, summary/references flow"
+    },
+    {
+      "path": "tests/test_reader_integration_weekly.py",
+      "baseline_bytes": 76751,
+      "baseline_sha256": "eb555d3a863572ea9d087e8b013a5e8145739abbf8c68e8d60373f5413eaa176",
+      "baseline_mode": "0o664",
+      "expected782_match_baseline": true,
+      "candidate_bytes": 87191,
+      "candidate_sha256": "67064416800c10fbad8e74c31e80214f8aabb8bf3ce34b29b9692d2252ee8e79",
+      "candidate_mode": "0o664",
+      "matches_latest_docs_and_tests_final_pins": true,
+      "summary": "updated layout/table/whitespace assertions and 3 pure layout tests including whitespace preservation"
+    },
+    {
+      "path": "tests/test_reader_integration_longform.py",
+      "baseline_bytes": 80166,
+      "baseline_sha256": "9ec7b034beed6c30479dc51196b48b7883da28bd967a5788b6a3c4c3b510f7f7",
+      "baseline_mode": "0o664",
+      "expected782_match_baseline": true,
+      "candidate_bytes": 84385,
+      "candidate_sha256": "bc247524ea16767e3e647ffac44ace666e2f0acaf4be930bb114f4bf6897d881",
+      "candidate_mode": "0o664",
+      "matches_latest_docs_and_tests_final_pins": true,
+      "summary": "layout policy test updated for measured boxes, fallback markers, guards, raw URL preservation, single ^ allow / ^^ refusal"
+    },
+    {
+      "path": "tests/test_reader_integration_renewal.py",
+      "baseline_bytes": 77716,
+      "baseline_sha256": "c7151ece9f810cb6a0ae20a85b65ce0a4627edbcb714727f92a831baf3e1cc4a",
+      "baseline_mode": "0o664",
+      "expected782_match_baseline": true,
+      "candidate_bytes": 85581,
+      "candidate_sha256": "2c09257ab60b9713acbaf35692c0298cdca1240f32bc43e23ce76299dc1fe5eb",
+      "candidate_mode": "0o664",
+      "matches_latest_docs_and_tests_final_pins": true,
+      "summary": "focused test-only update: stale REUSED_TARGETS refusal plus separate-fixture NEW_TARGETS CURRENT_PROOF_VALID and drift refusal/restoration"
+    }
+  ],
+  "independent_code_resolution": {
+    "B1_WEEKLY_TABLE_WHITESPACE_AFTER_SLASH_UNDERSCORE": {
+      "status": "RESOLVED",
+      "code_refs": [
+        "scripts/survey_weekly_derivation_v2.py:2036-2040",
+        "tests/test_reader_integration_weekly.py"
+      ],
+      "fix": "allowbreak{} braced control word preserves following source whitespace for /, \\_, and fullwidth slash; tests cover space, doubled space, tab, newline, no-space and old-marker absence",
+      "evidence": {
+        "pure_recheck": "recheck-weekly-pure-20261226T061200Z/result.json PASS; renderer 6cd9736c..., main 72002cab... 54260 B, 8 allowbreak{} / 0 old, 5 tables/22 rows, 167 cites/57 keys, gate 0 findings",
+        "tests_recheck": "recheck-weekly-tests-20261226T062200Z/result.json PASS: layout 3/3, R2 2/2",
+        "tex_space_jobs": "tex-space-after-20261226T061500Z FAIL preserved (initial fullwidth extraction assumption); tex-space-after-probe-20261226T061800Z preserved; tex-space-after-v2-20261226T062000Z PASS confirmed source and extracted/geometric space retention, 0 log warnings",
+        "smoke_recheck": "smoke-weekly-recheck-20261226T061200Z: 15 pp, PDF 9d3378f9..., log 5ee16aea..., 0 warning counts, pypdf 230 links/63 URI/0 outside"
+      }
+    },
+    "B2_SPECIAL_UNBREAKABLE_HEAD_TAIL_SBOX_OVERFLOW": {
+      "status": "RESOLVED",
+      "code_refs": [
+        "scripts/survey_longform_generated_v2.py:445-660"
+      ],
+      "fix": "measured vbox registers plus single preamble macro; whole/head/tail fallbacks unbox to breakable flow when exceeding textheight-4baselineskip; URL punctuation breaks added; single ^ allowed, literal ^^ refused",
+      "evidence": {
+        "final_v1_normal_smoke": "smoke-final-v1-20261226T1000Z: module e4e41418..., 65 pp, PDF 6f22efc0... 748333 B, main be39d518... 251038 B, bib cc3917cb... unchanged, log adb51914..., 0 overfull/underfull/missing/undefined/rerun, closure/data-real/root/cache true, all steps rc0",
+        "independent_checks": "pypdf 1301 links / 274 URI / 131 unique / 0 zero-rect / 0 outside MediaBox; first TOC/outline target section*.1 = page 2; 1110 checked source fields present; note field order 0 missing; headings 61/labels 10/citations 547/URLs 132 sequences equal baseline",
+        "preserved_stress": "smoke-special-stress6-20261226T0930Z module 1f5ee7eb (same V1 page flow pre-macro-refactor): 71 pp, 0 warnings, 30-point note + 25 supporting rows/URLs, raw % # _ ~ - $, 1677 links / 156 unique URI / 0 outside; final-stress-20261226T1030Z V3 module 4d5d8b6f rejected: 2 overfull vbox, preserved"
+      }
+    },
+    "nonblocking_residuals": [
+      "chapter guard heuristic (16.9pt pitch, capacities 40/49/10/38, [64,...] placeholders); intended input passes all 9 headings same page",
+      "Weekly table-first heading/deck Needspace orphan edge from first review unchanged by whitespace-only follow-up",
+      "literal ^^ URL refusal narrows prior validation domain; single ^ kept; actual input has neither",
+      "shared style bibliography raggedright / xurl-after-biblatex formatting remains a visible shared change; legacy consumers not run"
+    ]
+  },
+  "weekly_recheck_verification": {
+    "renderer_sha256": "6cd9736c2ef1de0b483f86d767bd3416e786ac536be2b2ad5166ff897751b884",
+    "test_sha256": "67064416800c10fbad8e74c31e80214f8aabb8bf3ce34b29b9692d2252ee8e79",
+    "style_sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11",
+    "smoke_job": "smoke-weekly-recheck-20261226T061200Z",
+    "pure_job": "recheck-weekly-pure-20261226T061200Z",
+    "tests_job": "recheck-weekly-tests-20261226T062200Z",
+    "failed_assumption_job_preserved": "tex-space-after-20261226T061500Z",
+    "passing_space_job": "tex-space-after-v2-20261226T062000Z",
+    "baseline_reproduction_preserved": "smoke-weekly-baseline-20261226T044550Z (16 pp, 2 overfull hbox/1 vbox, 1 outside link)",
+    "preservation": "main headings 8/labels 6/citations 83 sequences equal baseline; bibliography c5bdc3f9... unchanged; 0 old allowbreak-space markers"
+  },
+  "special_final_verification": {
+    "selected_variant": "V1 macro refactor + current page flow",
+    "renderer_sha256": "e4e41418bba8beedf3a3909a049a8194edbd2bd076ba5528834e85b2b379cfc9",
+    "test_sha256": "bc247524ea16767e3e647ffac44ace666e2f0acaf4be930bb114f4bf6897d881",
+    "style_sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11",
+    "final_v1_job": "smoke-final-v1-20261226T1000Z",
+    "v1_pages": 65,
+    "v1_main_sha256": "be39d51810c060da3502fa4db4d85ac654ce76f6242177dfb9ca3f86b93680e3",
+    "v1_bib_sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080",
+    "v1_pdf_sha256": "6f22efc05eb6fff9e35e77dc7ecff02db60bc998fc02704f5fea7e923f4aa9f6",
+    "v1_log_sha256": "adb519149a1c9edfe36f14f8e2b3843800de9c8504b3763038a649ab983c59d9",
+    "v2_preserved_rejected": "smoke-final-v2-20261226T1010Z module 13a172c6, 61 pp, report max gap 377.8",
+    "v3_preserved_rejected": "smoke-final-v3-20261226T1020Z module 4d5d8b6f, 60 pp, report max gap 197.0, stress multicols overfull",
+    "final_stress_attempt": "smoke-final-stress-20261226T1030Z module 4d5d8b6f, 65 pp, 2 overfull vbox, 4 zero-rect URI annotations; rejected V3, preserved",
+    "earlier_stress6": "smoke-special-stress6-20261226T0930Z module 1f5ee7eb, 71 pp, 0 warnings, 30 points + 25 supporting rows/URLs, raw %#_~-$ preserved, 1677 links / 156 unique URI / 0 outside",
+    "author_reported_gap_distribution": {
+      "source": "special-final.md dev geometry claims, not a visual opinion or reviewer acceptance",
+      "v1_max_pt": 180.5,
+      "v1_mean_median_pt": [57.8, 59.8],
+      "v1_counts_gt_150_120_100_80": [3, 6, 11, 21],
+      "v1_p23_p47_pt": [9.5, 7.7]
+    }
+  },
+  "renewal_test_verification": {
+    "only_test_path_changed": "tests/test_reader_integration_renewal.py",
+    "production_renewal_scripts_changed": false,
+    "old_seeds_or_proofs_changed": false,
+    "stale_reuse_refusal": "REUSED_TARGETS historical trio verified stale vs current style/render, real proof raises REUSE_TARGET_MISMATCH with style mismatch",
+    "new_targets_positive": "separate fresh fixture RENDER_TARGETS basis with real specs; current render_main/render_bibliography/current style into new renewal namespace; NEW_TARGETS proof returns CURRENT_PROOF_VALID for weekly and longform",
+    "drift_refusal_restoration": "tampered closure row and real renderer byte drift raise BASIS_CURRENT_TOOL_DRIFT; exact restore returns valid",
+    "earlier_renewal_snapshot_note": "renewal.md snapshot used longform fdbde111 and longform test a733b03b before final refactor; current tests-final renewal 9/9 on final tree closes the gap",
+    "current_tests_final_renewal": "9/9 ok including 4 RenewalSeedFixtureTests"
+  },
+  "current_tests": {
+    "job": "tests-final/tests-20261226T073448Z",
+    "runner_result": "PASS exit 0; 59 tests, 59 ok, 0 failures, 0 errors, 0 skipped; 300.172 s",
+    "modules": {
+      "tests.test_reader_integration_weekly": 14,
+      "tests.test_reader_integration_longform": 15,
+      "tests.test_reader_integration_scanner": 10,
+      "tests.test_reader_integration_renewal": 9,
+      "tests.test_reader_integration_live": 11
+    },
+    "snapshot": ".rephase-1-editorial-runtime/reader-layout-regression-20261226T073448Z/candidate-work",
+    "snapshot_equals_current_excluding_4_roots_6_files": true,
+    "snapshot_worktree": {"files": 12359, "dirs": 270, "total_bytes": 349766863},
+    "exclusions": [
+      "sources/2026-W34/publication",
+      "sources/SP-efficient-llm-2026/publication",
+      "sources/2026-W34/execution/reader-repair",
+      "sources/SP-efficient-llm-2026/execution/reader-repair"
+    ],
+    "six_actual_pins_match_current": true,
+    "loaded_scripts_outside_candidate": [],
+    "loaded_tests_outside_candidate": [],
+    "env": "env -i, Python 3.14.4 -B, PYTHONDONTWRITEBYTECODE=1, isolated HOME/TMPDIR/XDG/userbase, GIT_NO_LAZY_FETCH=1, GIT_OPTIONAL_LOCKS=0, GIT_CONFIG_NOSYSTEM=1, GIT_CONFIG_GLOBAL=/dev/null, JGAS_READER_INTEGRATION_INPUTS=notes/rephase-1-reader-integration-20261222",
+    "raw_verified": {
+      "exit": {"bytes": 2, "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"},
+      "meta": {"bytes": 41692, "sha256": "3f2ce9120cb813c71b045bd8a7929aac299aba54662dfba9d6c7883bc936e1ba"},
+      "stderr": {"bytes": 10990, "sha256": "86be6e1530602826d95366b7b6ca18d39f92935b33356c48a47b6e2175d836bc"},
+      "stdout": {"bytes": 2845, "sha256": "b86a0bc3ff9d9b19e477b88dda6c9fb5368c472d581d42fba34cae14c0b059ff"},
+      "pins": {"bytes": 17986, "sha256": "d118a545231f3519d7425a23183d1b8d40049d1be2befcc1e643ed3426d3333e"}
+    },
+    "prior_evidence_preserved": {
+      "tests_README": "historical 58 tests 56 ok 2 errors from stale renewal proof; raw hashes verified; not retried/edited; superseded by renewal test update and tests-final",
+      "renewal_raw": "9/9 pass; raw hashes verified; snapshot key pins match snapshot (longform fdbde111/test a733b03b stale vs current final; closed by tests-final)",
+      "weekly_recheck_evidence_verified": true,
+      "smoke_jobs_verified": true,
+      "optional_prior_failure": "tests/README prior optional actual-R2 publication-exists failure resolved in tests-final via documented fixture exclusions; LongformActualR2Tests 4/4 ok in tests-final"
+    },
+    "reviewer_executed_tests": false,
+    "note": "tests-final raw evidence is external preserved run observed and independently bound to current six-delta snapshot; no project imports/Git/TeX by reviewer"
+  },
+  "source_consumer_replay": {
+    "new_renderer_imports_or_modules": 0,
+    "closure_membership_changed": false,
+    "closure_validated_current": true,
+    "longform_macro_and_boxes": "preamble definitions structural/no reader-visible tokens; current closure/scanner/writer/live/fixture tests pass",
+    "shared_style": "unchanged b1f92004... since weekly-recheck/special-final; shared bibliography formatting remains visible change requiring visual review separately",
+    "replay_hazard": "changed style and renderers invalidate old R3 receipts/tool pins; new committed tool epoch + fresh source receipts/output slots + fresh exact-PDF visual/semantic review required; no old receipt/visual reuse",
+    "formal_authority": "none; development-only smokes/tests; no State/Gate/Candidate/Publication/Release"
+  },
+  "justified_limits": [
+    "visual opinion deliberately separate: independent visual R1 was on older v4/iter6 PDFs and returned CHANGES_REQUIRED for SP whitespace; final V1 bytes have no independent visual acceptance; author-reported gap metrics are dev evidence only",
+    "post-macro-refactor V1 stress not rerun: stress6 was pre-refactor renderer 1f5ee7eb same reported page flow; final stress attempt was rejected V3 module 4d5d8b6f with 2 overfull vbox; preserved",
+    "single ^ accepted/unit-tested and V3 stress compiled; literal ^^ refused narrowing prior URL domain; exotic spaces/unbreakable runs not exhaustively stress-tested",
+    "development/isolated tool-epoch scope only: no formal source output, receipt, tool commit, Gate, State, architecture/publication review, Candidate, Preview, Release; no Git by reviewer",
+    "reviewer boundaries: no project imports/TeX/tests execution; external tests-final raw/meta/pins verified against snapshot identity; read-only PDF artifact inspection used for links/TOC",
+    "nonblocking residual edges: chapter guard heuristic; Weekly table-first heading guard edge; legacy/non-current consumers not run"
+  ],
+  "review_markdown": {
+    "path": "notes/rephase-1-reader-layout-20261226/independent-code-final.md",
+    "bytes": 16206,
+    "sha256": "4a2f4658d6c9313296fde3e835ca3a7c4a8d0c394bb20a141def4bfd4e9bc7f4"
+  }
+}

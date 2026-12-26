@@ -1,0 +1,332 @@
+{
+  "schema": "rephase-1-reader-layout-independent-code-review-v1",
+  "packet": "notes/rephase-1-reader-layout-20261226",
+  "role": "independent technical reviewer per workspace AGENTS.md role contract and notes/rephase-1-reader-layout-20261226/astra-resolution.md §2",
+  "date_utc": "2026-12-26",
+  "boundaries": {
+    "read_only_review": true,
+    "git_commands": 0,
+    "project_imports": 0,
+    "runtime_edits": 0,
+    "network": false,
+    "subagents": false,
+    "scratch_only": "/tmp/opencode/reader-layout-indep-review-20261226",
+    "wrote_only": [
+      "notes/rephase-1-reader-layout-20261226/independent-code.md",
+      "notes/rephase-1-reader-layout-20261226/independent-code.json"
+    ]
+  },
+  "verdict": "CHANGES_REQUIRED",
+  "blocking_finding_ids": [
+    "B1_WEEKLY_TABLE_WHITESPACE_AFTER_SLASH_UNDERSCORE",
+    "B2_SPECIAL_UNBREAKABLE_HEAD_TAIL_SBOX_OVERFLOW"
+  ],
+  "review_basis": {
+    "baseline_root": ".rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work",
+    "candidate_root": ".rephase-1-editorial-runtime/reader-layout-20261226T042637Z/candidate-work",
+    "resolution": "notes/rephase-1-reader-layout-20261226/astra-resolution.md",
+    "setup": "notes/rephase-1-reader-layout-20261226/setup.md",
+    "contract": "notes/rephase-1-reader-layout-20261226/contract.md",
+    "weekly_report": "notes/rephase-1-reader-layout-20261226/weekly.md",
+    "special_report": "notes/rephase-1-reader-layout-20261226/special.md",
+    "dev_tool": "notes/rephase-1-reader-layout-20261226/dev/render_smoke.py"
+  },
+  "inventory": {
+    "baseline_files_excluding_git": 12376,
+    "candidate_files_excluding_git": 12365,
+    "only_baseline_count": 11,
+    "only_candidate_count": 0,
+    "modified_count": 5,
+    "baseline_only_paths": [
+      "sources/2026-W34/publication/v2/interactive-semantic-publication-input.json",
+      "sources/2026-W34/publication/v2/quality/subject-entity-property-binding.json",
+      "sources/2026-W34/publication/v2/validated-source-manifest.json",
+      "sources/SP-efficient-llm-2026/publication/v2/interactive-semantic-publication-input.json",
+      "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+      "surveys/special/efficient-llm-2026/jgaisurvey.sty",
+      "surveys/special/efficient-llm-2026/main.tex",
+      "surveys/special/efficient-llm-2026/references.bib",
+      "surveys/weekly/2026-W34/jgaisurvey.sty",
+      "surveys/weekly/2026-W34/main.tex",
+      "surveys/weekly/2026-W34/references.bib"
+    ],
+    "note": "11 removed paths are the verified prior R3 generated/output additions (W34 6, SP 5) preserved byte-exact in the read-only baseline copy; setup.md reports 11 files and six new directories omitted."
+  },
+  "changed_paths": [
+    {
+      "path": "templates/survey/jgaisurvey.sty",
+      "baseline_sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec",
+      "baseline_bytes": 6569,
+      "candidate_sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11",
+      "candidate_bytes": 6620,
+      "mode": "0o664",
+      "allowed_scope": "shared style template",
+      "summary": "moves xurl after biblatex; Urlmuskip=0mu, biburlbigskip=0mu, AtBeginBibliography raggedright"
+    },
+    {
+      "path": "scripts/survey_weekly_derivation_v2.py",
+      "baseline_sha256": "03c37c60b37c2858dff0c4592ba92381cd8e23c0879a8d78be713e713fb4bd72",
+      "baseline_bytes": 144876,
+      "candidate_sha256": "e3ba287b3f4876e54cd8e449edd043313ac941b28dc4465063972d8c5fc29158",
+      "candidate_bytes": 146361,
+      "mode": "0o664",
+      "allowed_scope": "existing Weekly renderer",
+      "summary": "balanced multicols body, full-width non-floating longtable structured tables with endhead, general p-column widths, table cell allowbreak insertion, local Needspace guards, removed twocolumn/onecolumn and non-cover clearpage, longtable package declaration"
+    },
+    {
+      "path": "scripts/survey_longform_generated_v2.py",
+      "baseline_sha256": "3717c4f1c93a8cf1b6fe1f84e56235abbe8f381eda8951a8400dfd99cdf82312",
+      "baseline_bytes": 48891,
+      "candidate_sha256": "7ac6d7d25af48b71227ce69845162ff7dacd31e619457aa75003b35015589a31",
+      "candidate_bytes": 52254,
+      "mode": "0o664",
+      "allowed_scope": "existing Longform/Special renderer",
+      "summary": "content-heuristic chapter Needspace, phantomsection before front addcontentsline, sbox/minipage note tail policy, local Needspace 5 baselineskip before multicols, summary guard 0.20, bibliography Needspace 0.15 with clearpage/onecolumn removal"
+    },
+    {
+      "path": "tests/test_reader_integration_weekly.py",
+      "baseline_sha256": "eb555d3a863572ea9d087e8b013a5e8145739abbf8c68e8d60373f5413eaa176",
+      "baseline_bytes": 76751,
+      "candidate_sha256": "733d810030db73e62c200776cc9b9d6e027f6a6b656f7c137392978c2376c6b0",
+      "candidate_bytes": 84709,
+      "mode": "0o664",
+      "allowed_scope": "focused layout tests",
+      "summary": "narrow table/multicols/guard assertions and two pure layout tests; adds no new imports"
+    },
+    {
+      "path": "tests/test_reader_integration_longform.py",
+      "baseline_sha256": "9ec7b034beed6c30479dc51196b48b7883da28bd967a5788b6a3c4c3b510f7f7",
+      "baseline_bytes": 80166,
+      "candidate_sha256": "a733b03b850954b55be0f1efe621574ba0a86314ea1dbea2895b43844f958965",
+      "candidate_bytes": 82650,
+      "mode": "0o664",
+      "allowed_scope": "focused layout tests",
+      "summary": "adds one pure layout-policy test; adds stdlib re import"
+    }
+  ],
+  "scope_assessment": {
+    "exactly_five_changed_paths": true,
+    "within_allowed_paths": true,
+    "new_python_modules": 0,
+    "new_renderer_imports": 0,
+    "generated_files_edited": 0,
+    "receipts_surfaces_state_authority_edited": 0,
+    "candidate_work_is_restored_pre_source_working_set": true,
+    "baseline_copy_preserved": true
+  },
+  "blocking_findings": [
+    {
+      "id": "B1_WEEKLY_TABLE_WHITESPACE_AFTER_SLASH_UNDERSCORE",
+      "severity": "BLOCKING",
+      "path": "scripts/survey_weekly_derivation_v2.py",
+      "code_refs": [
+        "scripts/survey_weekly_derivation_v2.py:2036-2040",
+        "scripts/survey_weekly_derivation_v2.py:2066",
+        "scripts/survey_weekly_derivation_v2.py:2080",
+        "tests/test_reader_integration_weekly.py:459",
+        "tests/test_reader_integration_weekly.py:1643-1645"
+      ],
+      "summary": "Table text escaping appends the control word plus space (\\/allowbreak style literal '/\\allowbreak ', '\\_\\allowbreak ', '／\\allowbreak '). TeX consumes following source whitespace after a control word, so valid cell/header text with whitespace immediately after /, _, or ／ loses that visible space.",
+      "isolated_tex_evidence": {
+        "job": "/tmp/opencode/reader-layout-indep-review-20261226/tex-token-test",
+        "current_form": {
+          "A/\\\\allowbreak  B": "A/B",
+          "A\\\\_\\\\allowbreak  B": "A_B"
+        },
+        "fixed_group_form": {
+          "A/\\\\allowbreak{} B": "A/ B",
+          "A\\\\_\\\\allowbreak{} B": "A_ B"
+        },
+        "note": "ASCII slash and escaped underscore verified by lualatex+pdftotext; fullwidth slash uses identical appended control-word form and the same TeX control-word blank-skipping rule."
+      },
+      "intended_input_exposure": "W34 R3 cells: 6 cells contain / or ／, all followed by non-whitespace (Global/Geo, x402/MPP, JetBrains／Slack, Standard/Plus, Adobe/ElevenLabs, etc.); no _ in cells; therefore intended-input dev smoke is clean.",
+      "valid_surface_exposure": "validate_reader_input requires non-empty cell strings only and permits whitespace after / or _.",
+      "test_gap": "Updated tests strip '\\allowbreak ' from source and compare source strings; fixtures use A/B_C & 50% with no whitespace after slash/underscore; source check passes even though TeX drops the space.",
+      "required_action": "Insert a break that does not consume following source whitespace (e.g. \\allowbreak{}) after /, \\_, and ／; add regression fixtures with A/ B, A_ B, A／ B (and newline/tab variants where valid) and verify rendered/extracted text preserves whitespace, not only stripped source.",
+      "blocking": true
+    },
+    {
+      "id": "B2_SPECIAL_UNBREAKABLE_HEAD_TAIL_SBOX_OVERFLOW",
+      "severity": "BLOCKING",
+      "path": "scripts/survey_longform_generated_v2.py",
+      "code_refs": [
+        "scripts/survey_longform_generated_v2.py:460",
+        "scripts/survey_longform_generated_v2.py:568-607",
+        "scripts/survey_longform_generated_v2.py:601-606"
+      ],
+      "summary": "Note head (chronology + all but last point) is an unbreakable minipage, and tail (last point + limitation + URLs) is an unbreakable \\sbox minipage used via \\usebox. The only decision is tail height < 4.5\\baselineskip. There is no height cap against page capacity or fallback to breakable technicalnote flow; for a short tail the whole head+tail becomes one unbreakable minipage. Tall notes, long limitations, many points, many supporting URLs, or long URLs can exceed a page and produce Overfull \\vbox; long unbreakable URL runs can overflow width inside the box. This conflicts with the contract requirement that large cards stay breakable.",
+      "isolated_tex_evidence": {
+        "job": "/tmp/opencode/reader-layout-indep-review-20261226/tex-tall-test",
+        "result": "220-line unbreakable minipage: Overfull \\vbox (1939.56992pt too high) has occurred while \\output is active, PDF 2 pages"
+      },
+      "url_analysis": {
+        "xurl_break_set": "local xurl.sty active \\UrlBreaks covers letters/digits and . @ \\ / ! _ | ; > ] ) , ? & ' + = # : (not long runs of %, ~, -, etc.); \\Urlmuskip=0mu in style",
+        "validation": "_check_render_url rejects control chars, {, }, backslash only; permits spaces and other characters",
+        "sbox_risk": "no width/height guard or fallback; long URL or many supporting URLs can overfull hbox/vbox inside sbox"
+      },
+      "intended_input_exposure": "SP R3 input: 130 notes, all exactly 2 technical points; max point length 158 chars, limitation 138, chronology 69, max URL 113; only 2 notes have one supporting bibliography row; iter6 zero overfull logs do not exercise tall-card or arbitrary-URL stress.",
+      "required_action": "Apply a real fit/height cap including head+tail/page capacity (not only tail<4.5 lines), with breakable technicalnote fallback for oversized cards; ensure arbitrary allowed URLs have legal breaks or are rejected rather than overflowing; add rendered synthetic regressions for many points/long limitation, many supporting URLs, and long/unbreakable URLs, verifying zero overfull hbox/vbox and preservation of all text, order, citations, notes and URLs.",
+      "blocking": true
+    }
+  ],
+  "nonblocking_observations": [
+    {
+      "id": "N1_CHAPTER_GUARD_HEURISTIC",
+      "severity": "NONBLOCKING_LIMITATION",
+      "path": "scripts/survey_longform_generated_v2.py:307-358",
+      "summary": "_chapter_guard_points uses heuristic constants (16.9pt line pitch, capacities 40/49/10/38, '[64,...]' citation placeholders), not TeX-measured geometry; unused visible arg. Intended SP input passes all 9 package headings/theme boxes same page and max guard 418.5pt < textheight 742.6pt. Test only checks >160.0 and monotonic growth for one extra row; general-input under/over-estimation unproven.",
+      "action": "Record as heuristic limitation and cover with rendered checks or conservative bound before general claims."
+    },
+    {
+      "id": "N2_WEEKLY_TABLE_FIRST_HEADING_ORPHAN_RISK",
+      "severity": "NONBLOCKING_EDGE_RISK",
+      "path": "scripts/survey_weekly_derivation_v2.py:2141-2157",
+      "summary": "For a package whose first block is a table, heading/deck are emitted in a multicols block immediately closed before Needspace 0.20 and longtable. If remaining page space is between 0.28 and heading/deck height+0.20, heading/deck can be separated from table by a page break. Pure test checks source structure only, not compiled placement; W34 intended input does not exercise table-first package.",
+      "action": "Verify with rendered table-first regression and adjust guard/grouping if orphan occurs."
+    },
+    {
+      "id": "N3_STYLE_BIBLIOGRAPHY_FORMAT_CHANGE",
+      "severity": "NONBLOCKING_SCOPE_NOTE",
+      "path": "templates/survey/jgaisurvey.sty",
+      "summary": "Shared style moves xurl after biblatex (sets biblatex URL penalties; log shows 'xurl: Set penalties for biblatex'), sets Urlmuskip=0mu, biburlbigskip=0mu, and adds AtBeginBibliography raggedright. Intended current routes compile clean without text loss; legacy/other style consumers not run; bibliography ragged-right is a visible change requiring fresh visual review in new epoch."
+    },
+    {
+      "id": "N4_LEXICAL_SCAN_EVIDENCE",
+      "severity": "NONBLOCKING_EVIDENCE_GAP",
+      "path": "notes/rephase-1-reader-layout-20261226/weekly.md; special.md; dev/render_smoke.py",
+      "summary": "Reports claim surface-gate lexical scan 0 findings, but preserved render_smoke result.json safety_scan only checks forbidden commands/structure counts, not the full survey_reader_surface_gate_v2 LEXICAL_PATTERNS scan. Static inspection found new structural macro names do not match those lexical patterns and are not reader-visible, but no preserved raw gate scan output exists.",
+      "action": "Run actual gate/fidelity lexical checks on the new epoch and preserve raw results."
+    },
+    {
+      "id": "N5_NORMALIZED_PDF_TEXT_METRIC",
+      "severity": "NONBLOCKING_EVIDENCE_NOTE",
+      "path": "notes/rephase-1-reader-layout-20261226/special.md",
+      "summary": "Reported 'normalized PDF text sequence identical to baseline (96,902 chars)' not reproduced by independent pdftotext -raw (100,992 non-whitespace chars; first diff in expected repaginated TOC/page-number text). Independent source-level heading/citation/label/url sequences are identical and all checked fields present.",
+      "action": "Keep as report claim not independently reproduced; rely on source sequence/link/geometry checks and new exact-PDF review."
+    }
+  ],
+  "consumer_replay_assessment": {
+    "new_modules_or_imports_in_renderers": 0,
+    "closure_paths_changed": false,
+    "weekly_closure_guard": "validate_generated_closure unchanged; jgaisurvey/addbibresource counts and input/include refusal pass in dev smoke/tests",
+    "longform_closure_guard": "validate_generated_closure unchanged; parse_longform_blocks heading syntax unchanged and passes in dev smoke/tests",
+    "weekly_main_added_package": "\\usepackage{longtable}; local TinyTeX longtable.sty present (16,761 B, SHA256 d1074f79197cd8dc8bc1bdc546d5844ec2cd876c206b2e5935ede4a2003d51b1); cross-environment/CI availability unproven",
+    "surface_gate_static_check": "mask_tex_comments_and_structural_macros masks fixed structural macros; new layout macro names do not match LEXICAL_PATTERNS and emit no reader-visible text; actual gate scan should be rerun on new epoch",
+    "fidelity_static_check": "headings remain \\section{...}/\\subsection*{...} with identical titles; parse_longform_blocks accepts; visible_chars includes some macro identifiers (SurveyTailBox etc.) but below-target density path is architecture page-count based and intended page count 63 >= target 60",
+    "replay_hazard": "changed shared style and both renderers change deterministic output bytes and all tool-epoch pins; old R3 receipts/outputs cannot replay under new bytes. New committed tool epoch, new source receipts/output slots and fresh exact-PDF visual/semantic review required; no generated/receipt/State/authority edits made or claimed.",
+    "style_other_consumers": "shared style affects legacy/non-current paths (bibliography raggedright, xurl/biblatex penalties); not run per contract; new visual review required."
+  },
+  "preservation_checks": {
+    "weekly_old_new_main_sequence": {
+      "headings": {"old": 8, "new": 8, "equal_sequence": true},
+      "labels": {"old": 6, "new": 6, "equal_sequence": true},
+      "citations": {"old": 83, "new": 83, "equal_sequence": true},
+      "urls": {"old": 0, "new": 0, "equal_sequence": true},
+      "normalized_token_diff": "only removed layout tokens: \\clearpage x3, \\onecolumn x2, \\twocolumn x1; no new content tokens",
+      "bibliography_byte_identical_to_old_r3_generated": true
+    },
+    "special_old_new_main_sequence": {
+      "headings": {"old": 61, "new": 61, "equal_sequence": true},
+      "labels": {"old": 10, "new": 10, "equal_sequence": true},
+      "citations": {"old": 547, "new": 547, "equal_sequence": true},
+      "urls": {"old": 132, "new": 132, "equal_sequence": true},
+      "source_field_checks": "1104 checked fields present (one script listing match was a concatenated cross_table_header list artifact; no missing field)",
+      "bibliography_byte_identical_to_old_r3_generated": true,
+      "rendered_order": "chronology -> technical points -> limitation -> URLs preserved in both branch cases because tail (last point + limitation + URLs) is placed after head points"
+    }
+  },
+  "dev_evidence_verification": {
+    "jobs_verified": [
+      {
+        "job": "smoke-weekly-v4-20261226T051100Z",
+        "route": "weekly",
+        "status": "PDF_ASSEMBLED",
+        "log_qa_status": "PASS",
+        "pages": 15,
+        "module_sha256": "e3ba287b3f4876e54cd8e449edd043313ac941b28dc4465063972d8c5fc29158",
+        "style_sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11",
+        "input_sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a",
+        "main_sha256": "704ee44c0cc832c2c309143aa190349b6c504a20f51c830f1cd1a03446604f85",
+        "bib_sha256": "c5bdc3f950a73001dd55750541810bb380f009e28c7acd23a513c84919dcab46",
+        "pdf_sha256": "4b51d7f25b4300b0665442ed4dbd9942f72630fbf3794114fb50323cc62fc202",
+        "log_sha256": "5ee16aea49f6d546397bf20b7de6ea34db0c395573b84380732b652c33653df5",
+        "counts": {"overfull_hbox": 0, "underfull_hbox": 0, "overfull_vbox": 0, "underfull_vbox": 0, "missing_character": 0, "undefined_references_or_citations": 0, "biblatex_rerun": 0},
+        "steps_rc": [0, 0, 0, 0],
+        "root_inputs_unchanged": true,
+        "data_real_identical": true,
+        "closure_validated": true,
+        "shared_cache_unchanged": true,
+        "bytecode_off": true,
+        "pypdf": {"pages": 15, "annots": 230, "links": 230, "uris": 63, "zero_rect": 0, "outside_mediabox": 0}
+      },
+      {
+        "job": "smoke-special-iter6-20261226T0600Z",
+        "route": "special",
+        "status": "PDF_ASSEMBLED",
+        "log_qa_status": "PASS",
+        "pages": 63,
+        "module_sha256": "7ac6d7d25af48b71227ce69845162ff7dacd31e619457aa75003b35015589a31",
+        "style_sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11",
+        "input_sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411",
+        "main_sha256": "09905c94676d2f8e3bdf777e1ee4781d4ced4d5c536f5632ff803b7feae96859",
+        "bib_sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080",
+        "pdf_sha256": "ad1026b408a703ca8b4d1fd02343e99284334ea49b1d8dbbf350bea3b8c0f8a8",
+        "log_sha256": "0780a1209e28c54d689ea399dde43b7d9c2643d97c3cce790390997f0ae4f532",
+        "counts": {"overfull_hbox": 0, "underfull_hbox": 0, "overfull_vbox": 0, "underfull_vbox": 0, "missing_character": 0, "undefined_references_or_citations": 0, "biblatex_rerun": 0},
+        "steps_rc": [0, 0, 0, 0],
+        "root_inputs_unchanged": true,
+        "data_real_identical": true,
+        "closure_validated": true,
+        "shared_cache_unchanged": true,
+        "bytecode_off": true,
+        "pypdf": {"pages": 63, "annots": 1301, "links": 1301, "uris": 274, "unique_uris_reported": 131, "zero_rect": 0, "outside_mediabox": 0},
+        "first_outline_destination": {"name": "section*.1", "page": 2, "front_heading": "はじめに: 本号の読み方"}
+      }
+    ],
+    "baseline_reproductions": {
+      "weekly_baseline_job": "smoke-weekly-baseline-20261226T044550Z",
+      "weekly_baseline_module_sha256": "03c37c60b37c2858dff0c4592ba92381cd8e23c0879a8d78be713e713fb4bd72",
+      "weekly_baseline_pages": 16,
+      "weekly_baseline_counts": {"overfull_hbox": 2, "overfull_vbox": 1, "outside_mediabox_annotations": 1},
+      "special_baseline_job": "smoke-special-baseline-20261226T0443Z",
+      "special_baseline_module_sha256": "3717c4f1c93a8cf1b6fe1f84e56235abbe8f381eda8951a8400dfd99cdf82312",
+      "special_baseline_pages": 63,
+      "special_baseline_pypdf": {"annots": 1305, "uris": 278, "zero_rect": 4, "outside_mediabox": 0},
+      "preserved_iteration_jobs_count": 12,
+      "no_pycache_or_pyc_in_candidate_work": true,
+      "notes": "All result.json pins match files on disk and reported docs; smoke jobs remain development-only (no State/writer/receipt/Gate/approval/Candidate/Release authority)."
+    }
+  },
+  "test_assessment": {
+    "weekly_reported": "pure ReaderIntegrationWeeklyLayoutTests passed 2/2 per weekly.md; at review draft time updated real R3/fixture and writer assertions were not reported as executed (Git-fixture no-Git boundary; checked against direct renderer output only). A packet tests/raw/ log appeared concurrently during review close from an external process, not authored or relied on here and in progress at close; even if green it does not cover B1/B2 or rendered geometry.",
+    "special_reported": "tests.test_reader_integration_longform: 15 tests, 11 pass + 4 optional actual-R2 skips (0.75s); added pure layout test among passing.",
+    "special_optional_real_r2_reported": "3/4 pass; pre-existing failure tests/test_reader_integration_longform.py:1562 assertFalse((self.source_root/'publication').exists()) because R3-derived copy already contains sources/SP-efficient-llm-2026/publication/v2; line unchanged by diff, not caused by layout edits.",
+    "required_gaps": [
+      "No test for whitespace after /, _, or ／ (B1); current source-strip assertions would not catch TeX space consumption.",
+      "No tall-card, long-limitation, many-points, many-supporting-URL, or arbitrary-long-URL rendered test (B2).",
+      "No committed rendered geometry regression for new Weekly multicols/longtable/Needspace transitions or Special tail/chapter guard; intended-input geometry evidence is smoke-only.",
+      "Updated Weekly real fixture/writer assertions require execution in an environment permitting fixtures before accepting a new tool epoch.",
+      "Actual surface-gate lexical scan and fidelity checks against new bytes should be run and preserved raw in the new epoch."
+    ]
+  },
+  "required_followups": [
+    "Fix B1 (_escape_table_text whitespace preservation) and add rendered/source regression for slash, underscore, fullwidth slash followed by whitespace.",
+    "Fix B2 (bounded breakable head/tail strategy with page-height cap and URL break/validation strategy) and add tall-card/many-point/long-limitation/long-URL/many-URL rendered regressions.",
+    "Add table-first heading rendered regression and resolve/verify Needspace orphan risk if general layouts allow table-first packages.",
+    "Run affected Weekly/Special suites, optional real-R2 environment check, and real gate/fidelity scans on new bytes; preserve raw evidence.",
+    "Then create new committed tool epoch, fresh source receipts/output slots and fresh exact-PDF semantic/visual review; never reuse old R3 receipts/visual verdicts."
+  ],
+  "independent_checks_performed": [
+    "stdlib inventory + SHA256 diff of baseline vs candidate (excluding .git)",
+    "stdlib unified diffs of all five changed paths; code inspection of renderers/style/consumers",
+    "stdlib JSON input analysis (W34 cells/URLs/table shapes; SP notes/points/URLs/packages)",
+    "stdlib preservation check of source fields/headings/labels/citations/URLs old vs new main.tex; bibliography byte comparison",
+    "verified smoke result.json pins/step logs/shared cache/bytecode/no-pycache against files on disk and reports",
+    "read-only pypdf checks for pages/link annotations/URIs/rects and TOC/outline destination; pdftotext extraction",
+    "isolated /tmp lualatex diagnostics for allowbreak whitespace tokenization and overfull unbreakable minipage"
+  ],
+  "review_markdown": {
+    "path": "notes/rephase-1-reader-layout-20261226/independent-code.md",
+    "sha256": "c843a54f4646a61ccd874383b5c98630f7c858fa6fb111cb7cf880382c9ca091"
+  }
+}

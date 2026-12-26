@@ -1,0 +1,12 @@
+Author-side verification exit summary (no repository Git commands in verification scripts):
+
+pre_git_verify attempt 1: exit 1, author checker bug KeyError('key_pins') before any Git command; transcript overwritten by corrected run.
+pre_git_verify attempt 2: exit 0 PRE_GIT_VERIFICATION_PASS (raw written to out/pre-git-verify.{stdout,stderr}).
+staged_verify: exit 0 STAGED_VERIFICATION_PASS.
+pre_commit_verify: exit 0 PRE_COMMIT_VERIFICATION_PASS.
+post_commit_verify attempt 1: exit 1, author checker assertion raw_all_refs_unchanged because diff-before postcheck aborted before post refs snapshot; no Git command run by checker.
+post_commit_verify attempt 2: exit 0 POST_COMMIT_VERIFICATION_PASS.
+git_wrap invocation before first command: exit 2 unknown option 'status' (missing '--'), before Python precheck/Git execution, no raw/index entry created.
+diff-before wrapped command: Git exit 0; wrapper postcheck return 97 due index stat-cache refresh pin; raw/meta saved; not retried.
+All other 36 wrapped Git commands: Git exit 0 and wrapper return 0.
+No force, reset, cleanup, bypass, amend, config change, network, subagents or reconstruct Git command.

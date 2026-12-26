@@ -1,0 +1,188 @@
+{
+  "schema": "rephase-1-reader-layout-interruption-review-v1",
+  "utc": "2026-12-26T08:54:20Z",
+  "status": "W34_SOURCE_INTERRUPTED_UNRECORDED_AFTER_VERIFIED_SP_RECEIPT_READBACK",
+  "scope": "read_only_lightweight_post_crash_triage",
+  "constraints": {
+    "git_commands": false,
+    "network": false,
+    "project_or_runner_imports_or_execution": false,
+    "subagents": false,
+    "retry_or_cleanup_or_runtime_mutation": false,
+    "files_written": [
+      "notes/rephase-1-reader-layout-20261226/interruption-review.md",
+      "notes/rephase-1-reader-layout-20261226/interruption-review-machine.json"
+    ]
+  },
+  "packet": "notes/rephase-1-reader-layout-20261226",
+  "run_dir": "notes/rephase-1-reader-layout-20261226/source-operation/run-source-01",
+  "candidate_work": ".rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+  "steps": {
+    "SP_SOURCE": {
+      "state": "POST_PASS",
+      "data_utc": "2026-12-26T08:31:33Z",
+      "real_utc": "2026-12-26T08:31:36Z",
+      "child_returncode": 0,
+      "timed_out": false,
+      "stderr_bytes": 0,
+      "post_utc": "2026-12-26T08:32:46Z",
+      "raw_present": ["DATA", "marker", "REAL", "stdout", "stderr", "supervision", "post"],
+      "raw_absent": ["failure"]
+    },
+    "SP_RECEIPT_READBACK": {
+      "state": "POST_PASS",
+      "data_utc": "2026-12-26T08:32:55Z",
+      "real_utc": "2026-12-26T08:33:02Z",
+      "child_returncode": 0,
+      "timed_out": false,
+      "stderr_bytes": 0,
+      "post_utc": "2026-12-26T08:33:40Z",
+      "readback_binding_all_match": true,
+      "raw_present": ["DATA", "marker", "REAL", "stdout", "stderr", "supervision", "post"],
+      "raw_absent": ["failure"]
+    },
+    "W34_SOURCE": {
+      "state": "INTERRUPTED_UNRECORDED",
+      "data_status": "DATA_PASS",
+      "data_utc": "2026-12-26T08:33:42Z",
+      "real_status": "REAL_PREFLIGHT_PASS",
+      "real_utc": "2026-12-26T08:33:45Z",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "raw_present": ["DATA", "marker", "REAL", "stdout", "stderr"],
+      "raw_absent": ["supervision", "post", "failure"],
+      "child_outcome_recorded": false
+    },
+    "W34_RECEIPT_READBACK": {
+      "state": "ABSENT",
+      "raw_present": [],
+      "raw_absent": ["DATA", "marker", "REAL", "stdout", "stderr", "supervision", "post", "failure"]
+    }
+  },
+  "run_artifacts": {
+    "run_dir_file_count": 19,
+    "last_mtime_utc": "2026-12-26T08:33:45Z",
+    "run_evidence_present": false,
+    "refusals_dir_present": false,
+    "matching_child_processes": 0
+  },
+  "candidate_work_inventory": {
+    "equals_sp_receipt_readback_post": true,
+    "equals_w34_source_real_preflight_state": true,
+    "worktree": {
+      "count": 12370,
+      "dir_count": 279,
+      "total_bytes": 351091605,
+      "inventory_sha256": "757a35c7ab1bd045142d1ed8730153c0f4172a84246a0c7905bd025f77cebc1f",
+      "content_digest": "a49b362bafba39f238136c564052dccb5395b09a10d308b2d5832516a9f994e3",
+      "dirs_digest": "7cf50da85b7e929516f011598e706b432ea77d77f20b041883cec9bc631d305d",
+      "nodes_meta_digest": "44653e6be9fa1fd7e2cf2c53259aaa0df7c837a92f99111d6d3624cc9c9622d5"
+    },
+    "git": {
+      "count": 3909,
+      "dir_count": 279,
+      "total_bytes": 84156384,
+      "inventory_sha256": "1ee968847d2db0d0f4d6453779cae1144bfe0946775747e163ca9336b9e0b3bf",
+      "content_digest": "e117c2ac07a2327cb81d345fb447382bba0edaa1abd250bc9ef4e237d0e5b162",
+      "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+      "nodes_meta_digest": "39a571263cc18e43e4312f151fde8c4cd56d4b58f92abc73416fe297f710491d"
+    },
+    "index": {
+      "sha256": "7ecf629611a7bc27ae9d7e6a282b0930fc85382328e33daf5a83e8ea40edd54a",
+      "bytes": 2658670,
+      "mode": "0o664",
+      "nlink": 1,
+      "dev": 2050,
+      "ino": 20489341
+    },
+    "components": {
+      "bad_or_symlink_entries": 0,
+      "all_files_nlink_1": true,
+      "duplicate_file_inodes": 0,
+      "all_dirs_mode": "0o775",
+      "worktree_file_mode_counts": {"0o664": 12329, "0o644": 40, "0o775": 1},
+      "git_file_mode_counts": {"0o444": 3870, "0o664": 23, "0o775": 14, "0o600": 2},
+      "all_nodes_dev": 2050,
+      "worktree_nodes_mtime_or_ctime_at_or_after_083340Z": 0,
+      "nodes_meta_equality_covers": ["dev", "ino", "nlink", "mtime_ns", "ctime_ns", "mode", "kind"],
+      "pycache_or_pyc": 0
+    }
+  },
+  "w34_output_slots": {
+    "absent_dirs": [
+      "surveys/weekly",
+      "surveys/weekly/2026-W34",
+      "sources/2026-W34/publication/v2/quality"
+    ],
+    "absent_files": [
+      "surveys/weekly/2026-W34/main.tex",
+      "surveys/weekly/2026-W34/references.bib",
+      "surveys/weekly/2026-W34/jgaisurvey.sty",
+      "sources/2026-W34/publication/v2/interactive-semantic-publication-input.json",
+      "sources/2026-W34/publication/v2/validated-source-manifest.json",
+      "sources/2026-W34/publication/v2/quality/subject-entity-property-binding.json"
+    ],
+    "partial_or_temp_files": 0,
+    "surveys_children": ["special"],
+    "w34_publication_v2_children": ["reader-surface-input-v2.json", "reader-surface-semantic-review-v2.json"]
+  },
+  "sp_replay_evidence": {
+    "source_post_passed": true,
+    "receipt_readback_post_passed": true,
+    "child_returncode": 0,
+    "stdout_matches_plan_spec": true,
+    "readback_binding_all_match": true,
+    "receipt_file_sha256": "e3980a5a3a7ea234ab61dbc48da58faa9d8a05e858f460c6062035c800f8ee40",
+    "receipt_self_sha256": "4a6d81f6e6f140d2bbcbcb4676d8af762ff886fe6007ecca613cd45f1b2c7cc9",
+    "receipt_self_digest_recomputed": true,
+    "review_file_sha256": "b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1",
+    "review_self_sha256_recomputed": "24fb55821187c014e5348b2382e2097e4702139de4be3b45c350f0d0c67e1542",
+    "surface_sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411",
+    "accepted_refs_count": 186,
+    "authored_refs_count": 2,
+    "outputs": {
+      "primary": {"bytes": 251038, "sha256": "be39d51810c060da3502fa4db4d85ac654ce76f6242177dfb9ca3f86b93680e3", "mode": "0o644", "nlink": 1},
+      "bibliography": {"bytes": 28702, "sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080", "mode": "0o644", "nlink": 1},
+      "style": {"bytes": 6620, "sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11", "mode": "0o644", "nlink": 1}
+    },
+    "archive": {"bytes": 224133, "sha256": "647c6e6125269a47e503d9397235188cb529b626274217b7f91a87ad176899aa"},
+    "receipt_manifest": {"bytes": 83597, "sha256": "e3980a5a3a7ea234ab61dbc48da58faa9d8a05e858f460c6062035c800f8ee40"},
+    "current_tools_repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+    "note": "Recorded replay child plus independent read-only byte/self-digest recomputation; no project/runner import or execution by triage."
+  },
+  "guards_and_state": {
+    "preserved_pins_ok": 17,
+    "preserved_pins_total": 17,
+    "sp_state_sha256": "6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed",
+    "w34_state_sha256": "9c105141b584e8d988273452f8ef8e4da82ae4820ddea47e50f88e96aa21fcab",
+    "sp_lifecycle_state": "DRAFT_COMPLETE",
+    "w34_lifecycle_state": "DRAFT_COMPLETE",
+    "state_transition": false,
+    "candidate_git_lock_files": [],
+    "workspace_git_lock_files": [],
+    "candidate_git_db_equals_warmed_baseline": true,
+    "candidate_index_equals_warmed_baseline": true,
+    "markers_present": ["raw-marker-SP-source.json", "raw-marker-SP-receipt-readback.json", "raw-marker-W34-source.json"]
+  },
+  "resources_observation_only": {
+    "cause_inference": false,
+    "root_filesystem": {"device": "/dev/sda2", "type": "ext4", "size": "469G", "used": "160G", "avail": "286G", "use_percent": 36, "inodes_used": 2180513, "inodes_total": 31260672, "inodes_free": 29080159, "inode_use_percent": 7},
+    "tmp_filesystem": {"mount": "/tmp", "type": "tmpfs", "size": "7.5G", "used": "6.3M", "avail": "7.5G", "inodes_used": 58, "inodes_total": 1048576},
+    "tmp_opencode_empty": true,
+    "scratch_run_path_absent": true,
+    "setup_scratch_path_absent": true,
+    "memory_kb": {"MemTotal": 15683240, "MemFree": 6589276, "MemAvailable": 13137244, "SwapTotal": 4194300, "SwapFree": 4194300, "Dirty": 1844, "Writeback": 0},
+    "loadavg": "1.78 1.30 0.68",
+    "uptime_sec": 385.40
+  },
+  "safe_continuation_boundary": {
+    "durable_verified_boundary": "SP_RECEIPT_READBACK POST_PASS exact state",
+    "candidate_work_advanced_into_w34": false,
+    "w34_outputs_present": false,
+    "preserve_run_source_01_raw_files": true,
+    "resume_or_retry_in_place_with_old_plan_or_runner": false,
+    "requires_new_explicit_human_astra_authorization_and_plan": true,
+    "next_unimplemented_operations_if_later_authorized": ["W34_SOURCE", "W34_RECEIPT_READBACK", "section-8 PDF comparison after verified receipt replay"],
+    "stop_here": true
+  }
+}

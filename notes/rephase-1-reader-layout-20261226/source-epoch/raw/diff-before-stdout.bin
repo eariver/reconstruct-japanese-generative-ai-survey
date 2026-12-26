@@ -1,0 +1,1161 @@
+diff --git a/scripts/survey_longform_generated_v2.py b/scripts/survey_longform_generated_v2.py
+index 7b0bec0..2f53885 100644
+--- a/scripts/survey_longform_generated_v2.py
++++ b/scripts/survey_longform_generated_v2.py
+@@ -262,6 +262,8 @@ def _check_render_url(url: Any, label: str) -> str:
+         raise ValueError(f"{label} must be a non-empty URL string")
+     if any(ord(ch) < 32 or ord(ch) == 127 or ch in "{}" or ch == "\\" for ch in url):
+         raise ValueError(f"{label} contains an unsafe URL character")
++    if "^^" in url:
++        raise ValueError(f"{label} contains an unsafe double-caret URL sequence")
+     return url
+ 
+ 
+@@ -304,6 +306,60 @@ def _check_optional_arg(label: str, value: Any) -> str:
+     return str(value)
+ 
+ 
++_NOTE_LINE_PITCH_PT = 16.9
++
++
++def _display_units(text: str) -> float:
++    return sum(1.0 if ord(ch) > 127 else 0.5 for ch in text)
++
++
++def _wrap_line_count(text: str, capacity: float) -> int:
++    units = _display_units(text)
++    if units <= 0:
++        return 0
++    count = int(units / capacity)
++    if units - count * capacity > 1e-9:
++        count += 1
++    return max(1, count)
++
++
++def _citation_display_placeholder(ids: Any) -> str:
++    if not isinstance(ids, (list, tuple)) or not ids:
++        return ""
++    return "[" + ", ".join(["64"] * len(ids)) + "]"
++
++
++def _chapter_guard_points(package: dict[str, Any], visible: dict[str, Any]) -> float:
++    headline_lines = _wrap_line_count(str(package.get("headline", "")), 40.0)
++    deck_text = str(package.get("deck", ""))
++    if package.get("deck_discovery_ids"):
++        deck_text += " " + _citation_display_placeholder(package["deck_discovery_ids"])
++    deck_lines = _wrap_line_count(deck_text, 49.0)
++    qualifier_lines = 0
++    qualifier = package.get("deck_qualifier")
++    if isinstance(qualifier, dict):
++        qualifier_text = str(qualifier.get("text", ""))
++        if qualifier.get("discovery_ids"):
++            qualifier_text += " " + _citation_display_placeholder(qualifier["discovery_ids"])
++        qualifier_lines = _wrap_line_count(qualifier_text, 49.0)
++    theme_lines = 0
++    for row in package.get("theme_at_a_glance", []):
++        label_lines = _wrap_line_count(str(row.get("label", "")), 10.0)
++        text = str(row.get("text", ""))
++        if row.get("discovery_ids"):
++            text += " " + _citation_display_placeholder(row["discovery_ids"])
++        text_lines = _wrap_line_count(text, 38.0)
++        theme_lines += max(label_lines, text_lines)
++    intro = (
++        100.8
++        + _NOTE_LINE_PITCH_PT * max(0, headline_lines - 1)
++        + _NOTE_LINE_PITCH_PT * max(0, deck_lines - 2)
++        + (6.4 + _NOTE_LINE_PITCH_PT * qualifier_lines if qualifier_lines else 0.0)
++    )
++    box = 30.8 + _NOTE_LINE_PITCH_PT * theme_lines
++    return max(160.0, intro + box + 27.0)
++
++
+ def validate_heading_syntax(surface: dict[str, Any]) -> None:
+     """Finite pre-write heading/delimiter safety over the reviewed surface."""
+     try:
+@@ -389,6 +445,7 @@ def render_main(surface: dict[str, Any]) -> str:
+         "% Generated from the reviewed LONGFORM_GENERATED_V1 complete reader input. Do not hand-edit.",
+         "\\documentclass[lualatex,a4paper,10pt]{jlreq}",
+         "\\usepackage{jgaisurvey}",
++        "\\appto\\UrlBreaks{\\do\\-\\do\\~\\do\\%\\do\\$\\do\\(\\do\\)\\do\\[\\do\\]\\do\\<\\do\\>\\do\\|\\do\\*\\do\\\"}",
+         "\\addbibresource{references.bib}",
+         "",
+         f"\\surveysetup{{{tex_escape(surface['issue_id'])}}}{{{tex_escape(meta['title'])}}}"
+@@ -403,11 +460,19 @@ def render_main(surface: dict[str, Any]) -> str:
+         f"{{{tex_escape(visible['cover_repository_label'])}}}{{{tex_escape(visible['cover_build_label'])}}}",
+         f"\\surveystrapline{{{tex_escape(visible['strapline'])}}}",
+         f"\\renewcommand{{\\contentsname}}{{{tex_escape(visible['toc_title'])}}}",
++        "\\newsavebox{\\SurveyMetaBox}",
++        "\\newsavebox{\\SurveyPointsBox}",
++        "\\newsavebox{\\SurveyHeadBox}",
++        "\\newsavebox{\\SurveyTailBox}",
++        "\\newsavebox{\\SurveyBodyBox}",
++        "\\newsavebox{\\SurveyWholeBox}",
++        "\\newcommand{\\SurveyFlushNote}{\\ifdim\\dimexpr\\ht\\SurveyTailBox+\\dp\\SurveyTailBox\\relax<4.5\\baselineskip\\setbox\\SurveyBodyBox=\\vbox\\bgroup\\hsize=\\linewidth\\unvbox\\SurveyPointsBox\\unvbox\\SurveyTailBox\\egroup\\setbox\\SurveyWholeBox=\\vbox\\bgroup\\hsize=\\linewidth\\unvbox\\SurveyMetaBox\\unvbox\\SurveyBodyBox\\egroup\\ifdim\\dimexpr\\ht\\SurveyWholeBox+\\dp\\SurveyWholeBox\\relax>\\dimexpr\\textheight-4\\baselineskip\\relax\\unvbox\\SurveyWholeBox\\else\\noindent\\box\\SurveyWholeBox\\par\\fi\\else\\setbox\\SurveyHeadBox=\\vbox\\bgroup\\hsize=\\linewidth\\box\\SurveyMetaBox\\penalty10000\\unvbox\\SurveyPointsBox\\egroup\\ifdim\\dimexpr\\ht\\SurveyHeadBox+\\dp\\SurveyHeadBox\\relax>\\dimexpr\\textheight-4\\baselineskip\\relax\\unvbox\\SurveyHeadBox\\unvbox\\SurveyTailBox\\else\\ifdim\\dimexpr\\ht\\SurveyTailBox+\\dp\\SurveyTailBox\\relax>\\dimexpr\\textheight-4\\baselineskip\\relax\\unvbox\\SurveyHeadBox\\unvbox\\SurveyTailBox\\else\\noindent\\box\\SurveyHeadBox\\par\\noindent\\box\\SurveyTailBox\\par\\fi\\fi\\fi}",
+         "",
+         "\\begin{document}",
+         "\\surveycover",
+         "\\clearpage",
+         f"\\section*{{{tex_escape(front['heading'])}}}",
++        "\\phantomsection",
+         f"\\addcontentsline{{toc}}{{section}}{{{tex_escape(front['heading'])}}}",
+         tex_escape(front["lede"]),
+         "",
+@@ -418,8 +483,9 @@ def render_main(surface: dict[str, Any]) -> str:
+     lines.extend(["\\end{claimboundary}", "\\medskip", "\\tableofcontents", "\\clearpage"])
+     for package in surface["packages"]:
+         lines.append(f"% package:{package['package_id']}")
++        chapter_guard = _chapter_guard_points(package, visible)
+         lines.extend([
+-            "\\Needspace{0.24\\textheight}",
++            f"\\Needspace{{{chapter_guard:.1f}pt}}",
+             f"\\section{{{tex_escape(package['headline'])}}}",
+             f"\\label{{pkg:{tex_escape(package['package_id'])}}}",
+             f"\\sectionkicker{{{tex_escape(package['kicker'])}}}",
+@@ -443,6 +509,7 @@ def render_main(surface: dict[str, Any]) -> str:
+             )
+         lines.extend([
+             "\\end{tabularx}", "\\end{themeoverview}", "\\medskip",
++            "\\Needspace{5\\baselineskip}",
+             "\\begin{multicols}{2}",
+         ])
+         for section in package["narrative_sections"]:
+@@ -462,7 +529,10 @@ def render_main(surface: dict[str, Any]) -> str:
+                 tex_escape(item["label"]) + " & " + tex_escape(item["text"])
+                 + _cite(item["discovery_ids"], bib_keys_by_did) + " \\\\"
+             )
+-        lines.extend(["\\end{tabularx}", "\\end{wideflow}", "\\medskip"])
++        lines.extend([
++            "\\end{tabularx}", "\\end{wideflow}", "\\medskip",
++            "\\Needspace{0.30\\textheight}",
++        ])
+         lines.extend([
+             "\\begin{multicols}{2}",
+             "\\subsection*{" + tex_escape(package["synthesis"]["heading"]) + "}",
+@@ -487,33 +557,53 @@ def render_main(surface: dict[str, Any]) -> str:
+         ])
+         for note in package["technical_notes"]:
+             did = note["discovery_id"]
++            points = note["technical_points"]
++            primary_key = longform._bib_key(did)
++            note_supporting = [
++                row for row in bibliography_rows_by_did.get(did, [])
++                if row["key"] != primary_key
++            ]
++            if note_supporting:
++                label = visible.get("note_supporting_url_label")
++                if not isinstance(label, str) or not label.strip():
++                    raise ValueError(
++                        f"reviewed Longform supporting rows for {did} require note_supporting_url_label"
++                    )
++            tail_point = points[-1] if len(points) > 1 else None
++            head_points = points[:-1] if len(points) > 1 else points
+             lines.extend([
+                 "\\begin{technicalnote}[" + tex_escape(note["title"]) + "]",
++                "\\setbox\\SurveyMetaBox=\\vbox\\bgroup\\hsize=\\linewidth",
+                 "\\noindent\\textbf{" + tex_escape(visible["note_chronology_label"]) + "} "
+                 + tex_escape(note["chronology"]) + _cite([did], bib_keys_by_did) + "\\par",
+-                "\\smallskip\\noindent\\textbf{" + tex_escape(visible["note_points_label"]) + "}\\par",
++                "\\smallskip\\noindent\\textbf{" + tex_escape(visible["note_points_label"]) + "}\\strut\\par",
++                "\\egroup",
++                "\\setbox\\SurveyPointsBox=\\vbox\\bgroup\\hsize=\\linewidth",
+                 "\\begin{itemize}",
+             ])
+-            for point in note["technical_points"]:
+-                lines.append("\\item " + tex_escape(point) + _cite([did], bib_keys_by_did))
++            for pidx, point in enumerate(head_points):
++                prefix = "\\strut " if pidx == 0 else ""
++                suffix = "\\strut" if pidx == len(head_points) - 1 else ""
++                lines.append("\\item " + prefix + tex_escape(point) + _cite([did], bib_keys_by_did) + suffix)
+             lines.extend([
+                 "\\end{itemize}",
++                "\\par\\egroup",
++                "\\setbox\\SurveyTailBox=\\vbox\\bgroup\\hsize=\\linewidth",
++            ])
++            if tail_point is not None:
++                lines.extend([
++                    "\\begin{itemize}",
++                    "\\item \\strut " + tex_escape(tail_point) + _cite([did], bib_keys_by_did),
++                    "\\end{itemize}",
++                ])
++            lines.extend([
+                 "\\noindent\\textbf{" + tex_escape(visible["note_limitation_label"]) + "} "
+                 + tex_escape(note["limitation"]) + "\\par",
+                 "\\smallskip\\noindent\\textbf{" + tex_escape(visible["note_url_label"]) + "} "
+                 + "\\url{" + _check_render_url(note["primary_url"], f"{did} primary URL") + "}\\par",
+             ])
+-            primary_key = longform._bib_key(did)
+-            note_supporting = [
+-                row for row in bibliography_rows_by_did.get(did, [])
+-                if row["key"] != primary_key
+-            ]
+             if note_supporting:
+                 label = visible.get("note_supporting_url_label")
+-                if not isinstance(label, str) or not label.strip():
+-                    raise ValueError(
+-                        f"reviewed Longform supporting rows for {did} require note_supporting_url_label"
+-                    )
+                 for supporting_row in note_supporting:
+                     lines.append(
+                         "\\noindent\\textbf{" + tex_escape(label) + "} \\url{"
+@@ -521,6 +611,8 @@ def render_main(surface: dict[str, Any]) -> str:
+                         + "} (" + tex_escape(supporting_row["urldate"]) + ")\\par"
+                     )
+             lines.extend([
++                "\\par\\egroup",
++                "\\SurveyFlushNote",
+                 "\\end{technicalnote}",
+                 "\\smallskip",
+             ])
+@@ -553,7 +645,7 @@ def render_main(surface: dict[str, Any]) -> str:
+         )
+     lines.extend(["\\bottomrule", "\\end{tabularx}", "\\end{themeoverview}"])
+     lines.extend([
+-        "\\Needspace{0.28\\textheight}",
++        "\\Needspace{0.20\\textheight}",
+         f"\\section{{{tex_escape(summary['heading'])}}}",
+         "\\label{sec:issue-summary}",
+         f"\\sectionkicker{{{tex_escape(visible['issue_summary_kicker'])}}}",
+@@ -563,8 +655,7 @@ def render_main(surface: dict[str, Any]) -> str:
+         lines.append("\\noindent " + tex_escape(paragraph) + "\\par\\medskip")
+     lines.extend([
+         "\\end{multicols}",
+-        "\\clearpage",
+-        "\\onecolumn",
++        "\\Needspace{0.15\\textheight}",
+         f"\\printbibliography[title={{{tex_escape(visible['references_title'])}}}]",
+         "\\end{document}",
+         "",
+diff --git a/scripts/survey_weekly_derivation_v2.py b/scripts/survey_weekly_derivation_v2.py
+index 8640c22..5daac87 100644
+--- a/scripts/survey_weekly_derivation_v2.py
++++ b/scripts/survey_weekly_derivation_v2.py
+@@ -2033,6 +2033,18 @@ def _cite(rows: list[dict[str, str]]) -> str:
+     return "" if not rows else " \\cite{" + ",".join(row["key"] for row in rows) + "}"
+ 
+ 
++def _escape_table_text(value: str) -> str:
++    escaped = tex_escape(value)
++    escaped = escaped.replace("/", "/\\allowbreak{}")
++    escaped = escaped.replace("\\_", "\\_\\allowbreak{}")
++    escaped = escaped.replace("／", "／\\allowbreak{}")
++    return escaped
++
++
++def _is_structured_table(block: dict[str, Any]) -> bool:
++    return block.get("block_type") == "TABLE" and ("header" in block or "rows" in block)
++
++
+ def _render_structured_table(block: dict[str, Any]) -> list[str]:
+     header = block.get("header")
+     rows = block.get("rows")
+@@ -2040,13 +2052,20 @@ def _render_structured_table(block: dict[str, Any]) -> list[str]:
+         raise ValueError("structured TABLE header must be non-empty")
+     if not isinstance(rows, list) or not rows:
+         raise ValueError("structured TABLE rows must be non-empty")
+-    columns = "X" * len(header)
++    column_width = (
++        "\\dimexpr(\\linewidth-" + str(2 * (len(header) - 1)) + "\\tabcolsep)/"
++        + str(len(header)) + "\\relax"
++    )
++    columns = "".join(
++        ">{\\raggedright\\arraybackslash}p{" + column_width + "}" for _ in header
++    )
+     lines = [
+         "\\noindent",
+-        "\\begin{tabularx}{\\linewidth}{@{}" + columns + "@{}}",
++        "\\begin{longtable}{@{}" + columns + "@{}}",
+         "\\toprule",
+-        " & ".join(tex_escape(cell) for cell in header) + " \\\\",
++        " & ".join(_escape_table_text(cell) for cell in header) + " \\\\",
+         "\\midrule",
++        "\\endhead",
+     ]
+     for row in rows:
+         if not isinstance(row, dict):
+@@ -2058,14 +2077,14 @@ def _render_structured_table(block: dict[str, Any]) -> list[str]:
+         if not isinstance(citations, list) or not citations:
+             raise ValueError("structured TABLE row citations must be non-empty")
+         lines.append(
+-            " & ".join(tex_escape(cell) for cell in cells) + _cite(citations) + " \\\\"
++            " & ".join(_escape_table_text(cell) for cell in cells) + _cite(citations) + " \\\\"
+         )
+-    lines.extend(["\\bottomrule", "\\end{tabularx}", "\\par\\medskip"])
++    lines.extend(["\\bottomrule", "\\end{longtable}", "\\par\\medskip"])
+     return lines
+ 
+ 
+ def _render_surface_block(block: dict[str, Any], visible: dict[str, Any]) -> list[str]:
+-    if block.get("block_type") == "TABLE" and ("header" in block or "rows" in block):
++    if _is_structured_table(block):
+         return _render_structured_table(block)
+     text = tex_escape(block["text"])
+     if block["block_type"] == "CLAIM_BOUNDARY":
+@@ -2084,7 +2103,7 @@ def render_main(surface: dict[str, Any]) -> str:
+     lines = [
+         "% Generated from the reviewed Core v2 complete reader input. Do not hand-edit.",
+         "\\documentclass[lualatex,a4paper,10pt]{jlreq}", "\\usepackage{jgaisurvey}",
+-        "\\addbibresource{references.bib}", "",
++        "\\usepackage{longtable}", "\\addbibresource{references.bib}", "",
+         f"\\surveysetup{{{tex_escape(surface['issue_id'])}}}{{{tex_escape(meta['title'])}}}{{{tex_escape(meta['display_date'])}}}{{{tex_escape(meta['window_boundary'])}}}",
+         f"\\surveycoverstory{{{tex_escape(cover['headline'])}}}{{{tex_escape(cover['deck'])}}}{{{tex_escape(' / '.join(cover['anchors']))}}}",
+         f"\\surveyrepository{{{tex_escape(visible['repository_value'])}}}",
+@@ -2098,8 +2117,34 @@ def render_main(surface: dict[str, Any]) -> str:
+     ]
+     for note in front["scope_notes"]:
+         lines.append("\\noindent " + tex_escape(note) + "\\par")
+-    lines.extend(["\\end{claimboundary}", "\\clearpage", "\\twocolumn"])
++    lines.extend(["\\end{claimboundary}"])
++    in_columns = False
++
++    def open_columns() -> None:
++        nonlocal in_columns
++        if not in_columns:
++            lines.append("\\begin{multicols}{2}")
++            in_columns = True
++
++    def close_columns() -> None:
++        nonlocal in_columns
++        if in_columns:
++            lines.append("\\end{multicols}")
++            in_columns = False
++
++    def emit_block(block: dict[str, Any]) -> None:
++        if _is_structured_table(block):
++            close_columns()
++            lines.append("\\Needspace{0.20\\textheight}")
++            lines.extend(_render_surface_block(block, visible))
++        else:
++            open_columns()
++            lines.extend(_render_surface_block(block, visible))
++
+     for package in surface["packages"]:
++        close_columns()
++        lines.append("\\Needspace{0.28\\textheight}")
++        open_columns()
+         lines.extend([
+             f"\\section{{{tex_escape(package['headline'])}}}",
+             f"\\label{{pkg:{tex_escape(package['package_id'])}}}",
+@@ -2107,20 +2152,25 @@ def render_main(surface: dict[str, Any]) -> str:
+             "\\noindent\\textbf{" + tex_escape(package["deck"]) + "}" + _cite(package["deck_citations"]) + "\\par\\medskip",
+         ])
+         for block in package["blocks"]:
+-            lines.extend(_render_surface_block(block, visible))
++            emit_block(block)
+     if "community" in surface:
+         community = surface["community"]
+         if not isinstance(community, dict) or not isinstance(community.get("heading"), str) or not community["heading"].strip():
+             raise ValueError("community heading must be non-empty")
++        close_columns()
++        lines.append("\\Needspace{0.24\\textheight}")
++        open_columns()
+         lines.append(f"\\section{{{tex_escape(community['heading'])}}}")
+         for block in community.get("blocks", []):
+-            lines.extend(_render_surface_block(block, visible))
+-    lines.extend(["\\clearpage", "\\onecolumn", f"\\section{{{tex_escape(summary['heading'])}}}",
++            emit_block(block)
++    close_columns()
++    lines.append("\\Needspace{0.18\\textheight}")
++    lines.extend([f"\\section{{{tex_escape(summary['heading'])}}}",
+                   "\\label{sec:issue-summary}", f"\\sectionkicker{{{tex_escape(visible['summary_kicker'])}}}"])
+     for paragraph in summary["paragraphs"]:
+         lines.append("\\noindent " + tex_escape(paragraph) + "\\par\\medskip")
+-    lines.extend(["\\clearpage", "\\onecolumn",
+-                  f"\\printbibliography[title={{{tex_escape(visible['references_title'])}}}]",
++    lines.append("\\Needspace{0.18\\textheight}")
++    lines.extend([f"\\printbibliography[title={{{tex_escape(visible['references_title'])}}}]",
+                   "\\end{document}", ""])
+     return "\n".join(lines)
+ 
+diff --git a/sources/2026-W34/production-state.json b/sources/2026-W34/production-state.json
+index 940fcd1..b452d41 100644
+--- a/sources/2026-W34/production-state.json
++++ b/sources/2026-W34/production-state.json
+@@ -3,7 +3,7 @@
+   "issue_id": "2026-W34",
+   "research_profile": "WEEKLY",
+   "publication_profile": "WEEKLY_MAGAZINE",
+-  "lifecycle_state": "ARCHITECTURE_ESTABLISHED",
++  "lifecycle_state": "DRAFT_COMPLETE",
+   "profile": {
+     "path": "sources/2026-W34/production-profile.json",
+     "sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1"
+@@ -34,7 +34,7 @@
+     "publication_preview": null
+   },
+   "target_gate": "ARCHITECTURE_REVIEW",
+-  "next_action": "stage:drafting-synthesis",
++  "next_action": "stage:reader-publication-validation",
+   "terminal_reason": null,
+   "exception_gate": {
+     "status": "inactive",
+@@ -48,7 +48,7 @@
+     "completeness": "passed",
+     "selection": "passed",
+     "architecture": "passed",
+-    "draft": "pending",
++    "draft": "passed",
+     "validation": "pending",
+     "publication_preview": "pending",
+     "freeze": "pending",
+@@ -83,7 +83,10 @@
+       "path": "sources/2026-W34/orchestration/v2/checkpoints/SELECTION_COMPLETE.json",
+       "sha256": "8e2142a7b02b0b96ec5b30321ae33797ecab403e32963b0e5d3718327b034dca"
+     },
+-    "draft": null,
++    "draft": {
++      "path": "sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
++      "sha256": "a7c9b63170e97226b02206e97f264f6e46c718cbdf3c37a7c9ab22f5c5d85d04"
++    },
+     "validation": null,
+     "publication_preview": null,
+     "freeze": null,
+@@ -131,6 +134,12 @@
+       "to": "ARCHITECTURE_ESTABLISHED",
+       "recorded_at": "2026-12-02T11:21:31Z",
+       "repository_commit_sha": "deaa75b0e10189334eb30583b5fcc3878ff3b701"
++    },
++    {
++      "from": "ARCHITECTURE_ESTABLISHED",
++      "to": "DRAFT_COMPLETE",
++      "recorded_at": "2026-12-20T16:49:03Z",
++      "repository_commit_sha": "4daf304f6e5f9682b4cb1724c3be313bc3202336"
+     }
+   ]
+ }
+diff --git a/sources/SP-efficient-llm-2026/production-state.json b/sources/SP-efficient-llm-2026/production-state.json
+index 26739c1..5d58352 100644
+--- a/sources/SP-efficient-llm-2026/production-state.json
++++ b/sources/SP-efficient-llm-2026/production-state.json
+@@ -3,7 +3,7 @@
+   "issue_id": "SP-efficient-llm-2026",
+   "research_profile": "THEMATIC",
+   "publication_profile": "LONGFORM_SPECIAL",
+-  "lifecycle_state": "ARCHITECTURE_ESTABLISHED",
++  "lifecycle_state": "DRAFT_COMPLETE",
+   "profile": {
+     "path": "sources/SP-efficient-llm-2026/production-profile.json",
+     "sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+@@ -34,7 +34,7 @@
+     "publication_preview": null
+   },
+   "target_gate": "ARCHITECTURE_REVIEW",
+-  "next_action": "stage:drafting-synthesis",
++  "next_action": "stage:reader-publication-validation",
+   "terminal_reason": null,
+   "exception_gate": {
+     "status": "inactive",
+@@ -48,7 +48,7 @@
+     "completeness": "passed",
+     "selection": "passed",
+     "architecture": "passed",
+-    "draft": "pending",
++    "draft": "passed",
+     "validation": "pending",
+     "publication_preview": "pending",
+     "freeze": "pending",
+@@ -83,7 +83,10 @@
+       "path": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/SELECTION_COMPLETE.json",
+       "sha256": "02469e639e310fbe64de2686b0d349fa8d876bc33ff39d2af92c8bfb83e79e66"
+     },
+-    "draft": null,
++    "draft": {
++      "path": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
++      "sha256": "90f10ffab9843d4c8f970ee2f5586282bb34cfaef96ea141c53b37ff1844961c"
++    },
+     "validation": null,
+     "publication_preview": null,
+     "freeze": null,
+@@ -131,6 +134,12 @@
+       "to": "ARCHITECTURE_ESTABLISHED",
+       "recorded_at": "2026-12-02T11:14:29Z",
+       "repository_commit_sha": "deaa75b0e10189334eb30583b5fcc3878ff3b701"
++    },
++    {
++      "from": "ARCHITECTURE_ESTABLISHED",
++      "to": "DRAFT_COMPLETE",
++      "recorded_at": "2026-12-20T16:59:33Z",
++      "repository_commit_sha": "4daf304f6e5f9682b4cb1724c3be313bc3202336"
+     }
+   ]
+ }
+diff --git a/templates/survey/jgaisurvey.sty b/templates/survey/jgaisurvey.sty
+index f8fa7d6..9471c3e 100644
+--- a/templates/survey/jgaisurvey.sty
++++ b/templates/survey/jgaisurvey.sty
+@@ -14,7 +14,6 @@
+ \RequirePackage{enumitem}
+ \RequirePackage[most]{tcolorbox}
+ \RequirePackage{fancyhdr}
+-\RequirePackage{xurl}
+ \RequirePackage{hyperref}
+ \RequirePackage{bookmark}
+ \RequirePackage{etoolbox}
+@@ -25,6 +24,7 @@
+   giveninits=true,
+   maxbibnames=99
+ ]{biblatex}
++\RequirePackage{xurl}
+ 
+ \definecolor{SurveyInk}{HTML}{17202A}
+ \definecolor{SurveyAccent}{HTML}{2457A6}
+@@ -51,7 +51,9 @@
+ \setlength{\tabcolsep}{2.75pt}
+ \setlist{nosep,leftmargin=1.8em}
+ \raggedbottom
+-\Urlmuskip=0mu plus 1mu\relax
++\Urlmuskip=0mu\relax
++\biburlbigskip=0mu\relax
++\AtBeginBibliography{\raggedright}
+ 
+ % LONGFORM_SPECIAL tables contain mixed Japanese/English technical tokens.
+ % Ragged X columns avoid artificial stretching and give TeX more legal breaks.
+diff --git a/tests/test_reader_integration_longform.py b/tests/test_reader_integration_longform.py
+index 34a3ac2..1f7cb4c 100644
+--- a/tests/test_reader_integration_longform.py
++++ b/tests/test_reader_integration_longform.py
+@@ -14,6 +14,7 @@ import copy
+ import hashlib
+ import json
+ import os
++import re
+ import tempfile
+ import unittest
+ from pathlib import Path
+@@ -692,6 +693,92 @@ class LongformInertFixtureTests(unittest.TestCase):
+         self.assertEqual(generated.render_main(surface), main)
+         self.assertEqual(generated.render_bibliography(surface), bib_text)
+ 
++    def test_layout_anchor_guards_and_note_tail_policy(self) -> None:
++        fixture = self._fixture("layout-policy", dids=(D1, D2, D3), extended=True)
++        surface = fixture.build()
++        main = generated.render_main(surface)
++        generated.validate_generated_closure(main, "fixture style")
++        front_heading = surface["frontmatter"]["heading"]
++        self.assertIn(
++            "\\section*{" + front_heading + "}\n\\phantomsection\n"
++            "\\addcontentsline{toc}{section}{" + front_heading + "}",
++            main,
++        )
++        package = surface["packages"][0]
++        match = re.search(
++            r"\\Needspace\{([0-9.]+)pt\}\n\\section\{"
++            + re.escape(package["headline"]) + r"\}",
++            main,
++        )
++        self.assertIsNotNone(match)
++        self.assertGreater(float(match.group(1)), 160.0)
++        base_guard = generated._chapter_guard_points(package, surface["visible_text"])
++        longer = copy.deepcopy(package)
++        longer["theme_at_a_glance"].append({
++            "label": "Extra",
++            "text": "追加の観点。" * 8,
++            "discovery_ids": [D1],
++        })
++        self.assertGreater(
++            generated._chapter_guard_points(longer, surface["visible_text"]), base_guard
++        )
++        notes = [
++            note for pkg in surface["packages"] for note in pkg["technical_notes"]
++        ]
++        self.assertEqual(main.count("\\appto\\UrlBreaks{"), 1)
++        for box in ("MetaBox", "PointsBox", "HeadBox", "TailBox", "BodyBox", "WholeBox"):
++            self.assertEqual(main.count("\\newsavebox{\\Survey" + box + "}"), 1)
++        self.assertEqual(main.count("\\newcommand{\\SurveyFlushNote}{"), 1)
++        self.assertEqual(main.count("\\SurveyFlushNote"), len(notes) + 1)
++        for box in ("MetaBox", "PointsBox", "TailBox"):
++            self.assertEqual(
++                main.count("\\setbox\\Survey" + box + "=\\vbox\\bgroup\\hsize=\\linewidth"),
++                len(notes),
++            )
++        self.assertNotIn("\\sbox{\\SurveyTailBox}", main)
++        self.assertIn(
++            "\\ifdim\\dimexpr\\ht\\SurveyTailBox+\\dp\\SurveyTailBox\\relax<4.5\\baselineskip",
++            main,
++        )
++        self.assertIn("\\textheight-4\\baselineskip", main)
++        # Points label remains its own compact heading line in the selected layout.
++        point_label = surface["visible_text"]["note_points_label"]
++        self.assertEqual(
++            main.count("\\smallskip\\noindent\\textbf{" + point_label + "}\\strut\\par"),
++            len(notes),
++        )
++        for note in notes:
++            self.assertEqual(main.count(note["chronology"]), 1)
++            for point in note["technical_points"]:
++                self.assertEqual(main.count(point), 1)
++            self.assertEqual(main.count(note["limitation"]), 1)
++            self.assertGreaterEqual(main.count(note["primary_url"]), 1)
++        # Raw URL TeX catcodes remain verbatim in emitted \url{} without early escaping;
++        # single ^ is allowed, double ^^ is refused as the actual url.sty hazard.
++        raw_url = "https://example.com/a%20b_c#d_e-f?q=1^ok"
++        special = copy.deepcopy(surface)
++        special["packages"][0]["technical_notes"][0]["primary_url"] = raw_url
++        for row in special["bibliography"]:
++            if row["discovery_id"] == D1 and row["key"] == longform._bib_key(D1):
++                row["url"] = raw_url
++        special_main = generated.render_main(special)
++        self.assertIn("\\url{" + raw_url + "}", special_main)
++        self.assertEqual(generated._check_render_url(raw_url, "probe URL"), raw_url)
++        with self.assertRaisesRegex(ValueError, "double-caret"):
++            generated._check_render_url("https://example.com/^^bad", "probe URL")
++        self.assertNotIn("\\onecolumn", main)
++        self.assertIn(
++            "\\Needspace{0.15\\textheight}\n\\printbibliography[title=", main
++        )
++        self.assertEqual(
++            main.count("\\Needspace{5\\baselineskip}\n\\begin{multicols}{2}"),
++            len(surface["packages"]),
++        )
++        self.assertEqual(
++            main.count("\\Needspace{0.30\\textheight}\n\\begin{multicols}{2}"),
++            len(surface["packages"]),
++        )
++
+     def test_missing_selection_fails_closed_without_sole_source_fallback(self) -> None:
+         fixture = self._fixture("missing", dids=(D1, D2), extended=False)
+         with self.assertRaisesRegex(ValueError, "does not match canonical bibliography URL"):
+diff --git a/tests/test_reader_integration_renewal.py b/tests/test_reader_integration_renewal.py
+index 932cfeb..eeafa28 100644
+--- a/tests/test_reader_integration_renewal.py
++++ b/tests/test_reader_integration_renewal.py
+@@ -1385,31 +1385,48 @@ def _seed_x_raw_rel(sc, basis: dict) -> str:
+ 
+ 
+ class RenewalSeedFixtureTests(unittest.TestCase):
+-    """Genuine inert fixture paths: actual session + positive CURRENT proof both routes."""
++    """Genuine inert fixture paths: actual session, stale reuse refusal, current NEW proof."""
+ 
+     def setUp(self) -> None:
+         _check_no_git_overrides(self)
+ 
+-    def _positive_proof(self, phase_s, sc, kind: str, basis_rel: str, basis: dict) -> tuple[str, dict]:
++    def _route_helpers(self, kind: str):
+         from scripts import survey_production_v2 as core
+-        from scripts import survey_versioned_renewal_history_v2 as hist
++        if kind == "weekly":
++            from scripts import survey_weekly_derivation_v2 as route_mod
++            from scripts.survey_weekly_derivation_v2 import render_main, render_bibliography
++            reader_digest = lambda surface: _sha_bytes(core.json_bytes(surface))
++            return core, route_mod, render_main, render_bibliography, reader_digest
++        from scripts import survey_longform_derivation_v2 as lf_mod
++        from scripts import survey_longform_generated_v2 as route_mod
++        render_main = route_mod.render_main
++        render_bibliography = route_mod.render_bibliography
++        reader_digest = lambda surface: _sha_bytes(lf_mod.canonical_reader_bytes(surface))
++        return core, route_mod, render_main, render_bibliography, reader_digest
++
++    def _stale_reuse_refusal(self, phase_s, sc, kind: str, basis_rel: str, basis: dict) -> None:
+         from scripts import survey_versioned_renewal_source_v2 as src
++        core, _route_mod, render_main, render_bibliography, reader_digest = (
++            self._route_helpers(kind)
++        )
+         current = src.load_renewal_accepted_authority(sc.work, basis_rel)
+         surface = current["surface"]
+-        if kind == "weekly":
+-            from scripts import survey_weekly_derivation_v2 as route_mod
+-            render_main = route_mod.render_main
+-            render_bibliography = route_mod.render_bibliography
+-            reader_digest = _sha_bytes(core.json_bytes(surface))
+-        else:
+-            from scripts import survey_longform_derivation_v2 as lf_mod
+-            from scripts import survey_longform_generated_v2 as route_mod
+-            render_main = route_mod.render_main
+-            render_bibliography = route_mod.render_bibliography
+-            reader_digest = _sha_bytes(lf_mod.canonical_reader_bytes(surface))
++        trio, old_man, old_build = phase_s._real_trio_and_old_refs(sc)
++        from scripts import survey_editorial_staged_source_v2 as staged
++        current_style = (sc.work / staged.STYLE_PATH).read_bytes()
++        self.assertNotEqual(
++            trio["style"]["sha256"], _sha_bytes(current_style),
++            "fixture must exercise stale REUSED_TARGETS after style change",
++        )
++        self.assertTrue(
++            (sc.work / trio["primary"]["path"]).read_bytes() != render_main(surface).encode("utf-8")
++            or (sc.work / trio["bibliography"]["path"]).read_bytes()
++            != render_bibliography(surface).encode("utf-8")
++            or trio["style"]["sha256"] != _sha_bytes(current_style),
++            "historical rendered triple must differ from current target",
++        )
+         main_text = render_main(surface)
+         bib_text = render_bibliography(surface)
+-        trio, old_man, old_build = phase_s._real_trio_and_old_refs(sc)
+         style_data = (sc.work / trio["style"]["path"]).read_bytes()
+         trio_digest = core.sha256_object({
+             "primary": _sha_bytes(main_text.encode("utf-8")),
+@@ -1417,7 +1434,8 @@ class RenewalSeedFixtureTests(unittest.TestCase):
+             "style": _sha_bytes(style_data),
+         })
+         route = basis["generator_route"]
+-        cur_family = hist._derive_current_family_from_disk(sc.work, "renewal seed proof")
++        from scripts import survey_versioned_renewal_history_v2 as hist
++        cur_family = hist._derive_current_family_from_disk(sc.work, "renewal seed stale proof")
+         names = list(hist._expected_receipt_closure(route, cur_family))
+         dependency = [
+             {"name": name, "path": name, "sha256": _sha_file(sc.work / name)}
+@@ -1426,7 +1444,8 @@ class RenewalSeedFixtureTests(unittest.TestCase):
+         proof_rel, proof = phase_s._proof_skeleton(
+             sc, basis_rel, basis, dependency, trio, old_man, old_build
+         )
+-        proof["reader_digest"] = reader_digest
++        self.assertEqual(proof["comparison"]["disposition"], "REUSED_TARGETS")
++        proof["reader_digest"] = reader_digest(surface)
+         proof["trio_digest"] = trio_digest
+         proof["proof_sha256"] = _sha_obj({
+             key: value for key, value in proof.items() if key != "proof_sha256"
+@@ -1434,10 +1453,162 @@ class RenewalSeedFixtureTests(unittest.TestCase):
+         (sc.work / proof_rel).write_text(
+             json.dumps(proof, indent=1, sort_keys=True), encoding="utf-8"
+         )
++        with self.assertRaises(src.RenewalSourceError) as caught:
++            src.verify_renewal_source_proof(sc.work, basis_rel, proof_rel)
++        self.assertEqual(caught.exception.code, "REUSE_TARGET_MISMATCH")
++        self.assertIn("output trio style differs from CURRENT style template",
++                      str(caught.exception))
++
++    def _new_targets_basis(self, phase_s, sc, kind: str) -> tuple[str, dict]:
++        basis_rel, basis = phase_s._basis_for(sc, f"renewal-new-{kind}")
++        spec_root = f"sources/{sc.issue}/publication/v2/editorial-corrections/{sc.prop}"
++        manuscript_spec = f"{spec_root}/manuscript-spec.json"
++        toolchain_spec = f"{spec_root}/toolchain-spec.json"
++        for rel in (manuscript_spec, toolchain_spec):
++            if not (sc.work / rel).is_file():
++                raise unittest.SkipTest(f"PhaseS spec fixture missing: {rel}")
++        basis["requested"] = "RENDER_TARGETS"
++        basis["manuscript_spec_ref"] = {
++            "path": manuscript_spec, "sha256": _sha_file(sc.work / manuscript_spec),
++        }
++        basis["toolchain_spec_ref"] = {
++            "path": toolchain_spec, "sha256": _sha_file(sc.work / toolchain_spec),
++        }
++        basis["basis_sha256"] = _sha_obj({
++            key: value for key, value in basis.items() if key != "basis_sha256"
++        })
++        (sc.work / basis_rel).write_text(
++            json.dumps(basis, indent=1, sort_keys=True), encoding="utf-8"
++        )
++        return basis_rel, basis
++
++    def _current_new_targets_proof(
++        self, sc, kind: str, basis_rel: str, basis: dict
++    ) -> tuple[str, dict]:
++        from scripts import survey_editorial_staged_source_v2 as staged
++        from scripts import survey_versioned_renewal_history_v2 as hist
++        from scripts import survey_versioned_renewal_source_v2 as src
++        core, _route_mod, render_main, render_bibliography, reader_digest = (
++            self._route_helpers(kind)
++        )
++        current = src.load_renewal_accepted_authority(sc.work, basis_rel)
++        surface = current["surface"]
++        main_data = render_main(surface).encode("utf-8")
++        bib_data = render_bibliography(surface).encode("utf-8")
++        style_data = (sc.work / staged.STYLE_PATH).read_bytes()
++        renewal_rel = f"{basis['proposal_namespace']}/renewals/{basis['renewal_id']}"
++        trio_root = f"{renewal_rel}/staged-source"
++        rendered = {
++            "primary": ("main.tex", main_data),
++            "bibliography": ("references.bib", bib_data),
++            "style": ("jgaisurvey.sty", style_data),
++        }
++        trio_refs = {}
++        for key, (filename, data) in rendered.items():
++            rel = f"{trio_root}/{filename}"
++            dest = sc.work / rel
++            dest.parent.mkdir(parents=True, exist_ok=True)
++            dest.write_bytes(data)
++            trio_refs[key] = {
++                "path": rel, "sha256": _sha_bytes(data), "byte_count": len(data),
++            }
++        route = basis["generator_route"]
++        cur_family = hist._derive_current_family_from_disk(sc.work, "renewal seed new proof")
++        names = list(hist._expected_receipt_closure(route, cur_family))
++        dependency = [
++            {"name": name, "path": name, "sha256": _sha_file(sc.work / name)}
++            for name in names
++        ]
++        proof = {
++            "schema_version": "2.0-rc1",
++            "kind": "VERSIONED_RENEWAL_SOURCE_PROOF_V1",
++            "basis_ref": {"path": basis_rel, "sha256": _sha_file(sc.work / basis_rel)},
++            "issue_id": basis["issue_id"],
++            "research_profile": basis["research_profile"],
++            "publication_profile": basis["publication_profile"],
++            "generator_route": route,
++            "reviewed_reader_ref": copy.deepcopy(basis["reviewed_reader_ref"]),
++            "authoring_refs": copy.deepcopy(basis["authoring_refs"]),
++            "accepted_refs": copy.deepcopy(basis["accepted_refs"]),
++            "supported_contract": copy.deepcopy(basis["current_tool_epoch"]["contract"]),
++            "supported_source_bindings": copy.deepcopy(basis["observed_source_bindings"]),
++            "dependency_closure": sorted(
++                dependency, key=lambda row: (row["name"], row["path"], row["sha256"])
++            ),
++            "output_trio_refs": trio_refs,
++            "reader_digest": reader_digest(surface),
++            "trio_digest": core.sha256_object({
++                "primary": _sha_bytes(main_data),
++                "bibliography": _sha_bytes(bib_data),
++                "style": _sha_bytes(style_data),
++            }),
++            "comparison": {
++                "reader_equal": True, "trio_equal": False, "disposition": "NEW_TARGETS",
++            },
++            "executor": "phase-S-reader-renewal-test (synthetic, non-genuine)",
++            "recorded_at": "2026-10-24T00:00:00+00:00",
++            "proof_sha256": "0" * 64,
++        }
++        proof["proof_sha256"] = _sha_obj({
++            key: value for key, value in proof.items() if key != "proof_sha256"
++        })
++        proof_rel = f"{renewal_rel}/renewal-source-proof.json"
++        (sc.work / proof_rel).write_text(
++            json.dumps(proof, indent=1, sort_keys=True), encoding="utf-8"
++        )
+         out = src.verify_renewal_source_proof(sc.work, basis_rel, proof_rel)
+         self.assertTrue(out.get("CURRENT_PROOF_VALID"))
+         return proof_rel, proof
+ 
++    def _current_targets_and_drift(self, phase_s, sc, kind: str) -> None:
++        from scripts import survey_versioned_renewal_source_v2 as src
++        basis_rel, basis = self._new_targets_basis(phase_s, sc, kind)
++        proof_rel, proof = self._current_new_targets_proof(
++            sc, kind, basis_rel, basis
++        )
++        stale = copy.deepcopy(proof)
++        if kind == "weekly":
++            from scripts import survey_weekly_derivation_v2 as reader_mod
++        else:
++            from scripts import survey_longform_derivation_v2 as reader_mod
++        target = Path(reader_mod.__file__).resolve().relative_to(
++            sc.work.resolve()
++        ).as_posix()
++        mutated = False
++        for row in stale["dependency_closure"]:
++            if row["name"] == target:
++                row["sha256"] = "f" * 64
++                mutated = True
++        self.assertTrue(mutated)
++        stale["proof_sha256"] = _sha_obj({
++            key: value for key, value in stale.items() if key != "proof_sha256"
++        })
++        stale_rel = proof_rel.replace("renewal-source-proof.json", "stale-old-reader-proof.json")
++        (sc.work / stale_rel).write_text(
++            json.dumps(stale, indent=1, sort_keys=True), encoding="utf-8"
++        )
++        with self.assertRaisesRegex(src.RenewalSourceError, "BASIS_CURRENT_TOOL_DRIFT"):
++            src.verify_renewal_source_proof(sc.work, basis_rel, stale_rel)
++        _core, route_mod, _render_main, _render_bib, _reader = self._route_helpers(kind)
++        drift_rel = Path(route_mod.__file__).resolve().relative_to(
++            sc.work.resolve()
++        ).as_posix()
++        self.assertIn(drift_rel, {
++            row["name"] for row in proof["dependency_closure"]
++        })
++        drift_path = sc.work / drift_rel
++        original = drift_path.read_bytes()
++        try:
++            drift_path.write_bytes(original + b"\n# injected renewal proof tool drift\n")
++            with self.assertRaises(src.RenewalSourceError) as caught:
++                src.verify_renewal_source_proof(sc.work, basis_rel, proof_rel)
++            self.assertEqual(caught.exception.code, "BASIS_CURRENT_TOOL_DRIFT")
++        finally:
++            drift_path.write_bytes(original)
++        self.assertEqual(drift_path.read_bytes(), original)
++        restored = src.verify_renewal_source_proof(sc.work, basis_rel, proof_rel)
++        self.assertTrue(restored.get("CURRENT_PROOF_VALID"))
++
+     def _check_route_seed(self, kind: str) -> None:
+         with _phase_s_seed(kind, f"session-{kind}") as (phase_s, sc):
+             from scripts import survey_production_v2 as core
+@@ -1453,25 +1624,9 @@ class RenewalSeedFixtureTests(unittest.TestCase):
+                 self.assertEqual(lf_mod.canonical_reader_bytes(out["surface"]), reviewed)
+             self.assertEqual(out["accepted_refs"], basis["accepted_refs"])
+             self.assertEqual(out["authored_refs"], basis["authoring_refs"])
+-            proof_rel, proof = self._positive_proof(phase_s, sc, kind, basis_rel, basis)
+-            # Actual unmocked stale-proof refusal after a positive proof.
+-            stale = copy.deepcopy(proof)
+-            target = (
+-                "scripts/survey_weekly_derivation_v2.py"
+-                if kind == "weekly" else "scripts/survey_longform_derivation_v2.py"
+-            )
+-            for row in stale["dependency_closure"]:
+-                if row["name"] == target:
+-                    row["sha256"] = "f" * 64
+-            stale["proof_sha256"] = _sha_obj({
+-                key: value for key, value in stale.items() if key != "proof_sha256"
+-            })
+-            stale_rel = proof_rel.replace("renewal-source-proof.json", "stale-old-reader-proof.json")
+-            (sc.work / stale_rel).write_text(
+-                json.dumps(stale, indent=1, sort_keys=True), encoding="utf-8"
+-            )
+-            with self.assertRaisesRegex(src.RenewalSourceError, "BASIS_CURRENT_TOOL_DRIFT"):
+-                src.verify_renewal_source_proof(sc.work, basis_rel, stale_rel)
++            self._stale_reuse_refusal(phase_s, sc, kind, basis_rel, basis)
++        with _phase_s_seed(kind, f"new-targets-{kind}") as (phase_s, sc):
++            self._current_targets_and_drift(phase_s, sc, kind)
+ 
+     def test_seed_weekly_session_and_current_proof(self) -> None:
+         self._check_route_seed("weekly")
+diff --git a/tests/test_reader_integration_weekly.py b/tests/test_reader_integration_weekly.py
+index e3ca3f7..026d1a6 100644
+--- a/tests/test_reader_integration_weekly.py
++++ b/tests/test_reader_integration_weekly.py
+@@ -436,10 +436,48 @@ class ReaderIntegrationWeeklyR2Tests(unittest.TestCase):
+         bib_text = weekly.render_bibliography(surface)
+         style_text = (self.root / weekly.STYLE_PATH).read_text(encoding="utf-8")
+         weekly.validate_generated_closure(main_text, style_text)
+-        self.assertEqual(main_text.count("\\begin{tabularx}"), 5)
+-        self.assertNotIn("\\begin{tabularx}{\\linewidth}{@{}}", main_text)
++        table_blocks = [
++            block
++            for package in surface["packages"]
++            for block in package["blocks"]
++            if block["block_type"] == "TABLE" and "header" in block
++        ]
++        self.assertEqual(len(table_blocks), 5)
++        self.assertEqual(sum(len(block["rows"]) for block in table_blocks), 22)
++        self.assertEqual(main_text.count("\\begin{longtable}"), 5)
++        self.assertEqual(main_text.count("\\end{longtable}"), 5)
++        self.assertEqual(main_text.count("\\endhead"), 5)
++        self.assertEqual(main_text.count("\\begin{multicols}{2}"), main_text.count("\\end{multicols}"))
++        self.assertNotIn("\\begin{tabularx}", main_text)
++        self.assertNotIn("\\twocolumn", main_text)
++        self.assertNotIn("\\onecolumn", main_text)
++        self.assertNotIn("\\begin{table}", main_text)
++        self.assertNotIn("\\begin{figure}", main_text)
++        self.assertEqual(main_text.count("\\clearpage"), 1)
+         self.assertIn("\\toprule", main_text)
+         self.assertIn("\\bottomrule", main_text)
++        self.assertIn("\\allowbreak{}", main_text)
++        self.assertNotIn("\\allowbreak ", main_text)
++        stripped = main_text.replace("\\allowbreak{}", "")
++        for block in table_blocks:
++            for cell in block["header"] + [
++                cell for row in block["rows"] for cell in row["cells"]
++            ]:
++                self.assertIn(weekly.tex_escape(cell), stripped)
++            for row in block["rows"]:
++                for citation in row["citations"]:
++                    self.assertIn(citation["key"], main_text)
++        multicols_depth = 0
++        for line in main_text.splitlines():
++            if line.startswith("\\begin{multicols}{2}"):
++                self.assertEqual(multicols_depth, 0)
++                multicols_depth = 1
++            elif line.startswith("\\end{multicols}"):
++                self.assertEqual(multicols_depth, 1)
++                multicols_depth = 0
++            elif line.startswith("\\begin{longtable}"):
++                self.assertEqual(multicols_depth, 0)
++        self.assertEqual(multicols_depth, 0)
+         self.assertEqual(bib_text.count("@online{"), 57)
+         last_package = main_text.rfind("\\section{お金と計算と創作の動き")
+         community_pos = main_text.find("\\section{コミュニティの動き")
+@@ -724,6 +762,9 @@ class ReaderIntegrationWeeklyFixtureTests(unittest.TestCase):
+         legacy_main = weekly.render_main(legacy["surface"])
+         legacy_bib = weekly.render_bibliography(legacy["surface"])
+         self.assertNotIn("\\begin{tabularx}", legacy_main)
++        self.assertNotIn("\\begin{longtable}", legacy_main)
++        self.assertNotIn("\\twocolumn", legacy_main)
++        self.assertEqual(legacy_main.count("\\begin{multicols}{2}"), legacy_main.count("\\end{multicols}"))
+         body = self.body_context["surface"]
+         weekly.validate_reader_input(self.fixture.root, body)
+         self.assertIn("community", body)
+@@ -739,8 +780,12 @@ class ReaderIntegrationWeeklyFixtureTests(unittest.TestCase):
+         self.assertIn(table["attribution_mode"], weekly._ATTRIBUTION_MODES)
+         self.assertEqual(len(body["bibliography"]), 1)
+         main_text = weekly.render_main(body)
+-        self.assertEqual(main_text.count("\\begin{tabularx}"), 1)
++        self.assertEqual(main_text.count("\\begin{longtable}"), 1)
++        self.assertEqual(main_text.count("\\end{longtable}"), 1)
++        self.assertNotIn("\\begin{tabularx}", main_text)
+         self.assertIn("\\section{Community check}", main_text)
++        self.assertIn(weekly.tex_escape(table["rows"][0]["cells"][0]), main_text.replace("\\allowbreak{}", ""))
++        self.assertIn(table["rows"][0]["citations"][0]["key"], main_text)
+         self.assertEqual(weekly.render_bibliography(body).count("@online{"), 1)
+         # Unchanged legacy path still renders/reprojects byte-identically.
+         reloaded = weekly.load_derivation(
+@@ -1382,7 +1427,8 @@ class ReaderIntegrationWeeklyWriterTests(unittest.TestCase):
+             receipt_path = publication_root / "validated-source-manifest.json"
+             weekly.validate_receipt(self.fixture.root, receipt_path, self.state_path)
+             main_text = (survey_root / "main.tex").read_text(encoding="utf-8")
+-            self.assertIn(r"\begin{tabularx}", main_text)
++            self.assertIn(r"\begin{longtable}", main_text)
++            self.assertNotIn(r"\begin{tabularx}", main_text)
+             self.assertIn(r"\section{Community check}", main_text)
+             subject = core.load_json(publication_root / "quality/subject-entity-property-binding.json")
+             self.assertEqual(subject["cited_discovery_count"], 1)
+@@ -1510,5 +1556,175 @@ class ReaderIntegrationWeeklyWriterTests(unittest.TestCase):
+         self.assertEqual(surface_path.read_bytes(), first_bytes)
+ 
+ 
++def _layout_minimal_surface() -> dict:
++    visible = {
++        "frontmatter_boundary": "Scope",
++        "claim_boundary": "Claim",
++        "summary_kicker": "SYNTHESIS",
++        "references_title": "References",
++        "cover_cutoff_label": "Cutoff",
++        "cover_repository_label": "Repository",
++        "cover_build_label": "Build",
++        "repository_value": "example/repository",
++        "build_value": "LuaLaTeX",
++        "edition_descriptor": "Weekly",
++        "strapline": "Strapline",
++    }
++    return {
++        "issue_id": "2026-W99",
++        "visible_text": visible,
++        "issue_metadata": {
++            "title": "Survey title",
++            "display_date": "2026-01-01",
++            "window_boundary": "Window",
++        },
++        "cover": {"headline": "Headline", "deck": "Deck", "anchors": ["A", "B"]},
++        "frontmatter": {"heading": "Front", "lede": "Lede", "scope_notes": ["Scope note"]},
++        "final_summary": {"heading": "Summary", "paragraphs": ["Summary paragraph"]},
++        "packages": [{
++            "package_id": "P1",
++            "headline": "Package headline",
++            "deck": "Package deck",
++            "deck_citations": [{"key": "k1"}],
++            "section_label": "Section label",
++            "blocks": [
++                {"block_type": "PARAGRAPH", "text": "First paragraph", "citations": [{"key": "k1"}]},
++                {
++                    "block_type": "TABLE",
++                    "header": ["対象", "Detail/A_ B"],
++                    "rows": [
++                        {
++                            "cells": ["A/ B_C & 50%", "100% #1 {x} ~ ^ \\"],
++                            "citations": [{"key": "k1"}],
++                        },
++                        {
++                            "cells": ["Q_ B", "R／ S"],
++                            "citations": [{"key": "k1"}],
++                        },
++                        {
++                            "cells": ["X/Y_Z", "X／Y"],
++                            "citations": [{"key": "k1"}],
++                        },
++                    ],
++                },
++                {"block_type": "PARAGRAPH", "text": "Last paragraph", "citations": [{"key": "k1"}]},
++            ],
++        }],
++        "community": {
++            "heading": "Community",
++            "blocks": [{"block_type": "PARAGRAPH", "text": "Community note", "citations": [{"key": "k1"}]}],
++        },
++        "bibliography": [{
++            "key": "k1", "title": "Title", "author": "Author",
++            "url": "https://example.invalid/source", "urldate": "2026-01-01",
++        }],
++    }
++
++
++class ReaderIntegrationWeeklyLayoutTests(unittest.TestCase):
++    def test_weekly_multicols_full_width_tables_and_legal_cell_breaks(self) -> None:
++        surface = _layout_minimal_surface()
++        main_text = weekly.render_main(surface)
++        self.assertEqual(weekly.render_main(copy.deepcopy(surface)), main_text)
++        self.assertNotIn("\\twocolumn", main_text)
++        self.assertNotIn("\\onecolumn", main_text)
++        self.assertNotIn("\\begin{tabularx}", main_text)
++        self.assertNotIn("\\begin{table}", main_text)
++        self.assertNotIn("\\begin{figure}", main_text)
++        self.assertEqual(main_text.count("\\clearpage"), 1)
++        self.assertEqual(main_text.count("\\begin{multicols}{2}"), 3)
++        self.assertEqual(main_text.count("\\end{multicols}"), 3)
++        self.assertEqual(main_text.count("\\begin{longtable}"), 1)
++        self.assertEqual(main_text.count("\\end{longtable}"), 1)
++        self.assertEqual(main_text.count("\\endhead"), 1)
++        self.assertIn("p{\\dimexpr(\\linewidth-2\\tabcolsep)/2\\relax}", main_text)
++        self.assertEqual(
++            main_text.count("p{\\dimexpr(\\linewidth-2\\tabcolsep)/2\\relax}"), 2
++        )
++        before = main_text.index("First paragraph")
++        table_pos = main_text.index("\\begin{longtable}")
++        after = main_text.index("Last paragraph")
++        self.assertLess(before, table_pos)
++        self.assertLess(table_pos, after)
++        table_end = main_text.index("\\end{longtable}")
++        self.assertLess(main_text.rindex("\\end{multicols}", 0, table_pos), table_pos)
++        next_columns = main_text.index("\\begin{multicols}{2}", table_pos)
++        self.assertLess(table_end, next_columns)
++        self.assertLess(next_columns, after)
++        self.assertIn("\\allowbreak{}", main_text)
++        self.assertNotIn("\\allowbreak ", main_text)
++        stripped = main_text.replace("\\allowbreak{}", "")
++        self.assertIn(weekly.tex_escape("A/ B_C & 50%"), stripped)
++        self.assertIn(weekly.tex_escape("100% #1 {x} ~ ^ \\"), stripped)
++        self.assertIn(weekly.tex_escape("Q_ B"), stripped)
++        self.assertIn(weekly.tex_escape("R／ S"), stripped)
++        self.assertIn(weekly.tex_escape("X/Y_Z"), stripped)
++        self.assertIn(weekly.tex_escape("X／Y"), stripped)
++        self.assertIn("A/\\allowbreak{} B\\_\\allowbreak{}C", main_text)
++        self.assertIn("Detail/\\allowbreak{}A\\_\\allowbreak{} B", main_text)
++        self.assertIn("Q\\_\\allowbreak{} B", main_text)
++        self.assertIn("R／\\allowbreak{} S", main_text)
++        self.assertIn("X/\\allowbreak{}Y\\_\\allowbreak{}Z", main_text)
++        self.assertIn("X／\\allowbreak{}Y", main_text)
++        self.assertEqual(main_text.count("\\Needspace{"), 5)
++        depth = 0
++        for line in main_text.splitlines():
++            if line.startswith("\\begin{multicols}{2}"):
++                self.assertEqual(depth, 0)
++                depth = 1
++            elif line.startswith("\\end{multicols}"):
++                self.assertEqual(depth, 1)
++                depth = 0
++            elif line.startswith("\\begin{longtable}"):
++                self.assertEqual(depth, 0)
++        self.assertEqual(depth, 0)
++
++    def test_weekly_table_break_marker_preserves_following_whitespace(self) -> None:
++        cases = [
++            ("A/ B", "A/\\allowbreak{} B"),
++            ("A_ B", "A\\_\\allowbreak{} B"),
++            ("A／ B", "A／\\allowbreak{} B"),
++            ("A/  B", "A/\\allowbreak{}  B"),
++            ("A/\tB", "A/\\allowbreak{}\tB"),
++            ("A/\nB", "A/\\allowbreak{}\nB"),
++            ("A/B", "A/\\allowbreak{}B"),
++            ("A_B", "A\\_\\allowbreak{}B"),
++            ("A／B", "A／\\allowbreak{}B"),
++        ]
++        for source, expected in cases:
++            with self.subTest(source=source):
++                rendered = weekly._escape_table_text(source)
++                self.assertEqual(rendered, expected)
++                self.assertEqual(
++                    rendered.replace("\\allowbreak{}", ""),
++                    weekly.tex_escape(source),
++                )
++        surface = _layout_minimal_surface()
++        surface["packages"][0]["blocks"][1]["rows"][1]["cells"] = ["A/ B", "A_ B"]
++        surface["packages"][0]["blocks"][1]["rows"][2]["cells"] = ["A／ B", "A/B_C"]
++        main_text = weekly.render_main(surface)
++        self.assertIn("A/\\allowbreak{} B", main_text)
++        self.assertIn("A\\_\\allowbreak{} B", main_text)
++        self.assertIn("A／\\allowbreak{} B", main_text)
++        self.assertIn("A/\\allowbreak{}B\\_\\allowbreak{}C", main_text)
++        self.assertNotIn("\\allowbreak ", main_text)
++
++    def test_weekly_table_first_block_avoids_empty_multicols(self) -> None:
++        surface = _layout_minimal_surface()
++        surface["packages"][0]["blocks"] = [surface["packages"][0]["blocks"][1]]
++        surface["packages"][0]["blocks"][0]["rows"][0]["cells"][0] = "Table first"
++        main_text = weekly.render_main(surface)
++        self.assertEqual(main_text.count("\\begin{multicols}{2}"), main_text.count("\\end{multicols}"))
++        self.assertNotIn("\\begin{multicols}{2}\n\\end{multicols}", main_text)
++        self.assertLess(
++            main_text.index("\\section{Package headline}"),
++            main_text.index("\\begin{longtable}"),
++        )
++        self.assertLess(
++            main_text.index("\\end{longtable}"),
++            main_text.index("\\section{Community}"),
++        )
++
++
+ if __name__ == "__main__":
+     unittest.main()

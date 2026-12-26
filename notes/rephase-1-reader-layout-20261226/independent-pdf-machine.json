@@ -1,0 +1,317 @@
+{
+  "schema": "rephase-1-reader-layout-independent-pdf-check-v1",
+  "reviewer": {
+    "role": "independent exact PDF/layout verifier",
+    "self_reported_identity": "opencode-go/deepseek-v4.1-flash",
+    "independence": "fresh read-only check of actual PDF jobs against pdf-operation pins and selected dev builds; no candidate/Gate authorship",
+    "reviewed_utc": "2026-12-26T09:46:28Z"
+  },
+  "scope": {
+    "authority": "notes/rephase-1-reader-layout-20261226/astra-resolution.md §§8-9; notes/rephase-1-reader-layout-20261226/pdf-operation/",
+    "actual_jobs": {
+      "SP": ".rephase-1-editorial-runtime/reader-layout-pdf-SP-20261226T093413Z",
+      "W34": ".rephase-1-editorial-runtime/reader-layout-pdf-W34-20261226T093609Z"
+    },
+    "selected_dev_builds": {
+      "SP": ".rephase-1-editorial-runtime/reader-layout-20261226T042637Z/smoke-final-v1-20261226T1000Z",
+      "W34": ".rephase-1-editorial-runtime/reader-layout-20261226T042637Z/smoke-weekly-recheck-20261226T061200Z"
+    },
+    "exact_bytes_and_pages": true,
+    "no_git": true,
+    "no_network": true,
+    "no_subagents": true,
+    "no_project_imports": true,
+    "no_runtime_changes": true,
+    "no_tex_rerun": true,
+    "old_tmp_used": false,
+    "temp_root": "/tmp/opencode/reader-layout-pdf-check-20261226",
+    "execution_limits": {
+      "nice": 10,
+      "rlimit_as_bytes": 2147483648,
+      "one_page_at_a_time": true,
+      "original_job_reported_constraints": {"nice": 10, "rlimit_as_bytes": 4294967296}
+    }
+  },
+  "verdict": "PASS",
+  "remaining_blockers": [],
+  "route_verdicts": {
+    "SP": "PASS",
+    "W34": "PASS"
+  },
+  "artifacts": {
+    "SP": {
+      "actual": {
+        "job": ".rephase-1-editorial-runtime/reader-layout-pdf-SP-20261226T093413Z",
+        "pdf_path": ".rephase-1-editorial-runtime/reader-layout-pdf-SP-20261226T093413Z/build/main.pdf",
+        "bytes": 748333,
+        "pages": 65,
+        "sha256": "347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93",
+        "strict_pypdf": {"ok": true, "pages": 65, "encrypted": false, "version": "6.16.2"},
+        "metadata": {
+          "format": "PDF 1.7", "creator": "LuaLaTeX", "producer": "LuaTeX-1.24.0",
+          "creation_date": "D:20261226080150Z", "mod_date": "D:20261226080150Z",
+          "page_size_pt": [595.276, 841.89], "raster_images": 0, "embedded_fonts": 17
+        }
+      },
+      "selected_dev": {
+        "job": ".rephase-1-editorial-runtime/reader-layout-20261226T042637Z/smoke-final-v1-20261226T1000Z",
+        "pdf_path": ".rephase-1-editorial-runtime/reader-layout-20261226T042637Z/smoke-final-v1-20261226T1000Z/build/main.pdf",
+        "bytes": 748333,
+        "pages": 65,
+        "sha256": "6f22efc05eb6fff9e35e77dc7ecff02db60bc998fc02704f5fea7e923f4aa9f6",
+        "metadata_date": "D:20261224143619Z"
+      },
+      "result_path": "notes/rephase-1-reader-layout-20261226/pdf-operation/SP-result.json",
+      "result_pins": {
+        "status": "PDF_ASSEMBLED", "compilation_status": "STEPS_COMPLETED", "job_success": true,
+        "data_real_identical": true, "candidate_unchanged": true, "prior_packet_unchanged": true,
+        "shared_cache_unchanged": true, "log_qa_status": "PASS", "log_qa_only_failure": false,
+        "ci_workflow_log_status": "PASS", "editorial_acceptance": false,
+        "strict_pypdf_page_count": 65, "elapsed_sec": 102.609,
+        "started_utc": "2026-12-26T09:34:13Z", "finished_utc": "2026-12-26T09:35:56Z",
+        "steps_returncode": [0, 0, 0, 0], "steps_timed_out": [false, false, false, false],
+        "process_constraints": {"nice": 10, "rlimit_as_bytes": 4294967296},
+        "shared_cache_digest": "02cfd271f22b6ea7297d7063d8c9dbff654021bdf96f694572f9ee285a06d29d",
+        "prior_packet_digest": "b32dd0972cecbe8a8017da4b66b8f800d1a4a65dc6234af7ebc3fe1087585570"
+      },
+      "inputs": {
+        "main_tex": {"sha256": "be39d51810c060da3502fa4db4d85ac654ce76f6242177dfb9ca3f86b93680e3", "bytes": 251038},
+        "references_bib": {"sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080", "bytes": 28702},
+        "jgaisurvey_style": {"sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11", "bytes": 6620},
+        "matches_selected_dev_inputs": true
+      },
+      "source_epoch": {
+        "commit": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+        "parent": "0ba0018d250c464823e4b35280742c005d290dfb",
+        "tree": "c0d290270ffdbb87789a33c5e71e485f1fdbe97b",
+        "source_date_epoch": 1798272110,
+        "tool_timestamp_utc": "2026-12-26T08:01:50Z"
+      }
+    },
+    "W34": {
+      "actual": {
+        "job": ".rephase-1-editorial-runtime/reader-layout-pdf-W34-20261226T093609Z",
+        "pdf_path": ".rephase-1-editorial-runtime/reader-layout-pdf-W34-20261226T093609Z/build/main.pdf",
+        "bytes": 380581,
+        "pages": 15,
+        "sha256": "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b",
+        "strict_pypdf": {"ok": true, "pages": 15, "encrypted": false, "version": "6.16.2"},
+        "metadata": {
+          "format": "PDF 1.7", "creator": "LuaLaTeX", "producer": "LuaTeX-1.24.0",
+          "creation_date": "D:20261226080150Z", "mod_date": "D:20261226080150Z",
+          "page_size_pt": [595.276, 841.89], "raster_images": 0, "embedded_fonts": 14
+        }
+      },
+      "selected_dev": {
+        "job": ".rephase-1-editorial-runtime/reader-layout-20261226T042637Z/smoke-weekly-recheck-20261226T061200Z",
+        "pdf_path": ".rephase-1-editorial-runtime/reader-layout-20261226T042637Z/smoke-weekly-recheck-20261226T061200Z/build/main.pdf",
+        "bytes": 380581,
+        "pages": 15,
+        "sha256": "9d3378f951690ff0009d3871e19764d9f75c05baefffa46fea41df1e91d865b0",
+        "metadata_date": "D:20261224143619Z"
+      },
+      "result_path": "notes/rephase-1-reader-layout-20261226/pdf-operation/W34-result.json",
+      "result_pins": {
+        "status": "PDF_ASSEMBLED", "compilation_status": "STEPS_COMPLETED", "job_success": true,
+        "data_real_identical": true, "candidate_unchanged": true, "prior_packet_unchanged": true,
+        "shared_cache_unchanged": true, "log_qa_status": "PASS", "log_qa_only_failure": false,
+        "ci_workflow_log_status": "PASS", "editorial_acceptance": false,
+        "strict_pypdf_page_count": 15, "elapsed_sec": 58.075,
+        "started_utc": "2026-12-26T09:36:09Z", "finished_utc": "2026-12-26T09:37:07Z",
+        "steps_returncode": [0, 0, 0, 0], "steps_timed_out": [false, false, false, false],
+        "process_constraints": {"nice": 10, "rlimit_as_bytes": 4294967296},
+        "shared_cache_digest": "02cfd271f22b6ea7297d7063d8c9dbff654021bdf96f694572f9ee285a06d29d",
+        "prior_packet_digest": "b32dd0972cecbe8a8017da4b66b8f800d1a4a65dc6234af7ebc3fe1087585570"
+      },
+      "inputs": {
+        "main_tex": {"sha256": "72002cab58fab06760848728a64ebbcd959a3ad54f78f781b3913ce7adaf1d19", "bytes": 54260},
+        "references_bib": {"sha256": "c5bdc3f950a73001dd55750541810bb380f009e28c7acd23a513c84919dcab46", "bytes": 12701},
+        "jgaisurvey_style": {"sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11", "bytes": 6620},
+        "matches_selected_dev_inputs": true
+      },
+      "source_epoch": {
+        "commit": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+        "parent": "0ba0018d250c464823e4b35280742c005d290dfb",
+        "tree": "c0d290270ffdbb87789a33c5e71e485f1fdbe97b",
+        "source_date_epoch": 1798272110,
+        "tool_timestamp_utc": "2026-12-26T08:01:50Z"
+      }
+    }
+  },
+  "pin_verification": {
+    "SP": {
+      "build_file_artifacts_checked": 13,
+      "packet_records_checked": 3,
+      "mismatches": [],
+      "main_pdf_and_sha_file_match": true,
+      "actual_log_counts": {"overfull_hbox": 0, "overfull_vbox": 0, "underfull_hbox": 0, "underfull_vbox": 0, "missing_character": 0, "undefined_ref_cite": 0, "rerun": 0}
+    },
+    "W34": {
+      "build_file_artifacts_checked": 12,
+      "packet_records_checked": 3,
+      "mismatches": [],
+      "main_pdf_and_sha_file_match": true,
+      "actual_log_counts": {"overfull_hbox": 0, "overfull_vbox": 0, "underfull_hbox": 0, "underfull_vbox": 0, "missing_character": 0, "undefined_ref_cite": 0, "rerun": 0}
+    },
+    "all_actual_build_pins_match_result": true,
+    "all_packet_record_pins_match": true
+  },
+  "page_by_page_comparison": {
+    "dpi": 150,
+    "renderer": "PyMuPDF 1.28.2, one page at a time, fresh scratch; nice +10; 2 GiB RLIMIT_AS",
+    "SP": {
+      "pages_compared": 65, "pages_pixel_equal": 65, "mismatch_pages": [],
+      "content_streams_equal_pages": 65,
+      "text_equal_pages": 65, "links_equal_pages": 65, "page_rects_equal_pages": 65
+    },
+    "W34": {
+      "pages_compared": 15, "pages_pixel_equal": 15, "mismatch_pages": [],
+      "content_streams_equal_pages": 15,
+      "text_equal_pages": 15, "links_equal_pages": 15, "page_rects_equal_pages": 15
+    },
+    "hash_difference_note": "Actual PDF SHA differs from selected dev SHA in both routes; actual CreationDate/ModDate is D:20261226080150Z matching source_date_epoch 1798272110, dev date is D:20261224143619Z. Page streams, rasters, text, links and geometry are identical on all pages."
+  },
+  "routes": {
+    "SP": {
+      "verdict": "PASS",
+      "geometry": {
+        "pages": 65, "page_size_pt": [595.276, 841.89], "raster_images": 0, "embedded_fonts": 17,
+        "spans_outside_page": 0, "line_overlaps": 0, "uri_rects_outside_page": 0,
+        "unresolved_named_destinations": 0, "url_display_whitespace": 0, "url_char_gap_ge_0_6": 0
+      },
+      "links": {
+        "total": 1301, "named_total": 1027, "citation_links": 1015, "toc_links": 12,
+        "uri_annotations": 274, "unique_uris": 131,
+        "surface_url_fields": 262, "surface_url_unique": 131,
+        "reconstructed_url_occurrences": 264, "url_reconstruction_problems": 0,
+        "url_occurrence_mismatches": [
+          ["https://arxiv.org/abs/2403.02310", 1, 2],
+          ["https://arxiv.org/html/2509.16941v2", 1, 2]
+        ],
+        "surface_url_missing_in_pdf": [], "pdf_url_extra_vs_surface": [],
+        "citation_bad_target_count": 0, "citation_y_gt20_count": 0, "citation_y_maxdiff_pt": 5.71,
+        "bib_entries": 132, "cited_keys": 132, "uncited_keys": [],
+        "toc_target_pages": [2, 3, 5, 13, 19, 29, 34, 40, 47, 49, 58, 58],
+        "outline_pages": [2, 3, 5, 13, 19, 29, 34, 40, 47, 49, 58, 58],
+        "first_toc_and_outline_target_page": 2,
+        "outline_targets_all_correct": true,
+        "outline_note": "First heading 'はじめに: 本号の読み方' is on p2 together with TOC; all 12 outline/TOC targets match actual chapter pages."
+      },
+      "text_data_coverage": {
+        "visible_strings_checked": 1499,
+        "short_strings_missing": 0,
+        "normalized_exact_missing_count": 6,
+        "window_missing_strings": 3,
+        "total_missing_8char_windows": 4,
+        "total_windows_in_those_strings": 182,
+        "notes": "6 long paragraphs are non-contiguous only because of page/column/citation breaks; only 3 have any missing 8-char boundary windows (1/95, 1/41, 2/46). All short strings and all 130 notes/chronologies/limitations/Primary URLs covered.",
+        "technical_notes": 130, "chronology_entries": 130, "primary_url_entries": 130, "limitation_entries": 130,
+        "source_backed_heading_pages": [4, 7, 14, 21, 31, 36, 42, 48, 52],
+        "theme_pages": [3, 5, 13, 19, 29, 34, 40, 47, 49],
+        "timeline_pages": [4, 7, 14, 21, 30, 35, 42, 47, 51],
+        "bullet_page_top_tails": [12, 17, 28, 34, 38, 49, 53, 54],
+        "normalized_body_text_matches_prior_selected_dev": true
+      },
+      "gaps": {
+        "body_bottom_pt": 797.7,
+        "p23_last_y": 778.679, "p23_gap_pt": 19.0,
+        "p47_last_y": 787.286, "p47_gap_pt": 10.4,
+        "intermediate_gaps_over_100pt": [
+          {"page": 15, "gap_pt": 190.2}, {"page": 4, "gap_pt": 180.9}, {"page": 9, "gap_pt": 173.8},
+          {"page": 24, "gap_pt": 156.3}, {"page": 12, "gap_pt": 156.2}, {"page": 42, "gap_pt": 138.5},
+          {"page": 55, "gap_pt": 122.7}, {"page": 35, "gap_pt": 114.7}, {"page": 52, "gap_pt": 114.3},
+          {"page": 51, "gap_pt": 113.3}, {"page": 20, "gap_pt": 112.2}, {"page": 45, "gap_pt": 106.8},
+          {"page": 38, "gap_pt": 104.4}, {"page": 49, "gap_pt": 104.1}, {"page": 17, "gap_pt": 103.9},
+          {"page": 22, "gap_pt": 103.5}, {"page": 46, "gap_pt": 103.5}
+        ],
+        "natural_excluded": {"page2_toc_gap_pt": 174.2, "page65_final_refs_gap_pt": 441.7},
+        "note": "Same residual gaps as selected dev build (raster/text/geometry identical): whole-small-card/chapter/tail keeps plus isolated conservative p35 guard; no clipping/orphans/overlap."
+      },
+      "prior_issues_check": {
+        "B1_url_only_or_tiny_tails": "resolved; 8 coherent 5-8 line bullet tails, no URL-only/<=4-line/split URL/detached card headers",
+        "B2_reference_url_overfull": "resolved; 0 URL rects outside, no whitespace/gap >=0.6",
+        "B3_orphan_chapter_heading": "resolved; all 9 chapter headings share page with theme block; all 9 timelines on single pages",
+        "B4_summary_references_whitespace": "resolved; summary flows to refs; no forced sparse page before natural p65 tail",
+        "B5_url_stretch_spaces": "resolved; 0 URL display whitespace, clean extraction",
+        "B6_first_toc_outline_target": "resolved; first TOC and outline target p2",
+        "prior_R1_p23_p47_gaps": "resolved; p23 gap 19.0 pt, p47 gap 10.4 pt at 797.7 baseline"
+      },
+      "visual_check": "Fresh actual-PDF composites inspected: p4/p5, p9/p10, p15/p16, p24/p25, p35/p36, p52/p53 gaps clean; p23/p47 full; p12/p53 top tails coherent; p34 chapter6 and p49 chapter9+theme; p58 cross-family table; p59 refs start. No visual regression vs selected dev.",
+      "blockers": []
+    },
+    "W34": {
+      "verdict": "PASS",
+      "geometry": {
+        "pages": 15, "page_size_pt": [595.276, 841.89], "raster_images": 0, "embedded_fonts": 14,
+        "spans_outside_page": 0, "line_overlaps": 0, "uri_rects_outside_page": 0,
+        "unresolved_named_destinations": 0, "url_display_whitespace": 0, "url_char_gap_ge_0_6": 0
+      },
+      "links": {
+        "total": 230, "named_total": 167, "citation_links": 167, "toc_links": 0,
+        "uri_annotations": 63, "unique_uris": 53,
+        "surface_url_fields": 57, "surface_url_unique": 53,
+        "reconstructed_url_occurrences": 57, "url_reconstruction_problems": 0,
+        "url_occurrence_mismatches": [],
+        "surface_url_missing_in_pdf": [], "pdf_url_extra_vs_surface": [],
+        "citation_bad_target_count": 0, "citation_y_gt20_count": 0, "citation_y_maxdiff_pt": 5.71,
+        "bib_entries": 57, "cited_keys": 57, "uncited_keys": [],
+        "toc_target_pages": [],
+        "outline_pages": [2, 4, 7, 8, 10, 11, 11],
+        "outline_targets_all_correct": true
+      },
+      "text_data_coverage": {
+        "visible_strings_checked": 383,
+        "short_strings_missing": 0,
+        "normalized_exact_missing_count": 7,
+        "window_missing_strings": 6,
+        "total_missing_8char_windows": 10,
+        "total_windows_in_those_strings": 411,
+        "notes": "5 long paragraphs have 8 boundary-window misses total (page/column/citation breaks); the other two exact misses are unreferenced surface label 'visible_text.claim_boundary' (2/2 windows missing) and one long paragraph whose windows all match. W34 surface has no claim_boundary blocks; actual frontmatter uses 'Evidence / scope boundary' (present on p2).",
+        "unreferenced_surface_label": {"key": "visible_text.claim_boundary", "value": "Claim boundary", "rendered_blocks_present": 0, "actual_frontmatter_label": "Evidence / scope boundary", "surface_label_key": "visible_text.frontmatter_boundary"},
+        "table_structure": {"tables": 5, "rows": 22, "cells": 88, "split_table_repeated_headers": ["p3-p4 table1", "p9-p10 table4"], "note": "structure unchanged from verified selected dev; main.tex hash identical"},
+        "normalized_body_text_matches_prior_selected_dev": true
+      },
+      "gaps": {
+        "body_bottom_pt": 797.7,
+        "intermediate_gaps_over_100pt": [],
+        "p6_gap_pt": 89.1, "p7_gap_pt": 86.3,
+        "natural_final_page": {"page": 15, "gap_pt": 560.2}
+      },
+      "prior_issues_check": {
+        "B1_table_overflow": "resolved; all tables fit, splits p3/p4 and p9/p10 with repeated headers, no overfull vbox",
+        "B2_cell_collision": "resolved; table5 p11 Firefly row clean",
+        "B3_url_stretch": "resolved; 0 URL whitespace/gap, all 57 occurrences reconstruct",
+        "B4_half_empty_columns": "resolved; only moderate p6/p7 guard gaps 89/86 pt",
+        "B5_forced_page_mode_whitespace": "resolved; 15 pp, natural summary/references flow, final p15 tail"
+      },
+      "visual_check": "Fresh actual-PDF crops inspected: table1 p3/p4 repeated header, table4 p9/p10 repeated header, table5 p11 Firefly row, p4 lone [19], p12 refs start, p15 final refs. All clean except known minor p4 [19] orphan; no clipping/overlap/overflow.",
+      "blockers": []
+    }
+  },
+  "observations": [
+    {"id": "OBS-1", "severity": "non_blocking", "route": "W34", "text": "p4 lone [19] citation at top of right column closing Ant-group paragraph; clickable target correct, minor typographic orphan"},
+    {"id": "OBS-2", "severity": "non_blocking", "route": "SP", "text": "Residual page-bottom whitespace from whole-small-card/chapter/tail keeps (largest p15 190.2, p4 180.9, p9 173.8 pt to 797.7 body bottom) and one conservative p35 0.30-textheight guard gap 114.7 pt; identical to selected dev, no content loss/clipping/orphan/URL split"},
+    {"id": "OBS-3", "severity": "informational", "route": "SP/W34", "text": "Actual PDF SHA differs from selected dev SHA because CreationDate/ModDate changed to D:20261226080150Z matching source_date_epoch 1798272110; page content streams, 150-dpi rasters, extracted text, links and geometry are identical on every page"},
+    {"id": "OBS-4", "severity": "non_blocking_source_data", "route": "W34", "text": "Surface visible_text.claim_boundary ('Claim boundary') is unreferenced (0 claim_boundary blocks in W34 surface); frontmatter renders 'Evidence / scope boundary', so no visible PDF content is missing"},
+    {"id": "OBS-5", "severity": "expected", "route": "SP", "text": "Two URL occurrences beyond the 262 surface URL fields are repeated inline related URLs (arxiv 2403.02310 and 2509.16941v2); all 131 unique URLs and all surface URL fields are covered"}
+  ],
+  "limits": [
+    "Scope: actual PDF jobs, build artifacts, result/pins and selected dev comparison; full source-operation receipt chain beyond the pinned inputs/source-epoch metadata was not re-audited",
+    "150-dpi full-page raster equality + byte-equal page content streams + text/link/rect equality on all pages; targeted visual crops of affected regions inspected, not every glyph at 300 dpi",
+    "No live-URL check, screen-reader/PDF-A/accessibility test, GUI copy-paste test, TeX rerun, project import, runtime edit, Git, network or subagent action",
+    "Old /tmp not used; fresh scratch /tmp/opencode/reader-layout-pdf-check-20261226; independent heavy checks ran under nice +10 and 2 GiB RLIMIT_AS, one page at a time",
+    "Original PDF jobs recorded nice=10 and RLIMIT_AS=4 GiB; source receipt/source-plan audit remains separate"
+  ],
+  "scratch_evidence": {
+    "root": "/tmp/opencode/reader-layout-pdf-check-20261226",
+    "files": [
+      "verify_pins.py", "pin-check.json",
+      "raster_compare.py", "raster-compare.json",
+      "pdf_checks.py", "pdf-check.json",
+      "coverage_check.py", "coverage.json",
+      "render_actual_visuals.py",
+      "visuals/w34-actual-affected.jpg", "visuals/sp-actual-gaps.jpg", "visuals/sp-actual-regions.jpg"
+    ]
+  },
+  "report_path": "notes/rephase-1-reader-layout-20261226/independent-pdf.md"
+}

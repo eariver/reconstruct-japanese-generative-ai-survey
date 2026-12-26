@@ -1,0 +1,8 @@
+# Preparation failures and recovery (2026-12-26)
+
+1. First `setup_baseline_warm.py` invocation: `KeyError('content_and_meta_sha256')` while building the author summary after all author verification computations, before any copy/output write. New base and baseline-warm output absent; no Git/copy action occurred. Corrected the summary field names.
+2. Second invocation: single copy and single scoped warm `git diff --quiet HEAD -- <85 control paths>` succeeded; post snapshots/index checks passed; then a bookkeeping `NameError: idx_analysis` after the successful warm raised before writing baseline-warm.json. **No copy or warm retry was performed.** New copy preserved (index `7ecf6296…`); baseline-warm evidence was reconstructed read-only from author/new-copy state and the pinned pre-copy author index (`d3d808aa…`), including stat-cache-only index transition verification.
+3. First layout `source_planner.py plan` invocation: static baseline check still expected old HEAD `0ba0018d…` in `head_shallow`; failed before plan write/copy mutation. Patched to use new HEAD `acde3d9f…`.
+4. Second `source_planner.py plan` invocation: tried to read old packet review source files `sp-r3-review/`/`w34-review/` in the new layout packet; no reinstall is authorized/performed and installed reviews only are needed; failed before plan write. Removed the old packet-source review check (installed reviews are still strictly validated); plan then created once.
+
+All scratch outputs/notes preserved under `/tmp/opencode/reader-layout-real-setup-20261226T081207Z/`. No project imports, writer/runner, other Git command, network/subagent, old-runner replay, or cleanup occurred.

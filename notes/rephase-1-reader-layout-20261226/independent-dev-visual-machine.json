@@ -1,0 +1,363 @@
+{
+  "schema": "rephase-1-reader-pdf-visual-diagnostic-v1",
+  "reviewer": {
+    "role": "independent scoped exact development-PDF visual diagnostic reviewer",
+    "self_reported_identity": "opencode-go/deepseek-v4.1-flash",
+    "independence": "fresh read-only visual/layout diagnostic context; no candidate authorship or Gate action",
+    "reviewed_utc": "2026-12-26T06:04:58Z"
+  },
+  "scope": {
+    "authority": "notes/rephase-1-reader-layout-20261226/{astra-resolution.md,contract.md,setup.md,weekly.md,special.md}; independent visual diagnostic of exact development PDFs",
+    "exact_artifacts_only": true,
+    "no_git": true,
+    "no_network": true,
+    "no_subagents": true,
+    "no_project_imports": true,
+    "runtime_changes": false,
+    "source_edits": false,
+    "tex_rerun": false,
+    "gate_action": false,
+    "temp_root": "/tmp/opencode/reader-layout-visual-20261226"
+  },
+  "verdict": "CHANGES_REQUIRED",
+  "visual_acceptance": false,
+  "route_verdicts": {
+    "W34": "PASS_WITH_MINOR_OBSERVATION",
+    "SP": "CHANGES_REQUIRED"
+  },
+  "artifacts": {
+    "W34": {
+      "new": {
+        "path": ".rephase-1-editorial-runtime/reader-layout-20261226T042637Z/smoke-weekly-v4-20261226T051100Z/build/main.pdf",
+        "bytes": 380581,
+        "pages": 15,
+        "sha256": "4b51d7f25b4300b0665442ed4dbd9942f72630fbf3794114fb50323cc62fc202"
+      },
+      "previous": {
+        "path": ".rephase-1-editorial-runtime/reader-pdf-W34-20261225T200703Z/build/main.pdf",
+        "bytes": 384188,
+        "pages": 16,
+        "sha256": "2e28e94db4ba5567e2155204d394013ea0afeaa1f55f3dc1fcb60b42dd0d8462"
+      },
+      "binding": {
+        "main_tex_sha256": "704ee44c0cc832c2c309143aa190349b6c504a20f51c830f1cd1a03446604f85",
+        "main_tex_bytes": 54252,
+        "references_bib_sha256": "c5bdc3f950a73001dd55750541810bb380f009e28c7acd23a513c84919dcab46",
+        "style_sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11",
+        "style_bytes": 6620,
+        "main_log_sha256": "5ee16aea49f6d546397bf20b7de6ea34db0c395573b84380732b652c33653df5",
+        "surface_sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a",
+        "result_path": ".rephase-1-editorial-runtime/reader-layout-20261226T042637Z/smoke-weekly-v4-20261226T051100Z/result.json",
+        "result_status": "PDF_ASSEMBLED",
+        "compilation_status": "STEPS_COMPLETED",
+        "job_success": true,
+        "closure_validated": true,
+        "data_real_identical": true,
+        "root_inputs_unchanged": true,
+        "log_qa_status": "PASS",
+        "editorial_acceptance": false,
+        "shared_cache_unchanged": true
+      }
+    },
+    "SP": {
+      "new": {
+        "path": ".rephase-1-editorial-runtime/reader-layout-20261226T042637Z/smoke-special-iter6-20261226T0600Z/build/main.pdf",
+        "bytes": 745580,
+        "pages": 63,
+        "sha256": "ad1026b408a703ca8b4d1fd02343e99284334ea49b1d8dbbf350bea3b8c0f8a8"
+      },
+      "previous": {
+        "path": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T200324Z/build/main.pdf",
+        "bytes": 752413,
+        "pages": 63,
+        "sha256": "ecb16a0b71f2d86ac4317d35abde8ed4edd6078c956307b0526a8255e78609f1"
+      },
+      "binding": {
+        "main_tex_sha256": "09905c94676d2f8e3bdf777e1ee4781d4ced4d5c536f5632ff803b7feae96859",
+        "references_bib_sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080",
+        "style_sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11",
+        "style_bytes": 6620,
+        "main_log_sha256": "0780a1209e28c54d689ea399dde43b7d9c2643d97c3cce790390997f0ae4f532",
+        "surface_sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411",
+        "result_path": ".rephase-1-editorial-runtime/reader-layout-20261226T042637Z/smoke-special-iter6-20261226T0600Z/result.json",
+        "result_status": "PDF_ASSEMBLED",
+        "compilation_status": "STEPS_COMPLETED",
+        "job_success": true,
+        "closure_validated": true,
+        "data_real_identical": true,
+        "root_inputs_unchanged": true,
+        "log_qa_status": "PASS",
+        "editorial_acceptance": false,
+        "shared_cache_unchanged": true
+      }
+    }
+  },
+  "method": {
+    "rendering": "PyMuPDF 1.28.2 renders/contact sheets and targeted visual crops for all pages of both new PDFs plus old/new comparisons; exact PDF hashes and binding pins were repeated read-only in this review",
+    "geometry_extraction": "PyMuPDF text dict/rawdict and links per page: span/line bounds, line collisions, raw character gaps, page bounds, fonts, images, annotation rects/targets, TOC/outline, tables/headings, note tails, bottom whitespace",
+    "scratch_outputs": [
+      "/tmp/opencode/reader-layout-visual-20261226/w34-new-metrics.json",
+      "/tmp/opencode/reader-layout-visual-20261226/w34-old-metrics.json",
+      "/tmp/opencode/reader-layout-visual-20261226/sp-new-metrics.json",
+      "/tmp/opencode/reader-layout-visual-20261226/sp-old-metrics.json",
+      "/tmp/opencode/reader-layout-visual-20261226/layout-checks.txt",
+      "/tmp/opencode/reader-layout-visual-20261226/link-content-check.txt"
+    ],
+    "exact_limits": [
+      "Exact development PDFs only; no TeX regeneration, source edit, runtime write, project import, or Gate/State action",
+      "Contact sheets plus targeted crops and full-page extraction/geometry; not every glyph of every page at high dpi",
+      "No live URL check, screen-reader test, GUI copy-paste test, PDF/A or accessibility certification",
+      "Copy behavior assessed only through PyMuPDF/pypdf extraction",
+      "No Git command; no workspace git-state claim",
+      "Semantic/editorial truth and general-input code robustness are separate reviews"
+    ]
+  },
+  "routes": {
+    "W34": {
+      "verdict": "PASS_WITH_MINOR_OBSERVATION",
+      "blocking": false,
+      "artifact_structure": {
+        "page_size_pt": [595.276, 841.89],
+        "encrypted": false,
+        "pdf_version": "1.7",
+        "creator": "LuaLaTeX",
+        "producer": "LuaTeX-1.24.0",
+        "creation_date": "D:20261224143619Z",
+        "mod_date": "D:20261224143619Z",
+        "raster_images": 0,
+        "embedded_fonts": 14
+      },
+      "geometry": {
+        "spans_outside_page": 0,
+        "line_overlaps": 0,
+        "uri_rects_outside_page": 0,
+        "missing_characters": 0,
+        "undefined_references_or_citations": 0,
+        "overfull_hbox": 0,
+        "overfull_vbox": 0,
+        "max_url_line_x1_pt": 544.25,
+        "max_uri_char_gap_pt": 0.0
+      },
+      "tables": {
+        "table_count": 5,
+        "rows": 22,
+        "cells": 88,
+        "all_present": true,
+        "no_cell_overflow_or_collision": true,
+        "repeated_header_pages": [4, 10],
+        "split_tables": {
+          "package1": [3, 4],
+          "package4": [9, 10]
+        },
+        "whole_table_pages": {
+          "package2": 6,
+          "package3": 8,
+          "package5": 11
+        }
+      },
+      "links": {
+        "total": 230,
+        "citation_named_links": 167,
+        "uri_annotations": 63,
+        "unique_uris": 53,
+        "surface_url_fields": 57,
+        "reconstructed_url_occurrences": 57,
+        "url_reconstruction_problems": 0,
+        "raw_split_segment_compare_mismatches": 12,
+        "raw_split_segment_note": "12 annotations are multiline segments compared against the full URI; after joining line segments all 57 occurrences match exactly",
+        "display_whitespace_links": 0,
+        "unresolved_named_destinations": 0,
+        "citation_target_page_or_key_errors": 0,
+        "citation_target_max_offset_above_entry_top_pt": 5.71,
+        "bibliography_entries": 57,
+        "cited_keys": 57,
+        "uncited_keys": 0,
+        "bibliography_pages": [12, 15],
+        "outline_entries": 7,
+        "outline_pages": [2, 4, 7, 8, 10, 11, 11],
+        "outline_targets_correct": true
+      },
+      "content": {
+        "package_heading_pages": [2, 4, 7, 8, 10, 11],
+        "summary_pages": [11, 12],
+        "references_start_page": 12,
+        "body_text_preserved": true,
+        "preservation_note": "Body text matches prior PDF except expected repeated table headers and normal line-break hyphenation; all surface table content/URLs present"
+      },
+      "whitespace": {
+        "nominal_body_bottom_pt": 797.7,
+        "intermediate_gaps_over_100pt": [],
+        "moderate_guard_gaps_pt": {"p6": 89.1, "p7": 86.3},
+        "natural_page_ends": {"p15_references_tail_pt": 237.48}
+      },
+      "prior_blockers_resolved": {
+        "B1_table_overflow": true,
+        "B2_cell_collision": true,
+        "B3_url_spacing": true,
+        "B4_half_empty_columns": true,
+        "B5_forced_page_mode_whitespace": true
+      },
+      "non_blocking_observations": [
+        "p4: lone [19] citation closes the Ant-group paragraph at the top of the right column (y~503.2) after its final text line at left-column bottom (y~797.7); clickable target correct, minor orphan/typographic polish only",
+        "p3/p4 and p9/p10 tables split with repeated headers and remain readable; no missing cells"
+      ],
+      "blockers": []
+    },
+    "SP": {
+      "verdict": "CHANGES_REQUIRED",
+      "blocking": true,
+      "artifact_structure": {
+        "page_size_pt": [595.276, 841.89],
+        "encrypted": false,
+        "pdf_version": "1.7",
+        "creator": "LuaLaTeX",
+        "producer": "LuaTeX-1.24.0",
+        "creation_date": "D:20261224143619Z",
+        "mod_date": "D:20261224143619Z",
+        "raster_images": 0,
+        "embedded_fonts": 17
+      },
+      "geometry": {
+        "spans_outside_page": 0,
+        "line_overlaps": 0,
+        "uri_rects_outside_page": 0,
+        "missing_characters": 0,
+        "undefined_references_or_citations": 0,
+        "overfull_hbox": 0,
+        "overfull_vbox": 0,
+        "max_url_line_x1_pt": 544.25,
+        "max_uri_char_gap_pt": 0.498
+      },
+      "chapters_and_tables": {
+        "chapter_heading_with_theme_same_page_pages": [3, 5, 12, 18, 28, 33, 39, 45, 48],
+        "timeline_complete_same_page_pages": [4, 6, 13, 20, 29, 34, 40, 46, 49],
+        "orphan_chapter_headings": 0,
+        "cross_family_table_and_summary_heading_page": 56,
+        "cross_family_all_cells_present": true,
+        "cross_family_font_size_pt": 6.97,
+        "theme_and_timeline_tables_complete": true
+      },
+      "technical_notes": {
+        "notes_present": 130,
+        "url_only_page_tops": 0,
+        "le_4_line_tail_page_tops": 0,
+        "url_splits_across_pages": 0,
+        "five_line_tail_page_tops": [10, 27, 37, 38, 47, 53],
+        "tail_assessment": "coherent last-point + limitation + Primary URL blocks; acceptable tail policy outcome"
+      },
+      "links": {
+        "total": 1301,
+        "citation_named_links": 1015,
+        "toc_named_links": 12,
+        "named_links_total": 1027,
+        "uri_annotations": 274,
+        "unique_uris": 131,
+        "surface_url_fields": 262,
+        "reconstructed_url_occurrences": 264,
+        "extra_repeated_inline_related_url_occurrences": 2,
+        "url_reconstruction_problems": 0,
+        "raw_split_segment_compare_mismatches": 20,
+        "raw_split_segment_note": "20 annotations are multiline segments compared against the full URI; after joining line segments all 264 occurrences match exactly",
+        "display_whitespace_links": 0,
+        "unresolved_named_destinations": 0,
+        "citation_target_page_or_key_errors": 0,
+        "citation_target_max_offset_above_entry_top_pt": 5.71,
+        "toc_targets_correct": true,
+        "toc_target_pages": [2, 3, 5, 12, 18, 28, 33, 39, 45, 48, 56, 56],
+        "bibliography_entries": 132,
+        "cited_keys": 132,
+        "uncited_keys": 0,
+        "bibliography_pages": [57, 63],
+        "outline_entries": 12,
+        "outline_target_pages": [2, 3, 5, 12, 18, 28, 33, 39, 45, 48, 56, 56],
+        "outline_targets_correct": true,
+        "first_toc_and_outline_target_page": 2
+      },
+      "content": {
+        "summary_pages": [56, 57],
+        "references_start_page": 57,
+        "body_text_preserved": true,
+        "preservation_note": "Extracted body text matches prior PDF apart from one line-break hyphenation artifact; TOC printed page numbers updated correctly; all surface cells/notes/URLs preserved"
+      },
+      "whitespace": {
+        "nominal_body_bottom_pt": 797.7,
+        "flagged_intermediate_pages": [
+          {"page": 10, "content_bottom_pt": 690.41, "gap_pt": 107.3},
+          {"page": 19, "content_bottom_pt": 685.54, "gap_pt": 112.2},
+          {"page": 21, "content_bottom_pt": 677.12, "gap_pt": 120.6},
+          {"page": 23, "content_bottom_pt": 626.31, "gap_pt": 171.4},
+          {"page": 35, "content_bottom_pt": 696.44, "gap_pt": 101.3},
+          {"page": 38, "content_bottom_pt": 674.57, "gap_pt": 123.1},
+          {"page": 43, "content_bottom_pt": 690.17, "gap_pt": 107.5},
+          {"page": 47, "content_bottom_pt": 627.74, "gap_pt": 170.0},
+          {"page": 55, "content_bottom_pt": 687.23, "gap_pt": 110.5}
+        ],
+        "natural_excluded_pages": [
+          {"page": 2, "gap_pt": 174.2, "reason": "end of TOC page"},
+          {"page": 63, "gap_pt": 441.7, "reason": "final references page"}
+        ],
+        "largest_gap_pages": [23, 47]
+      },
+      "prior_blockers_resolved": {
+        "B1_note_tails_url_only": true,
+        "B2_reference_url_overfull": true,
+        "B3_orphan_chapter_heading": true,
+        "B4_summary_references_large_whitespace": true,
+        "B5_url_stretch_spaces": true,
+        "B6_toc_outline_first_target": true
+      },
+      "non_blocking_observations": [
+        "Six 5-line page-top tails are complete semantic blocks; acceptable under tail threshold policy",
+        "p56 cross-family table uses ~6.97 pt text; dense but legible and without clipping/overlap",
+        "Old p55/p56 large whitespace resolved; final p63 sparse naturally"
+      ],
+      "blockers": ["R1"]
+    }
+  },
+  "blockers": [
+    {
+      "id": "R1",
+      "route": "SP",
+      "severity": "blocker",
+      "title": "Large intermediate-page whitespace recreated by unbreakable note blocks and chapter guard",
+      "pages": [23, 47, 10, 19, 21, 35, 38, 43, 55],
+      "evidence": {
+        "p23": {
+          "content_bottom_pt": 626.31,
+          "gap_to_body_bottom_pt": 171.4,
+          "cause_observation": "built main.tex:1329-1350 wraps the next small note body in one minipage; it starts p24 instead of using remaining p23 space; p23 was full in prior PDF"
+        },
+        "p47": {
+          "content_bottom_pt": 627.74,
+          "gap_to_body_bottom_pt": 170.0,
+          "cause_observation": "chapter 8 final note ends here; chapter 9 heading/theme guard pushes chapter 9 to p48"
+        },
+        "other_pages_over_100pt_gap": {
+          "p10": 107.3,
+          "p19": 112.2,
+          "p21": 120.6,
+          "p35": 101.3,
+          "p38": 123.1,
+          "p43": 107.5,
+          "p55": 110.5
+        },
+        "excluded_natural": {
+          "p2_toc_gap_pt": 174.2,
+          "p63_final_refs_gap_pt": 441.7
+        },
+        "contract_conflict": "Policy requires large cards to stay breakable without recreating large whitespace; current exact SP PDF leaves ~170 pt holes on p23/p47 and >100 pt on seven further intermediate pages.",
+        "comparison_to_prior": "Magnitude parallels prior blocking SP B4 whitespace; old B4 pages are fixed but similar holes have moved to p23/p47 and other intermediate pages."
+      },
+      "correction": "Make technical-note pagination/tail grouping height-aware and breakable where needed so cards do not jump whole to the next page and leave ~170 pt holes; rebalance chapter-start guard while preserving heading+theme-table together. Preserve no URL-only/tiny page-top tails, no URL splits, all content and type size. Re-render fresh bytes and independently recheck."
+    }
+  ],
+  "non_blocking_observations": [
+    "W34 p4 lone [19] citation at top of right column separated from its paragraph; clickable target correct, minor typographic orphan only",
+    "W34 p6/p7 guard gaps 89.1/86.3 pt moderate and acceptable",
+    "SP six 5-line page-top tails are coherent semantic blocks, not URL-only or tiny remnants",
+    "SP p56 cross-family table text ~6.97 pt dense but legible; no overlap or clipping",
+    "No text outside MediaBox, no line collisions, no missing glyphs in either PDF"
+  ],
+  "report_path": "notes/rephase-1-reader-layout-20261226/independent-dev-visual.md",
+  "generated_temp_artifacts": "/tmp/opencode/reader-layout-visual-20261226"
+}
