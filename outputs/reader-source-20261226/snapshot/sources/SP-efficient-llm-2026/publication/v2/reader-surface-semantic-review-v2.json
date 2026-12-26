@@ -1,0 +1,189 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "publication_profile": "LONGFORM_SPECIAL",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "reviewed_surface": {
+    "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+    "sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+  },
+  "checks": [
+    {
+      "check_id": "SURFACE_IDENTITY_AND_MATERIALIZED_OUTPUT",
+      "status": "PASS",
+      "detail": "Fresh read-only check of actual materialized R3 surface at .rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work/sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json: 256,796 B, SHA256 28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411, mode 0o644, nlink 1. Matches the independently derived expected corrected surface and R3 input 647c6e6125269a47e503d9397235188cb529b626274217b7f91a87ad176899aa (224,133 B). run-sp-r3-01 stdout JSON reports issue_id SP-efficient-llm-2026, status SURFACE_MATERIALIZED, exact relative path and surface_sha256; run-evidence post shows only this new file, zero changed/removed existing files, no new/removed dirs, Git DB equal to pre, Weekly R3 input/surface and R3 input preserved, child exit 0. Active authority pins in this copy verified: production-state 6f4324f0... DRAFT_COMPLETE / Architecture approved / Preview pending, Architecture 4af84ab3..., Human Owner ARCHITECTURE_REVIEW approval 472d89ba... (2026-12-05T11:29:46Z), profile aff05fd5..., r2 evidence acceptance 7f04e9ad... with 160 results (152 PARTIAL / 8 VERIFIED), profile completeness overall LIMITED with 15 obligations (2 SATISFIED + 13 LIMITATION). Exact diff actual R3 surface vs baseline R2 surface is only the 22 mapped text leaves; all 22 expected leaves equal R3 input leaves and all non-target leaves/IDs/bindings/bibliography/visible_text are unchanged.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+        "notes/rephase-1-reader-source-20261226/sp-operation-v2/run-sp-r3-01/SP.stdout.log",
+        "notes/rephase-1-reader-source-20261226/sp-operation-v2/run-sp-r3-01/run-evidence.json",
+        "sources/SP-efficient-llm-2026/execution/reader-repair/longform-input-r3.json",
+        "sources/SP-efficient-llm-2026/production-state.json",
+        "sources/SP-efficient-llm-2026/architecture-v2.json",
+        "sources/SP-efficient-llm-2026/gates/reviews/approvals/architecture-r1.json",
+        "sources/SP-efficient-llm-2026/production-profile.json",
+        "sources/SP-efficient-llm-2026/profile-completeness-v2.json",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/candidate/evidence-runs/dddee8c75d0247d21266adefde1c9e14c6043c90b9aaaaffba1f674ce3db7249/evidence-accepted.json"
+      ]
+    },
+    {
+      "check_id": "READER_PIPELINE_INDEPENDENCE",
+      "status": "PASS",
+      "detail": "Read full R3 visible prose, labels, 130 note cards, 4x4 comparison and 132 bibliography entries. No EFF-D/EFF-O IDs, package/discovery IDs, State/Gate/Draft/Selection/Evidence-stage labels, internal filenames/paths, TODO/TBD, raw URL in prose, pipe or TeX leaks into reader prose; structural discovery_ids/citation keys remain structural. Japanese prose is self-contained: terms such as グッドプット, アテンションシンク, MQA/GQA/MLA are explained; each package states what was and was not read and attribution boundaries. Corrected F06 wording removes the unseen-catalogue meta phrasing and states the URL-notation mismatch/residual limitation in reader-facing Japanese; corrected F01/F02 name actual destination headings; corrected F03/F04 name the flip ratio; F07 terms are standard Japanese technical usage. Prior SP-R2-F08 (shared template 'Evidence chain'/English visible labels) and F09 (deliberate bibliography metadata) remain nonblocking INFO only; no pipeline-state leakage.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cover",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/visible_text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/frontmatter",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/1/synthesis/paragraphs/1/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/1/reader_claim_boundary/1/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/3/narrative_sections/2/paragraphs/1/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/5/narrative_sections/0/paragraphs/2/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/technical_notes/3/technical_points/0",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/narrative_sections/1/paragraphs/3/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/*/technical_notes",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/bibliography"
+      ]
+    },
+    {
+      "check_id": "PRIOR_R2_FINDINGS_F01_F07_RESOLUTION",
+      "status": "PASS",
+      "detail": "All seven prior SP-R2 F01-F07 issues verified corrected in actual R3 surface. F01: p4 narrative now says 'Qwen側のn-gram表の系譜整理は「2026年型フラッグシップの配置と来歴」で扱う。'; exact heading exists once in p9 and p9 section 0 includes the Qwen/Engram parallel-unresolved lineage statement. F02: p6 narrative now names '「低精度の型と学習目的」「系列混合と2026年の旗艦」「2026年型フラッグシップの配置と来歴」'; each heading exists once in p2/p4/p9 and covers the referenced FP8/precision, Qwen variant and V4.1 FP4/Engram topics. F03/F04: both D151 passages now define 反転比（正解から誤答への変更回数÷誤答から正解への変更回数） and label both 8K/6K 95% CIs; accepted EFF-D151 VERIFIED/MATERIAL and raw PDF Table 3/Table 2 confirm flip-ratio CIs 1.21-1.68 and 0.71-1.05; no point estimates 1.42/0.87 present. F05: p9 narrative and EFF-D081 note use '4方面の改良のうち' for the three named aspects; no fourth item invented; no '4方面の改良として' remains and theme_at_a_glance had no occurrence. F06: 11 fields (p2 synthesis/claim boundary; limitations D005/D139/D112/D061/D062/D032/D093/D094/D098) now use reader-facing URL表記不一致/未解消 wording; accepted completeness residual limitation (wrong-identity canonical locators, supplement citing authority) and D032 top-page-only detail remain represented; old 書誌側/正規URL/修正を保留 tokens are zero. F07: 滑走→スライディングウィンドウ (D026), 流れ作業の生成→ストリーミング生成 (D110), 処理系の振り分け/処理系→ディスパッチャ（実行系の割り当て） (D106) across 5 fields; all old terms zero and meaning matches accepted descriptions. No F01-F07 old token remains; all corrected fields map exactly to R3 input.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/3/narrative_sections/2/paragraphs/1/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/5/narrative_sections/0/paragraphs/2/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/technical_notes/3/technical_points/0",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/narrative_sections/1/paragraphs/3/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/narrative_sections/0/paragraphs/2/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/4/technical_points/0",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/1/synthesis/paragraphs/1/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/1/reader_claim_boundary/1/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/1/technical_notes/0/limitation",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/1/technical_notes/7/limitation",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/3/technical_notes/24/limitation",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/6/technical_notes/14/limitation",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/6/technical_notes/15/limitation",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/1/limitation",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/2/limitation",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/14/limitation",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/17/limitation",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/3/narrative_sections/1/paragraphs/3/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/3/technical_notes/22/technical_points/0",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/1/technical_notes/16/technical_points/0",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/1/narrative_sections/2/paragraphs/1/text",
+        "sources/SP-efficient-llm-2026/external/evidence-supplement/raw/sp17-overthinking-v1.pdf",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/candidate/profile-completeness.json"
+      ]
+    },
+    {
+      "check_id": "JAPANESE_EDITORIAL_QUALITY_AND_OVERALL_WORDING",
+      "status": "PASS",
+      "detail": "Read the complete R3 prose and confirmed actual R3 differs from R2 only by the 22 corrected text leaves: 9 package headlines/decks (p6 qualifier), 30 theme_at_a_glance rows, 22 narrative sections/48 paragraphs, 31 timeline rows, 18 synthesis paragraphs, 14 claim-boundary paragraphs, 130 note cards, 4x4 comparison table, 3 final-summary paragraphs and 132 bibliography rows. All corrected sentences are grammatical, clear Japanese; destination headings are exactly quoted and exist; D151 wording is understandable and no point estimates were added; F05 partial enumeration reads naturally; F06 limitations are reader-facing; F07 terminology is standard and consistent with notes. No typo/duplication/contradiction introduced; old literal/meta tokens absent; unchanged prose remains coherent. Retained F08/F09 style/metadata items are INFO and nonblocking. Overall editorial quality and readability support publication.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cover",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/frontmatter",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/*/theme_at_a_glance",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/*/narrative_sections",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/*/synthesis",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/*/reader_claim_boundary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/*/technical_notes",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/final_summary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/bibliography"
+      ]
+    },
+    {
+      "check_id": "QUANTITIES_AND_TECHNICAL_NOTES",
+      "status": "PASS",
+      "detail": "All 22 changes are textual corrections; numeric content unchanged and no point estimates added. D151's accepted record (VERIFIED/MATERIAL) and local raw PDF Table 2/Table 3 support the flip-ratio definition and CIs: 8K point 1.42 [1.21,1.68], 6K point 0.87 [0.71,1.05]; R3 surface contains 1.21-1.68 and 0.71-1.05 labels and no 1.42/0.87. All 130 notes have unique DIDs, six required fields (title/discovery_id/chronology/technical_points/limitation/primary_url), nonempty technical points/limitation/URL and remain aligned with active r2 Evidence; bibliography 132 rows. Spot-checked quantities across packages match accepted records/supplements (e.g., 671B V3/FP8, 236B/21B V2, 284B/13B V4-Flash, 552B+196B Engram/8B-16B/890B/45T V4.1, Qwen 125B/6B/51B and 14/14 & 8/14 within 2.6pt, Kimi 48B/3B/-75%/6x@1M, Jev 70-500ms/193.6x/444.6x/250k tok/s/1200 req-min platform caps, SWE-bench Pro 41 repos/1865 problems/<45%/ >70%/731, Terminal-Bench 2.0 89 tasks/<65%, FrugalGPT 50-98%/73%, RouteLLM 65K/120K/$700); date/chronology overrides (D002, D005, D036 v3, D139, D149, D151, D165, D093 etc.) retained; no unsupported precision added.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/technical_notes/3",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/narrative_sections/1/paragraphs/3/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/7/technical_notes",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/1/technical_notes",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/5/technical_notes",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/bibliography",
+        "sources/SP-efficient-llm-2026/external/evidence-supplement/raw/sp17-overthinking-v1.pdf",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revision-inputs/sp-repaired-20261112-r2.json#/records"
+      ]
+    },
+    {
+      "check_id": "OBLIGATIONS_AND_LIMITATIONS",
+      "status": "PASS",
+      "detail": "Completeness remains LIMITED with 15 obligations = 2 SATISFIED (EFF-O01 efficiency_fundamentals; EFF-O07 model_representation_local_inference) + 13 LIMITATION (O02-O06, O08-O15). All 15 unique Architecture (package, must_cover_requirement) pairs map to selected note DIDs in their expected packages and are represented in the surface; O13 conditional-memory Engram, O14 test-time compute and O15 routing/cascading have explicit reader-facing boundaries/limitations. SATISFIED obligations remain scoped (p1 bottlenecks coefficient/isoFLOP/scheduling gaps explicit; p6 GGUF/llama.cpp/KTransformers/Ascend/PR limits explicit). Residual limitations remain visible: URL notation mismatch unresolved (corrected F06 wording), full-body section/ablation gaps, Jev independence/calibration, AIPerf, per-figure/version pins. No obligation IDs/status leak into prose.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/profile-completeness-v2.json#/obligations",
+        "sources/SP-efficient-llm-2026/architecture-v2.json#/packages",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/0/reader_claim_boundary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/3/reader_claim_boundary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/reader_claim_boundary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/5/deck_qualifier",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/6/reader_claim_boundary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/7/reader_claim_boundary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/reader_claim_boundary"
+      ]
+    },
+    {
+      "check_id": "SOURCE_BINDINGS_BIBLIOGRAPHY_AND_RISK_CASES",
+      "status": "PASS",
+      "detail": "Actual R3 surface: 130 selected DIDs unique, all present in active r2 Evidence records (160 records); 132 bibliography rows = 130 primary + 2 supporting (EFF-D062/D093), 132 unique keys, all note primary URLs and all 132 bibliography URLs match active Evidence/Discovery/supplement authority (0 mismatches); titles/authors/dates match accepted overrides (D157 reference_title with disclosure; D062/D093 supporting Unknown authors; D094/D145 titles etc.). All source bindings, discovery_ids arrays, deck ids, roles, package order/ids, note count and bibliography are unchanged from R2 (only 22 text leaves differ); R3 input in this copy is exact 647c6e... and R2 input retained in baseline copy. Risk cases preserved: D062/D093 supporting URL rows; D094 Terminal-Bench 2.0 version warning; D145 Engram-Qwen parallel/unresolved and no exhaustive-search claim; D157 venue/authorship + summary limitation; D142/D163 absent from prose/bibliography (p8 API/calibration scope wording present; D030 historical README only); D165 merge-existence/change scope only; D032/D126 launch-body vs search-summary split; D119 AIPerf successor open; Jev archived served versions, 1.14.0 post-cutoff drift, vendor quarantine, RLCD non-disclosure, group calibration, text-only, 250k tok/s & 1200 req/min as platform caps; no ranking.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/bibliography",
+        "sources/SP-efficient-llm-2026/discovery/discovery-v2.jsonl",
+        "sources/SP-efficient-llm-2026/external/evidence-supplement/evidence-authority-supplement-r7-sp17-20261114T003801Z.json",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revision-inputs/sp-repaired-20261112-r2.json#/records",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/7/technical_notes",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes"
+      ]
+    },
+    {
+      "check_id": "CROSS_FAMILY_NON_RANKING_AND_FINAL_SYNTHESIS",
+      "status": "PASS",
+      "detail": "Read 4 cross-family comparison rows x 4 families (GLM/Qwen/DeepSeek/Kimi), both synthesis paragraphs and 3 final-summary paragraphs. Synthesis paragraph 0 explicitly states non-ranking/no scoring/no win-loss comparison; every table cell carries report/document scope qualifiers; no rankings/scores/win-loss or mixed public/commercial/private claims; final summary reinforces condition-based comparison, warns against treating vendor numbers as independently verified or single speedups as universal, and states limitations/open questions (Jev vendor archived docs, Qwen port existence-only, conditional memory, test-time compute classification, routing formulation/price freshness). Consistent with package claim boundaries; no new unbound claim introduced by R3.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis/comparison_rows/0",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis/comparison_rows/1",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis/comparison_rows/2",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis/comparison_rows/3",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/final_summary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/reader_claim_boundary"
+      ]
+    }
+  ],
+  "decision": "PASS",
+  "reviewed_by": "opencode-go/deepseek-v4.1-flash (independent formal pre-TeX semantic/editorial reviewer; fresh R3 review)",
+  "reviewed_at": "2026-12-25T18:58:42Z",
+  "recorded_at": "2026-12-25T18:58:42Z",
+  "status": "PASSED",
+  "findings": [
+    {
+      "finding_id": "SP-R3-I01",
+      "rule_id": "EDITORIAL-SHARED-TEMPLATE-EXPRESSION",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "visible_text.strapline; visible_text English labels",
+      "locator": "cover strapline and shared visible_text labels",
+      "text_span": "一次情報・論文・OSS・X上の技術反応を分離し、検証可能なEvidence chainとして編成する",
+      "severity": "INFO",
+      "reason": "Carried forward from prior SP-R2-F08: shared template still uses capitalized 'Evidence' in Japanese cover copy and English section labels. Reader can understand the cover/sections; this is nonblocking style/pipeline-independence polish and was not part of the authorized R3 prose changes.",
+      "proposed_normalization": "Optional future shared-template localization (e.g., 検証可能な根拠の連鎖として編成する); no change required for this R3 surface.",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "SP-R3-I02",
+      "rule_id": "BIBLIOGRAPHY-METADATA-NOTE",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "bibliography rows EFF-D062 (supporting), EFF-D093 (supporting), EFF-D157",
+      "locator": "bibliography supporting author Unknown; D157 venue as author and Japanese scope parenthetical in title",
+      "text_span": "Unknown",
+      "severity": "INFO",
+      "reason": "Carried forward from prior SP-R2-F09: D062/D093 supporting rows display author 'Unknown'; D157 bibliography uses venue 'EACL 2026' and title 'Router-LLM fragility analysis（EACL 2026 Findings、要約範囲）' while the note title differs. Note limitations disclose authorship uncertainty and summary scope; deliberate/contract-reviewed, no invented authors, no factual error, nonblocking.",
+      "proposed_normalization": "Optional future renderer/editorial standardization (e.g., 'Unknown (supporting URL)' clarification or aligned D157 punctuation) while preserving disclosed limitations; no change required for this R3 surface.",
+      "disposition": "UNRESOLVED"
+    }
+  ],
+  "summary": "Fresh independent formal pre-TeX semantic/editorial review of the actual materialized SP R3 canonical surface (.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work/sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json, 256,796 B, SHA256 28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411). Decision PASS/status PASSED: materialized output and run output match expected R3 bytes; all 22 corrected leaves resolve prior SP-R2 F01-F07 against accepted Evidence/raw D151 Table 3 (named destination headings, flip-ratio definition in both CI passages without point estimates, partial '4方面の改良のうち', reader-facing URL mismatch limitations, standard terminology); full read confirms Japanese wording, quantities, 130 technical notes, 132 bibliography rows/URL authority, source bindings, 15 obligations (2 SATISFIED + 13 LIMITATION), risk cases and non-ranking comparison are sound. Prior SP-R2-F08/F09 remain nonblocking INFO only. Pre-TeX review only; no TeX/PDF/visual build, no approval/State change, no review installation or publication execution.",
+  "review_sha256": "24fb55821187c014e5348b2382e2097e4702139de4be3b45c350f0d0c67e1542"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "rephase-1-reader-source-sp-r3-delta-binding-v1",
+  "status": "REVIEWED_R3_DELTA_BOUND_BASELINE_AND_PLAN",
+  "reviewed_r3_recheck": {
+    "path": "notes/rephase-1-reader-source-20261226/sp-revision-recheck.md",
+    "bytes": 11220,
+    "sha256": "020c58a4f371b604cbab867fc8f7b3b8e6be5b36383bb4085666cbccf5b3e1dd",
+    "verdict": "RECHECK_PASS_MATERIALIZATION_PENDING",
+    "scope_note": "Independent pre-materialization recheck of authored R3 input and in-memory expected surface; not a formal semantic review/PASS or writer authorization."
+  },
+  "delta": {
+    "r2_input_pin": {"bytes": 223592, "sha256": "0947cf7ede5b067d9e74e1ad54e3e6b819564ed26b1041862451f48b54f95af8", "mode": "0o664"},
+    "r3_input_pin": {"bytes": 224133, "sha256": "647c6e6125269a47e503d9397235188cb529b626274217b7f91a87ad176899aa", "mode": "0o664"},
+    "baseline_r2_surface_pin": {"bytes": 256255, "sha256": "a475848ba0828a1d2398ed03889148390891b52a3fd7783e2415cbfb2be0b3b0", "mode": "0o644"},
+    "expected_corrected_surface_pin": {"bytes": 256796, "sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411", "mode": "0o644"},
+    "leaf_changes": 22,
+    "findings": ["F01", "F02", "F03", "F04", "F05", "F06", "F07"],
+    "r2_surface_retained_elsewhere": true,
+    "expected_surface_not_written_at_recheck": true
+  },
+  "packet_plan_bindings": {
+    "plan_path": "notes/rephase-1-reader-source-20261226/sp-operation/plan.json",
+    "plan_sha256": "ad56f5dd35b7feca6820a4984fc3ba83c579b927298e0da1f8c4f45c8aeb93db",
+    "plan_pins_r3_input_exact": true,
+    "plan_pins_expected_surface_exact": true,
+    "plan_pins_sp_correction_machine": {"bytes": 56850, "sha256": "05890572b0b5529687bb15a932caa9f261cb97beb0ca13af4d68f6af63c608b7"},
+    "baseline_warm_sha256": "0a07fe5493824fa8e4b3e2ea8cc1dd36b57b5f40e577e2f2b353d89f4bc8168b",
+    "no_real_writer_or_marker_or_child": true
+  }
+}

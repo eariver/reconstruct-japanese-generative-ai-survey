@@ -1,0 +1,132 @@
+{
+  "schema": "rephase-1-reader-pdf-operation-summary-v1",
+  "status": "BOTH_FAILED_STOPPED_NO_RETRY",
+  "recorded_utc": "2026-12-25T19:50:00Z",
+  "mode": "one_independent_offline_diagnostic_attempt_per_route",
+  "constraints": {
+    "project_imports": false,
+    "git_commands": false,
+    "network": false,
+    "package_or_config_edits": false,
+    "survey_tree_edits": false,
+    "state_edits": false,
+    "subagents": false,
+    "retries": false,
+    "recipe": "fixed_four_step_direct_lualatex_biber_lualatex_lualatex",
+    "lualatex_invocation_path": "/home/eariver/.TinyTeX/bin/x86_64-linux/lualatex",
+    "env_shell_escape": "f",
+    "source_date_epoch": 1798122979,
+    "tool_timestamp_utc": "2026-12-24T14:36:19Z",
+    "outer_timeout_ms_per_route": 5200000
+  },
+  "source_pins_verified": {
+    "plan_path": "notes/rephase-1-reader-source-20261226/source-operation-v2/plan.json",
+    "plan_sha256": "1f94e2dff6443ad4c6b6a50f73fe04af5a428822c6f3458b900495d6425adbee",
+    "confirmation_path": "notes/rephase-1-reader-source-20261226/source-operation-v2/independent-confirmation.json",
+    "confirmation_sha256": "f6c6a2a135b85d4c23eab81d2612ffa002ab4b615e30c85f311daf87e890b64a",
+    "supervisor_path": "notes/rephase-1-reader-source-20261226/source-operation-v2/code/source_supervisor.py",
+    "supervisor_sha256": "ee776428e0bbfa20e01fdaf6ac2338a599ae2819cda6a8c400d5b4f9f6c76f66",
+    "helper_function": "run_supervised",
+    "helper_function_sha256": "d016c4bff4328da3a3cf06c3656d672ed573b08d1be089fa2c80bcd476bd083e",
+    "v5_blocks_verified": true,
+    "old_runner_functions_absent": true,
+    "preserved_pins_verified_per_route": 17,
+    "run_source_evidence_status": "SOURCE_SEQUENCE_PASS"
+  },
+  "scripts": {
+    "current": {
+      "path": "notes/rephase-1-reader-source-20261226/pdf-operation/pdf_operation.py",
+      "bytes": 53642,
+      "sha256": "d16f9ce5f31038a473c2f5313672d1baf9dffc7776cd8ec17183431b5b34a7eb"
+    },
+    "w34_failed_copy": {
+      "path": "notes/rephase-1-reader-source-20261226/pdf-operation/pdf_operation.failed-W34-20261225T194605Z.py",
+      "bytes": 53629,
+      "sha256": "74099659812eefd5e429bce3dced914c97e79442a5039bc7636c6f5e3904ab9d"
+    }
+  },
+  "W34": {
+    "status": "PDF_DIAGNOSTIC_FAILED",
+    "issue_id": "2026-W34",
+    "started_utc": "2026-12-25T19:46:05Z",
+    "finished_utc": "2026-12-25T19:46:06Z",
+    "elapsed_sec": 0.473,
+    "runtime_root": ".rephase-1-editorial-runtime/reader-pdf-W34-20261225T194605Z",
+    "failure_stage": "stage-inputs",
+    "error": "PdfOpError: staged input mismatch: main.tex",
+    "error_detail": "pre-child tooling bug in staging self-check (compared int length against bytes object); no TeX child invoked",
+    "steps": [],
+    "strict_pypdf_page_count": null,
+    "ci_diagnostics": null,
+    "packet": {
+      "DATA": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation/W34-DATA.json", "bytes": 13421, "sha256": "b6dc900ebb2efb970f22dea4aeb0c6e85492c61c336b90acd32255fb1561821e"},
+      "REAL": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation/W34-REAL.json", "bytes": 4429, "sha256": "579fa248372a6db98fd146ff80b8efa69ea4d84346c47da24d4c2c5d73129f7a"},
+      "result": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation/W34-result.json", "bytes": 1590, "sha256": "81d0758e41bebc764abeced0b03ab4f675503fa5226176e3cf2b94d3c095fcbb"},
+      "DATA_checks_digest": "5c970f931c37eb04"
+    },
+    "raw": {
+      "marker": {"path": ".rephase-1-editorial-runtime/reader-pdf-W34-20261225T194605Z/records/marker.json", "bytes": 834, "sha256": "4b60fd90fa67895d27766aae34996c598cf9042df06675afd3e5a6d24bc3eb4e"},
+      "staged_before_failure": {"path": ".rephase-1-editorial-runtime/reader-pdf-W34-20261225T194605Z/build/main.tex", "bytes": 51993, "sha256": "533ada0842685eb5bdb6f235bacacfd9c62bbc2d8c29a1f041bd716a031f2228"},
+      "pdf": null,
+      "log": null
+    }
+  },
+  "SP": {
+    "status": "PDF_DIAGNOSTIC_FAILED",
+    "issue_id": "SP-efficient-llm-2026",
+    "started_utc": "2026-12-25T19:47:00Z",
+    "finished_utc": "2026-12-25T19:47:01Z",
+    "elapsed_sec": 0.818,
+    "runtime_root": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T194700Z",
+    "failure_stage": "step:00-lualatex",
+    "error": "PdfOpError: 00-lualatex exited nonzero: 1",
+    "step": {
+      "name": "00-lualatex",
+      "returncode": 1,
+      "elapsed_sec": 0.321,
+      "timed_out": false,
+      "leader_reaped": true,
+      "group_gone_after_reap": true,
+      "term_sent": false,
+      "kill_sent": false,
+      "stdout_bytes": 1889,
+      "stdout_sha256": "10e1a85aacca06009e25a8f11ef53d7bbe1b43400e67bd3e727b75d5fee42fd0",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "failure_excerpt": "luaotfload | load : FATAL ERROR; Failed to load \"fontloader\" module \"basics-gen\"; luaotfload-init.lua:301: system : no writeable cache path, quiting; Fatal error occurred, no output PDF file produced!",
+    "strict_pypdf_page_count": null,
+    "ci_diagnostics": {
+      "complete_build": false,
+      "partial_main_log_bytes": 2053,
+      "partial_main_log_sha256": "ef9229eca6320e17fcbfc23912eb68d7e41190c8ea7c95ba180e91cc61ac4b",
+      "undefined_references_or_citations": 0,
+      "biblatex_rerun": 0,
+      "overfull_hbox": 0,
+      "underfull_hbox": 0,
+      "missing_character": 0,
+      "log_page_count_last": null,
+      "editorial_fatal_pattern_hits": ["Fatal error occurred"],
+      "note": "CI log gate not reached; build produced no PDF and no complete log"
+    },
+    "packet": {
+      "DATA": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation/SP-DATA.json", "bytes": 13556, "sha256": "34e81b6e8512aa6dae82c0f7f68667264c9e8b866ab62f4d8e6308cdeba176f8"},
+      "REAL": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation/SP-REAL.json", "bytes": 4405, "sha256": "6ab02910e37bd7de3e6f2f366e2a75df75c76c8a1f3e1532b1ac4b4d27a78386"},
+      "result": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation/SP-result.json", "bytes": 3803, "sha256": "f1fac3cdffde575f15ad3c9f3f45b398b78a951ad61176fd1e08b496c2cdb5d2"},
+      "DATA_checks_digest": "df7eb46597e98f7c"
+    },
+    "raw": {
+      "marker": {"path": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T194700Z/records/marker.json", "bytes": 831, "sha256": "bbae641aad4b0d4adf2dc39a55a1a7742051bcd5f355c465977a1b88c25a8375"},
+      "supervision": {"path": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T194700Z/records/00-lualatex-supervision.json", "bytes": 3943, "sha256": "99f9e13f87047109f4202beb99749b9c2f6b291649f78492b6b101bff2025a88"},
+      "stdout": {"path": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T194700Z/records/00-lualatex.stdout.log", "bytes": 1889, "sha256": "10e1a85aacca06009e25a8f11ef53d7bbe1b43400e67bd3e727b75d5fee42fd0"},
+      "stderr": {"path": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T194700Z/records/00-lualatex.stderr.log", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+      "main_log": {"path": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T194700Z/build/main.log", "bytes": 2053, "sha256": "ef9229eca6320e17fcbfc23912eb68d7e41190c8ea7c95ba180e91cc61ac4b"},
+      "pdf": null
+    }
+  },
+  "post_input_check": {
+    "candidate_work_unchanged": true,
+    "W34": {"entries": ["jgaisurvey.sty", "main.tex", "references.bib"], "main_tex_sha256": "533ada0842685eb5bdb6f235bacacfd9c62bbc2d8c29a1f041bd716a031f2228", "references_bib_sha256": "c5bdc3f950a73001dd55750541810bb380f009e28c7acd23a513c84919dcab46", "jgaisurvey_sty_sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"},
+    "SP": {"entries": ["jgaisurvey.sty", "main.tex", "references.bib"], "main_tex_sha256": "53311a915007dff69527395ebfa36b986a9007571d6f0a71bd78eed9909c51bd", "references_bib_sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080", "jgaisurvey_sty_sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"}
+  }
+}

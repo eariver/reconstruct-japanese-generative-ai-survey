@@ -1,0 +1,1519 @@
+{
+  "child_umask": "0o002",
+  "completed_steps": [
+    "SP_SOURCE",
+    "SP_RECEIPT_READBACK",
+    "W34_SOURCE",
+    "W34_RECEIPT_READBACK"
+  ],
+  "confirmation_sha256": "f6c6a2a135b85d4c23eab81d2612ffa002ab4b615e30c85f311daf87e890b64a",
+  "failures": [],
+  "final_state_hashes": {
+    "git": {
+      "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+      "count": 3897,
+      "dir_count": 279,
+      "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+      "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+      "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+      "total_bytes": 84020076
+    },
+    "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+    "worktree": {
+      "content_digest": "867690cd9dd1b7c562fcbbfcca8161f6b48002b0706f4be5cde2ff36f4ca4a1d",
+      "count": 12376,
+      "dir_count": 282,
+      "dirs_digest": "e4109828a05d15de55558eb245d198813b6ce34410530c65fa6b2ac219a48a68",
+      "inventory_sha256": "489c323ecbacb5ec80d999cab5c27521127deef5c405b628d0a465448a53f62d",
+      "nodes_meta_digest": "aae2b59a6c8c26812976a4add36410b410df33a544d0816b08d2b836b24f6a28",
+      "total_bytes": 351387578
+    }
+  },
+  "finished_utc": "2026-12-25T19:37:09Z",
+  "initial_state_hashes": {
+    "git": {
+      "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+      "count": 3897,
+      "dir_count": 279,
+      "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+      "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+      "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+      "total_bytes": 84020076
+    },
+    "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+    "worktree": {
+      "content_digest": "9b22c0fa6bedbf41e700690239a6fda3ce227da8db6ca9227285dccd6162eb3d",
+      "count": 12365,
+      "dir_count": 276,
+      "dirs_digest": "57d5af99db067553f5a51c4e129ec289d77405202cf4c9f9cc3920dcb53c977e",
+      "inventory_sha256": "5ab4b88c4264182a7cc7227bef4bedceec08f98cacd26f3c4c617a884cf0ac77",
+      "nodes_meta_digest": "1952f08c15f300f2a0f1b8e2de2d99efc3976b917bd1e995f759e7e09cb32bdb",
+      "total_bytes": 350468565
+    }
+  },
+  "note": "SP full CLI -> SP receipt readback -> W34 full CLI -> W34 receipt readback; no PDF or State transition",
+  "operation": "run-source-01",
+  "plan_sha256": "1f94e2dff6443ad4c6b6a50f73fe04af5a428822c6f3458b900495d6425adbee",
+  "run_dir": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01",
+  "schema": "rephase-1-reader-source-sequence-run-v1",
+  "scope": "SOURCE_SEQUENCE_SP_THEN_W34",
+  "scratch": "/tmp/opencode/reader-source-r3-source-run-source-01",
+  "started_utc": "2026-12-25T19:26:32Z",
+  "status": "SOURCE_SEQUENCE_PASS",
+  "steps": {
+    "SP_RECEIPT_READBACK": {
+      "DATA": {
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/SP-receipt-readback-DATA.json",
+        "sha256": "87fce64d3bb0de6fd79131905d4b17f9e901cc31750fd535ad1d09162378df08"
+      },
+      "REAL": {
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/SP-receipt-readback-REAL.json",
+        "sha256": "327d5958773ec657f095a8b579241c1cae72095a5a5ce785d653f407b3cc2367"
+      },
+      "child": {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import hashlib, json, pathlib, sys\nroot = pathlib.Path.cwd().resolve()\nsys.path.insert(0, str(root))\nfrom scripts import survey_reader_surface_gate_v2 as gate\nfrom scripts import survey_longform_generated_v2 as validator_module\nreview_rel = 'sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json'\nsurface_rel = 'sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json'\nreceipt_rel = 'sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json'\nstate_rel = 'sources/SP-efficient-llm-2026/production-state.json'\nreview_path = root / review_rel\nsurface_path = root / surface_rel\nreceipt_path = root / receipt_rel\nstate_path = root / state_rel\ndef sha_file(path):\n    return hashlib.sha256(path.read_bytes()).hexdigest()\nreview = gate.load_and_validate_reader_surface_semantic_review(\n    root, review_path, expected_issue_id='SP-efficient-llm-2026',\n    expected_publication_profile='LONGFORM_SPECIAL', expected_surface_path=surface_path,\n    expected_surface_sha256='28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411', require_pass=True)\nif review['review_sha256'] != '24fb55821187c014e5348b2382e2097e4702139de4be3b45c350f0d0c67e1542':\n    raise SystemExit('review internal self-digest mismatch')\nif sha_file(review_path) != 'b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1':\n    raise SystemExit('review physical file sha256 mismatch')\nif review['surface_path'] != surface_rel or review['surface_sha256'] != '28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411':\n    raise SystemExit('review surface binding mismatch')\nif review['decision'] != 'PASS' or review['status'] != 'PASSED':\n    raise SystemExit('review not PASS/PASSED')\nreceipt = validator_module.validate_receipt(root, receipt_path, state_path)\nif receipt.get('issue_id') != 'SP-efficient-llm-2026' or receipt.get('route') != 'LONGFORM_GENERATED_V1' or receipt.get('status') != 'ESTABLISHED':\n    raise SystemExit('receipt identity/status mismatch')\nif receipt.get('semantic_review') != {'path': review_rel, 'sha256': 'b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1'}:\n    raise SystemExit('receipt semantic review bind mismatch')\nif receipt.get('reviewed_reader_input') != {'path': surface_rel, 'sha256': review['surface_sha256']}:\n    raise SystemExit('receipt surface bind mismatch')\nif receipt.get('production_state_basis', {}).get('path') != state_rel or receipt.get('production_state_basis', {}).get('lifecycle_state') != 'DRAFT_COMPLETE':\n    raise SystemExit('receipt state basis mismatch')\nif sha_file(review_path) != 'b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1' or sha_file(surface_path) != '28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411':\n    raise SystemExit('review/surface file drift')\noutputs = {k: {'path': receipt['outputs'][k]['path'], 'sha256': receipt['outputs'][k]['sha256']} for k in ('primary', 'bibliography', 'style')}\nout = {\n    'status': 'SP_RECEIPT_READBACK_PASS', 'issue_id': receipt['issue_id'], 'route': receipt['route'],\n    'receipt_status': receipt['status'], 'receipt_path': receipt_rel,\n    'receipt_file_sha256': sha_file(receipt_path), 'receipt_sha256': receipt['receipt_sha256'],\n    'review_path': review_rel, 'review_file_sha256': sha_file(review_path),\n    'review_self_sha256': review['review_sha256'],\n    'review_decision': review['decision'], 'review_status': review['status'],\n    'surface_path': surface_rel, 'surface_sha256': review['surface_sha256'],\n    'accepted_refs_count': len(receipt['accepted_refs']), 'authored_refs_count': len(receipt['authored_refs']),\n    'outputs': outputs,\n}\nprint(json.dumps(out, ensure_ascii=False, indent=2))\n"
+        ],
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work",
+        "ended_utc": "2026-12-25T19:28:08Z",
+        "env": {
+          "GIT_ASKPASS": "/bin/false",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_SYSTEM": "/dev/null",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_SSH_COMMAND": "/bin/false",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HOME": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-tmp",
+          "XDG_CONFIG_HOME": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-xdg"
+        },
+        "events": [
+          {
+            "event": "starting",
+            "mono": 482334.093051027,
+            "utc": "2026-12-25T19:27:39Z"
+          },
+          {
+            "event": "spawned",
+            "mono": 482334.093687068,
+            "pgid": 1984574,
+            "pid": 1984574,
+            "utc": "2026-12-25T19:27:39Z"
+          },
+          {
+            "event": "leader_exit_observed",
+            "mono": 482363.056796075,
+            "si_code": 1,
+            "si_pid": 1984574,
+            "si_status": 0,
+            "utc": "2026-12-25T19:28:08Z"
+          },
+          {
+            "event": "leader_reaped",
+            "mono": 482363.064897533,
+            "returncode": 0,
+            "utc": "2026-12-25T19:28:08Z",
+            "wait_status": 0
+          },
+          {
+            "event": "group_observed_gone_after_reap",
+            "mono": 482363.072830357,
+            "utc": "2026-12-25T19:28:08Z"
+          }
+        ],
+        "exception": null,
+        "exit_status": 0,
+        "group_cleanup_failed": false,
+        "group_gone_after_reap": true,
+        "kill_disappeared": false,
+        "kill_sent": false,
+        "leader_exit_info": {
+          "si_code": 1,
+          "si_pid": 1984574,
+          "si_status": 0
+        },
+        "leader_exit_observed": true,
+        "leader_reaped": true,
+        "pgid": 1984574,
+        "pid": 1984574,
+        "returncode": 0,
+        "started_utc": "2026-12-25T19:27:39Z",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1556,
+        "stdout_sha256": "4189ccc05bceb530cb0dbd3371bb5ed08f5d34292dab7c976ed50f46f65f8fc5",
+        "term_disappeared": false,
+        "term_grace_sec": 5,
+        "term_sent": false,
+        "timed_out": false,
+        "timeout_sec": 1200
+      },
+      "marker": {
+        "bytes": 1796,
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/raw-marker-SP-receipt-readback.json",
+        "sha256": "42c26ce4085265bb20ed0d63fe9543559e43e6ee9ca55aa2ef3f40d16d4c9553"
+      },
+      "post": {
+        "allowed_existing_dir_metadata_change": [],
+        "changed_existing_files": [],
+        "counts": {
+          "bytes": 351026773,
+          "dirs": 279,
+          "files": 12370
+        },
+        "git_db_unchanged": true,
+        "gone_files": [],
+        "new_dirs": [],
+        "new_files": [],
+        "post_state_hashes": {
+          "git": {
+            "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+            "count": 3897,
+            "dir_count": 279,
+            "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+            "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+            "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+            "total_bytes": 84020076
+          },
+          "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+          "worktree": {
+            "content_digest": "f7b4b1dc56573fddedd37ebba55a8b294723ed2d40d4c892c42eb26233567b20",
+            "count": 12370,
+            "dir_count": 279,
+            "dirs_digest": "7cf50da85b7e929516f011598e706b432ea77d77f20b041883cec9bc631d305d",
+            "inventory_sha256": "f0659bbf705d50089b3086de06a6ecd2ee6847a1664a6e379bd660288aded1d2",
+            "nodes_meta_digest": "0416b8eb1c2102867bc704a9b6d7b97b3b56d274ffc87fe0da811ea855dab4d1",
+            "total_bytes": 351026773
+          }
+        },
+        "pre_state_hashes": {
+          "git": {
+            "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+            "count": 3897,
+            "dir_count": 279,
+            "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+            "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+            "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+            "total_bytes": 84020076
+          },
+          "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+          "worktree": {
+            "content_digest": "f7b4b1dc56573fddedd37ebba55a8b294723ed2d40d4c892c42eb26233567b20",
+            "count": 12370,
+            "dir_count": 279,
+            "dirs_digest": "7cf50da85b7e929516f011598e706b432ea77d77f20b041883cec9bc631d305d",
+            "inventory_sha256": "f0659bbf705d50089b3086de06a6ecd2ee6847a1664a6e379bd660288aded1d2",
+            "nodes_meta_digest": "0416b8eb1c2102867bc704a9b6d7b97b3b56d274ffc87fe0da811ea855dab4d1",
+            "total_bytes": 351026773
+          }
+        },
+        "preserved_pins": {
+          "git_only_inventory": {
+            "bytes": 12008,
+            "mode": "0o664",
+            "rel": "review-data-retained/git-only-retained-inventory-20261204T013614Z.json",
+            "sha256": "e97f2b83a92b144e9564f4ac31b0c1774e731773f4dabdba4fb7de0e2d02d755"
+          },
+          "review-data-retained/human-decisions/architecture-approval-20261205.md": {
+            "bytes": 2037,
+            "mode": "0o664",
+            "rel": "review-data-retained/human-decisions/architecture-approval-20261205.md",
+            "sha256": "be9672a2b1e6a2ecce10e17fa3f5a9f891bd97d69e76ec0e49ba2170d8ac9423"
+          },
+          "sources/2026-W34/gates/architecture-approval.json": {
+            "bytes": 674,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/gates/architecture-approval.json",
+            "sha256": "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065"
+          },
+          "sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json": {
+            "bytes": 6784,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
+            "sha256": "a7c9b63170e97226b02206e97f264f6e46c718cbdf3c37a7c9ab22f5c5d85d04"
+          },
+          "sources/2026-W34/production-profile.json": {
+            "bytes": 2371,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/production-profile.json",
+            "sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1"
+          },
+          "sources/2026-W34/production-state.json": {
+            "bytes": 5467,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/production-state.json",
+            "sha256": "9c105141b584e8d988273452f8ef8e4da82ae4820ddea47e50f88e96aa21fcab"
+          },
+          "sources/SP-efficient-llm-2026/gates/architecture-approval.json": {
+            "bytes": 700,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/gates/architecture-approval.json",
+            "sha256": "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54"
+          },
+          "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json": {
+            "bytes": 8859,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
+            "sha256": "90f10ffab9843d4c8f970ee2f5586282bb34cfaef96ea141c53b37ff1844961c"
+          },
+          "sources/SP-efficient-llm-2026/production-profile.json": {
+            "bytes": 13748,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/production-profile.json",
+            "sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+          },
+          "sources/SP-efficient-llm-2026/production-state.json": {
+            "bytes": 5623,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/production-state.json",
+            "sha256": "6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed"
+          },
+          "sp_input": {
+            "bytes": 224133,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/execution/reader-repair/longform-input-r3.json",
+            "sha256": "647c6e6125269a47e503d9397235188cb529b626274217b7f91a87ad176899aa"
+          },
+          "sp_review": {
+            "bytes": 24467,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+            "sha256": "b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1"
+          },
+          "sp_surface": {
+            "bytes": 256796,
+            "mode": "0o644",
+            "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+            "sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+          },
+          "style_template": {
+            "bytes": 6569,
+            "mode": "0o664",
+            "rel": "templates/survey/jgaisurvey.sty",
+            "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+          },
+          "w34_input": {
+            "bytes": 103352,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/execution/reader-repair/weekly-input-r3.json",
+            "sha256": "e4c8d970c12f4f5684da86967fd17b2af3521c0fc66739601b3c97b5039266e6"
+          },
+          "w34_review": {
+            "bytes": 20769,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+            "sha256": "f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195"
+          },
+          "w34_surface": {
+            "bytes": 101135,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+            "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+          }
+        },
+        "readback_binding": {
+          "all_bindings_match": true,
+          "output_rels": {
+            "bibliography": "surveys/special/efficient-llm-2026/references.bib",
+            "primary": "surveys/special/efficient-llm-2026/main.tex",
+            "style": "surveys/special/efficient-llm-2026/jgaisurvey.sty"
+          },
+          "receipt_rel": "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+          "review_rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+          "surface_rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json"
+        },
+        "removed_dirs": [],
+        "status": "POST_PASS",
+        "stdout_json": {
+          "accepted_refs_count": 186,
+          "authored_refs_count": 2,
+          "issue_id": "SP-efficient-llm-2026",
+          "outputs": {
+            "bibliography": {
+              "path": "surveys/special/efficient-llm-2026/references.bib",
+              "sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080"
+            },
+            "primary": {
+              "path": "surveys/special/efficient-llm-2026/main.tex",
+              "sha256": "53311a915007dff69527395ebfa36b986a9007571d6f0a71bd78eed9909c51bd"
+            },
+            "style": {
+              "path": "surveys/special/efficient-llm-2026/jgaisurvey.sty",
+              "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+            }
+          },
+          "receipt_file_sha256": "7d352573a68ed261eb2d0e94400a121879b3a22cdc8f1d9b5c2e62a91440717d",
+          "receipt_path": "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+          "receipt_sha256": "89f374ac8ae73e96a0a273fc776aef3e17e34773fe657b42e551818c33655b09",
+          "receipt_status": "ESTABLISHED",
+          "review_decision": "PASS",
+          "review_file_sha256": "b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1",
+          "review_path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+          "review_self_sha256": "24fb55821187c014e5348b2382e2097e4702139de4be3b45c350f0d0c67e1542",
+          "review_status": "PASSED",
+          "route": "LONGFORM_GENERATED_V1",
+          "status": "SP_RECEIPT_READBACK_PASS",
+          "surface_path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+          "surface_sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+        },
+        "stdout_spec_valid": true,
+        "step_key": "SP_RECEIPT_READBACK",
+        "utc": "2026-12-25T19:28:09Z"
+      },
+      "post_file": {
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/SP-receipt-readback-post.json",
+        "sha256": "6c5f1aca795f9cfbc233a125d6ce1c7e82667b2ad4df4af5a3bce344ee17fb5d"
+      },
+      "post_state_hashes": {
+        "git": {
+          "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+          "count": 3897,
+          "dir_count": 279,
+          "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+          "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+          "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+          "total_bytes": 84020076
+        },
+        "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+        "worktree": {
+          "content_digest": "f7b4b1dc56573fddedd37ebba55a8b294723ed2d40d4c892c42eb26233567b20",
+          "count": 12370,
+          "dir_count": 279,
+          "dirs_digest": "7cf50da85b7e929516f011598e706b432ea77d77f20b041883cec9bc631d305d",
+          "inventory_sha256": "f0659bbf705d50089b3086de06a6ecd2ee6847a1664a6e379bd660288aded1d2",
+          "nodes_meta_digest": "0416b8eb1c2102867bc704a9b6d7b97b3b56d274ffc87fe0da811ea855dab4d1",
+          "total_bytes": 351026773
+        }
+      },
+      "raw_files": {
+        "data": "SP-receipt-readback-DATA.json",
+        "failure": "SP-receipt-readback-failure.json",
+        "marker": "raw-marker-SP-receipt-readback.json",
+        "post": "SP-receipt-readback-post.json",
+        "real": "SP-receipt-readback-REAL.json",
+        "stderr": "SP-receipt-readback.stderr.log",
+        "stdout": "SP-receipt-readback.stdout.log",
+        "supervision": "SP-receipt-readback-supervision.json"
+      },
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1556,
+        "sha256": "4189ccc05bceb530cb0dbd3371bb5ed08f5d34292dab7c976ed50f46f65f8fc5"
+      }
+    },
+    "SP_SOURCE": {
+      "DATA": {
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/SP-source-DATA.json",
+        "sha256": "ff3c377bfa9af12ef1746a97dda7d3ecbfe17adf2c80be1c9d8d6094cbdaca98"
+      },
+      "REAL": {
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/SP-source-REAL.json",
+        "sha256": "4a7cc683979947ed1cd2258f776fc1c06b044f4a279e981340de85ca77041700"
+      },
+      "child": {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import runpy, sys\nsys.argv = ['survey_longform_semantic_publication_v2', '--repo-root', '/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work', '--state', '/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work/sources/SP-efficient-llm-2026/production-state.json', '--input', '/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work/sources/SP-efficient-llm-2026/execution/reader-repair/longform-input-r3.json', '--semantic-review', '/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work/sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json']\nrunpy.run_module('scripts.survey_longform_semantic_publication_v2', run_name='__main__')\n"
+        ],
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work",
+        "ended_utc": "2026-12-25T19:27:33Z",
+        "env": {
+          "GIT_ASKPASS": "/bin/false",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_SYSTEM": "/dev/null",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_SSH_COMMAND": "/bin/false",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HOME": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-tmp",
+          "XDG_CONFIG_HOME": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-xdg"
+        },
+        "events": [
+          {
+            "event": "starting",
+            "mono": 482272.588397213,
+            "utc": "2026-12-25T19:26:37Z"
+          },
+          {
+            "event": "spawned",
+            "mono": 482272.58907179,
+            "pgid": 1983985,
+            "pid": 1983985,
+            "utc": "2026-12-25T19:26:37Z"
+          },
+          {
+            "event": "leader_exit_observed",
+            "mono": 482328.465602662,
+            "si_code": 1,
+            "si_pid": 1983985,
+            "si_status": 0,
+            "utc": "2026-12-25T19:27:33Z"
+          },
+          {
+            "event": "leader_reaped",
+            "mono": 482328.4751072,
+            "returncode": 0,
+            "utc": "2026-12-25T19:27:33Z",
+            "wait_status": 0
+          },
+          {
+            "event": "group_observed_gone_after_reap",
+            "mono": 482328.483099041,
+            "utc": "2026-12-25T19:27:33Z"
+          }
+        ],
+        "exception": null,
+        "exit_status": 0,
+        "group_cleanup_failed": false,
+        "group_gone_after_reap": true,
+        "kill_disappeared": false,
+        "kill_sent": false,
+        "leader_exit_info": {
+          "si_code": 1,
+          "si_pid": 1983985,
+          "si_status": 0
+        },
+        "leader_exit_observed": true,
+        "leader_reaped": true,
+        "pgid": 1983985,
+        "pid": 1983985,
+        "returncode": 0,
+        "started_utc": "2026-12-25T19:26:37Z",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 443,
+        "stdout_sha256": "23dd0b6f60d09697798ef27b040ed13aaca2c3c4260cd5c36ad9643bd6573081",
+        "term_disappeared": false,
+        "term_grace_sec": 5,
+        "term_sent": false,
+        "timed_out": false,
+        "timeout_sec": 1200
+      },
+      "marker": {
+        "bytes": 1781,
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/raw-marker-SP-source.json",
+        "sha256": "64819a9cf5ec2471f4126d05b0ad8905e2138c11f929fbb477f3ed5f400b3cbf"
+      },
+      "post": {
+        "allowed_existing_dir_metadata_change": [
+          "sources/SP-efficient-llm-2026/publication/v2"
+        ],
+        "changed_existing_files": [],
+        "counts": {
+          "bytes": 351026773,
+          "dirs": 279,
+          "files": 12370
+        },
+        "git_db_unchanged": true,
+        "gone_files": [],
+        "new_dirs": [
+          "surveys",
+          "surveys/special",
+          "surveys/special/efficient-llm-2026"
+        ],
+        "new_files": [
+          {
+            "bytes": 215207,
+            "mode": "0o644",
+            "nlink": 1,
+            "rel": "surveys/special/efficient-llm-2026/main.tex",
+            "sha256": "53311a915007dff69527395ebfa36b986a9007571d6f0a71bd78eed9909c51bd"
+          },
+          {
+            "bytes": 28702,
+            "mode": "0o644",
+            "nlink": 1,
+            "rel": "surveys/special/efficient-llm-2026/references.bib",
+            "sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080"
+          },
+          {
+            "bytes": 6569,
+            "mode": "0o644",
+            "nlink": 1,
+            "rel": "surveys/special/efficient-llm-2026/jgaisurvey.sty",
+            "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+          },
+          {
+            "bytes": 224133,
+            "mode": "0o644",
+            "nlink": 1,
+            "rel": "sources/SP-efficient-llm-2026/publication/v2/interactive-semantic-publication-input.json",
+            "sha256": "647c6e6125269a47e503d9397235188cb529b626274217b7f91a87ad176899aa"
+          },
+          {
+            "bytes": 83597,
+            "mode": "0o644",
+            "nlink": 1,
+            "rel": "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+            "sha256": "7d352573a68ed261eb2d0e94400a121879b3a22cdc8f1d9b5c2e62a91440717d"
+          }
+        ],
+        "post_state_hashes": {
+          "git": {
+            "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+            "count": 3897,
+            "dir_count": 279,
+            "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+            "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+            "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+            "total_bytes": 84020076
+          },
+          "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+          "worktree": {
+            "content_digest": "f7b4b1dc56573fddedd37ebba55a8b294723ed2d40d4c892c42eb26233567b20",
+            "count": 12370,
+            "dir_count": 279,
+            "dirs_digest": "7cf50da85b7e929516f011598e706b432ea77d77f20b041883cec9bc631d305d",
+            "inventory_sha256": "f0659bbf705d50089b3086de06a6ecd2ee6847a1664a6e379bd660288aded1d2",
+            "nodes_meta_digest": "0416b8eb1c2102867bc704a9b6d7b97b3b56d274ffc87fe0da811ea855dab4d1",
+            "total_bytes": 351026773
+          }
+        },
+        "pre_state_hashes": {
+          "git": {
+            "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+            "count": 3897,
+            "dir_count": 279,
+            "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+            "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+            "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+            "total_bytes": 84020076
+          },
+          "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+          "worktree": {
+            "content_digest": "9b22c0fa6bedbf41e700690239a6fda3ce227da8db6ca9227285dccd6162eb3d",
+            "count": 12365,
+            "dir_count": 276,
+            "dirs_digest": "57d5af99db067553f5a51c4e129ec289d77405202cf4c9f9cc3920dcb53c977e",
+            "inventory_sha256": "5ab4b88c4264182a7cc7227bef4bedceec08f98cacd26f3c4c617a884cf0ac77",
+            "nodes_meta_digest": "1952f08c15f300f2a0f1b8e2de2d99efc3976b917bd1e995f759e7e09cb32bdb",
+            "total_bytes": 350468565
+          }
+        },
+        "preserved_pins": {
+          "git_only_inventory": {
+            "bytes": 12008,
+            "mode": "0o664",
+            "rel": "review-data-retained/git-only-retained-inventory-20261204T013614Z.json",
+            "sha256": "e97f2b83a92b144e9564f4ac31b0c1774e731773f4dabdba4fb7de0e2d02d755"
+          },
+          "review-data-retained/human-decisions/architecture-approval-20261205.md": {
+            "bytes": 2037,
+            "mode": "0o664",
+            "rel": "review-data-retained/human-decisions/architecture-approval-20261205.md",
+            "sha256": "be9672a2b1e6a2ecce10e17fa3f5a9f891bd97d69e76ec0e49ba2170d8ac9423"
+          },
+          "sources/2026-W34/gates/architecture-approval.json": {
+            "bytes": 674,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/gates/architecture-approval.json",
+            "sha256": "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065"
+          },
+          "sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json": {
+            "bytes": 6784,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
+            "sha256": "a7c9b63170e97226b02206e97f264f6e46c718cbdf3c37a7c9ab22f5c5d85d04"
+          },
+          "sources/2026-W34/production-profile.json": {
+            "bytes": 2371,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/production-profile.json",
+            "sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1"
+          },
+          "sources/2026-W34/production-state.json": {
+            "bytes": 5467,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/production-state.json",
+            "sha256": "9c105141b584e8d988273452f8ef8e4da82ae4820ddea47e50f88e96aa21fcab"
+          },
+          "sources/SP-efficient-llm-2026/gates/architecture-approval.json": {
+            "bytes": 700,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/gates/architecture-approval.json",
+            "sha256": "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54"
+          },
+          "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json": {
+            "bytes": 8859,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
+            "sha256": "90f10ffab9843d4c8f970ee2f5586282bb34cfaef96ea141c53b37ff1844961c"
+          },
+          "sources/SP-efficient-llm-2026/production-profile.json": {
+            "bytes": 13748,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/production-profile.json",
+            "sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+          },
+          "sources/SP-efficient-llm-2026/production-state.json": {
+            "bytes": 5623,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/production-state.json",
+            "sha256": "6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed"
+          },
+          "sp_input": {
+            "bytes": 224133,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/execution/reader-repair/longform-input-r3.json",
+            "sha256": "647c6e6125269a47e503d9397235188cb529b626274217b7f91a87ad176899aa"
+          },
+          "sp_review": {
+            "bytes": 24467,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+            "sha256": "b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1"
+          },
+          "sp_surface": {
+            "bytes": 256796,
+            "mode": "0o644",
+            "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+            "sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+          },
+          "style_template": {
+            "bytes": 6569,
+            "mode": "0o664",
+            "rel": "templates/survey/jgaisurvey.sty",
+            "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+          },
+          "w34_input": {
+            "bytes": 103352,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/execution/reader-repair/weekly-input-r3.json",
+            "sha256": "e4c8d970c12f4f5684da86967fd17b2af3521c0fc66739601b3c97b5039266e6"
+          },
+          "w34_review": {
+            "bytes": 20769,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+            "sha256": "f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195"
+          },
+          "w34_surface": {
+            "bytes": 101135,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+            "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+          }
+        },
+        "readback_binding": null,
+        "removed_dirs": [],
+        "status": "POST_PASS",
+        "stdout_json": {
+          "bibliography": "surveys/special/efficient-llm-2026/references.bib",
+          "issue_id": "SP-efficient-llm-2026",
+          "main_tex": "surveys/special/efficient-llm-2026/main.tex",
+          "source_manifest": "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+          "source_root": "sources/SP-efficient-llm-2026",
+          "style": "surveys/special/efficient-llm-2026/jgaisurvey.sty",
+          "survey_root": "surveys/special/efficient-llm-2026"
+        },
+        "stdout_spec_valid": true,
+        "step_key": "SP_SOURCE",
+        "utc": "2026-12-25T19:27:35Z"
+      },
+      "post_file": {
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/SP-source-post.json",
+        "sha256": "31ae2156a0f625b39045381197f409942001a3af078f8d5bda4622d18628b31d"
+      },
+      "post_state_hashes": {
+        "git": {
+          "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+          "count": 3897,
+          "dir_count": 279,
+          "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+          "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+          "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+          "total_bytes": 84020076
+        },
+        "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+        "worktree": {
+          "content_digest": "f7b4b1dc56573fddedd37ebba55a8b294723ed2d40d4c892c42eb26233567b20",
+          "count": 12370,
+          "dir_count": 279,
+          "dirs_digest": "7cf50da85b7e929516f011598e706b432ea77d77f20b041883cec9bc631d305d",
+          "inventory_sha256": "f0659bbf705d50089b3086de06a6ecd2ee6847a1664a6e379bd660288aded1d2",
+          "nodes_meta_digest": "0416b8eb1c2102867bc704a9b6d7b97b3b56d274ffc87fe0da811ea855dab4d1",
+          "total_bytes": 351026773
+        }
+      },
+      "raw_files": {
+        "data": "SP-source-DATA.json",
+        "failure": "SP-source-failure.json",
+        "marker": "raw-marker-SP-source.json",
+        "post": "SP-source-post.json",
+        "real": "SP-source-REAL.json",
+        "stderr": "SP-source.stderr.log",
+        "stdout": "SP-source.stdout.log",
+        "supervision": "SP-source-supervision.json"
+      },
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 443,
+        "sha256": "23dd0b6f60d09697798ef27b040ed13aaca2c3c4260cd5c36ad9643bd6573081"
+      }
+    },
+    "W34_RECEIPT_READBACK": {
+      "DATA": {
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/W34-receipt-readback-DATA.json",
+        "sha256": "54b883d255a3a5384e5518aa0e2637e7eb210ed0e7ce2b7f37687e282e3c80e4"
+      },
+      "REAL": {
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/W34-receipt-readback-REAL.json",
+        "sha256": "f5121bc37da248613bc4871bee3e475dc3ae93e164b085d67c8142aa95b1fcc6"
+      },
+      "child": {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import hashlib, json, pathlib, sys\nroot = pathlib.Path.cwd().resolve()\nsys.path.insert(0, str(root))\nfrom scripts import survey_reader_surface_gate_v2 as gate\nfrom scripts import survey_weekly_derivation_v2 as validator_module\nreview_rel = 'sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json'\nsurface_rel = 'sources/2026-W34/publication/v2/reader-surface-input-v2.json'\nreceipt_rel = 'sources/2026-W34/publication/v2/validated-source-manifest.json'\nstate_rel = 'sources/2026-W34/production-state.json'\nreview_path = root / review_rel\nsurface_path = root / surface_rel\nreceipt_path = root / receipt_rel\nstate_path = root / state_rel\ndef sha_file(path):\n    return hashlib.sha256(path.read_bytes()).hexdigest()\nreview = gate.load_and_validate_reader_surface_semantic_review(\n    root, review_path, expected_issue_id='2026-W34',\n    expected_publication_profile='WEEKLY_MAGAZINE', expected_surface_path=surface_path,\n    expected_surface_sha256='f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a', require_pass=True)\nif review['review_sha256'] != 'da3b0d6cd25ecbb8d8b86cae902b38a39052996464b1ba1d210ba180682909dd':\n    raise SystemExit('review internal self-digest mismatch')\nif sha_file(review_path) != 'f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195':\n    raise SystemExit('review physical file sha256 mismatch')\nif review['surface_path'] != surface_rel or review['surface_sha256'] != 'f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a':\n    raise SystemExit('review surface binding mismatch')\nif review['decision'] != 'PASS' or review['status'] != 'PASSED':\n    raise SystemExit('review not PASS/PASSED')\nreceipt = validator_module.validate_receipt(root, receipt_path, state_path)\nif receipt.get('issue_id') != '2026-W34' or receipt.get('route') != 'WEEKLY_GENERATED_V2' or receipt.get('status') != 'ESTABLISHED':\n    raise SystemExit('receipt identity/status mismatch')\nif receipt.get('semantic_review') != {'path': review_rel, 'sha256': 'f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195'}:\n    raise SystemExit('receipt semantic review bind mismatch')\nif receipt.get('reviewed_reader_input') != {'path': surface_rel, 'sha256': review['surface_sha256']}:\n    raise SystemExit('receipt surface bind mismatch')\nif receipt.get('production_state_basis', {}).get('path') != state_rel or receipt.get('production_state_basis', {}).get('lifecycle_state') != 'DRAFT_COMPLETE':\n    raise SystemExit('receipt state basis mismatch')\nif sha_file(review_path) != 'f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195' or sha_file(surface_path) != 'f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a':\n    raise SystemExit('review/surface file drift')\noutputs = {k: {'path': receipt['outputs'][k]['path'], 'sha256': receipt['outputs'][k]['sha256']} for k in ('primary', 'bibliography', 'style')}\nout = {\n    'status': 'W34_RECEIPT_READBACK_PASS', 'issue_id': receipt['issue_id'], 'route': receipt['route'],\n    'receipt_status': receipt['status'], 'receipt_path': receipt_rel,\n    'receipt_file_sha256': sha_file(receipt_path), 'receipt_sha256': receipt['receipt_sha256'],\n    'review_path': review_rel, 'review_file_sha256': sha_file(review_path),\n    'review_self_sha256': review['review_sha256'],\n    'review_decision': review['decision'], 'review_status': review['status'],\n    'surface_path': surface_rel, 'surface_sha256': review['surface_sha256'],\n    'accepted_refs_count': len(receipt['accepted_refs']), 'authored_refs_count': len(receipt['authored_refs']),\n    'outputs': outputs,\n}\nprint(json.dumps(out, ensure_ascii=False, indent=2))\n"
+        ],
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work",
+        "ended_utc": "2026-12-25T19:37:07Z",
+        "env": {
+          "GIT_ASKPASS": "/bin/false",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_SYSTEM": "/dev/null",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_SSH_COMMAND": "/bin/false",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HOME": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-tmp",
+          "XDG_CONFIG_HOME": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-xdg"
+        },
+        "events": [
+          {
+            "event": "starting",
+            "mono": 482746.795986583,
+            "utc": "2026-12-25T19:34:31Z"
+          },
+          {
+            "event": "spawned",
+            "mono": 482746.796577639,
+            "pgid": 1984882,
+            "pid": 1984882,
+            "utc": "2026-12-25T19:34:31Z"
+          },
+          {
+            "event": "leader_exit_observed",
+            "mono": 482902.206220314,
+            "si_code": 1,
+            "si_pid": 1984882,
+            "si_status": 0,
+            "utc": "2026-12-25T19:37:07Z"
+          },
+          {
+            "event": "leader_reaped",
+            "mono": 482902.214343474,
+            "returncode": 0,
+            "utc": "2026-12-25T19:37:07Z",
+            "wait_status": 0
+          },
+          {
+            "event": "group_observed_gone_after_reap",
+            "mono": 482902.222130944,
+            "utc": "2026-12-25T19:37:07Z"
+          }
+        ],
+        "exception": null,
+        "exit_status": 0,
+        "group_cleanup_failed": false,
+        "group_gone_after_reap": true,
+        "kill_disappeared": false,
+        "kill_sent": false,
+        "leader_exit_info": {
+          "si_code": 1,
+          "si_pid": 1984882,
+          "si_status": 0
+        },
+        "leader_exit_observed": true,
+        "leader_reaped": true,
+        "pgid": 1984882,
+        "pid": 1984882,
+        "returncode": 0,
+        "started_utc": "2026-12-25T19:34:31Z",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1470,
+        "stdout_sha256": "8acc46142a7249535059ffb1fc58818049c864f93ffeab12bec491322c6ec0a9",
+        "term_disappeared": false,
+        "term_grace_sec": 5,
+        "term_sent": false,
+        "timed_out": false,
+        "timeout_sec": 1200
+      },
+      "marker": {
+        "bytes": 1797,
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/raw-marker-W34-receipt-readback.json",
+        "sha256": "33193205d279791b54b5ed25492bcab2d2394e29f565f0cf6de904cf6988b87d"
+      },
+      "post": {
+        "allowed_existing_dir_metadata_change": [],
+        "changed_existing_files": [],
+        "counts": {
+          "bytes": 351387578,
+          "dirs": 282,
+          "files": 12376
+        },
+        "git_db_unchanged": true,
+        "gone_files": [],
+        "new_dirs": [],
+        "new_files": [],
+        "post_state_hashes": {
+          "git": {
+            "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+            "count": 3897,
+            "dir_count": 279,
+            "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+            "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+            "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+            "total_bytes": 84020076
+          },
+          "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+          "worktree": {
+            "content_digest": "867690cd9dd1b7c562fcbbfcca8161f6b48002b0706f4be5cde2ff36f4ca4a1d",
+            "count": 12376,
+            "dir_count": 282,
+            "dirs_digest": "e4109828a05d15de55558eb245d198813b6ce34410530c65fa6b2ac219a48a68",
+            "inventory_sha256": "489c323ecbacb5ec80d999cab5c27521127deef5c405b628d0a465448a53f62d",
+            "nodes_meta_digest": "aae2b59a6c8c26812976a4add36410b410df33a544d0816b08d2b836b24f6a28",
+            "total_bytes": 351387578
+          }
+        },
+        "pre_state_hashes": {
+          "git": {
+            "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+            "count": 3897,
+            "dir_count": 279,
+            "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+            "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+            "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+            "total_bytes": 84020076
+          },
+          "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+          "worktree": {
+            "content_digest": "867690cd9dd1b7c562fcbbfcca8161f6b48002b0706f4be5cde2ff36f4ca4a1d",
+            "count": 12376,
+            "dir_count": 282,
+            "dirs_digest": "e4109828a05d15de55558eb245d198813b6ce34410530c65fa6b2ac219a48a68",
+            "inventory_sha256": "489c323ecbacb5ec80d999cab5c27521127deef5c405b628d0a465448a53f62d",
+            "nodes_meta_digest": "aae2b59a6c8c26812976a4add36410b410df33a544d0816b08d2b836b24f6a28",
+            "total_bytes": 351387578
+          }
+        },
+        "preserved_pins": {
+          "git_only_inventory": {
+            "bytes": 12008,
+            "mode": "0o664",
+            "rel": "review-data-retained/git-only-retained-inventory-20261204T013614Z.json",
+            "sha256": "e97f2b83a92b144e9564f4ac31b0c1774e731773f4dabdba4fb7de0e2d02d755"
+          },
+          "review-data-retained/human-decisions/architecture-approval-20261205.md": {
+            "bytes": 2037,
+            "mode": "0o664",
+            "rel": "review-data-retained/human-decisions/architecture-approval-20261205.md",
+            "sha256": "be9672a2b1e6a2ecce10e17fa3f5a9f891bd97d69e76ec0e49ba2170d8ac9423"
+          },
+          "sources/2026-W34/gates/architecture-approval.json": {
+            "bytes": 674,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/gates/architecture-approval.json",
+            "sha256": "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065"
+          },
+          "sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json": {
+            "bytes": 6784,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
+            "sha256": "a7c9b63170e97226b02206e97f264f6e46c718cbdf3c37a7c9ab22f5c5d85d04"
+          },
+          "sources/2026-W34/production-profile.json": {
+            "bytes": 2371,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/production-profile.json",
+            "sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1"
+          },
+          "sources/2026-W34/production-state.json": {
+            "bytes": 5467,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/production-state.json",
+            "sha256": "9c105141b584e8d988273452f8ef8e4da82ae4820ddea47e50f88e96aa21fcab"
+          },
+          "sources/SP-efficient-llm-2026/gates/architecture-approval.json": {
+            "bytes": 700,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/gates/architecture-approval.json",
+            "sha256": "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54"
+          },
+          "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json": {
+            "bytes": 8859,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
+            "sha256": "90f10ffab9843d4c8f970ee2f5586282bb34cfaef96ea141c53b37ff1844961c"
+          },
+          "sources/SP-efficient-llm-2026/production-profile.json": {
+            "bytes": 13748,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/production-profile.json",
+            "sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+          },
+          "sources/SP-efficient-llm-2026/production-state.json": {
+            "bytes": 5623,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/production-state.json",
+            "sha256": "6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed"
+          },
+          "sp_input": {
+            "bytes": 224133,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/execution/reader-repair/longform-input-r3.json",
+            "sha256": "647c6e6125269a47e503d9397235188cb529b626274217b7f91a87ad176899aa"
+          },
+          "sp_review": {
+            "bytes": 24467,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+            "sha256": "b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1"
+          },
+          "sp_surface": {
+            "bytes": 256796,
+            "mode": "0o644",
+            "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+            "sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+          },
+          "style_template": {
+            "bytes": 6569,
+            "mode": "0o664",
+            "rel": "templates/survey/jgaisurvey.sty",
+            "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+          },
+          "w34_input": {
+            "bytes": 103352,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/execution/reader-repair/weekly-input-r3.json",
+            "sha256": "e4c8d970c12f4f5684da86967fd17b2af3521c0fc66739601b3c97b5039266e6"
+          },
+          "w34_review": {
+            "bytes": 20769,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+            "sha256": "f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195"
+          },
+          "w34_surface": {
+            "bytes": 101135,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+            "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+          }
+        },
+        "readback_binding": {
+          "all_bindings_match": true,
+          "output_rels": {
+            "bibliography": "surveys/weekly/2026-W34/references.bib",
+            "primary": "surveys/weekly/2026-W34/main.tex",
+            "style": "surveys/weekly/2026-W34/jgaisurvey.sty"
+          },
+          "receipt_rel": "sources/2026-W34/publication/v2/validated-source-manifest.json",
+          "review_rel": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+          "surface_rel": "sources/2026-W34/publication/v2/reader-surface-input-v2.json"
+        },
+        "removed_dirs": [],
+        "status": "POST_PASS",
+        "stdout_json": {
+          "accepted_refs_count": 427,
+          "authored_refs_count": 2,
+          "issue_id": "2026-W34",
+          "outputs": {
+            "bibliography": {
+              "path": "surveys/weekly/2026-W34/references.bib",
+              "sha256": "c5bdc3f950a73001dd55750541810bb380f009e28c7acd23a513c84919dcab46"
+            },
+            "primary": {
+              "path": "surveys/weekly/2026-W34/main.tex",
+              "sha256": "533ada0842685eb5bdb6f235bacacfd9c62bbc2d8c29a1f041bd716a031f2228"
+            },
+            "style": {
+              "path": "surveys/weekly/2026-W34/jgaisurvey.sty",
+              "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+            }
+          },
+          "receipt_file_sha256": "ae677b2197062ed6060c0f8249c86fd72978b4119142821a3274ffdf44542e60",
+          "receipt_path": "sources/2026-W34/publication/v2/validated-source-manifest.json",
+          "receipt_sha256": "ebe27eb6c30da2697931620c8f4394fd7e3dbe55abb46d933af62569531455d4",
+          "receipt_status": "ESTABLISHED",
+          "review_decision": "PASS",
+          "review_file_sha256": "f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195",
+          "review_path": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+          "review_self_sha256": "da3b0d6cd25ecbb8d8b86cae902b38a39052996464b1ba1d210ba180682909dd",
+          "review_status": "PASSED",
+          "route": "WEEKLY_GENERATED_V2",
+          "status": "W34_RECEIPT_READBACK_PASS",
+          "surface_path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+          "surface_sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+        },
+        "stdout_spec_valid": true,
+        "step_key": "W34_RECEIPT_READBACK",
+        "utc": "2026-12-25T19:37:09Z"
+      },
+      "post_file": {
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/W34-receipt-readback-post.json",
+        "sha256": "8ea7885a0e7c0132e21cf39a3aebef77128a07179eea8c5b22906864acc2da1f"
+      },
+      "post_state_hashes": {
+        "git": {
+          "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+          "count": 3897,
+          "dir_count": 279,
+          "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+          "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+          "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+          "total_bytes": 84020076
+        },
+        "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+        "worktree": {
+          "content_digest": "867690cd9dd1b7c562fcbbfcca8161f6b48002b0706f4be5cde2ff36f4ca4a1d",
+          "count": 12376,
+          "dir_count": 282,
+          "dirs_digest": "e4109828a05d15de55558eb245d198813b6ce34410530c65fa6b2ac219a48a68",
+          "inventory_sha256": "489c323ecbacb5ec80d999cab5c27521127deef5c405b628d0a465448a53f62d",
+          "nodes_meta_digest": "aae2b59a6c8c26812976a4add36410b410df33a544d0816b08d2b836b24f6a28",
+          "total_bytes": 351387578
+        }
+      },
+      "raw_files": {
+        "data": "W34-receipt-readback-DATA.json",
+        "failure": "W34-receipt-readback-failure.json",
+        "marker": "raw-marker-W34-receipt-readback.json",
+        "post": "W34-receipt-readback-post.json",
+        "real": "W34-receipt-readback-REAL.json",
+        "stderr": "W34-receipt-readback.stderr.log",
+        "stdout": "W34-receipt-readback.stdout.log",
+        "supervision": "W34-receipt-readback-supervision.json"
+      },
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1470,
+        "sha256": "8acc46142a7249535059ffb1fc58818049c864f93ffeab12bec491322c6ec0a9"
+      }
+    },
+    "W34_SOURCE": {
+      "DATA": {
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/W34-source-DATA.json",
+        "sha256": "1f7ff0e7740e02f50d3d16d4ebbd2074859a566891fa843f5736169749af8c25"
+      },
+      "REAL": {
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/W34-source-REAL.json",
+        "sha256": "4896b10f5ed96278e4db0945ad56b878c0f993d6175130b4d8e003a127cab733"
+      },
+      "child": {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import runpy, sys\nsys.argv = ['survey_weekly_semantic_publication_v2', '--repo-root', '/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work', '--state', '/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work/sources/2026-W34/production-state.json', '--input', '/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work/sources/2026-W34/execution/reader-repair/weekly-input-r3.json', '--semantic-review', '/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work/sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json']\nrunpy.run_module('scripts.survey_weekly_semantic_publication_v2', run_name='__main__')\n"
+        ],
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work",
+        "ended_utc": "2026-12-25T19:34:26Z",
+        "env": {
+          "GIT_ASKPASS": "/bin/false",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_SYSTEM": "/dev/null",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_SSH_COMMAND": "/bin/false",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HOME": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-tmp",
+          "XDG_CONFIG_HOME": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-xdg"
+        },
+        "events": [
+          {
+            "event": "starting",
+            "mono": 482368.673728383,
+            "utc": "2026-12-25T19:28:13Z"
+          },
+          {
+            "event": "spawned",
+            "mono": 482368.67430714,
+            "pgid": 1984707,
+            "pid": 1984707,
+            "utc": "2026-12-25T19:28:13Z"
+          },
+          {
+            "event": "leader_exit_observed",
+            "mono": 482741.128707241,
+            "si_code": 1,
+            "si_pid": 1984707,
+            "si_status": 0,
+            "utc": "2026-12-25T19:34:26Z"
+          },
+          {
+            "event": "leader_reaped",
+            "mono": 482741.136956939,
+            "returncode": 0,
+            "utc": "2026-12-25T19:34:26Z",
+            "wait_status": 0
+          },
+          {
+            "event": "group_observed_gone_after_reap",
+            "mono": 482741.146551803,
+            "utc": "2026-12-25T19:34:26Z"
+          }
+        ],
+        "exception": null,
+        "exit_status": 0,
+        "group_cleanup_failed": false,
+        "group_gone_after_reap": true,
+        "kill_disappeared": false,
+        "kill_sent": false,
+        "leader_exit_info": {
+          "si_code": 1,
+          "si_pid": 1984707,
+          "si_status": 0
+        },
+        "leader_exit_observed": true,
+        "leader_reaped": true,
+        "pgid": 1984707,
+        "pid": 1984707,
+        "returncode": 0,
+        "started_utc": "2026-12-25T19:28:13Z",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 830,
+        "stdout_sha256": "ce1924772eca66849965db1d878dfaaeacf8a366dfeef1863c617d3be6a70516",
+        "term_disappeared": false,
+        "term_grace_sec": 5,
+        "term_sent": false,
+        "timed_out": false,
+        "timeout_sec": 1200
+      },
+      "marker": {
+        "bytes": 1782,
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/raw-marker-W34-source.json",
+        "sha256": "0bf3f7dbd3c04195d8a2aac8ace99e25f883196ea41c915b629c0a1594779d00"
+      },
+      "post": {
+        "allowed_existing_dir_metadata_change": [
+          "sources/2026-W34/publication/v2",
+          "surveys"
+        ],
+        "changed_existing_files": [],
+        "counts": {
+          "bytes": 351387578,
+          "dirs": 282,
+          "files": 12376
+        },
+        "git_db_unchanged": true,
+        "gone_files": [],
+        "new_dirs": [
+          "sources/2026-W34/publication/v2/quality",
+          "surveys/weekly",
+          "surveys/weekly/2026-W34"
+        ],
+        "new_files": [
+          {
+            "bytes": 51993,
+            "mode": "0o664",
+            "nlink": 1,
+            "rel": "surveys/weekly/2026-W34/main.tex",
+            "sha256": "533ada0842685eb5bdb6f235bacacfd9c62bbc2d8c29a1f041bd716a031f2228"
+          },
+          {
+            "bytes": 12701,
+            "mode": "0o664",
+            "nlink": 1,
+            "rel": "surveys/weekly/2026-W34/references.bib",
+            "sha256": "c5bdc3f950a73001dd55750541810bb380f009e28c7acd23a513c84919dcab46"
+          },
+          {
+            "bytes": 6569,
+            "mode": "0o664",
+            "nlink": 1,
+            "rel": "surveys/weekly/2026-W34/jgaisurvey.sty",
+            "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+          },
+          {
+            "bytes": 103352,
+            "mode": "0o664",
+            "nlink": 1,
+            "rel": "sources/2026-W34/publication/v2/interactive-semantic-publication-input.json",
+            "sha256": "e4c8d970c12f4f5684da86967fd17b2af3521c0fc66739601b3c97b5039266e6"
+          },
+          {
+            "bytes": 171490,
+            "mode": "0o664",
+            "nlink": 1,
+            "rel": "sources/2026-W34/publication/v2/validated-source-manifest.json",
+            "sha256": "ae677b2197062ed6060c0f8249c86fd72978b4119142821a3274ffdf44542e60"
+          },
+          {
+            "bytes": 14700,
+            "mode": "0o664",
+            "nlink": 1,
+            "rel": "sources/2026-W34/publication/v2/quality/subject-entity-property-binding.json",
+            "sha256": "294cd00e09730ebd22a7c2c5b52aee3fae3af102b551ed718384df4dc00586de"
+          }
+        ],
+        "post_state_hashes": {
+          "git": {
+            "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+            "count": 3897,
+            "dir_count": 279,
+            "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+            "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+            "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+            "total_bytes": 84020076
+          },
+          "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+          "worktree": {
+            "content_digest": "867690cd9dd1b7c562fcbbfcca8161f6b48002b0706f4be5cde2ff36f4ca4a1d",
+            "count": 12376,
+            "dir_count": 282,
+            "dirs_digest": "e4109828a05d15de55558eb245d198813b6ce34410530c65fa6b2ac219a48a68",
+            "inventory_sha256": "489c323ecbacb5ec80d999cab5c27521127deef5c405b628d0a465448a53f62d",
+            "nodes_meta_digest": "aae2b59a6c8c26812976a4add36410b410df33a544d0816b08d2b836b24f6a28",
+            "total_bytes": 351387578
+          }
+        },
+        "pre_state_hashes": {
+          "git": {
+            "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+            "count": 3897,
+            "dir_count": 279,
+            "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+            "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+            "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+            "total_bytes": 84020076
+          },
+          "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+          "worktree": {
+            "content_digest": "f7b4b1dc56573fddedd37ebba55a8b294723ed2d40d4c892c42eb26233567b20",
+            "count": 12370,
+            "dir_count": 279,
+            "dirs_digest": "7cf50da85b7e929516f011598e706b432ea77d77f20b041883cec9bc631d305d",
+            "inventory_sha256": "f0659bbf705d50089b3086de06a6ecd2ee6847a1664a6e379bd660288aded1d2",
+            "nodes_meta_digest": "0416b8eb1c2102867bc704a9b6d7b97b3b56d274ffc87fe0da811ea855dab4d1",
+            "total_bytes": 351026773
+          }
+        },
+        "preserved_pins": {
+          "git_only_inventory": {
+            "bytes": 12008,
+            "mode": "0o664",
+            "rel": "review-data-retained/git-only-retained-inventory-20261204T013614Z.json",
+            "sha256": "e97f2b83a92b144e9564f4ac31b0c1774e731773f4dabdba4fb7de0e2d02d755"
+          },
+          "review-data-retained/human-decisions/architecture-approval-20261205.md": {
+            "bytes": 2037,
+            "mode": "0o664",
+            "rel": "review-data-retained/human-decisions/architecture-approval-20261205.md",
+            "sha256": "be9672a2b1e6a2ecce10e17fa3f5a9f891bd97d69e76ec0e49ba2170d8ac9423"
+          },
+          "sources/2026-W34/gates/architecture-approval.json": {
+            "bytes": 674,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/gates/architecture-approval.json",
+            "sha256": "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065"
+          },
+          "sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json": {
+            "bytes": 6784,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
+            "sha256": "a7c9b63170e97226b02206e97f264f6e46c718cbdf3c37a7c9ab22f5c5d85d04"
+          },
+          "sources/2026-W34/production-profile.json": {
+            "bytes": 2371,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/production-profile.json",
+            "sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1"
+          },
+          "sources/2026-W34/production-state.json": {
+            "bytes": 5467,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/production-state.json",
+            "sha256": "9c105141b584e8d988273452f8ef8e4da82ae4820ddea47e50f88e96aa21fcab"
+          },
+          "sources/SP-efficient-llm-2026/gates/architecture-approval.json": {
+            "bytes": 700,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/gates/architecture-approval.json",
+            "sha256": "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54"
+          },
+          "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json": {
+            "bytes": 8859,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
+            "sha256": "90f10ffab9843d4c8f970ee2f5586282bb34cfaef96ea141c53b37ff1844961c"
+          },
+          "sources/SP-efficient-llm-2026/production-profile.json": {
+            "bytes": 13748,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/production-profile.json",
+            "sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+          },
+          "sources/SP-efficient-llm-2026/production-state.json": {
+            "bytes": 5623,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/production-state.json",
+            "sha256": "6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed"
+          },
+          "sp_input": {
+            "bytes": 224133,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/execution/reader-repair/longform-input-r3.json",
+            "sha256": "647c6e6125269a47e503d9397235188cb529b626274217b7f91a87ad176899aa"
+          },
+          "sp_review": {
+            "bytes": 24467,
+            "mode": "0o664",
+            "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+            "sha256": "b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1"
+          },
+          "sp_surface": {
+            "bytes": 256796,
+            "mode": "0o644",
+            "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+            "sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+          },
+          "style_template": {
+            "bytes": 6569,
+            "mode": "0o664",
+            "rel": "templates/survey/jgaisurvey.sty",
+            "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+          },
+          "w34_input": {
+            "bytes": 103352,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/execution/reader-repair/weekly-input-r3.json",
+            "sha256": "e4c8d970c12f4f5684da86967fd17b2af3521c0fc66739601b3c97b5039266e6"
+          },
+          "w34_review": {
+            "bytes": 20769,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+            "sha256": "f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195"
+          },
+          "w34_surface": {
+            "bytes": 101135,
+            "mode": "0o664",
+            "rel": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+            "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+          }
+        },
+        "readback_binding": null,
+        "removed_dirs": [],
+        "status": "POST_PASS",
+        "stdout_json": {
+          "bibliography": "surveys/weekly/2026-W34/references.bib",
+          "identifier_tokens": [
+            "2026-W34",
+            "GPT-5.6 Sol promotional pricing",
+            "Bedrock GPT-5.6 cross-Region inference",
+            "Grok 4.6 on Amazon Bedrock",
+            "Imagen API shutdown / Gemini Image migration",
+            "DeepSeek V4-Pro pricing/access change",
+            "Alibaba Model Studio kimi-k3 availability",
+            "Alibaba Model Studio wan3.0-video-prime availability"
+          ],
+          "issue_id": "2026-W34",
+          "main_tex": "surveys/weekly/2026-W34/main.tex",
+          "source_manifest": "sources/2026-W34/publication/v2/validated-source-manifest.json",
+          "source_root": "sources/2026-W34",
+          "style": "surveys/weekly/2026-W34/jgaisurvey.sty",
+          "subject_result": "sources/2026-W34/publication/v2/quality/subject-entity-property-binding.json",
+          "survey_root": "surveys/weekly/2026-W34"
+        },
+        "stdout_spec_valid": true,
+        "step_key": "W34_SOURCE",
+        "utc": "2026-12-25T19:34:28Z"
+      },
+      "post_file": {
+        "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/W34-source-post.json",
+        "sha256": "0d4d8746c8ab19825f7a195353be6c005cc75320cf1eb735835abf9e302012aa"
+      },
+      "post_state_hashes": {
+        "git": {
+          "content_digest": "94353275d297d91270657971e8cf108592fffcccb0af46ff8224ef02e33adbde",
+          "count": 3897,
+          "dir_count": 279,
+          "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+          "inventory_sha256": "9cc84856ae1f58216df37143de07f6f0ce4386caa77580cbbc27a62e5a323652",
+          "nodes_meta_digest": "0c5b7f3f6430bfbcd11781636011c1854fbe58a5d452ad2b2c162337fa262561",
+          "total_bytes": 84020076
+        },
+        "index_sha256": "c2b63385b4c13ead045a8c39839266c5b99cc7ff0ad5af29f6bbd47641eaa580",
+        "worktree": {
+          "content_digest": "867690cd9dd1b7c562fcbbfcca8161f6b48002b0706f4be5cde2ff36f4ca4a1d",
+          "count": 12376,
+          "dir_count": 282,
+          "dirs_digest": "e4109828a05d15de55558eb245d198813b6ce34410530c65fa6b2ac219a48a68",
+          "inventory_sha256": "489c323ecbacb5ec80d999cab5c27521127deef5c405b628d0a465448a53f62d",
+          "nodes_meta_digest": "aae2b59a6c8c26812976a4add36410b410df33a544d0816b08d2b836b24f6a28",
+          "total_bytes": 351387578
+        }
+      },
+      "raw_files": {
+        "data": "W34-source-DATA.json",
+        "failure": "W34-source-failure.json",
+        "marker": "raw-marker-W34-source.json",
+        "post": "W34-source-post.json",
+        "real": "W34-source-REAL.json",
+        "stderr": "W34-source.stderr.log",
+        "stdout": "W34-source.stdout.log",
+        "supervision": "W34-source-supervision.json"
+      },
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 830,
+        "sha256": "ce1924772eca66849965db1d878dfaaeacf8a366dfeef1863c617d3be6a70516"
+      }
+    }
+  },
+  "supervisor_sha256": "ee776428e0bbfa20e01fdaf6ac2338a599ae2819cda6a8c400d5b4f9f6c76f66"
+}

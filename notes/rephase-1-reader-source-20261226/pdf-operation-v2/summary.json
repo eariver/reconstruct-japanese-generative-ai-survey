@@ -1,0 +1,142 @@
+{
+  "schema": "rephase-1-reader-pdf-operation-v2-summary-v1",
+  "status": "W34_DIAGNOSTIC_FAILED_SP_PDF_ASSEMBLED",
+  "recorded_utc": "2026-12-25T20:06:00Z",
+  "mode": "fresh_v2_one_attempt_per_independent_route",
+  "constraints": {
+    "project_imports": false,
+    "git_commands": false,
+    "network": false,
+    "subagents": false,
+    "production_or_edition_edits": false,
+    "state_edits": false,
+    "retries": false,
+    "recipe": "fixed_four_step_direct_lualatex_biber_lualatex_lualatex",
+    "lualatex_invocation_path": "/home/eariver/.TinyTeX/bin/x86_64-linux/lualatex",
+    "shell_escape": "f",
+    "openout_any": "p",
+    "source_date_epoch": 1798122979,
+    "tool_timestamp_utc": "2026-12-24T14:36:19Z",
+    "writable_path_policy": "relative ./<nonhidden> under build cwd; TEXMFCACHE=./texcache; no global/shared cache writes",
+    "helper": "pinned source-operation-v2 run_supervised d016c4bf..."
+  },
+  "source_pins_verified": {
+    "plan_sha256": "1f94e2dff6443ad4c6b6a50f73fe04af5a428822c6f3458b900495d6425adbee",
+    "confirmation_sha256": "f6c6a2a135b85d4c23eab81d2612ffa002ab4b615e30c85f311daf87e890b64a",
+    "supervisor_sha256": "ee776428e0bbfa20e01fdaf6ac2338a599ae2819cda6a8c400d5b4f9f6c76f66",
+    "preserved_pins_verified_per_route": 17,
+    "run_source_status": "SOURCE_SEQUENCE_PASS"
+  },
+  "scripts": {
+    "current_v2": {
+      "path": "notes/rephase-1-reader-source-20261226/pdf-operation-v2/pdf_operation.py",
+      "bytes": 62791,
+      "sha256": "06752e0f9863a9aeeaae2c16c40fceed948f2d4a54d768495b063f7f42b0b9c0"
+    },
+    "w34_failed_v2_copy": {
+      "path": "notes/rephase-1-reader-source-20261226/pdf-operation-v2/pdf_operation.failed-W34-20261225T200250Z.py",
+      "bytes": 62594,
+      "sha256": "691215f733e24d5495d4dca47fc507fb62e57edd32575e3ad3f5c240843bcdb9"
+    }
+  },
+  "W34": {
+    "status": "PDF_DIAGNOSTIC_FAILED",
+    "compilation_status": "NOT_STARTED",
+    "log_qa_status": "NOT_EVALUATED",
+    "started_utc": "2026-12-25T20:02:50Z",
+    "finished_utc": "2026-12-25T20:02:51Z",
+    "elapsed_sec": 0.465,
+    "runtime_root": ".rephase-1-editorial-runtime/reader-pdf-W34-20261225T200250Z",
+    "failure_stage": "marker/runtime",
+    "error": "PdfOpError: runtime build not empty after creation",
+    "error_class": "pre-child tooling guard after creating build-local cache dirs",
+    "steps": [],
+    "pdf": null,
+    "strict_pypdf_page_count": null,
+    "ci_diagnostics": null,
+    "packet": {
+      "DATA": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation-v2/W34-DATA.json", "bytes": 14986, "sha256": "be5ca75cb56ff45ff7e7b3629dd5a60cbca875c25301bcd18b6016ee2f787484"},
+      "result": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation-v2/W34-result.json", "bytes": 2000, "sha256": "e542335fdea0b4d05a7a671d94141d13bd0cae1189e446808d7413e34d1f70d8"}
+    },
+    "inputs_verified_pre": {
+      "main_tex": "533ada0842685eb5bdb6f235bacacfd9c62bbc2d8c29a1f041bd716a031f2228",
+      "references_bib": "c5bdc3f950a73001dd55750541810bb380f009e28c7acd23a513c84919dcab46",
+      "jgaisurvey_sty": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+    }
+  },
+  "SP": {
+    "status": "PDF_ASSEMBLED",
+    "compilation_status": "STEPS_COMPLETED",
+    "log_qa_status": "PASS",
+    "log_qa_only_failure": false,
+    "started_utc": "2026-12-25T20:03:24Z",
+    "finished_utc": "2026-12-25T20:04:57Z",
+    "elapsed_sec": 93.331,
+    "runtime_root": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T200324Z",
+    "steps": [
+      {"step": "00-lualatex", "returncode": 0, "elapsed_sec": 43.222, "stdout_bytes": 104311, "stderr_bytes": 0},
+      {"step": "01-biber", "returncode": 0, "elapsed_sec": 6.935, "stdout_bytes": 725, "stderr_bytes": 0},
+      {"step": "02-lualatex", "returncode": 0, "elapsed_sec": 20.969, "stdout_bytes": 19281, "stderr_bytes": 0},
+      {"step": "03-lualatex", "returncode": 0, "elapsed_sec": 20.918, "stdout_bytes": 19101, "stderr_bytes": 0}
+    ],
+    "outputs": {
+      "pdf_path": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T200324Z/build/main.pdf",
+      "pdf_bytes": 752413,
+      "pdf_sha256": "ecb16a0b71f2d86ac4317d35abde8ed4edd6078c956307b0526a8255e78609f1",
+      "strict_pypdf_page_count": 63,
+      "strict_pypdf": {"version": "6.16.2", "strict": true, "encrypted": false},
+      "log_path": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T200324Z/build/main.log",
+      "log_bytes": 117779,
+      "log_sha256": "36e599e8f971a4b3b67b245320dab5d0d5b84caf12826c29b57730deeecd7829",
+      "digest_path": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T200324Z/build/main.pdf.sha256",
+      "digest_bytes": 75,
+      "digest_sha256": "8fd9a68514945ae26dbd623d68fcb3397c38a5dd53654185b45174134403eeac",
+      "digest_content": "ecb16a0b71f2d86ac4317d35abde8ed4edd6078c956307b0526a8255e78609f1  main.pdf\n"
+    },
+    "ci_diagnostics": {
+      "workflow": "special",
+      "ci_workflow_log_status": "PASS",
+      "route_blocking_count": 0,
+      "special_blocking_count": 0,
+      "weekly_blocking_count": 2,
+      "layout_finding_count": 2,
+      "log_page_count_last": 63,
+      "findings": {
+        "undefined_references_or_citations": 0,
+        "biblatex_rerun": 0,
+        "missing_character": 0,
+        "underfull_hbox": 0,
+        "overfull_hbox": 2
+      },
+      "overfull_samples": [
+        {"line": 1761, "text": "Overfull \\hbox (24.23203pt too wide) in paragraph at lines 1907--1907"},
+        {"line": 1766, "text": "Overfull \\hbox (24.23203pt too wide) in paragraph at lines 1907--1907"}
+      ],
+      "editorial_fatal_pattern_hits": []
+    },
+    "lua_path_handling_verified": {
+      "file_is_writable_source": "/home/eariver/.TinyTeX/texmf-dist/tex/luatex/luaotfload/fontloader-l-file.lua",
+      "cache_generation_source": "/home/eariver/.TinyTeX/texmf-dist/tex/luatex/luaotfload/fontloader-basics-gen.lua",
+      "checks_all_true": true,
+      "TEXMFCACHE": "./texcache",
+      "shared_cache_unchanged": true,
+      "shared_cache_digest_pre": "02cfd271f22b6ea7297d7063d8c9dbff654021bdf96f694572f9ee285a06d29d",
+      "shared_cache_digest_post": "02cfd271f22b6ea7297d7063d8c9dbff654021bdf96f694572f9ee285a06d29d"
+    },
+    "packet": {
+      "DATA": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation-v2/SP-DATA.json", "bytes": 15121, "sha256": "cda0b6ef649371ee071f1f90d8cd986748038cd7782d9b4580666f6dbd5d5def"},
+      "REAL": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation-v2/SP-REAL.json", "bytes": 3263, "sha256": "6413d591caaca6c641540b6234c77fd6bdf02e89498cf6889494367a8f62b7dc"},
+      "result": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation-v2/SP-result.json", "bytes": 37379, "sha256": "f1837eb53d20acf1259427060605490a27c1b1ff6cabc64a2447206373d649b7"},
+      "CI_DIAGNOSTICS": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation-v2/SP-ci-diagnostics.json", "bytes": 1930, "sha256": "1955862db603bd0c2c2066b8d0f7a151372d2d83aa92abc59a1fc0c01c49a017"},
+      "summary": {"path": "notes/rephase-1-reader-source-20261226/pdf-operation-v2/SP-summary.log", "bytes": 1940, "sha256": "d9dbab818ee08b69cbccd90ff2e3680bb203c912f9fcee5c3c4c0f57944c42da"}
+    },
+    "inputs_verified_pre": {
+      "main_tex": "53311a915007dff69527395ebfa36b986a9007571d6f0a71bd78eed9909c51bd",
+      "references_bib": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080",
+      "jgaisurvey_sty": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+    },
+    "inputs_unchanged_post": true,
+    "marker_sha256": "193a0b769f0519013f47e34ce43bb6a3d10c8b5abb4cd89460499e687e7b64a1",
+    "raw_cache_sizes": {"texcache_bytes": 42070159, "texcache_files": 52, "tmp_bytes": 116336142, "tmp_files": 3867}
+  }
+}

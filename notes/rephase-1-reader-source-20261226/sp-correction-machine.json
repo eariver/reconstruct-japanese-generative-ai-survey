@@ -1,0 +1,686 @@
+{
+  "schema_version": "reader-source-sp-correction-20261226-1",
+  "status": "AUTHORED_R3_PACKET_PENDING_INDEPENDENT_REVIEW",
+  "method": "Read-only stdlib JSON processing; exact leaf replacements applied to r2 and mirrored onto baseline canonical surface object; no project imports, no real writer, no runtime or State edits, no Git commands, no network, no subagents.",
+  "authority": {
+    "resolution": {
+      "path": "notes/rephase-1-reader-source-20261226/astra-resolution.md",
+      "bytes": 3555,
+      "sha256": "5e954e06485bcbe0c3da9b19983ba31119974399c1dd6062880c6ab888346d1b"
+    },
+    "semantic_review_md": {
+      "path": "notes/rephase-1-reader-source-20261226/sp-review/review.md",
+      "bytes": 5408,
+      "sha256": "9a7293560a213ab771b837634d6bcad008195d812f1aea39168a43d0a0254525"
+    },
+    "semantic_review_machine": {
+      "path": "notes/rephase-1-reader-source-20261226/sp-review/reader-surface-semantic-review-v2.json",
+      "bytes": 36429,
+      "sha256": "df83eea1a2e4c307978eef737d7ad571ecb45b15b0c9c9bd60ffbd0049a3b27c"
+    }
+  },
+  "pins": {
+    "r2": {
+      "path": "notes/rephase-1-reader-integration-20261222/longform-input-r2.json",
+      "bytes": 223592,
+      "sha256": "0947cf7ede5b067d9e74e1ad54e3e6b819564ed26b1041862451f48b54f95af8"
+    },
+    "r3": {
+      "path": "notes/rephase-1-reader-source-20261226/longform-input-r3.json",
+      "bytes": 224133,
+      "sha256": "647c6e6125269a47e503d9397235188cb529b626274217b7f91a87ad176899aa"
+    },
+    "baseline_surface": {
+      "path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "bytes": 256255,
+      "sha256": "a475848ba0828a1d2398ed03889148390891b52a3fd7783e2415cbfb2be0b3b0"
+    },
+    "expected_corrected_surface": {
+      "derived_from_path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "derived_from_sha256": "a475848ba0828a1d2398ed03889148390891b52a3fd7783e2415cbfb2be0b3b0",
+      "derived_from_bytes": 256255,
+      "bytes": 256796,
+      "sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411",
+      "delivery_note": "Expected canonical corrected surface hash derived in memory by exact 22-leaf replacement on the baseline surface object followed by core.json_bytes-equivalent serialization: json.dumps(obj, ensure_ascii=False, indent=2) + '\\n' UTF-8. No surface file was written under the workspace.",
+      "serializer_source": {
+        "path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/scripts/survey_production_v2.py",
+        "bytes": 58572,
+        "sha256": "cdc6474b3c46e42ba51559562f925a320f2b64aeefaa866602e218d7fc9052ce"
+      },
+      "surface_schema_source": {
+        "path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/schemas/longform-reader-input-v2.schema.json",
+        "bytes": 11117,
+        "sha256": "5ec24c97614c8fc2bf1a85b1d48fb68657fbf0d3cbc6a6a6f04d284a5df17de1"
+      }
+    },
+    "d151_pdf": {
+      "path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/sources/SP-efficient-llm-2026/external/evidence-supplement/raw/sp17-overthinking-v1.pdf",
+      "bytes": 531162,
+      "sha256": "c4254e531f3ab61bc5979357f6d8f0988f5c413f8d96f8d906ababb2c7e7ad3d"
+    },
+    "accepted_revision_input": {
+      "path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/sources/SP-efficient-llm-2026/research/v2/acceptance-revision-inputs/sp-repaired-20261112-r2.json",
+      "bytes": 389945,
+      "sha256": "1587dbb7930ffcb0aef4c3aa62fa0ee3b8b91463b1366233a58a711785955c7c"
+    },
+    "longform_reader_input_schema": {
+      "path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/schemas/longform-reader-input-v2.schema.json",
+      "bytes": 11117,
+      "sha256": "5ec24c97614c8fc2bf1a85b1d48fb68657fbf0d3cbc6a6a6f04d284a5df17de1"
+    },
+    "longform_derivation": {
+      "path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/scripts/survey_longform_derivation_v2.py",
+      "bytes": 124524,
+      "sha256": "4171b5ea5a0611d9e3a24dacc533cb61d09838b6fc9ce9146409bb34f8237a0d"
+    },
+    "longform_generated": {
+      "path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/scripts/survey_longform_generated_v2.py",
+      "bytes": 48891,
+      "sha256": "3717c4f1c93a8cf1b6fe1f84e56235abbe8f381eda8951a8400dfd99cdf82312"
+    },
+    "core_serializer": {
+      "path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/scripts/survey_production_v2.py",
+      "bytes": 58572,
+      "sha256": "cdc6474b3c46e42ba51559562f925a320f2b64aeefaa866602e218d7fc9052ce"
+    },
+    "semantic_publication": {
+      "path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/scripts/survey_longform_semantic_publication_v2.py",
+      "bytes": 37671,
+      "sha256": "386f30a558be8366d972738e410dc2bbc38c6bff2738fab46ea3ad50f3ce2a3e"
+    }
+  },
+  "scope": {
+    "changed_findings": [
+      "SP-R2-F01",
+      "SP-R2-F02",
+      "SP-R2-F03",
+      "SP-R2-F04",
+      "SP-R2-F05",
+      "SP-R2-F06",
+      "SP-R2-F07"
+    ],
+    "not_edited_review_items": {
+      "SP-R2-F08": "INFO; shared template strapline/English visible labels, outside narrow author-editable prose correction.",
+      "SP-R2-F09": "INFO; bibliography metadata/deliberate disclosed author-venue notes; no invented authors or metadata edits."
+    },
+    "preserved_non_reader_envelope": {
+      "runner": "packet-only-sp-reader-publication-r2-20261221",
+      "review_reference": "pending-independent-review-sp-reader-publication-r2-20261221"
+    },
+    "field_scope": "Only author-editable Japanese text substrings in longform-input-r2.json were changed; discovery IDs, bindings, structure, bibliography, URLs, Source selections, decks, schema, State, and runtime remain untouched."
+  },
+  "changes": [
+    {
+      "change_id": "F01-a",
+      "finding_id": "SP-R2-F01",
+      "severity": "BLOCKING",
+      "input_path": "longform_revision.packages.3.narrative_sections.2.paragraphs.1.text",
+      "surface_path": "packages.3.narrative_sections.2.paragraphs.1.text",
+      "author_editable_field": true,
+      "search_substring": "Qwen側のn-gram表の系譜整理は次章で扱う。",
+      "replacement_substring": "Qwen側のn-gram表の系譜整理は「2026年型フラッグシップの配置と来歴」で扱う。",
+      "before_full": "条件付き記憶は、混合専門家による条件付き計算と相補的な疎性の軸として読める。ただしEngramとQwen側のホストn-gram表の間に確立した派生関係があるとは言えず、両者は計算と記憶の圧力に対する並行した応答として扱う。Qwen側のn-gram表の系譜整理は次章で扱う。",
+      "after_full": "条件付き記憶は、混合専門家による条件付き計算と相補的な疎性の軸として読める。ただしEngramとQwen側のホストn-gram表の間に確立した派生関係があるとは言えず、両者は計算と記憶の圧力に対する並行した応答として扱う。Qwen側のn-gram表の系譜整理は「2026年型フラッグシップの配置と来歴」で扱う。",
+      "reason_ja": "次章は第5章（復号・テスト時計算）で系譜整理を扱わないため、実際の到達先である見出し「2026年型フラッグシップの配置と来歴」を名指しした。"
+    },
+    {
+      "change_id": "F02-a",
+      "finding_id": "SP-R2-F02",
+      "severity": "BLOCKING",
+      "input_path": "longform_revision.packages.5.narrative_sections.0.paragraphs.2.text",
+      "surface_path": "packages.5.narrative_sections.0.paragraphs.2.text",
+      "author_editable_field": true,
+      "search_substring": "精度と形式が配置条件に直結する例として前章・次章で扱う。",
+      "replacement_substring": "精度と形式が配置条件に直結する例として「低精度の型と学習目的」「系列混合と2026年の旗艦」「2026年型フラッグシップの配置と来歴」で扱う。",
+      "before_full": "数値形式の側では、Open Compute Projectのマイクロスケーリング仕様1.0が、32要素のブロックごとにE8M0の共有スケールを置く形式を標準化し、MXFP4は4.25実効ビットのE2M1要素を表す。マイクロスケーリングの論文は、ブロックごとのスケールを持つ狭い形式を、推論と学習の双方でFP32の置き換えとして評価し、8ビット未満の生成モデル学習でも精度低下を小さく抑えると報告する。MX形式と、学習後に当てはめる量子化形式は区別して扱う。仕様書の細部や包括的なベンチマーク一式は確認していない。並行して、Qwen系のプレビュー版と本番版の区別、およびDeepSeek V4系のFP8混合精度学習とFP4大域KVは、精度と形式が配置条件に直結する例として前章・次章で扱う。",
+      "after_full": "数値形式の側では、Open Compute Projectのマイクロスケーリング仕様1.0が、32要素のブロックごとにE8M0の共有スケールを置く形式を標準化し、MXFP4は4.25実効ビットのE2M1要素を表す。マイクロスケーリングの論文は、ブロックごとのスケールを持つ狭い形式を、推論と学習の双方でFP32の置き換えとして評価し、8ビット未満の生成モデル学習でも精度低下を小さく抑えると報告する。MX形式と、学習後に当てはめる量子化形式は区別して扱う。仕様書の細部や包括的なベンチマーク一式は確認していない。並行して、Qwen系のプレビュー版と本番版の区別、およびDeepSeek V4系のFP8混合精度学習とFP4大域KVは、精度と形式が配置条件に直結する例として「低精度の型と学習目的」「系列混合と2026年の旗艦」「2026年型フラッグシップの配置と来歴」で扱う。",
+      "reason_ja": "隣接章ではなく、実際に扱う3つの節見出しを名指しした。"
+    },
+    {
+      "change_id": "F03-a",
+      "finding_id": "SP-R2-F03",
+      "severity": "BLOCKING",
+      "input_path": "longform_revision.packages.4.technical_notes.3.technical_points.0",
+      "surface_path": "packages.4.technical_notes.3.technical_points.0",
+      "author_editable_field": true,
+      "search_substring": "8千トークン条件の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件は0.71から1.05で1をまたぐ。",
+      "replacement_substring": "8千トークン条件の反転比（正解から誤答への変更回数÷誤答から正解への変更回数）の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件の反転比の95%信頼区間は0.71から1.05で1をまたぐ。",
+      "before_full": "延長された推論では精度が山を作った後に下がり、正解を捨てる反転が起こると報告する。8千トークン条件の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件は0.71から1.05で1をまたぐ。",
+      "after_full": "延長された推論では精度が山を作った後に下がり、正解を捨てる反転が起こると報告する。8千トークン条件の反転比（正解から誤答への変更回数÷誤答から正解への変更回数）の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件の反転比の95%信頼区間は0.71から1.05で1をまたぐ。",
+      "reason_ja": "D151 Table 3 の量が反転比（負の反転÷正の反転）のブートストラップ95%信頼区間であることを明示した。点推定は記載しない。"
+    },
+    {
+      "change_id": "F04-a",
+      "finding_id": "SP-R2-F04",
+      "severity": "BLOCKING",
+      "input_path": "longform_revision.packages.4.narrative_sections.1.paragraphs.3.text",
+      "surface_path": "packages.4.narrative_sections.1.paragraphs.3.text",
+      "author_editable_field": true,
+      "search_substring": "8千トークン条件の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件は0.71から1.05で1をまたぐ。",
+      "replacement_substring": "8千トークン条件の反転比（正解から誤答への変更回数÷誤答から正解への変更回数）の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件の反転比の95%信頼区間は0.71から1.05で1をまたぐ。",
+      "before_full": "逆に、長く考えるほど精度が下がる局面もある。考え過ぎの研究は、延長された推論で精度が山を作った後に下がり、正解を捨てる反転が起きることを示す。8千トークン条件の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件は0.71から1.05で1をまたぐ。費用を入れた効用では、1万6千トークンの費用が500トークンの32倍になり、費用に敏感な設定では早期停止が同程度（comparable）の精度で大きな節約をもたらすと報告する。反転機構の因果分析や全体のアブレーションは未確認である。",
+      "after_full": "逆に、長く考えるほど精度が下がる局面もある。考え過ぎの研究は、延長された推論で精度が山を作った後に下がり、正解を捨てる反転が起きることを示す。8千トークン条件の反転比（正解から誤答への変更回数÷誤答から正解への変更回数）の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件の反転比の95%信頼区間は0.71から1.05で1をまたぐ。費用を入れた効用では、1万6千トークンの費用が500トークンの32倍になり、費用に敏感な設定では早期停止が同程度（comparable）の精度で大きな節約をもたらすと報告する。反転機構の因果分析や全体のアブレーションは未確認である。",
+      "reason_ja": "技術ノートと同じ反転比の定義と信頼区間の対象を Narrative 側にも明記した。点推定は記載しない。"
+    },
+    {
+      "change_id": "F05-a",
+      "finding_id": "SP-R2-F05",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.8.narrative_sections.0.paragraphs.2.text",
+      "surface_path": "packages.8.narrative_sections.0.paragraphs.2.text",
+      "author_editable_field": true,
+      "search_substring": "公式ブログが4方面の改良として微小ブロックの疎な注意、Muonの割り当て、スケーリング則の再調整を掲げる",
+      "replacement_substring": "公式ブログが4方面の改良のうち、微小ブロックの疎な注意、Muonの割り当て、スケーリング則の再調整を掲げる",
+      "before_full": "Qwen側では、公式ブログが4方面の改良として微小ブロックの疎な注意、Muonの割り当て、スケーリング則の再調整を掲げるが、ブログ本文は取得しておらず、提供者の枠組みとして扱う。リポジトリが示すn-gram表は層ごとに51Bの表をホスト側でハッシュして参照するものである。本稿の系譜整理ではEngramからの派生を述べた記述は探索範囲で見つかっていないとし、両者を計算と記憶の圧力への並行・未解決の応答として扱う（網羅的な探索は主張しない）。GLM-5.3-Flashのモデルカードは2602.15763系のタグ、MIT許諾、fp8版のglm5_next構成タグとBF16版を示すが、カード本文は取得しておらず、性能・改良の文言は二次情報として数値に使わない。Z.aiの開発者文書はGLM-5.3比で注意計算を3.01分の1、KVを4.44分の1と記すが、測定条件は未取得であり、Hugging Faceのtransformers GLM5-next文書にある同種の提供者相対値（3.0倍・4.4倍）とは同一測定条件か未確認として併記するに留める。",
+      "after_full": "Qwen側では、公式ブログが4方面の改良のうち、微小ブロックの疎な注意、Muonの割り当て、スケーリング則の再調整を掲げるが、ブログ本文は取得しておらず、提供者の枠組みとして扱う。リポジトリが示すn-gram表は層ごとに51Bの表をホスト側でハッシュして参照するものである。本稿の系譜整理ではEngramからの派生を述べた記述は探索範囲で見つかっていないとし、両者を計算と記憶の圧力への並行・未解決の応答として扱う（網羅的な探索は主張しない）。GLM-5.3-Flashのモデルカードは2602.15763系のタグ、MIT許諾、fp8版のglm5_next構成タグとBF16版を示すが、カード本文は取得しておらず、性能・改良の文言は二次情報として数値に使わない。Z.aiの開発者文書はGLM-5.3比で注意計算を3.01分の1、KVを4.44分の1と記すが、測定条件は未取得であり、Hugging Faceのtransformers GLM5-next文書にある同種の提供者相対値（3.0倍・4.4倍）とは同一測定条件か未確認として併記するに留める。",
+      "reason_ja": "4方面すべてを列挙したように読める表現を、3項目を挙げた部分列挙である「4方面の改良のうち」に限定した。第4項目は創作しない。"
+    },
+    {
+      "change_id": "F05-b",
+      "finding_id": "SP-R2-F05",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.8.technical_notes.4.technical_points.0",
+      "surface_path": "packages.8.technical_notes.4.technical_points.0",
+      "author_editable_field": true,
+      "search_substring": "公式ブログは4方面の改良として、微小ブロックの疎な注意を掲げる。",
+      "replacement_substring": "公式ブログは4方面の改良のうち、微小ブロックの疎な注意を掲げる。",
+      "before_full": "公式ブログは4方面の改良として、微小ブロックの疎な注意を掲げる。",
+      "after_full": "公式ブログは4方面の改良のうち、微小ブロックの疎な注意を掲げる。",
+      "reason_ja": "EFF-D081 技術ノートでも同じく部分列挙であることを明示した。"
+    },
+    {
+      "change_id": "F06-a",
+      "finding_id": "SP-R2-F06",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.1.synthesis.paragraphs.1.text",
+      "surface_path": "packages.1.synthesis.paragraphs.1.text",
+      "author_editable_field": true,
+      "search_substring": "条件として、FP8形式とDoReMiの書誌側の正規URLは別資料を指すため、本稿では参照した原典のURLと日付を各技術ノート・出典一覧に示し、書誌側の修正は保留する。",
+      "replacement_substring": "条件として、FP8形式とDoReMiについてはURL表記が別資料を指す不一致が残るため、本稿では参照した原典のURLと日付を各技術ノート・出典一覧に示し、その不一致は未解消である。",
+      "before_full": "条件として、FP8形式とDoReMiの書誌側の正規URLは別資料を指すため、本稿では参照した原典のURLと日付を各技術ノート・出典一覧に示し、書誌側の修正は保留する。低精度の層別レシピ、カーネルの数値解析、Qwen3-Nextの告知本文、蒸留・適応・並列の表や通信解析は確認していない。数値は各論文の報告として扱い、独立した再現や普遍的な短縮率としては扱わない。",
+      "after_full": "条件として、FP8形式とDoReMiについてはURL表記が別資料を指す不一致が残るため、本稿では参照した原典のURLと日付を各技術ノート・出典一覧に示し、その不一致は未解消である。低精度の層別レシピ、カーネルの数値解析、Qwen3-Nextの告知本文、蒸留・適応・並列の表や通信解析は確認していない。数値は各論文の報告として扱い、独立した再現や普遍的な短縮率としては扱わない。",
+      "reason_ja": "読者に見えない上流カタログを「書誌側」と呼ぶメタ表現を避け、残る制約を読者向けに述べた。"
+    },
+    {
+      "change_id": "F06-b",
+      "finding_id": "SP-R2-F06",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.1.reader_claim_boundary.1.text",
+      "surface_path": "packages.1.reader_claim_boundary.1.text",
+      "author_editable_field": true,
+      "search_substring": "FP8形式とDoReMiの書誌側の正規URLは別資料を指すため、本稿では参照した原典のURLと日付を各技術ノート・出典一覧に示し、書誌側の修正は保留する。",
+      "replacement_substring": "FP8形式とDoReMiについてはURL表記が別資料を指す不一致が残るため、本稿では参照した原典のURLと日付を各技術ノート・出典一覧に示し、その不一致は未解消である。",
+      "before_full": "FP8形式とDoReMiの書誌側の正規URLは別資料を指すため、本稿では参照した原典のURLと日付を各技術ノート・出典一覧に示し、書誌側の修正は保留する。原典の要旨・身元記録の範囲で内容を扱い、URLの誤りを過去の主張に投影しない。",
+      "after_full": "FP8形式とDoReMiについてはURL表記が別資料を指す不一致が残るため、本稿では参照した原典のURLと日付を各技術ノート・出典一覧に示し、その不一致は未解消である。原典の要旨・身元記録の範囲で内容を扱い、URLの誤りを過去の主張に投影しない。",
+      "reason_ja": "主張境界でも同じメタ表現を読者向けの残存制約に置き換えた。"
+    },
+    {
+      "change_id": "F06-c",
+      "finding_id": "SP-R2-F06",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.1.technical_notes.0.limitation",
+      "surface_path": "packages.1.technical_notes.0.limitation",
+      "author_editable_field": true,
+      "search_substring": "書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "replacement_substring": "URL表記が別資料を指す不一致が残る件は未解消である。",
+      "before_full": "スケーリング則や層別レシピの本文は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "after_full": "スケーリング則や層別レシピの本文は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、URL表記が別資料を指す不一致が残る件は未解消である。",
+      "reason_ja": "EFF-D005 の制約文を読者向けのURL表記不一致として記述した。"
+    },
+    {
+      "change_id": "F06-d",
+      "finding_id": "SP-R2-F06",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.1.technical_notes.7.limitation",
+      "surface_path": "packages.1.technical_notes.7.limitation",
+      "author_editable_field": true,
+      "search_substring": "書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "replacement_substring": "URL表記が別資料を指す不一致が残る件は未解消である。",
+      "before_full": "Group DRO（分布ロバスト最適化）の定式や領域重み表の全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "after_full": "Group DRO（分布ロバスト最適化）の定式や領域重み表の全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、URL表記が別資料を指す不一致が残る件は未解消である。",
+      "reason_ja": "EFF-D139 の制約文を同じ表現に揃えた。"
+    },
+    {
+      "change_id": "F06-e",
+      "finding_id": "SP-R2-F06",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.3.technical_notes.24.limitation",
+      "surface_path": "packages.3.technical_notes.24.limitation",
+      "author_editable_field": true,
+      "search_substring": "書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "replacement_substring": "URL表記が別資料を指す不一致が残る件は未解消である。",
+      "before_full": "論文本文の漏斗アルゴリズムや評価の全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "after_full": "論文本文の漏斗アルゴリズムや評価の全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、URL表記が別資料を指す不一致が残る件は未解消である。",
+      "reason_ja": "EFF-D112 の制約文を同じ表現に揃えた。"
+    },
+    {
+      "change_id": "F06-f",
+      "finding_id": "SP-R2-F06",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.6.technical_notes.14.limitation",
+      "surface_path": "packages.6.technical_notes.14.limitation",
+      "author_editable_field": true,
+      "search_substring": "書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "replacement_substring": "URL表記が別資料を指す不一致が残る件は未解消である。",
+      "before_full": "分離の手順や評価の本文全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "after_full": "分離の手順や評価の本文全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、URL表記が別資料を指す不一致が残る件は未解消である。",
+      "reason_ja": "EFF-D061 の制約文を同じ表現に揃えた。"
+    },
+    {
+      "change_id": "F06-g",
+      "finding_id": "SP-R2-F06",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.6.technical_notes.15.limitation",
+      "surface_path": "packages.6.technical_notes.15.limitation",
+      "author_editable_field": true,
+      "search_substring": "書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "replacement_substring": "URL表記が別資料を指す不一致が残る件は未解消である。",
+      "before_full": "チャンク化のアルゴリズムやトレードオフ分析、評価の本文全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典（SARATHI）のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "after_full": "チャンク化のアルゴリズムやトレードオフ分析、評価の本文全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典（SARATHI）のURLであり、URL表記が別資料を指す不一致が残る件は未解消である。",
+      "reason_ja": "EFF-D062 の制約文を同じ表現に揃えた。"
+    },
+    {
+      "change_id": "F06-h",
+      "finding_id": "SP-R2-F06",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.8.technical_notes.1.limitation",
+      "surface_path": "packages.8.technical_notes.1.limitation",
+      "author_editable_field": true,
+      "search_substring": "書誌側の正規URLがトップページのみの件は修正を保留している。",
+      "replacement_substring": "URL表記がトップページのみとなる不一致が残る件は未解消である。",
+      "before_full": "発表の告知範囲だけを扱い、索引器の式や同等性の検証手順は別の技術報告に属する。掲載URLは公式発表頁のURLであり、書誌側の正規URLがトップページのみの件は修正を保留している。",
+      "after_full": "発表の告知範囲だけを扱い、索引器の式や同等性の検証手順は別の技術報告に属する。掲載URLは公式発表頁のURLであり、URL表記がトップページのみとなる不一致が残る件は未解消である。",
+      "reason_ja": "EFF-D032 はトップページのみという固有の不一致なので、その内容を保ったまま読者向け表現にした。"
+    },
+    {
+      "change_id": "F06-i",
+      "finding_id": "SP-R2-F06",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.8.technical_notes.2.limitation",
+      "surface_path": "packages.8.technical_notes.2.limitation",
+      "author_editable_field": true,
+      "search_substring": "書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "replacement_substring": "URL表記が別資料を指す不一致が残る件は未解消である。",
+      "before_full": "本文の節単位の確認は未了で、公開・商用・非公開の数値を混ぜてはならず、図ごとの評価スキャフォールドの特定も未確認である。掲載URLは本稿が参照した原典（書誌同定）のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "after_full": "本文の節単位の確認は未了で、公開・商用・非公開の数値を混ぜてはならず、図ごとの評価スキャフォールドの特定も未確認である。掲載URLは本稿が参照した原典（書誌同定）のURLであり、URL表記が別資料を指す不一致が残る件は未解消である。",
+      "reason_ja": "EFF-D093 の制約文を同じ表現に揃えた。"
+    },
+    {
+      "change_id": "F06-j",
+      "finding_id": "SP-R2-F06",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.8.technical_notes.14.limitation",
+      "surface_path": "packages.8.technical_notes.14.limitation",
+      "author_editable_field": true,
+      "search_substring": "書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "replacement_substring": "URL表記が別資料を指す不一致が残る件は未解消である。",
+      "before_full": "2.0の本文全体と1.x系の元のIDは未確認である。名前が同じでも版が違えば契約が異なるため、版の区別を保つ。掲載URLは本稿が参照した原典のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "after_full": "2.0の本文全体と1.x系の元のIDは未確認である。名前が同じでも版が違えば契約が異なるため、版の区別を保つ。掲載URLは本稿が参照した原典のURLであり、URL表記が別資料を指す不一致が残る件は未解消である。",
+      "reason_ja": "EFF-D094 の制約文を同じ表現に揃えた。"
+    },
+    {
+      "change_id": "F06-k",
+      "finding_id": "SP-R2-F06",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.8.technical_notes.17.limitation",
+      "surface_path": "packages.8.technical_notes.17.limitation",
+      "author_editable_field": true,
+      "search_substring": "書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "replacement_substring": "URL表記が別資料を指す不一致が残る件は未解消である。",
+      "before_full": "課題群や採点手順の本文全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、書誌側の正規URLが別資料を指す件は修正を保留している。",
+      "after_full": "課題群や採点手順の本文全体は確認しておらず、要旨・身元記録の範囲に限る。掲載URLは本稿が参照した原典のURLであり、URL表記が別資料を指す不一致が残る件は未解消である。",
+      "reason_ja": "EFF-D098 の制約文を同じ表現に揃えた。"
+    },
+    {
+      "change_id": "F07-a",
+      "finding_id": "SP-R2-F07",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.3.narrative_sections.0.paragraphs.1.text",
+      "surface_path": "packages.3.narrative_sections.0.paragraphs.1.text",
+      "author_editable_field": true,
+      "search_substring": "圧縮・選択・滑走を階層的に組み合わせる",
+      "replacement_substring": "圧縮・選択・スライディングウィンドウを階層的に組み合わせる",
+      "before_full": "もう一つの方向は、近似を入れずに記憶の読み書きを減らすIO効率の工夫である。FlashAttentionはタイリングとオンラインsoftmaxで正確な注意を計算し、HBMの読み書きを抑えて大きな実時間短縮を得る。FlashAttention-2は並列性と作業分割を組み替えて初代の約2倍を報告し、FlashAttention-3はHopper世代の非同期実行とFP8経路を活かす。同じ数式でも機種世代で実現効率が変わる点が重要であり、KVの漸近的な削減とは区別する。局所注意では、Mistral 7BのスライディングウィンドウとGQAの組み合わせが実用の基準になり、NSAは圧縮・選択・滑走を階層的に組み合わせる疎注意をハードウェアに寄り添うカーネルで端から端まで学習する。これらの複雑さの証明、分割の詳細、ベンチマーク表の全体は確認していない。",
+      "after_full": "もう一つの方向は、近似を入れずに記憶の読み書きを減らすIO効率の工夫である。FlashAttentionはタイリングとオンラインsoftmaxで正確な注意を計算し、HBMの読み書きを抑えて大きな実時間短縮を得る。FlashAttention-2は並列性と作業分割を組み替えて初代の約2倍を報告し、FlashAttention-3はHopper世代の非同期実行とFP8経路を活かす。同じ数式でも機種世代で実現効率が変わる点が重要であり、KVの漸近的な削減とは区別する。局所注意では、Mistral 7BのスライディングウィンドウとGQAの組み合わせが実用の基準になり、NSAは圧縮・選択・スライディングウィンドウを階層的に組み合わせる疎注意をハードウェアに寄り添うカーネルで端から端まで学習する。これらの複雑さの証明、分割の詳細、ベンチマーク表の全体は確認していない。",
+      "reason_ja": "非標準の「滑走」を同じノート内の「スライディングウィンドウ」に揃えた。"
+    },
+    {
+      "change_id": "F07-b",
+      "finding_id": "SP-R2-F07",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.3.narrative_sections.1.paragraphs.3.text",
+      "surface_path": "packages.3.narrative_sections.1.paragraphs.3.text",
+      "author_editable_field": true,
+      "search_substring": "流れ作業の生成を補うこと",
+      "replacement_substring": "ストリーミング生成を補うこと",
+      "before_full": "KVキャッシュの管理では、H2Oが少数の重いトークンと直近のトークンを残す観察、StreamingLLMが先頭のアテンションシンク（吸着）トークンとスライディングウィンドウを保つことで流れ作業の生成を補うこと、SnapKVがプロンプト末尾の観察窓から頭ごとの重要位置を選んで微調整なしで圧縮KVを使うことを示した。PyramidKVは層ごとにKV予算を変える。LMCacheはKVの再利用・オフロード・分離を特定の実行基盤から外へ出す層として位置づけられる。いずれも本文の分析や評価表の全体は確認していない。",
+      "after_full": "KVキャッシュの管理では、H2Oが少数の重いトークンと直近のトークンを残す観察、StreamingLLMが先頭のアテンションシンク（吸着）トークンとスライディングウィンドウを保つことでストリーミング生成を補うこと、SnapKVがプロンプト末尾の観察窓から頭ごとの重要位置を選んで微調整なしで圧縮KVを使うことを示した。PyramidKVは層ごとにKV予算を変える。LMCacheはKVの再利用・オフロード・分離を特定の実行基盤から外へ出す層として位置づけられる。いずれも本文の分析や評価表の全体は確認していない。",
+      "reason_ja": "「流れ作業の生成」を標準的な「ストリーミング生成」にした。"
+    },
+    {
+      "change_id": "F07-c",
+      "finding_id": "SP-R2-F07",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.3.technical_notes.22.technical_points.0",
+      "surface_path": "packages.3.technical_notes.22.technical_points.0",
+      "author_editable_field": true,
+      "search_substring": "流れ作業の生成で窓だけの注意の性能を取り戻す。",
+      "replacement_substring": "ストリーミング生成で窓だけの注意の性能を取り戻す。",
+      "before_full": "先頭のアテンションシンク（吸着）に対応するKVとスライディングウィンドウを保つことで、流れ作業の生成で窓だけの注意の性能を取り戻す。",
+      "after_full": "先頭のアテンションシンク（吸着）に対応するKVとスライディングウィンドウを保つことで、ストリーミング生成で窓だけの注意の性能を取り戻す。",
+      "reason_ja": "EFF-D110 技術ノートでも「ストリーミング生成」に揃えた。"
+    },
+    {
+      "change_id": "F07-d",
+      "finding_id": "SP-R2-F07",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.1.technical_notes.16.technical_points.0",
+      "surface_path": "packages.1.technical_notes.16.technical_points.0",
+      "author_editable_field": true,
+      "search_substring": "処理系の振り分けとCUDAのキャッシュ割り当て",
+      "replacement_substring": "ディスパッチャ（実行系の割り当て）とCUDAのキャッシュ割り当て",
+      "before_full": "完全細断データ並列を、処理系の振り分けとCUDAのキャッシュ割り当てに合わせて製品化した。",
+      "after_full": "完全細断データ並列を、ディスパッチャ（実行系の割り当て）とCUDAのキャッシュ割り当てに合わせて製品化した。",
+      "reason_ja": "EFF-D106 の dispatcher を「ディスパッチャ（実行系の割り当て）」と明示した。"
+    },
+    {
+      "change_id": "F07-e",
+      "finding_id": "SP-R2-F07",
+      "severity": "WARNING",
+      "input_path": "longform_revision.packages.1.narrative_sections.2.paragraphs.1.text",
+      "surface_path": "packages.1.narrative_sections.2.paragraphs.1.text",
+      "author_editable_field": true,
+      "search_substring": "FSDPは完全細断データ並列を処理系とメモリ割り当てに合わせて製品化した。",
+      "replacement_substring": "FSDPは完全細断データ並列をディスパッチャ（実行系の割り当て）とメモリ割り当てに合わせて製品化した。",
+      "before_full": "分散学習の工夫は、計算量自体を減らすより、大きなモデルを装置に載せ、記憶と通信の制約をやり繰りする。Megatron-LMは層内を分けるテンソル並列で8.3Bモデルを512台で学習し、15.1ペタフロップスと76%の拡張効率を報告した。GPipeは層の列を微小バッチに分けて流し、活性の再計算と引き換えに記憶を抑える。ZeROは最適化状態・勾配・パラメータを細断して装置数に応じて学習可能な大きさを伸ばし、ZeRO-OffloadはCPUへデータと計算を退避して単一GPUで13B以上の学習を狙う。活性チェックポインティングは記憶をn層に対して平方根程度に抑える代わりに順伝播を1回余分に行い、FSDPは完全細断データ並列を処理系とメモリ割り当てに合わせて製品化した。系列方向では、DeepSpeed-Ulyssesが列方向に分けて頭部を全対全交換し、Ring Attentionが区画ごとの注意と順伝播を環状に回してKV区画の通信を重ね、学習可能な文脈を装置数倍に伸ばす。いずれも通信や配置の解析・表の全体は確認しておらず、仕組みの説明に留める。",
+      "after_full": "分散学習の工夫は、計算量自体を減らすより、大きなモデルを装置に載せ、記憶と通信の制約をやり繰りする。Megatron-LMは層内を分けるテンソル並列で8.3Bモデルを512台で学習し、15.1ペタフロップスと76%の拡張効率を報告した。GPipeは層の列を微小バッチに分けて流し、活性の再計算と引き換えに記憶を抑える。ZeROは最適化状態・勾配・パラメータを細断して装置数に応じて学習可能な大きさを伸ばし、ZeRO-OffloadはCPUへデータと計算を退避して単一GPUで13B以上の学習を狙う。活性チェックポインティングは記憶をn層に対して平方根程度に抑える代わりに順伝播を1回余分に行い、FSDPは完全細断データ並列をディスパッチャ（実行系の割り当て）とメモリ割り当てに合わせて製品化した。系列方向では、DeepSpeed-Ulyssesが列方向に分けて頭部を全対全交換し、Ring Attentionが区画ごとの注意と順伝播を環状に回してKV区画の通信を重ね、学習可能な文脈を装置数倍に伸ばす。いずれも通信や配置の解析・表の全体は確認しておらず、仕組みの説明に留める。",
+      "reason_ja": "Narrative 側の対応表現も「ディスパッチャ（実行系の割り当て）」に揃えた。"
+    }
+  ],
+  "all_diff_paths": {
+    "r2_to_r3": [
+      "longform_revision.packages.1.narrative_sections.2.paragraphs.1.text",
+      "longform_revision.packages.1.reader_claim_boundary.1.text",
+      "longform_revision.packages.1.synthesis.paragraphs.1.text",
+      "longform_revision.packages.1.technical_notes.0.limitation",
+      "longform_revision.packages.1.technical_notes.16.technical_points.0",
+      "longform_revision.packages.1.technical_notes.7.limitation",
+      "longform_revision.packages.3.narrative_sections.0.paragraphs.1.text",
+      "longform_revision.packages.3.narrative_sections.1.paragraphs.3.text",
+      "longform_revision.packages.3.narrative_sections.2.paragraphs.1.text",
+      "longform_revision.packages.3.technical_notes.22.technical_points.0",
+      "longform_revision.packages.3.technical_notes.24.limitation",
+      "longform_revision.packages.4.narrative_sections.1.paragraphs.3.text",
+      "longform_revision.packages.4.technical_notes.3.technical_points.0",
+      "longform_revision.packages.5.narrative_sections.0.paragraphs.2.text",
+      "longform_revision.packages.6.technical_notes.14.limitation",
+      "longform_revision.packages.6.technical_notes.15.limitation",
+      "longform_revision.packages.8.narrative_sections.0.paragraphs.2.text",
+      "longform_revision.packages.8.technical_notes.1.limitation",
+      "longform_revision.packages.8.technical_notes.14.limitation",
+      "longform_revision.packages.8.technical_notes.17.limitation",
+      "longform_revision.packages.8.technical_notes.2.limitation",
+      "longform_revision.packages.8.technical_notes.4.technical_points.0"
+    ],
+    "baseline_surface_to_expected_surface": [
+      "packages.1.narrative_sections.2.paragraphs.1.text",
+      "packages.1.reader_claim_boundary.1.text",
+      "packages.1.synthesis.paragraphs.1.text",
+      "packages.1.technical_notes.0.limitation",
+      "packages.1.technical_notes.16.technical_points.0",
+      "packages.1.technical_notes.7.limitation",
+      "packages.3.narrative_sections.0.paragraphs.1.text",
+      "packages.3.narrative_sections.1.paragraphs.3.text",
+      "packages.3.narrative_sections.2.paragraphs.1.text",
+      "packages.3.technical_notes.22.technical_points.0",
+      "packages.3.technical_notes.24.limitation",
+      "packages.4.narrative_sections.1.paragraphs.3.text",
+      "packages.4.technical_notes.3.technical_points.0",
+      "packages.5.narrative_sections.0.paragraphs.2.text",
+      "packages.6.technical_notes.14.limitation",
+      "packages.6.technical_notes.15.limitation",
+      "packages.8.narrative_sections.0.paragraphs.2.text",
+      "packages.8.technical_notes.1.limitation",
+      "packages.8.technical_notes.14.limitation",
+      "packages.8.technical_notes.17.limitation",
+      "packages.8.technical_notes.2.limitation",
+      "packages.8.technical_notes.4.technical_points.0"
+    ],
+    "counts": {
+      "r2_to_r3": 22,
+      "baseline_surface_to_expected_surface": 22,
+      "expected_leaf_changes": 22
+    },
+    "non_target_differences": 0
+  },
+  "findings_addressed": [
+    {
+      "finding_id": "SP-R2-F01",
+      "severity": "BLOCKING",
+      "field_or_block": "packages[3] (p4-attention-engram).narrative_sections[2] (条件付き記憶 Engram).paragraphs[1].text",
+      "text_span": "Qwen側のn-gram表の系譜整理は次章で扱う。",
+      "review_status": "UNRESOLVED",
+      "addressed_in_packet": true,
+      "change_ids": [
+        "F01-a"
+      ]
+    },
+    {
+      "finding_id": "SP-R2-F02",
+      "severity": "BLOCKING",
+      "field_or_block": "packages[5] (p6-precision-local).narrative_sections[0] (量子化の分け方).paragraphs[2].text",
+      "text_span": "Qwen系のプレビュー版と本番版の区別、およびDeepSeek V4系のFP8混合精度学習とFP4大域KVは、精度と形式が配置条件に直結する例として前章・次章で扱う。",
+      "review_status": "UNRESOLVED",
+      "addressed_in_packet": true,
+      "change_ids": [
+        "F02-a"
+      ]
+    },
+    {
+      "finding_id": "SP-R2-F03",
+      "severity": "BLOCKING",
+      "field_or_block": "packages[4] (p5-decoding-testtime).technical_notes[3] (EFF-D151).technical_points[0]",
+      "text_span": "8千トークン条件の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件は0.71から1.05で1をまたぐ。",
+      "review_status": "UNRESOLVED",
+      "addressed_in_packet": true,
+      "change_ids": [
+        "F03-a"
+      ]
+    },
+    {
+      "finding_id": "SP-R2-F04",
+      "severity": "BLOCKING",
+      "field_or_block": "packages[4] (p5-decoding-testtime).narrative_sections[1] (テスト時計算の配分と切り詰め).paragraphs[3].text",
+      "text_span": "8千トークン条件の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件は0.71から1.05で1をまたぐ。",
+      "review_status": "UNRESOLVED",
+      "addressed_in_packet": true,
+      "change_ids": [
+        "F04-a"
+      ]
+    },
+    {
+      "finding_id": "SP-R2-F05",
+      "severity": "WARNING",
+      "field_or_block": "packages[8] (p9-capstones-measurement).theme_at_a_glance[0].text; packages[8].narrative_sections[0].paragraphs[2].text; packages[8].technical_notes[4] (EFF-D081).technical_points[0]",
+      "text_span": "4方面の改良として、微小ブロックの疎な注意",
+      "review_status": "UNRESOLVED",
+      "addressed_in_packet": true,
+      "change_ids": [
+        "F05-a",
+        "F05-b"
+      ]
+    },
+    {
+      "finding_id": "SP-R2-F06",
+      "severity": "WARNING",
+      "field_or_block": "packages[1].synthesis.paragraphs[1].text; packages[1].reader_claim_boundary[1].text; technical_notes limitations: EFF-D005/D139 (p2), EFF-D112 (p4), EFF-D061/D062 (p7), EFF-D032/D093/D094/D098 (p9)",
+      "text_span": "書誌側の正規URLが別資料を指す件は修正を保留している",
+      "review_status": "UNRESOLVED",
+      "addressed_in_packet": true,
+      "change_ids": [
+        "F06-a",
+        "F06-b",
+        "F06-c",
+        "F06-d",
+        "F06-e",
+        "F06-f",
+        "F06-g",
+        "F06-h",
+        "F06-i",
+        "F06-j",
+        "F06-k"
+      ]
+    },
+    {
+      "finding_id": "SP-R2-F07",
+      "severity": "WARNING",
+      "field_or_block": "packages[3] (p4).narrative_sections[0].paragraphs[1].text (滑走); packages[3].technical_notes[22] (EFF-D110) and narrative_sections[1].paragraphs[3] (流れ作業の生成); packages[1].technical_notes[16] (EFF-D106) and narrative_sections[2].paragraphs[1] (処理系の振り分け)",
+      "text_span": "圧縮・選択・滑走",
+      "review_status": "UNRESOLVED",
+      "addressed_in_packet": true,
+      "change_ids": [
+        "F07-a",
+        "F07-b",
+        "F07-c",
+        "F07-d",
+        "F07-e"
+      ]
+    }
+  ],
+  "d151_evidence": {
+    "local_pdf": {
+      "path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/sources/SP-efficient-llm-2026/external/evidence-supplement/raw/sp17-overthinking-v1.pdf",
+      "bytes": 531162,
+      "sha256": "c4254e531f3ab61bc5979357f6d8f0988f5c413f8d96f8d906ababb2c7e7ad3d"
+    },
+    "pdf_table3": {
+      "page": 4,
+      "caption_quote": "Table 3: Bootstrap confidence intervals for flip ratios.",
+      "ratio_definition_quote": "by measuring the ratio of negative to positive answer flips",
+      "direction_quote": "positive flips (incorrect→correct) dominate; beyond 7K tokens, negative flips become more frequent (flip ratio >1).",
+      "rows": {
+        "8000_tokens": {
+          "ci95": [
+            1.21,
+            1.68
+          ],
+          "ratio_above_1": true
+        },
+        "6000_tokens": {
+          "ci95": [
+            0.71,
+            1.05
+          ],
+          "ratio_straddles_1": true
+        }
+      },
+      "point_estimates_omitted_from_packet": true,
+      "extraction_command": "pdftotext -layout -f 4 -l 5 <pdf> -"
+    },
+    "accepted_claim_record": {
+      "path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/sources/SP-efficient-llm-2026/research/v2/acceptance-revision-inputs/sp-repaired-20261112-r2.json",
+      "sha256": "1587dbb7930ffcb0aef4c3aa62fa0ee3b8b91463b1366233a58a711785955c7c",
+      "bytes": 389945,
+      "discovery_id": "EFF-D151",
+      "status": "VERIFIED",
+      "materiality": "MATERIAL",
+      "claim_text_used": "Extended reasoning shows peak-then-decline accuracy with flip events abandoning correct answers; crossover statistics (8K-token 95% CI [1.21,1.68] above 1.0; 6K CI [0.71,1.05] straddling) localize where overthinking reliably occurs.",
+      "limitation_text": "Flip-mechanism causal analysis at section scope; full ablations outstanding.",
+      "verification": {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "summary": "Body v1 consumed at section scope; Table 3 p4 confirms 8K CI above 1.0 and 6K CI straddling; flip-mechanism causal analysis at section scope; PDF bytes bound by accepted record."
+      }
+    },
+    "packet_wording": {
+      "ja_metric_definition": "反転比（正解から誤答への変更回数÷誤答から正解への変更回数）",
+      "point_estimates_included": false,
+      "confidence_intervals_only": true,
+      "technical_note_and_narrative_both_updated": true
+    }
+  },
+  "schema_and_consumer_check": {
+    "performed_via": "read-only source inspection plus independent stdlib JSON structure checks; no project imports or writer run",
+    "authored_input_has_no_schema_file": true,
+    "actual_consumer": {
+      "builder": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/scripts/survey_longform_derivation_v2.py::build_longform_reader_input:1151",
+      "validator": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/scripts/survey_longform_derivation_v2.py::validate_longform_reader_input:1745",
+      "canonical_serializer": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/scripts/survey_production_v2.py::json_bytes:146",
+      "surface_validator_and_schema": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/scripts/survey_longform_derivation_v2.py::canonical_reader_bytes:1769 / .rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/schemas/longform-reader-input-v2.schema.json",
+      "surface_writer_path": ".rephase-1-editorial-runtime/reader-corrected-20261225T125512Z/candidate-work/scripts/survey_longform_semantic_publication_v2.py::main:348 pass1 canonical bytes write"
+    },
+    "checks": {
+      "envelope_keys_exact": true,
+      "schema_version": true,
+      "issue_id": true,
+      "runner_unchanged": true,
+      "cover_keys_exact": true,
+      "frontmatter_keys_exact": true,
+      "final_summary_keys_exact": true,
+      "longform_revision_keys_exact": true,
+      "new_external_evidence_false": true,
+      "review_reference_unchanged": true,
+      "nine_packages": true,
+      "package_ids_unique": true,
+      "package_envelopes_exact": true,
+      "note_envelopes_exact": true,
+      "cross_family_synthesis_keys_exact": true,
+      "discovery_id_arrays_unchanged": true,
+      "all_changed_leaves_author_editable_prose": true,
+      "all_changed_values_nonempty_strings": true,
+      "surface_top_level_required_keys_exact": true,
+      "surface_only_changed_paths_expected": true,
+      "surface_baseline_canonical_serialization_match": true
+    },
+    "review_field_coverage_note": "SP-R2-F05 lists packages[8].theme_at_a_glance[0].text, but that field contains no '4方面' occurrence in r2 or baseline surface; only the two actual occurrences were edited."
+  },
+  "post_change_checks": {
+    "old_token_counts_before_r2": {
+      "書誌側": 13,
+      "修正を保留": 9,
+      "次章で扱う": 2,
+      "前章・次章": 1,
+      "滑走": 1,
+      "流れ作業": 2,
+      "処理系の振り分け": 1,
+      "4方面の改良として": 2
+    },
+    "old_token_counts_after_r3": {
+      "書誌側": 0,
+      "修正を保留": 0,
+      "次章で扱う": 0,
+      "前章・次章": 0,
+      "滑走": 0,
+      "流れ作業": 0,
+      "処理系の振り分け": 0,
+      "4方面の改良として": 0
+    },
+    "old_token_counts_after_expected_surface": {
+      "書誌側": 0,
+      "修正を保留": 0,
+      "次章で扱う": 0,
+      "前章・次章": 0,
+      "滑走": 0,
+      "流れ作業": 0,
+      "処理系の振り分け": 0,
+      "4方面の改良として": 0
+    },
+    "point_estimates_absent_from_both_D151_reader_fields": true,
+    "ratio_definition_present_in_both_D151_reader_fields": true,
+    "canonical_input_serialization": "(json.dumps(obj, ensure_ascii=False, indent=2) + '\\n').encode('utf-8')",
+    "expected_surface_derivation_exact": true
+  },
+  "tooling_disclosures": {
+    "apply_patch": "command not present in this environment; scratch script written once under /tmp/opencode and run with python3 -B",
+    "initial_script_attempt": "First run wrote the already-computed r3 file, then its own author-editable-field predicate incorrectly rejected integer technical_points indices and exited before writing the machine record; predicate corrected to recognize technical_points[index], existing identical r3 bytes verified, and the script rerun to completion. No data or shared validation result was suppressed.",
+    "python_flags": "-B (no bytecode writes)",
+    "packet_polish": "D151 evidence rows record 95% confidence intervals only; source point estimates are intentionally not reproduced anywhere in the packet, honoring 'No point estimates'.",
+    "project_imports": false,
+    "real_writer_execution": false,
+    "git_commands": false,
+    "network": false,
+    "subagents": false,
+    "runtime_edits": false
+  },
+  "limits": "Editorial data packet only: proposed longform-input-r3.json and expected corrected surface hash. Not a semantic-review PASS, not approval, not State/Evidence change, not TeX/PDF/visual validation, not publication execution. Corrected bytes require fresh independent review and separate writer authority."
+}

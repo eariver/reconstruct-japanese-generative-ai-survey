@@ -1,0 +1,297 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "publication_profile": "LONGFORM_SPECIAL",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "reviewed_surface": {
+    "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+    "sha256": "a475848ba0828a1d2398ed03889148390891b52a3fd7783e2415cbfb2be0b3b0"
+  },
+  "checks": [
+    {
+      "check_id": "SURFACE_IDENTITY_AND_ACCEPTED_AUTHORITY",
+      "status": "PASS",
+      "detail": "Read-only byte/SHA and authority binding verified with stdlib python3 -B only. Surface is 256,255 bytes, SHA256 a475848ba0828a1d2398ed03889148390891b52a3fd7783e2415cbfb2be0b3b0, mode 0o644, nlink 1; byte-identical to the previous independent-final-surfaces pin and to outputs/reader-surfaces-0ba0018d snapshot. Active records read: production-state 6f4324f0... (DRAFT_COMPLETE, stage:reader-publication-validation, Architecture approved, Preview pending); architecture-v2 4af84ab3...; architecture-review-summary d0092e13...; architecture-review-attention 482f3c21...; Human Owner ARCHITECTURE_REVIEW approval 472d89ba... (approved 2026-12-05T11:29:46Z, reviewed_repository_commit_sha 2454e54e82d438d1398c863bfd9dd6e7bccd134a, review-index agrees); production-profile aff05fd5...; r2 accepted Evidence acceptance 7f04e9ad... (160 records: 152 PARTIAL / 8 VERIFIED), 165 Discovery, 130 SELECTED / 30 HOLD, completeness LIMITED with 15 obligations = 2 SATISFIED (EFF-O01/O07) + 13 LIMITATION; 15 unique Architecture (package, must_cover) pairs. route LONGFORM_GENERATED_V1, format THEMATIC_FOUR_FAMILY_LINEAGE_V1, THEMATIC / LONGFORM_SPECIAL.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+        "sources/SP-efficient-llm-2026/production-state.json",
+        "sources/SP-efficient-llm-2026/architecture-v2.json",
+        "sources/SP-efficient-llm-2026/architecture-review-summary-v2.json",
+        "sources/SP-efficient-llm-2026/gates/reviews/approvals/architecture-r1.json",
+        "sources/SP-efficient-llm-2026/gates/reviews/architecture-r1.json",
+        "sources/SP-efficient-llm-2026/gates/review-index.json",
+        "sources/SP-efficient-llm-2026/production-profile.json",
+        "sources/SP-efficient-llm-2026/profile-completeness-v2.json",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/checkpoint/record.json",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revision-inputs/sp-repaired-20261112-r2.json",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/candidate/evidence-runs/dddee8c75d0247d21266adefde1c9e14c6043c90b9aaaaffba1f674ce3db7249/evidence-accepted.json",
+        "outputs/reader-surfaces-0ba0018d/snapshot/sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json"
+      ]
+    },
+    {
+      "check_id": "READER_PIPELINE_INDEPENDENCE",
+      "status": "PASS",
+      "detail": "Read all reader-facing prose and visible labels (frontmatter/lede/scope notes, 9 package headlines, decks, p6 deck_qualifier, 30 theme_at_a_glance rows, 22 narrative headings/48 paragraphs, 31 timeline rows, 18 synthesis paragraphs, 14 claim-boundary paragraphs, 130 note cards, 4x4 comparison table, final summary, bibliography). No EFF-D/EFF-O IDs, package/discovery IDs, State/Gate/Draft/Selection/Evidence-stage status, filenames, internal paths, TODO/TBD, raw URL in prose, pipe, or TeX leaks into reader prose; internal IDs are confined to structural discovery_ids arrays and citation keys. Japanese prose is self-contained for a reader without pipeline knowledge: domain terms are explained (e.g., グッドプット（遅延制約を満たす処理量）, アテンションシンク（吸着）, MQA/GQA/MLA), and each package states what was and was not read. Borderline legacy phrasing only, not blocking: the shared cover strapline uses English 'Evidence chain' (検証可能なEvidence chain), and several limitation sentences say '書誌側の正規URL...修正を保留' about an upstream catalogue not visible to readers; both are understandable provenance statements but tracked as editorial warnings.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cover",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/visible_text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/frontmatter",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/*/narrative_sections",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/*/reader_claim_boundary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/*/technical_notes",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/final_summary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/bibliography"
+      ]
+    },
+    {
+      "check_id": "JAPANESE_EDITORIAL_QUALITY_AND_NAVIGATION",
+      "status": "FAIL",
+      "detail": "Editorial read of the complete Japanese text found generally clear, dense, attribution-aware prose, consistent terminology for technical names, and no typographical/duplication errors at data level. However two concrete reader-facing cross-reference errors exist. (1) packages[3] p4-attention-engram, narrative_sections[2] (条件付き記憶 Engram) paragraph 1 says 'Qwen側のn-gram表の系譜整理は次章で扱う。' The next chapter is p5-decoding-testtime (chapter 5), which contains no n-gram lineage discussion; the lineage treatment appears in chapter 9 (p9-capstones-measurement) and earlier in p4 itself. (2) packages[5] p6-precision-local, narrative_sections[0] paragraph 2 says Qwen preview/production distinction and DeepSeek V4 FP8 mixed-precision learning / FP4 global KV are treated in '前章・次章'; adjacent chapters are p5 (decoding/test-time) and p7 (serving/routing), neither of which covers those topics. They are covered in chapter 2 (DeepSeek-V3 FP8), chapter 4 (Qwen preview/production; V4.1 FP4 KV) and chapter 9 (V4.1 model card; Qwen lineage). These wrong pointers misdirect readers and must be fixed before TeX/PDF. Nonblocking polish notes are recorded as findings (4方面 vs three listed items; Japanese renderings such as 滑走/流れ作業の生成; repeated canonical-URL meta-wording; template 'Evidence chain').",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/3/narrative_sections/2/paragraphs/1/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/narrative_sections",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/5/narrative_sections/0/paragraphs/2/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/6/narrative_sections",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/narrative_sections/0/paragraphs/2/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/2/narrative_sections/0/paragraphs/0/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/2/narrative_sections/1/paragraphs/1/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/3/narrative_sections/1/paragraphs/0/text",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/theme_at_a_glance/0/text"
+      ]
+    },
+    {
+      "check_id": "READABILITY_AND_QUANTITATIVE_CLARITY",
+      "status": "FAIL",
+      "detail": "Quantitative claims were compared with active Evidence records and local authoritative raw where needed (D151 PDF). Main figures align: DeepSeek-V3 671B/FP8; V2 236B/21B; V4-Flash 284B/13B; V4.1 552B backbone + 196B Engram, 8B prefill/16B decode, 890 bytes/token FP4 KV, 45T tokens; Qwen 125B/6B + 51B host n-gram, 14/14 and 8/14 within 2.6 pts, ~1/3 active/tokens and ~1/9 FLOPs (author-reported); Kimi 48B/3B, -75% KV, 6x decode at 1M; Jev 70-500 ms, 193.6x/444.6x vendor claims, 250,000 tok/s and 1,200 req/min platform caps; FrugalGPT 50-98% and 73% at +1%; RouteLLM 65K/120K/$700; MegaBlocks 40%/2.4x; etc. One headline statistic is not interpretable as written: packages[4] technical_notes[3] (EFF-D151) technical_points[0] and narrative_sections[1].paragraphs[3] give '8千トークン条件の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件は0.71から1.05で1をまたぐ' without naming the quantity. The local source PDF (sp17-overthinking-v1.pdf, Table 3) labels these as bootstrap 95% confidence intervals for the flip ratio (negative/positive answer flips; point estimates 1.42 at 8K and 0.87 at 6K). Without '反転比' the interval and '1を上回る' cannot be interpreted or verified by a reader. This is a blocking clarity/meaning defect in both occurrences.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/technical_notes/3/technical_points/0",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/narrative_sections/1/paragraphs/3/text",
+        "sources/SP-efficient-llm-2026/external/evidence-supplement/raw/sp17-overthinking-v1.pdf",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revision-inputs/sp-repaired-20261112-r2.json#/records/EFF-D151"
+      ]
+    },
+    {
+      "check_id": "MEANING_AND_ACCEPTED_EVIDENCE_FIDELITY",
+      "status": "PASS",
+      "detail": "All 130 selected DIDs appear exactly once across the 9 packages' technical notes; all 130 appear in the bibliography and in note/body citation structures. Active r2 Evidence records (160) and accepted Architecture (15 package requirements) align with note identities, claims, dates, and limitations. Risk-case boundaries preserved: D142 (TypeSafe API, HOLD) and D163 (vLLM recipe, CONTEXT) are absent from prose/bibliography; p8 states API/calibration details are out of this issue's scope rather than claiming D142 unfetched; D165 is restricted to merged PR existence/change scope (65 commits, merged 2026-08-27T19:32:31Z, Unsloth contribution, qwen4exp) with no correctness/performance adoption; D030 uses the commit-pinned historical README dba1be0 and disclaims current-card drift; D070/D071/D141 use archived served versions (2026-09-20/21 UTC) with 1.14.0 post-cutoff drift disclosed and no back-projection; Jev vendor claims, RLCD non-disclosure, group calibration caveat, text-only input, and non-English/CJK weakness are explicit; D032/D126 separate launch-body vs search-summary scope; D119 leaves AIPerf successor identity open; D062/D093/D094/D098/D112/D145/D157/D032/D005/D139 boundaries and titles match accepted overrides. No ranking/score/win-loss cross-family claim. D151's missing metric label is tracked as a blocking readability/meaning finding rather than a factual contradiction.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/2/technical_notes/0/limitation",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/technical_notes/2/limitation",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/5/technical_notes/6/limitation",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/7/technical_notes",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revision-inputs/sp-repaired-20261112-r2.json#/records",
+        "sources/SP-efficient-llm-2026/architecture-v2.json#/packages",
+        "sources/SP-efficient-llm-2026/profile-completeness-v2.json#/obligations"
+      ]
+    },
+    {
+      "check_id": "LIMITATIONS_AND_OBLIGATION_VISIBILITY",
+      "status": "PASS",
+      "detail": "Completeness is LIMITED: 15 obligations = 2 SATISFIED (EFF-O01 efficiency_fundamentals; EFF-O07 model_representation_local_inference) + 13 LIMITATION (O02-O06, O08-O15). All 15 Architecture (package, must_cover_requirement) pairs map to selected note DIDs in the expected packages and are visible in reader prose/notes: O01 p1; O02/O09 p2; O03 p3; O04/O13 p4; O05/O14 p5; O06/O07 p6; O08/O15 p7; O10 p8; O11/O12 p9. The two SATISFIED obligations do not overstate completeness: p1 boundaries/notes keep coefficient tables, isoFLOP curves, scheduling details and throughput numbers unconfirmed; p6 keeps repository/code/independent-measurement limits explicit. O13 Engram conditional memory, O14 test-time compute, and O15 routing/cascading each have reader-facing boundaries/limitations. Residual limitations (canonical locator amendments, per-record body/ablation gaps, Jev independence/calibration, AIPerf, per-figure pins) remain visible. No obligation IDs/statuses leak into prose.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/profile-completeness-v2.json#/obligations",
+        "sources/SP-efficient-llm-2026/architecture-v2.json#/packages",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/0/reader_claim_boundary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/3/reader_claim_boundary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/reader_claim_boundary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/5/deck_qualifier",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/6/reader_claim_boundary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/7/reader_claim_boundary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/reader_claim_boundary"
+      ]
+    },
+    {
+      "check_id": "NAMED_RISK_CASES_AND_BOUNDARIES",
+      "status": "PASS",
+      "detail": "Named risk cases verified in actual reader text: D062 and D093 each carry primary + supporting URL records (2308.16369 + 2403.02310; 2509.16941 + 2509.16941v2 HTML) rendered via 関連URL label and bibliography; supporting keys s64123ef... / s91fd769e... and Unknown authors; D094 Terminal-Bench 2.0 keeps version warning; D145 leaves Engram-Qwen derivation parallel/unresolved and denies exhaustive search; D157 keeps EACL 2026 Findings venue/authorship uncertainty and summary scope; D142 absent; D165 merge-only boundary; D032/D126 launch-vs-search-summary split; D119 GenAI-Perf/AIPerf open successor; D163 absent and D030 historical README only; Jev limits as platform caps, vendor quarantine, RLCD internals undisclosed, group calibration and non-English/CJK caveats, 1.14.0 drift after 2026-09-21 not back-projected; no cross-family ranking. Minor metadata notes (Unknown authors, D157 venue/title variant) are disclosed/nonblocking.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/3/technical_notes/3",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/technical_notes/9",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/6/technical_notes/6",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/6/technical_notes/14",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/6/technical_notes/15",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/7/technical_notes/0",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/7/technical_notes/1",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/7/technical_notes/2",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/0",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/2",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/3",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/5",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/6",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/bibliography"
+      ]
+    },
+    {
+      "check_id": "CROSS_FAMILY_NON_RANKING",
+      "status": "PASS",
+      "detail": "Read all 4 cross-family comparison rows x 4 families (GLM/Qwen/DeepSeek/Kimi) and both synthesis paragraphs. The synthesis explicitly states non-ranking/no scoring/no win-loss comparison; each cell carries report/document scope qualifiers (報告範囲, 文書の範囲, 未取得, コード未監査, 独立追試未了, etc.); row/paragraph discovery_ids are structural. No rank order, points, win/loss, or headline numeric leaderboard appears in the table; source-reported ratios retain conditions/attribution. Final summary repeats condition-based non-ranking guidance and warns against mixing public/commercial/private benchmarks or treating vendor numbers as independent.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis/comparison_rows/0",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis/comparison_rows/1",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis/comparison_rows/2",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis/comparison_rows/3",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/final_summary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/reader_claim_boundary"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_AND_URLS",
+      "status": "PASS",
+      "detail": "132 bibliography rows = 130 primary + 2 supporting (D062, D093), 132 unique keys, 131 distinct URLs (Qwen GitHub URL shared by D127/D145 kept separate by DID); all 130 selected DIDs have primary rows; supporting rows keyed s+sha256 and placed after primary. Independently checked all note primary URLs and all 132 bibliography URLs against active Evidence records, Discovery source locators, and supplement sources: 0 mismatches. Titles/authors/organizations/urldates align with accepted authority with reviewed exceptions (D157 reference_title; D094 Terminal-Bench 2.0 title; D145 repo display title; D062/D093 supporting titles/Unknown authors). Chronology dates resolve to corrected supplement dates (e.g., D002 2022-03-29; D005 2022-09-12; D139 2023-05-17; D036 v3 2025-03-04; D149 2025-03-01; D151 2026-04-12; D165 2026-08-27T19:32:31Z; D093 2025-09-21; D164/D098 etc. matched). Round-trip JSON is valid and canonical serialization succeeds; no raw URL/control chars in title/author fields. TeX/BibLaTeX rendering (including <45% and long URLs) is outside this pre-TeX review.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/bibliography",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/6/technical_notes/15",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/6/technical_notes/6",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/2",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/3",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/technical_notes/4",
+        "sources/SP-efficient-llm-2026/discovery/discovery-v2.jsonl",
+        "sources/SP-efficient-llm-2026/external/evidence-supplement/evidence-authority-supplement-r7-sp17-20261114T003801Z.json",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revision-inputs/sp-repaired-20261112-r2.json#/records"
+      ]
+    },
+    {
+      "check_id": "FINAL_SUMMARY_AND_SYNTHESIS_CONSISTENCY",
+      "status": "PASS",
+      "detail": "Final summary 3 paragraphs match the approved thesis and limitations: separates training/inference resources and rejects a single 'speedup' framing; lists evidence-character limits (figures, scaffolds, harness/version binding unconfirmed); notes Jev as vendor archived documentation, Qwen3.8 port as merge-existence only, and open issues in conditional memory, test-time compute classification/deployment, routing formulation/price freshness; ends with a practical condition-checklist without ranking or new claims. Cross-family synthesis and per-package syntheses are consistent with package claim boundaries and technical notes; no new unbound fact found.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/final_summary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/0/synthesis",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/4/synthesis",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages/8/synthesis"
+      ]
+    }
+  ],
+  "decision": "FAIL",
+  "reviewed_by": "opencode-go/deepseek-v4.1-flash (independent formal pre-TeX semantic/editorial reviewer)",
+  "reviewed_at": "2026-12-25T18:05:44Z",
+  "recorded_at": "2026-12-25T18:05:44Z",
+  "status": "FAILED",
+  "findings": [
+    {
+      "finding_id": "SP-R2-F01",
+      "rule_id": "EDITORIAL-CROSS-REFERENCE",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[3] (p4-attention-engram).narrative_sections[2] (条件付き記憶 Engram).paragraphs[1].text",
+      "locator": "p4-attention-engram / 条件付き記憶 Engram / paragraph 2",
+      "text_span": "Qwen側のn-gram表の系譜整理は次章で扱う。",
+      "severity": "BLOCKING",
+      "reason": "The next chapter is p5-decoding-testtime (chapter 5), which contains no Qwen n-gram lineage discussion. The promised lineage summary is in chapter 9 (p9-capstones-measurement, narrative section 0 paragraph 2 and EFF-D145 note) and p4 itself already introduces the 51B host n-gram table. A reader following '次章' is sent to unrelated decoding content.",
+      "proposed_normalization": "Qwen側のn-gram表の系譜整理は第9章で扱う。（または「後章で扱う」と章番号に依存しない表現にする）",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "SP-R2-F02",
+      "rule_id": "EDITORIAL-CROSS-REFERENCE",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[5] (p6-precision-local).narrative_sections[0] (量子化の分け方).paragraphs[2].text",
+      "locator": "p6-precision-local / 量子化の分け方 / paragraph 3",
+      "text_span": "Qwen系のプレビュー版と本番版の区別、およびDeepSeek V4系のFP8混合精度学習とFP4大域KVは、精度と形式が配置条件に直結する例として前章・次章で扱う。",
+      "severity": "BLOCKING",
+      "reason": "Adjacent chapters are p5-decoding-testtime (chapter 5) and p7-serving-routing (chapter 7); neither covers the Qwen preview/production distinction, DeepSeek FP8 mixed-precision training, or FP4 global KV. Those topics are actually in chapter 2 (DeepSeek-V3 FP8 plus impression), chapter 4 (Qwen preview/API variant distinction; V4.1 FP4 global KV) and chapter 9 (V4.1 196B Engram/FP4 KV card; Qwen lineage).",
+      "proposed_normalization": "…精度と形式が配置条件に直結する例として第2章・第4章・第9章で扱う。",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "SP-R2-F03",
+      "rule_id": "QUANTITATIVE-METRIC-UNLABELED",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[4] (p5-decoding-testtime).technical_notes[3] (EFF-D151).technical_points[0]",
+      "locator": "p5-decoding-testtime / EFF-D151 note / technical point 1",
+      "text_span": "8千トークン条件の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件は0.71から1.05で1をまたぐ。",
+      "severity": "BLOCKING",
+      "reason": "The interval is given without naming the measured quantity. Active Evidence D151 and local raw sp17-overthinking-v1.pdf Table 3 identify these as bootstrap 95% confidence intervals for the flip ratio (negative/positive answer flips; 8K point estimate 1.42, 6K 0.87). As written, readers cannot tell what 1.21-1.68 estimates or what '1を上回る' means; the headline statistic is not independently interpretable. This is the same sentence as the narrative paragraph below and must be fixed in both.",
+      "proposed_normalization": "8千トークン条件の反転比（負の反転÷正の反転）は1.42で、その95%信頼区間は1.21から1.68と1を上回り、6千トークン条件は0.87（0.71から1.05）で1をまたぐ。（最低限「反転比の95%信頼区間」と明記）",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "SP-R2-F04",
+      "rule_id": "QUANTITATIVE-METRIC-UNLABELED",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[4] (p5-decoding-testtime).narrative_sections[1] (テスト時計算の配分と切り詰め).paragraphs[3].text",
+      "locator": "p5-decoding-testtime / テスト時計算の配分と切り詰め / paragraph 4",
+      "text_span": "8千トークン条件の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件は0.71から1.05で1をまたぐ。",
+      "severity": "BLOCKING",
+      "reason": "Duplicate of the unlabeled flip-ratio confidence interval in the EFF-D151 technical note. The narrative also omits the metric name (反転比) and point estimates; fixing only one occurrence would leave the narrative and note inconsistent.",
+      "proposed_normalization": "8千トークン条件の反転比（負の反転÷正の反転）の95%信頼区間は1.21から1.68で1を上回り、6千トークン条件は0.71から1.05で1をまたぐ。",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "SP-R2-F05",
+      "rule_id": "EDITORIAL-INCOMPLETE-ENUMERATION",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[8] (p9-capstones-measurement).theme_at_a_glance[0].text; packages[8].narrative_sections[0].paragraphs[2].text; packages[8].technical_notes[4] (EFF-D081).technical_points[0]",
+      "locator": "p9-capstones-measurement / Qwen official blog / four-aspect upgrade",
+      "text_span": "4方面の改良として、微小ブロックの疎な注意",
+      "severity": "WARNING",
+      "reason": "Text says four-aspect upgrade but names only three aspects (micro-block sparse attention/QSA, Muon assignment, scaling-law refit). Active Evidence D081 is likewise summarized as a four-aspect upgrade with those three named; retaining the exhaustive-sounding '4方面の改良として' with three items reads internally inconsistent.",
+      "proposed_normalization": "Use '4方面の改良のうち、…' or '複数方面の改良として、…' consistently in theme_at_a_glance[0], narrative_sections[0].paragraphs[2], and the EFF-D081 note; do not invent an unverified fourth item.",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "SP-R2-F06",
+      "rule_id": "READER-PROVENANCE-META-WORDING",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[1].synthesis.paragraphs[1].text; packages[1].reader_claim_boundary[1].text; technical_notes limitations: EFF-D005/D139 (p2), EFF-D112 (p4), EFF-D061/D062 (p7), EFF-D032/D093/D094/D098 (p9)",
+      "locator": "multiple package summaries and note limitations: 書誌側の正規URL / 修正を保留",
+      "text_span": "書誌側の正規URLが別資料を指す件は修正を保留している",
+      "severity": "WARNING",
+      "reason": "The reader-facing surface displays the verified consulted URLs in notes and bibliography; the wrong-identity Discovery/canonical registry locator is not shown to readers. Wording '書誌側の正規URL' and '修正を保留' describes an invisible upstream catalogue defect and can suggest the displayed bibliography URL is wrong or leave readers wondering which entry is affected. It is meta-provenance phrasing repeated in many places rather than a reader-facing limitation statement.",
+      "proposed_normalization": "Replace with a concise reader-facing note such as '掲載URLは本稿で検証した原典のURLであり、参照元カタログ側のURL表記には未解消の不一致が残る。' or consolidate one explanation in frontmatter/limitations; keep the residual limitation visible without referencing an unseen '書誌側'.",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "SP-R2-F07",
+      "rule_id": "EDITORIAL-TERMINOLOGY-READABILITY",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[3] (p4).narrative_sections[0].paragraphs[1].text (滑走); packages[3].technical_notes[22] (EFF-D110) and narrative_sections[1].paragraphs[3] (流れ作業の生成); packages[1].technical_notes[16] (EFF-D106) and narrative_sections[2].paragraphs[1] (処理系の振り分け)",
+      "locator": "p4-attention-engram and p2-scaling-adaptation / nonstandard Japanese renderings",
+      "text_span": "圧縮・選択・滑走",
+      "severity": "WARNING",
+      "reason": "'滑走' is not a standard Japanese term for sliding-window attention and conflicts with the same note card's 'スライディングウィンドウ'; '流れ作業の生成' is an unclear rendering of streaming generation; '処理系の振り分け' is an unclear rendering of dispatcher. These reduce readability for technical readers despite the generally clear prose.",
+      "proposed_normalization": "'滑走' → 'スライディングウィンドウ' (align with note card); '流れ作業の生成' → 'ストリーミング生成'; '処理系の振り分け' → 'ディスパッチャ（実行系の割り当て）'.",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "SP-R2-F08",
+      "rule_id": "EDITORIAL-SHARED-TEMPLATE-EXPRESSION",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "visible_text.strapline; visible_text.frontmatter_boundary; visible_text.claim_boundary; visible_text.theme_overview_title; visible_text.timeline_heading; visible_text.technical_notes_heading; visible_text.cross_family_kicker; visible_text.issue_summary_kicker; visible_text.references_title; visible_text.edition_descriptor; visible_text.cover_cutoff_label; visible_text.cover_repository_label; visible_text.cover_build_label",
+      "locator": "cover strapline and shared visible_text labels",
+      "text_span": "一次情報・論文・OSS・X上の技術反応を分離し、検証可能なEvidence chainとして編成する",
+      "severity": "INFO",
+      "reason": "The shared cover strapline uses capitalized 'Evidence', a repository production term, inside Japanese reader-facing copy; several visible section labels remain English in an otherwise Japanese publication. Readers can still understand the cover and sections, so this is nonblocking style/independence polish, not a pipeline-state leak; template changes also affect other editions.",
+      "proposed_normalization": "Consider '検証可能な根拠の連鎖として編成する' or '検証可能な証拠連鎖として編成する' for the strapline; retain or localize English section labels only by an explicit house-style decision.",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "SP-R2-F09",
+      "rule_id": "BIBLIOGRAPHY-METADATA-NOTE",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "bibliography rows for EFF-D062 (supporting), EFF-D093 (supporting), EFF-D157",
+      "locator": "bibliography / supporting author Unknown; D157 venue as author and Japanese scope parenthetical in title",
+      "text_span": "Unknown",
+      "severity": "INFO",
+      "reason": "D062/D093 supporting bibliography rows display author 'Unknown'; D157 bibliography uses 'EACL 2026' as author (venue, not individual author) and title 'Router-LLM fragility analysis（EACL 2026 Findings、要約範囲）' while the note title is 'Router-LLM fragility analysis (EACL 2026 Findings)'. Note limitations explain D157 authorship uncertainty and summary scope; these are deliberate/contract-reviewed, so no factual error, but readers will see the inconsistency.",
+      "proposed_normalization": "If editorial standardization is desired, clarify supporting-row authorship as 'Unknown (supporting URL)' at the renderer/bibliography layer and align D157 note/bibliography title punctuation while retaining the disclosed venue/authorship-uncertainty limitation; do not invent authors.",
+      "disposition": "UNRESOLVED"
+    }
+  ],
+  "summary": "Independent formal pre-TeX semantic/editorial review of SP-efficient-llm-2026 reader-surface-input-v2.json (256,255 B; SHA256 a475848ba0828a1d2398ed03889148390891b52a3fd7783e2415cbfb2be0b3b0; byte-equal to previous final-surfaces pin/display snapshot). Decision FAIL (status FAILED): 4 unresolved BLOCKING reader-facing editorial/meaning defects found: two wrong chapter cross-references (p4 '次章' points to p5 decoding; p6 '前章・次章' points to p5/p7 although named topics are in p2/p4/p9) and the D151 overthinking confidence interval is stated without naming the flip ratio (negative/positive answer flips) in both narrative and note. Content identity, accepted Evidence/Architecture alignment, 2 SATISFIED (O01/O07) + 13 LIMITATION visibility, named risk cases, non-ranking comparison, bibliography/URL coverage, and pipeline independence are verified with detailed PASS checks. Nonblocking warnings: p9/D081 '4方面' enumerates three items; repeated '書誌側の正規URL...修正を保留' meta wording; nonstandard renderings (滑走/流れ作業の生成/処理系の振り分け); shared template 'Evidence chain'/English labels; bibliography Unknown/venue metadata notes. No TeX/PDF/visual build or approval/State change was performed.",
+  "review_sha256": "3e1b0623922d12427e3f9eaf94532802f8af5fcb11a795f46578a956f4414ff6"
+}

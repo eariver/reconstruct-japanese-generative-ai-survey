@@ -1,0 +1,88 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import hashlib, json, pathlib, sys\nroot = pathlib.Path.cwd().resolve()\nsys.path.insert(0, str(root))\nfrom scripts import survey_reader_surface_gate_v2 as gate\nfrom scripts import survey_longform_generated_v2 as validator_module\nreview_rel = 'sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json'\nsurface_rel = 'sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json'\nreceipt_rel = 'sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json'\nstate_rel = 'sources/SP-efficient-llm-2026/production-state.json'\nreview_path = root / review_rel\nsurface_path = root / surface_rel\nreceipt_path = root / receipt_rel\nstate_path = root / state_rel\ndef sha_file(path):\n    return hashlib.sha256(path.read_bytes()).hexdigest()\nreview = gate.load_and_validate_reader_surface_semantic_review(\n    root, review_path, expected_issue_id='SP-efficient-llm-2026',\n    expected_publication_profile='LONGFORM_SPECIAL', expected_surface_path=surface_path,\n    expected_surface_sha256='28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411', require_pass=True)\nif review['review_sha256'] != '24fb55821187c014e5348b2382e2097e4702139de4be3b45c350f0d0c67e1542':\n    raise SystemExit('review internal self-digest mismatch')\nif sha_file(review_path) != 'b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1':\n    raise SystemExit('review physical file sha256 mismatch')\nif review['surface_path'] != surface_rel or review['surface_sha256'] != '28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411':\n    raise SystemExit('review surface binding mismatch')\nif review['decision'] != 'PASS' or review['status'] != 'PASSED':\n    raise SystemExit('review not PASS/PASSED')\nreceipt = validator_module.validate_receipt(root, receipt_path, state_path)\nif receipt.get('issue_id') != 'SP-efficient-llm-2026' or receipt.get('route') != 'LONGFORM_GENERATED_V1' or receipt.get('status') != 'ESTABLISHED':\n    raise SystemExit('receipt identity/status mismatch')\nif receipt.get('semantic_review') != {'path': review_rel, 'sha256': 'b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1'}:\n    raise SystemExit('receipt semantic review bind mismatch')\nif receipt.get('reviewed_reader_input') != {'path': surface_rel, 'sha256': review['surface_sha256']}:\n    raise SystemExit('receipt surface bind mismatch')\nif receipt.get('production_state_basis', {}).get('path') != state_rel or receipt.get('production_state_basis', {}).get('lifecycle_state') != 'DRAFT_COMPLETE':\n    raise SystemExit('receipt state basis mismatch')\nif sha_file(review_path) != 'b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1' or sha_file(surface_path) != '28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411':\n    raise SystemExit('review/surface file drift')\noutputs = {k: {'path': receipt['outputs'][k]['path'], 'sha256': receipt['outputs'][k]['sha256']} for k in ('primary', 'bibliography', 'style')}\nout = {\n    'status': 'SP_RECEIPT_READBACK_PASS', 'issue_id': receipt['issue_id'], 'route': receipt['route'],\n    'receipt_status': receipt['status'], 'receipt_path': receipt_rel,\n    'receipt_file_sha256': sha_file(receipt_path), 'receipt_sha256': receipt['receipt_sha256'],\n    'review_path': review_rel, 'review_file_sha256': sha_file(review_path),\n    'review_self_sha256': review['review_sha256'],\n    'review_decision': review['decision'], 'review_status': review['status'],\n    'surface_path': surface_rel, 'surface_sha256': review['surface_sha256'],\n    'accepted_refs_count': len(receipt['accepted_refs']), 'authored_refs_count': len(receipt['authored_refs']),\n    'outputs': outputs,\n}\nprint(json.dumps(out, ensure_ascii=False, indent=2))\n"
+  ],
+  "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work",
+  "ended_utc": "2026-12-25T19:28:08Z",
+  "env": {
+    "GIT_ASKPASS": "/bin/false",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_SYSTEM": "/dev/null",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_SSH_COMMAND": "/bin/false",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-home",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUSERBASE": "/home/eariver/.local",
+    "TMPDIR": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-tmp",
+    "XDG_CONFIG_HOME": "/tmp/opencode/reader-source-r3-source-run-source-01/iso-xdg"
+  },
+  "events": [
+    {
+      "event": "starting",
+      "mono": 482334.093051027,
+      "utc": "2026-12-25T19:27:39Z"
+    },
+    {
+      "event": "spawned",
+      "mono": 482334.093687068,
+      "pgid": 1984574,
+      "pid": 1984574,
+      "utc": "2026-12-25T19:27:39Z"
+    },
+    {
+      "event": "leader_exit_observed",
+      "mono": 482363.056796075,
+      "si_code": 1,
+      "si_pid": 1984574,
+      "si_status": 0,
+      "utc": "2026-12-25T19:28:08Z"
+    },
+    {
+      "event": "leader_reaped",
+      "mono": 482363.064897533,
+      "returncode": 0,
+      "utc": "2026-12-25T19:28:08Z",
+      "wait_status": 0
+    },
+    {
+      "event": "group_observed_gone_after_reap",
+      "mono": 482363.072830357,
+      "utc": "2026-12-25T19:28:08Z"
+    }
+  ],
+  "exception": null,
+  "exit_status": 0,
+  "group_cleanup_failed": false,
+  "group_gone_after_reap": true,
+  "kill_disappeared": false,
+  "kill_sent": false,
+  "leader_exit_info": {
+    "si_code": 1,
+    "si_pid": 1984574,
+    "si_status": 0
+  },
+  "leader_exit_observed": true,
+  "leader_reaped": true,
+  "pgid": 1984574,
+  "pid": 1984574,
+  "returncode": 0,
+  "started_utc": "2026-12-25T19:27:39Z",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 1556,
+  "stdout_sha256": "4189ccc05bceb530cb0dbd3371bb5ed08f5d34292dab7c976ed50f46f65f8fc5",
+  "term_disappeared": false,
+  "term_grace_sec": 5,
+  "term_sent": false,
+  "timed_out": false,
+  "timeout_sec": 1200
+}

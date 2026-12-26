@@ -1,0 +1,202 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W34",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "reviewed_surface": {
+    "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+    "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+  },
+  "checks": [
+    {
+      "check_id": "SURFACE_IDENTITY_AND_BINDING",
+      "status": "PASS",
+      "detail": "Verified the actual surface file at sources/2026-W34/publication/v2/reader-surface-input-v2.json: 101,135 bytes, mode 0o664, nlink 1, SHA256 f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a. This exactly matches independent-final-surfaces.md and the R3 expected identity (run-01 R2 surface 101,078 bytes / 6c2dde6e... plus the two literal text substitutions). Envelope is schema_version 2.0-rc1, route WEEKLY_GENERATED_V2, issue_id 2026-W34, research_profile WEEKLY, publication_profile WEEKLY_MAGAZINE; 14 expected top-level fields only. The exact R3 corrections are present: '2028年の800MW' (no '初頭') and the unambiguous non-transfer sentence for A Jagged Frontier. No other field differs from the reviewed R2 surface according to the independent pin record.",
+      "evidence_locations": [
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+        "sources/2026-W34/execution/reader-repair/weekly-input-r3.json",
+        "notes/rephase-1-reader-repair-20261223/independent-final-surfaces.md",
+        "notes/rephase-1-reader-repair-20261223/independent-w34-r3-input-review.md"
+      ]
+    },
+    {
+      "check_id": "READER_PIPELINE_INDEPENDENCE",
+      "status": "PASS",
+      "detail": "Read the actual Japanese reader-facing prose and every visible field: issue metadata/window label, 11 visible_text labels/values, cover headline/deck/anchors, frontmatter heading/lede/4 scope notes, closing_synthesis, 3 final_summary paragraphs, 5 package headlines/decks, all 61 blocks and table cells, community heading/note, and 57 bibliography rows. Visible prose contains no internal production vocabulary (no Candidate Inventory/Selection, Screening, Reaction Pass, primary verification, Issue Architecture, Evidence Task, Draft Package, lifecycle stage enums, internal package/Discovery IDs, repository/tmp paths, raw evidence tags, or JSON field names). My lexical scan over all strings found ID-like matches only in non-visible citation metadata, not in any rendered prose or bibliography field. The parenthetical markers （編集上の整理）（編集上の注意）（編集上の判断）（編集上の確認範囲） and （著者報告） are reader-facing transparency labels, not pipeline instructions, and each sentence is understandable without internal pipeline knowledge. The strapline 'Evidence chain' and label 'Evidence / scope boundary' are reader-facing editorial framing, not hidden pipeline state. A few meta-editorial phrases ('保存されたX観測記録', '時刻の権威', '読者向けリンクとしては採用せず') and mixed English '開発の pace 調整' are clunky but remain comprehensible; recorded as WARNING findings below, not independence failures.",
+      "evidence_locations": [
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/visible_text",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/cover",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/frontmatter",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/packages[0]/blocks[6..14]",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/packages[3]/deck",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/community/blocks[0]/text",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/bibliography"
+      ]
+    },
+    {
+      "check_id": "JAPANESE_EDITORIAL_QUALITY",
+      "status": "PASS",
+      "detail": "The Japanese prose is readable technical-magazine Japanese with consistent terminology, clear section labels/headlines, informative decks, tables followed by one concrete judgment example per section, and a closing synthesis that matches the approved profile interpretation. Transitions, chronology, and claim boundaries are generally explicit. Editorial quality is acceptable for pre-TeX semantic review despite minor style roughness: repetitive parenthetical editorial markers, the mixed '開発の pace 調整' in the P4 deck, absolute-sounding '比較不能' in the P5 Pika table cell, and meta wording around the saved X observation. No editorial contradiction, unexplained jargon dependency, or incomprehensible sentence was found.",
+      "evidence_locations": [
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/frontmatter",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/packages[3]/deck",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/packages[4]/blocks[4]/rows[3]",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/final_summary"
+      ]
+    },
+    {
+      "check_id": "FACTUAL_ATTRIBUTION_AND_BOUNDARIES",
+      "status": "PASS",
+      "detail": "Compared the actual Japanese claims, figures, dates, attributions, and limitation sentences with the active accepted Evidence revision w34-repaired-20261112-r2 (evidence-acceptance SHA256 eef77479b8d9c003ee8daae7eb882ea2aa63063ea10aea3e43d1f951c747427d; 409 results: 38 VERIFIED, 8 NEEDS_MORE, 363 PARTIAL; the 45 cited DIDs are 30 VERIFIED and 15 PARTIAL, with 0 HOLD/NEEDS_MORE cited) and the approved architecture (architecture SHA256 9a76294ef05688c11fa6e114e96c98723e47c418522998ce835385c12a595615; approval SHA256 55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065). Vendor/researcher/author/CISA-feed distinctions are explicit. Maker-reported and author-reported results retain attribution and no-reproduction/no-significance/no-independent-audit limits; date-only items leave edge position unresolved; non-normalized pricing units, KEV catalog-only status, ZDR/PSP preview limits, PORTS-Pike plan-not-completed limits, c066 Aug 26 page/X-lead limits, and all other cited boundaries are visible. No unsupported date, amount, deployment, or boundary inversion was found.",
+      "evidence_locations": [
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/packages",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/community",
+        "sources/2026-W34/research/v2/acceptance-revisions/w34-repaired-20261112-r2/candidate/evidence-runs/2410e661f0e36c01354b4a395aa6bf1286affcb61f5c6b3cc949c08a0aaebbc8/evidence-accepted.json",
+        "sources/2026-W34/research/v2/acceptance-revisions/w34-repaired-20261112-r2/request.json",
+        "sources/2026-W34/architecture-v2.json",
+        "sources/2026-W34/gates/architecture-approval.json",
+        "sources/2026-W34/production-state.json"
+      ]
+    },
+    {
+      "check_id": "STATEMENT_LIMITATION_BINDINGS",
+      "status": "PASS",
+      "detail": "Checked the authored R3 reader_body bindings against active Evidence claims/limitations and the visible surface. There are 102 block bindings (plus deck references) covering all 45 cited DIDs; all 88 limitations of the cited records are referenced at least once; the only unreferenced claims are paper artifact-link presence claims and c16096 claim-1 introductory framing, which are not published. Every bound limitation was reviewed for visible semantic correspondence: R3 changes only the two expected block texts and does not drop or broaden a bound limitation. The four cited papers retain author-report/no-independent-reproduction limits and attribution caveats; c055 keeps MSRC-unused and researcher-attributed severity/scope; c006 keeps catalog-only/HTML-unused limits; c008 keeps preview/non-legal limits; c026 keeps plan-not-completed limits; c066 keeps X-lead/Aug 26-page limits. No HOLD/NEEDS_MORE source is cited.",
+      "evidence_locations": [
+        "sources/2026-W34/execution/reader-repair/weekly-input-r3.json#/reader_body",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/packages",
+        "sources/2026-W34/research/v2/acceptance-revisions/w34-repaired-20261112-r2/request.json#/records",
+        "notes/rephase-1-reader-repair-20261223/independent-w34-r3-input-review.md"
+      ]
+    },
+    {
+      "check_id": "COMPLETENESS_AND_STRUCTURE",
+      "status": "PASS",
+      "detail": "Verified 5 packages in the approved Architecture order (P1-frontier-distribution-pricing, P2-agent-platform-GA, P3-enterprise-developer-surfaces, P4-safety-security-governance, P5-infra-economics-creative) with exact package_ids/section_labels; 60 package blocks plus 1 community block = 61 blocks (40 PARAGRAPH, 16 BULLET_LIST, 5 TABLE); 5 tables each with 4 columns, 22 rows and 88 nonempty cells, 35 table row citations; 167 citation entries including 32 deck citations; 57 bibliography rows (45 primary + 12 supporting) / 57 unique keys / 53 unique URLs / 45 DIDs; no duplicate or uncited bibliography rows; all cited IDs resolve to active Evidence. closing_synthesis exactly equals final_summary.paragraphs[2] and the approved profile-payload current_interpretation; final_summary heading matches the approved closing_summary heading. All five package themes are developed, and no HOLD/NEEDS_MORE or unselected DID is surfaced.",
+      "evidence_locations": [
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/packages",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/community",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/bibliography",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/closing_synthesis",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/final_summary",
+        "sources/2026-W34/draft/v2/profile-synthesis-result.json"
+      ]
+    },
+    {
+      "check_id": "TABLES_DECKS_SUMMARY_AND_BIBLIOGRAPHY",
+      "status": "PASS",
+      "detail": "Read all visible table headers, rows, cells, decks, and bibliography entries. Tables distinguish what is confirmed, conditions/units, who is speaking, and unresolved points; each table is followed by a decision paragraph. All 5 decks and their 32 citations resolve to bibliography rows. Bibliography titles/URLs/urldates match the retained accepted sources, and no raw URLs/TeX controls appear in prose or titles. All 57 bibliography authors are literally 'Unknown' even where active Evidence metadata supplies an organization (for example OpenAI, AWS, Anthropic, Google, CISA, Varonis / Microsoft); this is a visible reference-quality/attribution limitation, recorded as a nonblocking WARNING rather than a factual misstatement because titles and exact URLs remain traceable.",
+      "evidence_locations": [
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/packages[*]/blocks[*]",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/bibliography",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/final_summary"
+      ]
+    },
+    {
+      "check_id": "RISK_CASE_RECHECK",
+      "status": "PASS",
+      "detail": "Rechecked the reported B1/B2 defects and the main risk cases against active accepted data. p5-ports-pike now says '2028年の800MW', matching c026 limitation-1 ('first 800MW 2028', plans/coverage not completed facts); the unsupported '初頭' is gone. p2-bullet-arxiv18389 now states that robustness rankings on one scaffold/benchmark do not transfer as-is to another, matching c18389 claim-3 and retaining the author-report hedge. Other risk cases remain bounded: Sol $4/$0.40/$20 per 1M, 20%/33%, through 2026-11-21, separate from July 30 Terra/Luna, with the Sep 3 AWS mirror excluded; Grok 4.6 Aug 12 pre-window and Bedrock distribution-only delta with no Bedrock benchmark; Imagen Vertex June 30 vs Gemini API Aug 17 with unresolved time; DeepSeek secondary tariff detail with no extracted amount; Alibaba table date-only/Alibaba-stated; c066 Aug 26 page and X-observation lead caveats; c002/c022/c039/c045 date-only boundaries; c055 researcher-only CVE/CVSS/CWE, MSRC unconsumed, no observed exploitation; KEV catalog-only/HTML-feed-only limits; ZDR/PSP preview and non-legal-summary limits; Pika unit mixing/follow-up/date-only; OpenRouter press-reported $7-8B excluded; Firefly vendor-framed commercial-safety claim; all four papers author-reported with no independent reproduction. No remaining unsupported factual claim or boundary inversion was found.",
+      "evidence_locations": [
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/packages[4]/blocks[1]/text",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json#/packages[1]/blocks[14]/text",
+        "sources/2026-W34/execution/reader-repair/weekly-input-r3.json#/reader_body/packages[1]/blocks[14]/text",
+        "sources/2026-W34/execution/reader-repair/weekly-input-r3.json#/reader_body/packages[4]/blocks[1]/text",
+        "sources/2026-W34/research/v2/acceptance-revisions/w34-repaired-20261112-r2/request.json#/records",
+        "notes/rephase-1-reader-repair-20261223/independent-w34-r3-input-review.md"
+      ]
+    }
+  ],
+  "decision": "PASS",
+  "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent pre-TeX semantic/editorial reviewer)",
+  "reviewed_at": "2026-12-25T18:01:10Z",
+  "recorded_at": "2026-12-25T18:01:10Z",
+  "status": "PASSED",
+  "findings": [
+    {
+      "finding_id": "W34-R3-W01",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "bibliography[0..56].author",
+      "locator": "bibliography[0..56].author",
+      "text_span": "Unknown",
+      "severity": "WARNING",
+      "reason": "Every one of the 57 bibliography rows uses author 'Unknown' even where active accepted Evidence entities carry an organization (for example OpenAI, AWS, Anthropic, Google, CISA, Varonis / Microsoft). The body prose attributes correctly, and titles/URLs remain traceable, so this is a visible reference-quality/attribution limitation rather than a factual misstatement; it is nonblocking.",
+      "proposed_normalization": "Use the accepted entity organization/publisher for primary and supporting rows where available (for example OpenAI, AWS, Anthropic, Google, CISA, Varonis / Microsoft) and retain 'Unknown' only where no author/publisher is established; do not invent personal authors for arXiv papers.",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "W34-R3-W02",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[3].deck",
+      "locator": "packages[3].deck",
+      "text_span": "開発の pace 調整",
+      "severity": "WARNING",
+      "reason": "The P4 deck mixes decorative English 'pace' into Japanese where a natural Japanese equivalent exists; the style guide prefers Japanese when the English is merely decorative. Meaning remains understandable, so this is nonblocking editorial polish.",
+      "proposed_normalization": "開発ペースの調整（または「開発の速度調整」）",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "W34-R3-W03",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[0].blocks[10].text; community.blocks[0].text",
+      "locator": "packages[0].blocks[10].text; community.blocks[0].text",
+      "text_span": "保存されたX観測記録には8月21日17時29分36秒UTCの投稿の記述があるが、これは告知の手掛かりであって、時刻の権威や週内位置づけの確定には使わない（編集上の注意）。",
+      "severity": "WARNING",
+      "reason": "The phrases '保存されたX観測記録', '時刻の権威', and '読者向けリンクとしては採用せず' in the c066 bullet and community note read like saved-record/editorial-pipeline wording rather than ordinary reader prose. They remain comprehensible and do not require hidden pipeline state, so this is a nonblocking style/comprehension note.",
+      "proposed_normalization": "For the bullet: 「告知の手掛かりとして、8月21日17時29分36秒UTCの投稿の記述があるが、これは時刻や内容の裏付け、週内位置づけの確定には使わない（編集上の注意）。」 For the community note: 「X上での告知の手掛かりとして、2026年8月21日17時29分36秒UTCの投稿の記述があるが、本稿ではその投稿を時刻・内容の裏付けや読者向けリンクとしては採用しない（編集上の注意）。」",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "W34-R3-W04",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[4].blocks[4].rows[3].cells[3]",
+      "locator": "packages[4].blocks[4].rows[3].cells[3]",
+      "text_span": "秒・分が混在し比較不能",
+      "severity": "WARNING",
+      "reason": "'比較不能' is stronger than the bound accepted limitation for c020 ('non-normalized units; not independently verified'); the body paragraph correctly says not to compare as-is. This is a nuance/overstatement in a table cell, nonblocking.",
+      "proposed_normalization": "秒・分が混在し、そのままでは単純比較できない",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "W34-R3-W05",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[2].blocks[4].text",
+      "locator": "packages[2].blocks[4].text",
+      "text_span": "クラウドエージェントのセッション",
+      "severity": "INFO",
+      "reason": "The c100 accepted claims describe Copilot CLI/app agentic capabilities and a dedicated code channel; the accepted target wording mentions cloud-agent sessions, and c101 explicitly describes cloud sessions. This is a minor attribution nuance, not a contradiction; nonblocking.",
+      "proposed_normalization": "CopilotのエージェントセッションをSlackの会話や専用コードチャネルに持ち込み",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "W34-R3-W06",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[1].blocks[0].text",
+      "locator": "packages[1].blocks[0].text",
+      "text_span": "本人確認",
+      "severity": "INFO",
+      "reason": "c007 limitation-2 uses 'identity'; '本人確認' is more specific (KYC-like) than the bound wording, though it appears inside a list of implementation details not known beyond the announcement. Nonblocking wording nuance.",
+      "proposed_normalization": "決済・ID（本人確認を含む）・リスク管理・実際の処理の仕組み",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "W34-R3-W07",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "final_summary.paragraphs[0]",
+      "locator": "final_summary.paragraphs[0]",
+      "text_span": "どの支払い方法で",
+      "severity": "INFO",
+      "reason": "The four cited pricing/distribution moves do not themselves discuss payment methods; this is editorial synthesis in the final summary rather than a sourced claim, but the concrete term '支払い方法' is not tied to the named items. Nonblocking editorial note.",
+      "proposed_normalization": "どの地域で、どの契約・利用条件で、どの上限の下で使うか",
+      "disposition": "UNRESOLVED"
+    }
+  ],
+  "summary": "PASS for the exact W34 R3 reader-surface input (SHA256 f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a). Actual Japanese prose, visible fields/labels, decks, tables, bibliography, statement/limitation bindings, and active accepted Evidence/approval were read; B1/B2 are corrected, READER_PIPELINE_INDEPENDENCE holds, and no blocking semantic/editorial issue remains. Seven nonblocking WARNING/INFO wording/reference notes are recorded with proposed normalization; no unresolved BLOCKING finding. This is a pre-TeX semantic/editorial record only, not TeX/PDF/visual/Gate/approval/State acceptance.",
+  "review_sha256": "da3b0d6cd25ecbb8d8b86cae902b38a39052996464b1ba1d210ba180682909dd"
+}

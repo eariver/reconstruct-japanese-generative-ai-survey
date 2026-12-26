@@ -1,0 +1,275 @@
+{
+  "schema": "rephase-1-reader-pdf-visual-diagnostic-v1",
+  "reviewer": {
+    "role": "independent scoped exact PDF diagnostic reviewer",
+    "self_reported_identity": "opencode-go/deepseek-v4.1-flash",
+    "independence": "fresh read-only diagnostic context; no candidate authorship or Gate action",
+    "reviewed_utc": "2026-12-25T20:28:37Z"
+  },
+  "scope": {
+    "authority": "notes/rephase-1-reader-source-20261226/astra-resolution.md §8",
+    "target": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T200324Z/build/main.pdf",
+    "exact_artifact_only": true,
+    "no_git": true,
+    "no_network": true,
+    "no_subagents": true,
+    "no_project_imports": true,
+    "runtime_changes": false,
+    "gate_action": false,
+    "temp_root": "/tmp/opencode/sp-visual-20261226"
+  },
+  "artifact": {
+    "path": ".rephase-1-editorial-runtime/reader-pdf-SP-20261225T200324Z/build/main.pdf",
+    "bytes": 752413,
+    "sha256": "ecb16a0b71f2d86ac4317d35abde8ed4edd6078c956307b0526a8255e78609f1",
+    "pages": 63,
+    "page_size_pt": [595.276, 841.89],
+    "encrypted": false,
+    "pdf_version": "1.7",
+    "producer": "LuaTeX-1.24.0",
+    "creation_date": "D:20261224143619Z",
+    "mod_date": "D:20261224143619Z",
+    "strict_pypdf": {"library": "pypdf 6.16.2", "ok": true, "pages": 63, "encrypted": false},
+    "embedded_fonts": 17,
+    "raster_images": 0,
+    "link_annotations": {
+      "total": 1362,
+      "internal_named": 1027,
+      "uri": 335,
+      "unique_uris": 131,
+      "unresolved_named_destinations": 0
+    }
+  },
+  "binding_checks": {
+    "matches_pdf_operation_v2": true,
+    "pdf_operation_v2_summary": "notes/rephase-1-reader-source-20261226/pdf-operation-v2/summary.json",
+    "pdf_operation_v2_result": "notes/rephase-1-reader-source-20261226/pdf-operation-v2/SP-result.json",
+    "pdf_operation_v2_ci_diagnostics": "notes/rephase-1-reader-source-20261226/pdf-operation-v2/SP-ci-diagnostics.json",
+    "build_main_pdf_sha256_file_matches": true,
+    "build_inputs": {
+      "main.pdf": "ecb16a0b71f2d86ac4317d35abde8ed4edd6078c956307b0526a8255e78609f1",
+      "main.tex": "53311a915007dff69527395ebfa36b986a9007571d6f0a71bd78eed9909c51bd",
+      "references.bib": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080",
+      "jgaisurvey.sty": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec",
+      "main.log": "36e599e8f971a4b3b67b245320dab5d0d5b84caf12826c29b57730deeecd7829"
+    },
+    "source_binding": {
+      "sp_r3_source_root": ".rephase-1-editorial-runtime/reader-source-r3-20261225T182841Z/candidate-work",
+      "r3_main_tex_sha256": "53311a915007dff69527395ebfa36b986a9007571d6f0a71bd78eed9909c51bd",
+      "r3_surface_sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411",
+      "generator_sha256": "3717c4f1c93a8cf1b6fe1f84e56235abbe8f381eda8951a8400dfd99cdf82312",
+      "active_copy_generator_matches": true,
+      "style_template_sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+    }
+  },
+  "method": {
+    "rendering": "PyMuPDF 1.28.2 rendering at 150 dpi for all 63 pages; PIL contact sheets (4x4 covering all pages); 2x2 sheets, top/bottom strips and targeted high-resolution crops (200-400 dpi) read visually",
+    "geometry_extraction": "PyMuPDF text dict/rawdict per page: span bboxes, page bounds, margins, line collisions, font sizes, glyph gaps, links; pypdf strict parse and text extraction",
+    "ci_cross_check": "packet CI json and build/main.log/build/main.bbl/build/main.tex inspected",
+    "exact_limits": [
+      "Contact-sheet coverage of all 63 pages; targeted high-resolution visual inspection of flagged pages and key D093/D151/table/URL/navigation pages, not every glyph of every page at 300 dpi",
+      "Read-only: no TeX regeneration/re-run, no runtime edits, no source edits",
+      "No live URL check, no screen-reader check, no GUI copy-paste check, no PDF/A or accessibility certification",
+      "Copy behavior assessed only through PyMuPDF/pypdf extraction",
+      "Duplicate log warning explanation for one visible overfull line not instrumented without TeX rerun",
+      "No Git commands; no workspace git-state claim",
+      "Semantic/editorial truth remains owned by separate reviews; D093/D151 checks here are visual/extraction cross-checks only"
+    ]
+  },
+  "verdict": "CHANGES_REQUIRED",
+  "visual_acceptance": false,
+  "blockers": [
+    {
+      "id": "B1",
+      "severity": "blocker",
+      "title": "Technical Notes cards leave URL-only or tiny remnants at page tops; two URLs split across pages",
+      "pages": [5, 10, 11, 12, 15, 16, 17, 22, 24, 27, 35, 36, 37, 38, 47, 50, 51, 52, 53, 55],
+      "evidence": {
+        "url_only_page_tops": {
+          "complete_primary_url_lines": [5, 10, 24, 27, 47, 53],
+          "bare_url_fragments": {
+            "50": "ad051997016db3960a90277/README.md (continuation from p.49 ...dba1be0a40aa45a94)",
+            "51": "s/perf_analyzer/genai-perf/README.html (continuation from p.50 .../user-guide/doc)"
+          }
+        },
+        "small_remainders_le_4_lines": {
+          "11": 3,
+          "12": 2,
+          "15": 3,
+          "17": 3,
+          "35": 3,
+          "36": 2,
+          "37": 3,
+          "38": 3,
+          "52": 4,
+          "55": 4
+        },
+        "larger_remainders": {"16": 5, "22": 6},
+        "page36_limitation_final_line": "囲に限る。 + Primary URL",
+        "url_splits_across_pages": ["p.49 -> p.50 DeepSeek-V4.1-Flash model card Primary URL split mid-URL", "p.50 -> p.51 NVIDIA GenAI-Perf Primary URL split mid-URL"]
+      },
+      "checklist_refs": [
+        "A page does not begin with only a URL or a tiny remainder of the preceding Technical Notes card",
+        "A limitation paragraph does not leave only its final line at the top of the next page",
+        "一次資料/URL stay together across page boundaries"
+      ],
+      "visual_or_automation": "visual contact sheets/crops confirmed; line counts from extraction",
+      "correction": "Revise technical-note card pagination/widow-orphan handling in active style/writer so cards do not leave URL-only/final-line/tiny remnants and URLs do not split across pages; allow only natural breaks that preserve substantive content; avoid unbreakable large cards or new whitespace; add page-top assertion/visual regression for URL-only and <=4-line card tails."
+    },
+    {
+      "id": "B2",
+      "severity": "blocker",
+      "title": "Reference URL overfull past right text margin on p.57",
+      "pages": [57],
+      "evidence": {
+        "entry": "[14] Alibaba Qwen Qwen3-Next bibliography URL",
+        "bbox_pt": [71.5, 562.9, 568.4, 576.2],
+        "nominal_text_right_pt": 544.25,
+        "overfull_log_pt": 24.23203,
+        "remaining_to_page_edge_pt": 26.89,
+        "clipped": false,
+        "overlaps_other_text": false,
+        "body_occurrence_p10": "wraps inside card, x<=535.1, not overfull",
+        "ci": {"overfull_hbox_count": 2, "weekly_blocking_count": 2, "special_blocking_count": 0, "layout_finding_count": 2, "log_lines": [1761, 1766], "log_text": "Overfull \\hbox (24.23203pt too wide) in paragraph at lines 1907--1907"}
+      },
+      "visual_or_automation": "automation+visual",
+      "correction": "Enable legal breaks inside the long query/token URL and/or use URL-safe ragged bibliography handling so no URL exceeds the 493.23pt text measure; regenerate and recheck geometry/log/extraction. Do not hand-edit generated main.tex."
+    },
+    {
+      "id": "B3",
+      "severity": "blocker",
+      "title": "Orphaned section 7 heading at bottom of p.38; body/theme table starts p.39",
+      "pages": [38, 39, 32, 33],
+      "evidence": {
+        "p38": "heading 7 '捌きと振り分けを整える' + kicker + deck at y≈566-650; no body/theme table follows; last text bbox bottom≈649.8; blank to text-area bottom≈790.9 =≈141pt; p39 begins with 'Theme at a glance'",
+        "p32_33_related": "section 6 heading+kicker+deck+qualifier at p32 bottom (y≈622-797); Theme table on p33; p32 full, so no large blank",
+        "generator_site": "scripts/survey_longform_generated_v2.py:422 uses \\Needspace{0.24\\textheight}"
+      },
+      "visual_or_automation": "visual+geometry",
+      "correction": "Strengthen chapter-start keep-with-next/Needspace so heading, kicker, deck and theme block/initial narrative remain together; verify p.32/33 and p.38/39."
+    },
+    {
+      "id": "B4",
+      "severity": "blocker",
+      "title": "Large whitespace on final body pages p.55 and p.56",
+      "pages": [55, 56, 57],
+      "evidence": {
+        "p55_last_text_bottom_pt": 586.5,
+        "p55_blank_to_text_area_bottom_pt": 204.4,
+        "p55_blank_fraction_page_height": 0.243,
+        "p56_last_text_bottom_pt": 389.5,
+        "p56_blank_to_text_area_bottom_pt": 401.4,
+        "p56_blank_fraction_page_height": 0.477,
+        "causes_source": ["scripts/survey_longform_generated_v2.py:556 \\Needspace{0.28\\textheight} before summary", "scripts/survey_longform_generated_v2.py:566 \\clearpage before onecolumn printbibliography"],
+        "note": "blank measured from last text bbox to nominal text-area bottom y≈790.87; tcolorbox border extends slightly lower"
+      },
+      "visual_or_automation": "geometry+visual",
+      "correction": "Rebalance summary Needspace and pre-bibliography page break while preserving one-column References; verify no large structural whitespace on pp.55-57."
+    },
+    {
+      "id": "B5",
+      "severity": "blocker",
+      "title": "Reference URLs rendered with visible inserted spaces from stretched break glue",
+      "pages": [57, 58, 59, 62, 63],
+      "evidence": {
+        "clearly_spaced_entries": {
+          "p57_[6]": "https : / /",
+          "p58_[26]": "https : / / github . com /",
+          "p59_[47]": "https : / / arxiv . org / abs / 2310 . 06825",
+          "p59_[53]": "https : / / arxiv . org / abs / 2602 . 15763",
+          "p62_[127]": "https : / / github . com /",
+          "p63_[130]": "https : / / mlcommons . org /",
+          "p63_[132]": "https : / / github . com / stanford -"
+        },
+        "gap_range_pt": "~1.5-2.5 for seven entries; automated raw-char scan found 35 reference lines with gaps >=0.6pt across pp.57-63",
+        "extraction_effect": "PyMuPDF and pypdf extraction insert spaces inside URLs for affected entries; links remain clickable",
+        "likely_source": "templates/survey/jgaisurvey.sty:54 \\Urlmuskip=0mu plus 1mu\\relax"
+      },
+      "visual_or_automation": "visual+automation",
+      "correction": "Remove positive stretch from URL break glue (e.g. \\Urlmuskip=0mu) and/or use URL-safe bibliography justification; re-render and verify no intra-URL spacing, clean extraction, and no new overfull lines."
+    },
+    {
+      "id": "B6",
+      "severity": "blocker",
+      "title": "First TOC entry/PDF bookmark targets cover p.1 instead of heading p.2",
+      "pages": [2],
+      "evidence": {
+        "printed_toc": "はじめに: 本号の読み方 ... 2",
+        "actual_heading_page": 2,
+        "toc_link_nameddest": "Doc-Start",
+        "toc_link_target_page": 1,
+        "outline_first_entry_page": 1,
+        "other_toc_links_correct": true,
+        "all_named_links_resolve": true,
+        "cause": "\\section* + \\addcontentsline before \\tableofcontents; Doc-Start anchor at document start"
+      },
+      "visual_or_automation": "automation (PDF link/outline extraction)",
+      "correction": "Add a real hyperref anchor at the front-section heading (e.g. \\phantomsection before \\addcontentsline or equivalent bookmark target) so TOC link and outline target p.2."
+    }
+  ],
+  "cross_checks": {
+    "D151": {
+      "pages": [29, 30],
+      "observations": "Both flip-ratio passages present: definition 正解から誤答への変更回数÷誤答から正解への変更回数; 95% CIs 1.21–1.68 (8K) and 0.71–1.05 (6K); no point estimates; no clipping/overlap",
+      "blocking": false
+    },
+    "D093": {
+      "pages": [48, 50, 62],
+      "observations": "p.48 prose 45%未満 (line break between 45%未 and 満) and 70%超; p.50 note intact 45%未満/70%超; matches accepted EFF-D093 below-45%/over-70% statement; p.62 entry [114] title prints literal frontier <45% Pass@1 with correct < glyph; no clipping",
+      "blocking": false,
+      "note": "p.48 compound wrap is a minor typographic observation, not clipping or numeric distortion"
+    },
+    "tables_and_legibility": {
+      "p55_cross_table": "5 columns, 4 rows + header; fits box; no clipping/overlap; 216 spans at 6.97pt (smallest font in PDF, only page with sub-7pt body text); legible at 300dpi zoom but dense/small for print",
+      "illustrations": "0 raster images/illustrations; vector text/boxes/tables only",
+      "blocking": false
+    },
+    "citations": {
+      "undefined_references_or_citations": 0,
+      "citation_links_resolve": true,
+      "wrapping": "citation number lists wrap across lines/columns cleanly; no clipping/overlap observed",
+      "blocking": false
+    },
+    "typography_geometry": {
+      "out_of_mediabox": 0,
+      "line_collisions_gt_3pt": 0,
+      "charset_anomalies": 0,
+      "hanging_punctuation_observation": "Right edge max x≈549.23 (pages 3,12,13,19,28,29,48,49,56; cover 548.74); left min x≈46.04 (pages 7,19); normal jlreq punctuation overhang, inside margins, no box collision/clipping",
+      "blank_pages": 0,
+      "blocking": false
+    },
+    "cover_headers_footers": {
+      "observations": "Cover fits; pp.2–63 consistent header and centered page number (p.63=63); minor cover strapline joins するThematic without space",
+      "blocking": false
+    }
+  },
+  "ci_layout_cross_check": {
+    "summary": {
+      "log_qa_status": "PASS",
+      "undefined_references_or_citations": 0,
+      "missing_character": 0,
+      "underfull_hbox": 0,
+      "overfull_hbox": 2,
+      "special_workflow_log_status": "PASS",
+      "special_blocking_count": 0,
+      "route_blocking_count": 0,
+      "layout_finding_count": 2,
+      "weekly_blocking_count": 2
+    },
+    "overfull_detail": {
+      "log_samples_identical": true,
+      "message": "Overfull \\hbox (24.23203pt too wide) in paragraph at lines 1907--1907",
+      "log_lines": [1761, 1766],
+      "source_lines": "main.tex:1907 is \\printbibliography; URL authored main.tex:272; main.bbl:443,446 has duplicate urlraw/url verb fields",
+      "rendered_occurrences": "one visible overfull line p.57; p.10 body URL cleanly wraps; duplicate log count not matched to a second visible occurrence"
+    }
+  },
+  "recommended_order": [
+    "Fix URL break/stretch handling in style/bibliography (B2, B5), verify p57 [14] and all 131 URLs",
+    "Fix Technical Notes card pagination/URL splitting (B1), chapter keep-with-next (B3), p55-57 page balance (B4) in active writer/style; regenerate reviewed source output",
+    "Fix front-section hyperlink anchor (B6)",
+    "Re-run exact diagnostic PDF and independently re-check all blockers from new bytes; preserve this failed artifact; no hand edits or visual acceptance of this PDF"
+  ],
+  "report_path": "notes/rephase-1-reader-source-20261226/independent-sp-visual.md",
+  "generated_temp_artifacts": "/tmp/opencode/sp-visual-20261226"
+}

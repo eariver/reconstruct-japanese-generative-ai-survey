@@ -1,0 +1,293 @@
+{
+  "checks": {
+    "fixed_steps": [
+      "lualatex -synctex=1 -interaction=nonstopmode -file-line-error -halt-on-error main.tex",
+      "biber main",
+      "lualatex -synctex=1 -interaction=nonstopmode -file-line-error -halt-on-error main.tex",
+      "lualatex -synctex=1 -interaction=nonstopmode -file-line-error -halt-on-error main.tex"
+    ],
+    "helper": {
+      "confirmation_confirmed_utc": "2026-12-25T19:25:13Z",
+      "confirmation_path": "notes/rephase-1-reader-source-20261226/source-operation-v2/independent-confirmation.json",
+      "confirmation_sha256": "f6c6a2a135b85d4c23eab81d2612ffa002ab4b615e30c85f311daf87e890b64a",
+      "loaded_helper_name": "run_supervised",
+      "old_runner_functions_absent": true,
+      "plan_path": "notes/rephase-1-reader-source-20261226/source-operation-v2/plan.json",
+      "plan_sha256": "1f94e2dff6443ad4c6b6a50f73fe04af5a428822c6f3458b900495d6425adbee",
+      "supervisor_path": "notes/rephase-1-reader-source-20261226/source-operation-v2/code/source_supervisor.py",
+      "supervisor_sha256": "ee776428e0bbfa20e01fdaf6ac2338a599ae2819cda6a8c400d5b4f9f6c76f66",
+      "v5_block_pins": {
+        "PrepError": "13e0635335c13d5dfc99245883c2e6146da90c920d7eccc07432dac4bf379f96",
+        "_observe_group_after_reap": "45d3937e9f8816b45d89fe872d625ed024d99ac11b3213a2fb1dfdabc34ff797",
+        "_observe_leader": "ccf46cce644598df0b5649253a91594d4143cf99f9b722c7b36a809d8594b27f",
+        "_proc_group_members": "5e2119c23a28a45b93e4b8d29d97ddf169443efa1d54c838d5d77c6618ef54e3",
+        "_proc_live_members": "e8ef4b35c79a5f4cbb199d836366a577c6e3fce921b75a03e704132feb53dcab",
+        "run_supervised": "d016c4bff4328da3a3cf06c3656d672ed573b08d1be089fa2c80bcd476bd083e",
+        "s256_file": "1ad5b51d93ca3b6e97275d987a958104a2408ddb87fe18724d5f694f968bbdd0",
+        "utc": "998daeed48de9ebad96104713ab9a26b62528115d94e6a9726216631473736a7",
+        "write_json_replace": "ded3c6c66943e1ed851dc283d90272ece1f88e9c99200994bb67588dbc69bcb5",
+        "write_json_x": "ba63268b80eb5f5bbb9f2b8163c9fc21e2c3341dfe508e650162161398fb220d"
+      },
+      "v5_blocks_verified": true
+    },
+    "inputs": {
+      "inputs": [
+        {
+          "bytes": 215207,
+          "mode": "0o644",
+          "name": "main.tex",
+          "nlink": 1,
+          "rel": "surveys/special/efficient-llm-2026/main.tex",
+          "role": "primary",
+          "sha256": "53311a915007dff69527395ebfa36b986a9007571d6f0a71bd78eed9909c51bd"
+        },
+        {
+          "bytes": 28702,
+          "mode": "0o644",
+          "name": "references.bib",
+          "nlink": 1,
+          "rel": "surveys/special/efficient-llm-2026/references.bib",
+          "role": "bibliography",
+          "sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080"
+        },
+        {
+          "bytes": 6569,
+          "mode": "0o644",
+          "name": "jgaisurvey.sty",
+          "nlink": 1,
+          "rel": "surveys/special/efficient-llm-2026/jgaisurvey.sty",
+          "role": "style",
+          "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+        }
+      ],
+      "safety_scan": {
+        "bibliography_field_counts": {
+          "author": 132,
+          "title": 132,
+          "url": 132,
+          "urldate": 132
+        },
+        "bibliography_safe_tex_escape_count": 9,
+        "bibliography_unexpected_url_schemes": 0,
+        "bibliography_unsafe_commands": 0,
+        "bibliography_url_count": 132,
+        "external_resource_commands": 0,
+        "main_tex_forbidden_command_hits": {},
+        "main_tex_structure_counts": {
+          "addbibresource_references": 1,
+          "begin_document": 1,
+          "documentclass_jlreq": 1,
+          "end_document": 1,
+          "printbibliography": 1,
+          "usepackage_jgaisurvey": 1
+        },
+        "main_tex_url_command_count": 132,
+        "note": "url and url fields are textual data only; no file/image/input or shell-escape commands present",
+        "style_matches_template": true,
+        "style_sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec",
+        "unsafe_commands": 0
+      },
+      "style_template": {
+        "bytes": 6569,
+        "rel": "templates/survey/jgaisurvey.sty",
+        "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+      },
+      "survey_root_entries": [
+        "jgaisurvey.sty",
+        "main.tex",
+        "references.bib"
+      ],
+      "survey_root_rel": "surveys/special/efficient-llm-2026"
+    },
+    "issue_id": "SP-efficient-llm-2026",
+    "profile": "LONGFORM_SPECIAL",
+    "route": "SP",
+    "route_name": "LONGFORM_GENERATED_V1",
+    "source_operation": {
+      "outputs": {
+        "bibliography": {
+          "path": "surveys/special/efficient-llm-2026/references.bib",
+          "sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080"
+        },
+        "primary": {
+          "path": "surveys/special/efficient-llm-2026/main.tex",
+          "sha256": "53311a915007dff69527395ebfa36b986a9007571d6f0a71bd78eed9909c51bd"
+        },
+        "style": {
+          "path": "surveys/special/efficient-llm-2026/jgaisurvey.sty",
+          "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+        }
+      },
+      "readback_post_path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/SP-receipt-readback-post.json",
+      "readback_post_sha256": "6c5f1aca795f9cfbc233a125d6ce1c7e82667b2ad4df4af5a3bce344ee17fb5d",
+      "readback_stdout_path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/SP-receipt-readback.stdout.log",
+      "readback_stdout_sha256": "4189ccc05bceb530cb0dbd3371bb5ed08f5d34292dab7c976ed50f46f65f8fc5",
+      "receipt_file_sha256": "7d352573a68ed261eb2d0e94400a121879b3a22cdc8f1d9b5c2e62a91440717d",
+      "receipt_path": "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+      "receipt_sha256": "89f374ac8ae73e96a0a273fc776aef3e17e34773fe657b42e551818c33655b09",
+      "review_file_sha256": "b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1",
+      "review_path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+      "run_evidence_path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/run-evidence.json",
+      "run_evidence_sha256": "5433b0e11af42d2e85dc4d5a436a35a4eb5e03e9f4cf41159c374499b7206680",
+      "run_status": "SOURCE_SEQUENCE_PASS",
+      "surface_path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "surface_sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411",
+      "verified_preserved_pin_count": 17,
+      "verified_preserved_pins": {
+        "git_only_inventory": {
+          "bytes": 12008,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "review-data-retained/git-only-retained-inventory-20261204T013614Z.json",
+          "sha256": "e97f2b83a92b144e9564f4ac31b0c1774e731773f4dabdba4fb7de0e2d02d755"
+        },
+        "review-data-retained/human-decisions/architecture-approval-20261205.md": {
+          "bytes": 2037,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "review-data-retained/human-decisions/architecture-approval-20261205.md",
+          "sha256": "be9672a2b1e6a2ecce10e17fa3f5a9f891bd97d69e76ec0e49ba2170d8ac9423"
+        },
+        "sources/2026-W34/gates/architecture-approval.json": {
+          "bytes": 674,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/2026-W34/gates/architecture-approval.json",
+          "sha256": "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065"
+        },
+        "sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json": {
+          "bytes": 6784,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
+          "sha256": "a7c9b63170e97226b02206e97f264f6e46c718cbdf3c37a7c9ab22f5c5d85d04"
+        },
+        "sources/2026-W34/production-profile.json": {
+          "bytes": 2371,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/2026-W34/production-profile.json",
+          "sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1"
+        },
+        "sources/2026-W34/production-state.json": {
+          "bytes": 5467,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/2026-W34/production-state.json",
+          "sha256": "9c105141b584e8d988273452f8ef8e4da82ae4820ddea47e50f88e96aa21fcab"
+        },
+        "sources/SP-efficient-llm-2026/gates/architecture-approval.json": {
+          "bytes": 700,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/SP-efficient-llm-2026/gates/architecture-approval.json",
+          "sha256": "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54"
+        },
+        "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json": {
+          "bytes": 8859,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
+          "sha256": "90f10ffab9843d4c8f970ee2f5586282bb34cfaef96ea141c53b37ff1844961c"
+        },
+        "sources/SP-efficient-llm-2026/production-profile.json": {
+          "bytes": 13748,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/SP-efficient-llm-2026/production-profile.json",
+          "sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+        },
+        "sources/SP-efficient-llm-2026/production-state.json": {
+          "bytes": 5623,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/SP-efficient-llm-2026/production-state.json",
+          "sha256": "6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed"
+        },
+        "sp_input": {
+          "bytes": 224133,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/SP-efficient-llm-2026/execution/reader-repair/longform-input-r3.json",
+          "sha256": "647c6e6125269a47e503d9397235188cb529b626274217b7f91a87ad176899aa"
+        },
+        "sp_review": {
+          "bytes": 24467,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+          "sha256": "b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1"
+        },
+        "sp_surface": {
+          "bytes": 256796,
+          "mode": "0o644",
+          "nlink": 1,
+          "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+          "sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+        },
+        "style_template": {
+          "bytes": 6569,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "templates/survey/jgaisurvey.sty",
+          "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec"
+        },
+        "w34_input": {
+          "bytes": 103352,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/2026-W34/execution/reader-repair/weekly-input-r3.json",
+          "sha256": "e4c8d970c12f4f5684da86967fd17b2af3521c0fc66739601b3c97b5039266e6"
+        },
+        "w34_review": {
+          "bytes": 20769,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+          "sha256": "f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195"
+        },
+        "w34_surface": {
+          "bytes": 101135,
+          "mode": "0o664",
+          "nlink": 1,
+          "rel": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+          "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+        }
+      }
+    },
+    "timestamp": {
+      "source_date_epoch": 1798122979,
+      "source_epoch_readme": "notes/rephase-1-reader-repair-20261223/source-epoch/README.md",
+      "tool_timestamp_utc": "2026-12-24T14:36:19Z"
+    },
+    "toolchain": {
+      "biber": {
+        "bytes": 32761927,
+        "path": "/home/eariver/.TinyTeX/bin/x86_64-linux/biber",
+        "real_path": "/home/eariver/.TinyTeX/bin/x86_64-linux/biber",
+        "sha256": "adf9711f130e0b720a30e7de974c16e19c1e1b9ec2cf2ac4a0b213ca97047912"
+      },
+      "lualatex": {
+        "invocation_path": "/home/eariver/.TinyTeX/bin/x86_64-linux/lualatex",
+        "link_target": "luahbtex",
+        "lstat_symlink": true,
+        "real_bytes": 9515512,
+        "real_path": "/home/eariver/.TinyTeX/bin/x86_64-linux/luahbtex",
+        "real_sha256": "9d7a1a55bb2503181d71ada62a6ef78303acdd9d99910ea8da33b059e89c8a8a"
+      },
+      "lualatex_format": {
+        "bytes": 6858173,
+        "path": "/home/eariver/.TinyTeX/texmf-var/web2c/luahbtex/lualatex.fmt",
+        "sha256": "26a6f9ac10479b56f97d0b12f9d276060bf3543682151462c35069db87cc6877"
+      },
+      "release_line": "TeX Live (https://tug.org/texlive) version 2026",
+      "tinytex_root": "/home/eariver/.TinyTeX"
+    }
+  },
+  "checks_digest": "df7eb46597e98f7c7d64a3974c1642f86df9bae805d5f191142f37ebccaca37d",
+  "route": "SP",
+  "runtime": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-pdf-SP-20261225T194700Z",
+  "schema": "rephase-1-reader-pdf-data-preflight-v1",
+  "status": "DATA_PASS",
+  "utc": "2026-12-25T19:47:00Z"
+}
