@@ -1,0 +1,79 @@
+{
+  "issue_id": "SP-efficient-llm-2026",
+  "review_kind": "VISUAL",
+  "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh author-independent post-render VISUAL reviewer)",
+  "reviewed_at": "2026-12-26T14:09:54Z",
+  "manuscript_sha256": "1561b7a1c4e128607cc5634fe2f1a815dfeb1597619fb0558219a05d3044100e",
+  "pdf_sha256": "347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93",
+  "page_count": 65,
+  "decision": "PASS",
+  "checks": [
+    {
+      "check_id": "EXACT_PDF_VISUAL_REVIEW",
+      "status": "PASS",
+      "detail": "Fresh offline PyMuPDF 1.28.2 renders (all 65 pages sequentially at 130 dpi plus salient detailed crops at 200-260 dpi) of the exact installed PDF (748,333 bytes; A4 595.276 x 841.890 pt; PDF 1.7/LuaLaTeX) were visually inspected against the reader-manuscript-v2.json file (20,387 bytes; file SHA256 1561b7a1...; internal manifest_sha256 804ffdf4...), actual main.tex (251,038 bytes; SHA256 be39d518...) and style. Cover p1 shows title 'Japanese Generative AI Technical Survey Special', issue 'SP-efficient-llm-2026', 'Thematic history / as of 2026-09-21 16:10:00 UTC', headline/deck/anchors and bottom Editorial cutoff/Repository/Build table and strapline; p2 has heading 'はじめに: 本号の読み方', lede, purple 'Scope / attribution boundary' box and 目次; p2-65 carry consistent running headers ('Japanese Generative AI Technical Survey Special' / 'SP-efficient-llm-2026'), rule and centered page numbers 2-65. All 11 numbered section openings are present at pp.3,5,13,19,29,34,40,47,49,58,58 with blue kickers, decks, 9 blue 'Theme at a glance' full-width boxes, 9 full-width purple 'Claim boundary' boxes, 9 full-width 'Transition timeline' lists, 130 'Source-backed Technical Notes' cards (130 Chronology / Technical points / Primary URL blocks, with extra 関連 URL rows where present), p58 4x4 'Cross-family comparison' table, pp.58-59 Section 11 three-paragraph Issue Synthesis and pp.59-65 one-column References [1]-[132]. Visual inspection found no overlap, clipping, missing glyph/tofu, broken frame, stray ink or out-of-page content; 17 subset-embedded fonts; 1,301 link annotations (1,027 named citation/TOC links + 274 URI rects covering 131 unique URLs) all resolve to valid targets; 12 level-1 PDF bookmarks match the 12 TOC entries (pp.2,3,5,13,19,29,34,40,47,49,58,58). Nonblocking limitations are recorded under the focused checks: citations may break across lines (common in dense cards and tables), several Technical Notes pages leave 131-183 pt bottom space before a next-page card, and final reference page p65 is a natural tail. No blocking visual/fidelity defect was found; all visible blocks match the manuscript/surface contents and actual page locations.",
+      "evidence_locations": [
+        "surveys/special/efficient-llm-2026/main.pdf p.1 cover and all 65 pages inspected sequentially",
+        "surveys/special/efficient-llm-2026/main.pdf p.2 frontmatter, Scope box and 目次; pp.3-59 Sections 1-11 body",
+        "surveys/special/efficient-llm-2026/main.pdf p.58 Cross-family comparison table and Section 11 opening",
+        "surveys/special/efficient-llm-2026/main.pdf pp.59-65 References / Source Notes [1]-[132]",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "surveys/special/efficient-llm-2026/jgaisurvey.sty"
+      ]
+    },
+    {
+      "check_id": "LONGFORM_MIXED_LAYOUT",
+      "status": "PASS",
+      "detail": "Visual layout markers verified on all rendered pages of the exact PDF. Wide surfaces are full text measure (~493 pt; frames x=51.0-544.3 pt inside A4 18 mm margins): all 9 Theme at a glance boxes (pp.3,5,13,19,29,34,40,47,49), all 9 Claim boundary boxes (pp.4,7,14,21,30,36,42,48,51), all 9 Transition timelines (pp.4,7,14,21,30,35,42,47,51), all Source-backed Technical Notes headings and full-width cards (pp.4-18,21-28,31-39,42-46,48-57), and the p58 Cross-family comparison table (5 columns, all cells inside borders, readable small type, no clipped column). Narrative prose is balanced two-column body on pp.3,6,13-14,19-21,29-30,34-36,40-42,47-48,50-51,58-59: left text block x=51.0-~288 pt, right block x=307.6-~544 pt with ~19.9 pt gutter; both columns start/stop balanced at page ends (for example p3 both narrative columns end together; p4 narrative bottoms ~301 and ~307 pt; p35 bottoms ~514 and ~533 pt; p58 synthesis columns extend evenly into p59) and no column is frozen mid-page by a global mode switch. No two-column narrative overlaps a full-width box; p58 table spans full width before Section 11's two-column synthesis begins below. References pp.59-65 are one column across the full measure with hanging-indent entries [1]-[132], no multi-column reference layout. Headings/kickers/decks, frontmatter scope box and TOC p2 are full width. Layout markers: reader-layout:wide-surfaces-full-width; reader-layout:references-one-column; reader-layout:balanced-two-column-narrative.",
+      "evidence_locations": [
+        "reader-layout:wide-surfaces-full-width",
+        "reader-layout:references-one-column",
+        "reader-layout:balanced-two-column-narrative",
+        "surveys/special/efficient-llm-2026/main.pdf pp.3,4,5,7,13,14,19,21,29,30,34,36,40,42,47,48,51,58,59 full-width boxes/tables and two-column narrative",
+        "surveys/special/efficient-llm-2026/main.pdf p.58 Cross-family comparison table (full-width x=51-544 pt) and pp.58-59 Section 11 two-column synthesis",
+        "surveys/special/efficient-llm-2026/main.pdf pp.59-65 References / Source Notes single column",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "surveys/special/efficient-llm-2026/jgaisurvey.sty",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json"
+      ]
+    },
+    {
+      "check_id": "LONGFORM_PAGE_BALANCE",
+      "status": "PASS",
+      "detail": "All 65 pages inspected for blank pages, isolated small boxes, frozen columns and large structural whitespace. No blank, missing or duplicate page; no isolated small box alone on a page; every full-width box/card page contains substantive content (e.g. p4 timeline+narrative+claim+one full Technical Note card; p9/p15/p24 three cards; p42 timeline+narrative+claim+one card). Narrative two-column regions balance at their lower edges; full-width surfaces flow continuously into following blocks without a clearpage/mode-switch hole. Page count 65 is within the approved target 60/max 75. Recorded nonblocking balance limitations: several technical-note pages end with unused bottom space when the next card's unbreakable head moved to the next page: p4 ~173 pt, p9 ~166 pt, p12 ~149 pt, p15 ~183 pt, p24 ~149 pt, p42 ~131 pt (approx. 18-25% of the ~744 pt body height); p2 TOC has a natural ~174 pt lower margin and p65 final references page has a natural ~441 pt tail after [124]-[132] (9 entries). These gaps are keep-together/end-of-document whitespace, not accidental blank pages, isolated-box pages or frozen-column transitions; no page padding or structural blank was found.",
+      "evidence_locations": [
+        "surveys/special/efficient-llm-2026/main.pdf pp.4,9,12,15,24,42 Technical Note pages with recorded bottom whitespace",
+        "surveys/special/efficient-llm-2026/main.pdf p.2 目次 and p.65 final references tail [124]-[132]",
+        "surveys/special/efficient-llm-2026/main.pdf all 65 pages (no blank page or isolated small box)",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json"
+      ]
+    },
+    {
+      "check_id": "TECHNICAL_NOTES_TAIL_NEEDSPACE",
+      "status": "PASS",
+      "detail": "Inspected all 130 Source-backed Technical Notes cards across pp.4-18,21-28,31-39,42-46,48-57 and every page top/bottom. Tail block (Limitation/attribution + Primary URL, plus 関連 URL where present) stays compact and inside its card; no page begins with only a URL or a tiny card tail. Cards break at the macro seam on 8 page transitions: p11→p12, p16→p17, p27→p28, p33→p34, p37→p38, p48→p49, p52→p53 and p53→p54; each continuation page begins with a substantive remaining bullet plus limitation and URL(s), rendered inside a cleanly bordered continuation card (verified at top strips for pp.12,17,28,34,38,49,53,54), not an orphan URL or one-line fragment. First-page card fragments before breaks contain title bar, chronology, Technical points and at least one full bullet; no card title/chronology is stranded alone. No multiline URL overflow/clipping was seen (long URLs wrap within card, e.g. pp.10,53,61-64), no overlap with running header/footer, and no whole-card forced samepage or aggressive Needspace inside multicols was observed. Some pages leave bottom whitespace before moving the next card intact (recorded under LONGFORM_PAGE_BALANCE), but no tiny/tail-only page start occurs.",
+      "evidence_locations": [
+        "surveys/special/efficient-llm-2026/main.pdf pp.4-18,21-28,31-39,42-46,48-57 Technical Notes cards (130 cards)",
+        "surveys/special/efficient-llm-2026/main.pdf continuation page starts pp.12,17,28,34,38,49,53,54 from breaks p11-12,p16-17,p27-28,p33-34,p37-38,p48-49,p52-53,p53-54",
+        "surveys/special/efficient-llm-2026/main.pdf p.10 Qwen3-Next long URL wrap and p.53 SWE-Bench Pro Primary/関連 URL rows",
+        "surveys/special/efficient-llm-2026/main.pdf p.31 Technical Notes heading and pp.48,52 split-card first halves",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "surveys/special/efficient-llm-2026/jgaisurvey.sty"
+      ]
+    },
+    {
+      "check_id": "TOC_HIERARCHY",
+      "status": "PASS",
+      "detail": "p2 目次 presents a clean top-level hierarchy: unnumbered 'はじめに: 本号の読み方' followed by numbered entries 1-11 with titles and right-aligned page numbers (2; 3,5,13,19,29,34,40,47,49,58,58). Dot leaders are continuous and aligned; intro/numbers/titles columns are consistent; two-digit 10/11 align in the number column; there is no overlap, crowding, clipped title or ambiguous nesting. All 12 rows are clickable named links; their resolved destination pages and heading positions match the printed numbers and actual section headings (intro p2; Sections 1-11 on pp.3,5,13,19,29,34,40,47,49,58,58), and the PDF bookmark outline contains the same 12 level-1 entries in the same order. Subsections are intentionally starred and not listed, so the TOC is not cluttered; no missing/extra TOC entry or wrong leaf-page number was found. PASS.",
+      "evidence_locations": [
+        "surveys/special/efficient-llm-2026/main.pdf p.2 目次 entries (y~424-623 pt) with 12 named links",
+        "surveys/special/efficient-llm-2026/main.pdf headings p.2 はじめに, p.3 Section 1, p.5 Section 2, p.13 Section 3, p.19 Section 4, p.29 Section 5, p.34 Section 6, p.40 Section 7, p.47 Section 8, p.49 Section 9, p.58 Sections 10-11",
+        "surveys/special/efficient-llm-2026/main.pdf PDF outline 12 level-1 bookmarks",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json"
+      ]
+    }
+  ]
+}

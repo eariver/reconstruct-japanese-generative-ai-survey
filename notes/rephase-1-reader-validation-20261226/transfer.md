@@ -1,0 +1,30 @@
+# Reader layout PDF transfer — 2026-12-26
+
+**Verdict: `TRANSFER_PASS`.** Operation `exclusive-transfer-two-pdf-triplets-to-profile-survey-roots`, authorization `notes/rephase-1-reader-validation-20261226/astra-resolution.md` §1.
+
+## Preflight and identity
+- Active candidate pre inventory: worktree 12376 files / 282 dirs / 351454728 B, inventory `3602513b3e7a4b34ac9108edc12a710e5f26bd60a3993707e6b82e9ebedee99d`, content `2635256f8f65bc444509226ea006ee243d75bf6ce8a8fe6e354f70f021360c9e`, dirs `e4109828a05d15de55558eb245d198813b6ce34410530c65fa6b2ac219a48a68`, nodes `0dfd1a0689abfafa9c77c20f0c1d88739cd5909f3388ecabae2a72cbbefb4f4a`; Git DB 3909 files / 84156384 B, inventory `1ee968847d2db0d0f4d6453779cae1144bfe0946775747e163ca9336b9e0b3bf`, content `e117c2ac07a2327cb81d345fb447382bba0edaa1abd250bc9ef4e237d0e5b162`, dirs `79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933`, nodes `39a571263cc18e43e4312f151fde8c4cd56d4b58f92abc73416fe297f710491d`; index `7ecf629611a7bc27ae9d7e6a282b0930fc85382328e33daf5a83e8ea40edd54a` 2658670 B mode 0o664 nlink 1.
+- Matches `weekly-02/run-weekly-02/run-evidence.json` final_state_hashes and `independent-delivery-machine.json` active candidate: worktree/Git/index all `true`.
+- Pins: 17/17 source + 22/22 weekly preserved pins; expected782 782/782 active rows; receipts SP `4a6d81f6e6f140d2bbcbcb4676d8af762ff886fe6007ecca613cd45f1b2c7cc9` / W34 `d438423983329d97a7a5db3646e356c1186e30bfb9d3cbae4baede9097e3d65f` with all accepted/authored/closure/output refs verified; States remain DRAFT_COMPLETE (`6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed` / `9c105141b584e8d988273452f8ef8e4da82ae4820ddea47e50f88e96aa21fcab`); guards/hygiene clean.
+
+## Exact built trios and preflight
+- W34 PDF `ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b` (380581 B, 15 pp strict pypdf), log `dc274d308e36d4a7dba395d4f361dd36761c1a653e16a8b83ea6e630ea0828e4` (99109 B), digest `e42277b24f8fb3563eaa508d9155c244081ba44d086f8651019202c9f86fefc9` (75 B); source bytes match active survey root and pdf-operation result.
+- SP PDF `347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93` (748333 B, 65 pp strict pypdf), log `19cc227d211685e065fe10de8bc29b631595cf7934e02d62d465f15ddf0f82cb` (117542 B), digest `8381bd76ba4f24c2f93d8561a07b7f98da0d3f92907a010648ba5396b673b241` (75 B); source bytes match active survey root and pdf-operation result.
+- All six target slots absent before transfer; each survey root contained only the three pre-existing source files.
+
+## Exclusive serial transfer and strict post inventory
+- `surveys/weekly/2026-W34/main.pdf` ← `.rephase-1-editorial-runtime/reader-layout-pdf-W34-20261226T093609Z/build/main.pdf`: 380581 B, `ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b`, mode 0o664 (exclusive O_CREAT|O_EXCL|O_NOFOLLOW readback match).
+- `surveys/weekly/2026-W34/main.log` ← `.rephase-1-editorial-runtime/reader-layout-pdf-W34-20261226T093609Z/build/main.log`: 99109 B, `dc274d308e36d4a7dba395d4f361dd36761c1a653e16a8b83ea6e630ea0828e4`, mode 0o664 (exclusive O_CREAT|O_EXCL|O_NOFOLLOW readback match).
+- `surveys/weekly/2026-W34/main.pdf.sha256` ← `.rephase-1-editorial-runtime/reader-layout-pdf-W34-20261226T093609Z/build/main.pdf.sha256`: 75 B, `e42277b24f8fb3563eaa508d9155c244081ba44d086f8651019202c9f86fefc9`, mode 0o644 (exclusive O_CREAT|O_EXCL|O_NOFOLLOW readback match).
+- `surveys/special/efficient-llm-2026/main.pdf` ← `.rephase-1-editorial-runtime/reader-layout-pdf-SP-20261226T093413Z/build/main.pdf`: 748333 B, `347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93`, mode 0o664 (exclusive O_CREAT|O_EXCL|O_NOFOLLOW readback match).
+- `surveys/special/efficient-llm-2026/main.log` ← `.rephase-1-editorial-runtime/reader-layout-pdf-SP-20261226T093413Z/build/main.log`: 117542 B, `19cc227d211685e065fe10de8bc29b631595cf7934e02d62d465f15ddf0f82cb`, mode 0o664 (exclusive O_CREAT|O_EXCL|O_NOFOLLOW readback match).
+- `surveys/special/efficient-llm-2026/main.pdf.sha256` ← `.rephase-1-editorial-runtime/reader-layout-pdf-SP-20261226T093413Z/build/main.pdf.sha256`: 75 B, `8381bd76ba4f24c2f93d8561a07b7f98da0d3f92907a010648ba5396b673b241`, mode 0o644 (exclusive O_CREAT|O_EXCL|O_NOFOLLOW readback match).
+- Post worktree 12382 files / 282 dirs / 352800443 B, inventory `6983b887d6f8046f7f647765def61b568cd766034b00ae7a1974f1e81c2874ef`, content `3c7753568719ca7bd4035a59f065b78f565fa0b147a36cbc2529b7192e776fca`, nodes `9956368bebc8d9bcde78489ec94d86cdcc47c6c3e80523e70904693356833a01`; reconstructed pre worktree inventory/content/nodes exactly match pre pins (only six files added), zero removals/changed existing files; Git DB and index byte-identical (`1ee968847d2db0d0f4d6453779cae1144bfe0946775747e163ca9336b9e0b3bf` / `7ecf629611a7bc27ae9d7e6a282b0930fc85382328e33daf5a83e8ea40edd54a`); only the two survey-root dirs changed mtime/ctime.
+- Post target readback hashes and strict pypdf pages match: W34 15 pp, SP 65 pp; build trios unchanged; authority pins re-verified.
+
+## Evidence-writer incident
+- The single transfer invocation completed all six exclusive transfers and strict post verification in memory, then its evidence-summary formatter raised `KeyError: 'receipt_self_sha256'` before writing success evidence. Initial failure evidence was preserved as `transfer-initial-failure.json` (`5066` B, `0e4f5c55d7737a62bbdbbd9688a5d7713a80a8ef4cd168a3504047e20bac010c`) and `transfer-initial-failure.md` (`152` B, `4b0491482078ffd1d5272993d5d7739c4d943a3c3978b5fd785d1c475da0637c`); this finalization read the runtime/targets only and performed no transfer retry or runtime write.
+
+Constraints: `nice +10` (observed 0→10), `RLIMIT_AS` 4 GiB soft/hard, `python3 -B`, serial, no Git commands, no project imports, no network, no subagents, no prior scripts, no transfer retries. Stop after evidence finalization; no Gate/stage/State/publication action.
+
+Machine evidence: `notes/rephase-1-reader-validation-20261226/transfer.json` (40856 B, `377b36de8a0138bc55e51a6730049250fcf3777c93db28151106da073e31d034`).

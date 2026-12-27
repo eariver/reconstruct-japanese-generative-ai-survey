@@ -1,0 +1,2602 @@
+{
+  "adapter": {
+    "actions": [
+      "build-reader-surface-gate",
+      "build-review-record",
+      "run-stage-validation"
+    ],
+    "bytes": 31100,
+    "path": "notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py",
+    "post_payload_validator_exercised": true,
+    "routes": [
+      "2026-W34",
+      "SP-efficient-llm-2026"
+    ],
+    "sha256": "ba22f38f88e9927ff6d5a3c9e1cb29159e7b9b1787d63c307e8bacd521729435",
+    "top_level_imports": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "stat",
+      "subprocess",
+      "sys"
+    ]
+  },
+  "baseline_git": {
+    "content_digest": "e117c2ac07a2327cb81d345fb447382bba0edaa1abd250bc9ef4e237d0e5b162",
+    "dirs": 279,
+    "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+    "files": 3909,
+    "index_bytes": 2658670,
+    "index_mode": "0o664",
+    "index_sha256": "7ecf629611a7bc27ae9d7e6a282b0930fc85382328e33daf5a83e8ea40edd54a",
+    "inventory_sha256": "1ee968847d2db0d0f4d6453779cae1144bfe0946775747e163ca9336b9e0b3bf",
+    "nodes_meta_digest": "39a571263cc18e43e4312f151fde8c4cd56d4b58f92abc73416fe297f710491d",
+    "total_bytes": 84156384
+  },
+  "baseline_worktree": {
+    "content_digest": "cc7e481b0f418cf95ebd420a5ede8c4b2c0df41d5408dd731e9a0b72abd67586",
+    "dirs": 283,
+    "dirs_digest": "28bc5bd205295e2fe0671d3de8bf522d36e015dfbdff94ec08915a12f7f6ac35",
+    "files": 12392,
+    "inventory_sha256": "7b375e037ca602ba3c2245b05d0e8c169dd915d4e85e9f94f40d89f391e61aa0",
+    "nodes_meta_digest": "f2780fc2e2cf0120e502c8e98d4142b8e98de6dbd99a7f49632ae1b57c5c2c23",
+    "total_bytes": 353159897
+  },
+  "boundary": "Prepared only; no project execution/action, no State advance, no real review/Gate/stage report, no project import, marker, child, network, Git command or cleanup. Pending independent confirmation and root dispatch.",
+  "build_metadata": {
+    "expected_implementation_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+    "stage_validation_recorded_at": "2026-12-26T14:20:00Z"
+  },
+  "confirmation": {
+    "required_before_execute": true,
+    "required_fields": {
+      "approved_operation": "run-post-build-01",
+      "approved_scope": "SP_THEN_W34_POST_REVIEWS_GATE_STAGE_VALIDATION",
+      "baseline_git_inventory_sha256": "1ee968847d2db0d0f4d6453779cae1144bfe0946775747e163ca9336b9e0b3bf",
+      "baseline_worktree_inventory_sha256": "7b375e037ca602ba3c2245b05d0e8c169dd915d4e85e9f94f40d89f391e61aa0",
+      "confirmed_utc": "<UTC ending Z>",
+      "independent_of_author_and_implementer": true,
+      "plan_sha256": "<sha256 plan.json>",
+      "schema_version": "rephase-1-reader-validation-post-build-confirmation-v1",
+      "supervisor_sha256": "98d936ce1339b891c52c856d27e46848453f9d31a7876e616e33163e024523b7",
+      "verdict": "PASS"
+    },
+    "schema_version": "rephase-1-reader-validation-post-build-confirmation-v1",
+    "status": "PENDING"
+  },
+  "controller": {
+    "bytes": 72929,
+    "path": "notes/rephase-1-reader-validation-20261226/post-build/code/build_planner.py",
+    "sha256": "574151fc324101ffe416ae0ddd3a5154bd6ff5865cfdc56cecc31786cd8f3c34"
+  },
+  "created_utc": "2026-12-26T14:25:59Z",
+  "execution_contract": {
+    "child_form": "python3 -B -c <code>; cwd exactly candidate-work; no shell; adapter via runpy",
+    "current_code_no_patches": true,
+    "data_real_checks_chained_from_exact_previous_post": true,
+    "exclusive_raw_files_per_step": true,
+    "existing_authority_only": true,
+    "independent_timeouts": {
+      "child_umask": "0o002",
+      "per_child_timeout_sec": 1200,
+      "term_grace_sec": 5
+    },
+    "inherited_rlimit_as_bytes": 4294967296,
+    "low_priority_nice": 10,
+    "no_cleanup": true,
+    "no_concurrent_heavy_work": true,
+    "no_direct_state_write": true,
+    "no_real_action_during_preparation": true,
+    "no_retry": true,
+    "no_state_advance": true,
+    "order": [
+      "SP_SEMANTIC_REVIEW",
+      "SP_VISUAL_REVIEW",
+      "SP_READER_SURFACE_GATE",
+      "SP_STAGE_VALIDATION",
+      "W34_SEMANTIC_REVIEW",
+      "W34_VISUAL_REVIEW",
+      "W34_READER_SURFACE_GATE",
+      "W34_STAGE_VALIDATION"
+    ],
+    "owned_child_process_group": true,
+    "per_step_sequence": [
+      "DATA check against exact previous verified post",
+      "exclusive marker",
+      "REAL preflight against same exact previous post",
+      "child python3 -B -c cwd exact candidate",
+      "post delta/DB/stdout/output-json check",
+      "record exact next post"
+    ],
+    "preserve_partial_outputs": true,
+    "pure_stdlib_runner_supervision": "confirmed weekly-02 pinned pure helpers only; old runner not loaded/called"
+  },
+  "expected_outputs": {
+    "new_dirs": [],
+    "new_files": [
+      {
+        "bytes": null,
+        "mode": "0o664",
+        "rel": "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+        "sha256": null,
+        "step": "SP_SEMANTIC_REVIEW"
+      },
+      {
+        "bytes": null,
+        "mode": "0o664",
+        "rel": "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json",
+        "sha256": null,
+        "step": "SP_VISUAL_REVIEW"
+      },
+      {
+        "bytes": null,
+        "mode": "0o664",
+        "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json",
+        "sha256": null,
+        "step": "SP_READER_SURFACE_GATE"
+      },
+      {
+        "bytes": null,
+        "mode": "0o664",
+        "rel": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-postbuild-SP-20261226T142000Z.json",
+        "sha256": null,
+        "step": "SP_STAGE_VALIDATION"
+      },
+      {
+        "bytes": null,
+        "mode": "0o664",
+        "rel": "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+        "sha256": null,
+        "step": "W34_SEMANTIC_REVIEW"
+      },
+      {
+        "bytes": null,
+        "mode": "0o664",
+        "rel": "sources/2026-W34/publication/v2/visual-review-v2.json",
+        "sha256": null,
+        "step": "W34_VISUAL_REVIEW"
+      },
+      {
+        "bytes": null,
+        "mode": "0o664",
+        "rel": "sources/2026-W34/publication/v2/reader-surface-gate-v2.json",
+        "sha256": null,
+        "step": "W34_READER_SURFACE_GATE"
+      },
+      {
+        "bytes": null,
+        "mode": "0o664",
+        "rel": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-postbuild-W34-20261226T142000Z.json",
+        "sha256": null,
+        "step": "W34_STAGE_VALIDATION"
+      }
+    ],
+    "note": "4 post-build steps per issue, SP then W34; 8 new JSON reports/files; no State advance",
+    "steps": 8,
+    "total_new_dirs": 0,
+    "total_new_files": 8
+  },
+  "initial_build_v2_run": {
+    "bytes": 120914,
+    "final_state_matches_baseline": true,
+    "path": "notes/rephase-1-reader-validation-20261226/initial-build-v2/run-initial-build-v2-01/run-evidence.json",
+    "sha256": "d29fd4ad256d6d2f680014c71fe6069c29e0066ec907ab6cc8fa8b50c813cf62",
+    "status": "INITIAL_BUILD_SEQUENCE_PASS"
+  },
+  "marker_and_raw": {
+    "cleanup_allowed": false,
+    "exclusive_markers": [
+      "raw-marker-SP-semantic-review.json",
+      "raw-marker-SP-visual-review.json",
+      "raw-marker-SP-reader-surface-gate.json",
+      "raw-marker-SP-stage-validation.json",
+      "raw-marker-W34-semantic-review.json",
+      "raw-marker-W34-visual-review.json",
+      "raw-marker-W34-reader-surface-gate.json",
+      "raw-marker-W34-stage-validation.json"
+    ],
+    "partials_preserved": true,
+    "raw_files": [
+      {
+        "data": "SP-semantic-review-DATA.json",
+        "failure": "SP-semantic-review-failure.json",
+        "marker": "raw-marker-SP-semantic-review.json",
+        "post": "SP-semantic-review-post.json",
+        "real": "SP-semantic-review-REAL.json",
+        "stderr": "SP-semantic-review.stderr.log",
+        "stdout": "SP-semantic-review.stdout.log",
+        "supervision": "SP-semantic-review-supervision.json"
+      },
+      {
+        "data": "SP-visual-review-DATA.json",
+        "failure": "SP-visual-review-failure.json",
+        "marker": "raw-marker-SP-visual-review.json",
+        "post": "SP-visual-review-post.json",
+        "real": "SP-visual-review-REAL.json",
+        "stderr": "SP-visual-review.stderr.log",
+        "stdout": "SP-visual-review.stdout.log",
+        "supervision": "SP-visual-review-supervision.json"
+      },
+      {
+        "data": "SP-reader-surface-gate-DATA.json",
+        "failure": "SP-reader-surface-gate-failure.json",
+        "marker": "raw-marker-SP-reader-surface-gate.json",
+        "post": "SP-reader-surface-gate-post.json",
+        "real": "SP-reader-surface-gate-REAL.json",
+        "stderr": "SP-reader-surface-gate.stderr.log",
+        "stdout": "SP-reader-surface-gate.stdout.log",
+        "supervision": "SP-reader-surface-gate-supervision.json"
+      },
+      {
+        "data": "SP-stage-validation-DATA.json",
+        "failure": "SP-stage-validation-failure.json",
+        "marker": "raw-marker-SP-stage-validation.json",
+        "post": "SP-stage-validation-post.json",
+        "real": "SP-stage-validation-REAL.json",
+        "stderr": "SP-stage-validation.stderr.log",
+        "stdout": "SP-stage-validation.stdout.log",
+        "supervision": "SP-stage-validation-supervision.json"
+      },
+      {
+        "data": "W34-semantic-review-DATA.json",
+        "failure": "W34-semantic-review-failure.json",
+        "marker": "raw-marker-W34-semantic-review.json",
+        "post": "W34-semantic-review-post.json",
+        "real": "W34-semantic-review-REAL.json",
+        "stderr": "W34-semantic-review.stderr.log",
+        "stdout": "W34-semantic-review.stdout.log",
+        "supervision": "W34-semantic-review-supervision.json"
+      },
+      {
+        "data": "W34-visual-review-DATA.json",
+        "failure": "W34-visual-review-failure.json",
+        "marker": "raw-marker-W34-visual-review.json",
+        "post": "W34-visual-review-post.json",
+        "real": "W34-visual-review-REAL.json",
+        "stderr": "W34-visual-review.stderr.log",
+        "stdout": "W34-visual-review.stdout.log",
+        "supervision": "W34-visual-review-supervision.json"
+      },
+      {
+        "data": "W34-reader-surface-gate-DATA.json",
+        "failure": "W34-reader-surface-gate-failure.json",
+        "marker": "raw-marker-W34-reader-surface-gate.json",
+        "post": "W34-reader-surface-gate-post.json",
+        "real": "W34-reader-surface-gate-REAL.json",
+        "stderr": "W34-reader-surface-gate.stderr.log",
+        "stdout": "W34-reader-surface-gate.stdout.log",
+        "supervision": "W34-reader-surface-gate-supervision.json"
+      },
+      {
+        "data": "W34-stage-validation-DATA.json",
+        "failure": "W34-stage-validation-failure.json",
+        "marker": "raw-marker-W34-stage-validation.json",
+        "post": "W34-stage-validation-post.json",
+        "real": "W34-stage-validation-REAL.json",
+        "stderr": "W34-stage-validation.stderr.log",
+        "stdout": "W34-stage-validation.stdout.log",
+        "supervision": "W34-stage-validation-supervision.json"
+      }
+    ],
+    "refusals": "notes/rephase-1-reader-validation-20261226/post-build/refusals/refusal-<stage>-<stamp>.json",
+    "retry_allowed": false
+  },
+  "marker_checks": {
+    "2026-W34": {
+      "kind": "WEEKLY_MAGAZINE",
+      "note": "WEEKLY_MAGAZINE requires no LONGFORM depth/layout markers",
+      "required_markers_verified": true
+    },
+    "SP-efficient-llm-2026": {
+      "below_target_markers_required": false,
+      "coverage_locations": [
+        "Section 1 — 詰まりの場所を見分ける物差し",
+        "Section 10 — 4系列の設計判断を条件つきで並べる",
+        "Section 2 — 学びを安くし適応を軽くする",
+        "Section 3 — 必要な部分だけ計算する",
+        "Section 4 — 注意と記憶を分け持つ",
+        "Section 5 — 推測で速め試行で整える",
+        "Section 6 — 精度を落とさず軽く持つ",
+        "Section 7 — 捌きと振り分けを整える",
+        "Section 8 — 作らずに済ませる特化",
+        "Section 9 — 旗艦と計り方を整える"
+      ],
+      "final_locations": [
+        "Section 11 — この号の総括"
+      ],
+      "final_package": "p9-capstones-measurement",
+      "kind": "LONGFORM_SPECIAL",
+      "package_markers": [
+        "package:p1-bottleneck",
+        "package:p2-scaling-adaptation",
+        "package:p3-moe",
+        "package:p4-attention-engram",
+        "package:p5-decoding-testtime",
+        "package:p6-precision-local",
+        "package:p7-serving-routing",
+        "package:p8-specialization-jev",
+        "package:p9-capstones-measurement"
+      ],
+      "page_count": 65,
+      "page_target": 60,
+      "required_markers_verified": true,
+      "semantic_architecture_fidelity_markers_present": true,
+      "semantic_final_synthesis_markers_present": true,
+      "semantic_longform_depth_markers_present": true,
+      "visual_mixed_layout_markers": [
+        "reader-layout:balanced-two-column-narrative",
+        "reader-layout:references-one-column",
+        "reader-layout:wide-surfaces-full-width"
+      ],
+      "visual_mixed_layout_markers_present": true
+    }
+  },
+  "operation": "run-post-build-01",
+  "paths": {
+    "adapter": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py",
+    "candidate_work": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+    "initial_build_v2_run": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/initial-build-v2/run-initial-build-v2-01/run-evidence.json",
+    "packet": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226",
+    "plan": "notes/rephase-1-reader-validation-20261226/post-build/plan.json",
+    "post_build": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build",
+    "post_inputs": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post",
+    "supervisor": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_supervisor.py"
+  },
+  "post_inputs": [
+    {
+      "adapter_validator": {
+        "bytes": 31949,
+        "check_count": 9,
+        "check_ids": [
+          "ARCHITECTURE_CONTENT_FIDELITY",
+          "BIBLIOGRAPHY_METADATA",
+          "FINAL_SYNTHESIS_QUALITY",
+          "LONGFORM_TECHNICAL_DEPTH",
+          "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+          "PUBLICATION_BOUNDARY",
+          "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+          "THEMATIC_HISTORICAL_ATTRIBUTION",
+          "THEMATIC_RESEARCH_CLOSURE"
+        ],
+        "decision": "PASS",
+        "issue_id": "SP-efficient-llm-2026",
+        "page_count": 65,
+        "path": "notes/rephase-1-reader-validation-20261226/post/SP-semantic.json",
+        "review_kind": "SEMANTIC_EDITORIAL",
+        "reviewed_at": "2026-12-26T13:51:04Z",
+        "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent post-render SEMANTIC_EDITORIAL reviewer)",
+        "sha256": "21636be53bdd5ee7d53fece40a0102273e31a058424cbd8db2a4044aebc7b3f9",
+        "validator": "validate_post_review_payload"
+      },
+      "check_count": 9,
+      "expected_check_ids": [
+        "ARCHITECTURE_CONTENT_FIDELITY",
+        "BIBLIOGRAPHY_METADATA",
+        "FINAL_SYNTHESIS_QUALITY",
+        "LONGFORM_TECHNICAL_DEPTH",
+        "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+        "PUBLICATION_BOUNDARY",
+        "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+        "THEMATIC_HISTORICAL_ATTRIBUTION",
+        "THEMATIC_RESEARCH_CLOSURE"
+      ],
+      "output_rel": "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+      "packet_bytes": 31949,
+      "packet_path": "notes/rephase-1-reader-validation-20261226/post/SP-semantic.json",
+      "packet_sha256": "21636be53bdd5ee7d53fece40a0102273e31a058424cbd8db2a4044aebc7b3f9",
+      "page_count": 65,
+      "record_output_recorded_at_expected": "2026-12-26T13:51:04Z",
+      "reviewed_at": "2026-12-26T13:51:04Z",
+      "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent post-render SEMANTIC_EDITORIAL reviewer)"
+    },
+    {
+      "adapter_validator": {
+        "bytes": 11203,
+        "check_count": 5,
+        "check_ids": [
+          "EXACT_PDF_VISUAL_REVIEW",
+          "LONGFORM_MIXED_LAYOUT",
+          "LONGFORM_PAGE_BALANCE",
+          "TECHNICAL_NOTES_TAIL_NEEDSPACE",
+          "TOC_HIERARCHY"
+        ],
+        "decision": "PASS",
+        "issue_id": "SP-efficient-llm-2026",
+        "page_count": 65,
+        "path": "notes/rephase-1-reader-validation-20261226/post/SP-visual.json",
+        "review_kind": "VISUAL",
+        "reviewed_at": "2026-12-26T14:09:54Z",
+        "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh author-independent post-render VISUAL reviewer)",
+        "sha256": "0c7bd7a2cbadaa600cac2d84eb05126657f1c29d94b66db8883272e660cbaeb1",
+        "validator": "validate_post_review_payload"
+      },
+      "check_count": 5,
+      "expected_check_ids": [
+        "EXACT_PDF_VISUAL_REVIEW",
+        "LONGFORM_MIXED_LAYOUT",
+        "LONGFORM_PAGE_BALANCE",
+        "TECHNICAL_NOTES_TAIL_NEEDSPACE",
+        "TOC_HIERARCHY"
+      ],
+      "output_rel": "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json",
+      "packet_bytes": 11203,
+      "packet_path": "notes/rephase-1-reader-validation-20261226/post/SP-visual.json",
+      "packet_sha256": "0c7bd7a2cbadaa600cac2d84eb05126657f1c29d94b66db8883272e660cbaeb1",
+      "page_count": 65,
+      "record_output_recorded_at_expected": "2026-12-26T14:09:54Z",
+      "reviewed_at": "2026-12-26T14:09:54Z",
+      "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh author-independent post-render VISUAL reviewer)"
+    },
+    {
+      "adapter_validator": {
+        "bytes": 19793,
+        "check_count": 11,
+        "check_ids": [
+          "ARCHITECTURE_CONTENT_FIDELITY",
+          "BIBLIOGRAPHY_METADATA",
+          "FINAL_SYNTHESIS_QUALITY",
+          "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+          "PUBLICATION_BOUNDARY",
+          "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+          "WEEKLY_CARRY_OVER_DISPOSITION",
+          "WEEKLY_COMMUNITY_MOVEMENT",
+          "WEEKLY_LATE_BREAKING_SINGLE_HOME",
+          "WEEKLY_WATCHLIST_READER_SEMANTICS",
+          "WEEKLY_WHY_THIS_ISSUE"
+        ],
+        "decision": "PASS",
+        "issue_id": "2026-W34",
+        "page_count": 15,
+        "path": "notes/rephase-1-reader-validation-20261226/post/W34-semantic.json",
+        "review_kind": "SEMANTIC_EDITORIAL",
+        "reviewed_at": "2026-12-26T13:34:19Z",
+        "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent post-render SEMANTIC_EDITORIAL reviewer)",
+        "sha256": "903a131d514190c1eb10edf3d3bd7e0f9f0e899dbfe7960a060d2512fd539e83",
+        "validator": "validate_post_review_payload"
+      },
+      "check_count": 11,
+      "expected_check_ids": [
+        "ARCHITECTURE_CONTENT_FIDELITY",
+        "BIBLIOGRAPHY_METADATA",
+        "FINAL_SYNTHESIS_QUALITY",
+        "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+        "PUBLICATION_BOUNDARY",
+        "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+        "WEEKLY_CARRY_OVER_DISPOSITION",
+        "WEEKLY_COMMUNITY_MOVEMENT",
+        "WEEKLY_LATE_BREAKING_SINGLE_HOME",
+        "WEEKLY_WATCHLIST_READER_SEMANTICS",
+        "WEEKLY_WHY_THIS_ISSUE"
+      ],
+      "output_rel": "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+      "packet_bytes": 19793,
+      "packet_path": "notes/rephase-1-reader-validation-20261226/post/W34-semantic.json",
+      "packet_sha256": "903a131d514190c1eb10edf3d3bd7e0f9f0e899dbfe7960a060d2512fd539e83",
+      "page_count": 15,
+      "record_output_recorded_at_expected": "2026-12-26T13:34:19Z",
+      "reviewed_at": "2026-12-26T13:34:19Z",
+      "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent post-render SEMANTIC_EDITORIAL reviewer)"
+    },
+    {
+      "adapter_validator": {
+        "bytes": 5908,
+        "check_count": 2,
+        "check_ids": [
+          "EXACT_PDF_VISUAL_REVIEW",
+          "WEEKLY_RENDERED_PAGE_REVIEW"
+        ],
+        "decision": "PASS",
+        "issue_id": "2026-W34",
+        "page_count": 15,
+        "path": "notes/rephase-1-reader-validation-20261226/post/W34-visual.json",
+        "review_kind": "VISUAL",
+        "reviewed_at": "2026-12-26T14:09:54Z",
+        "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh author-independent post-render VISUAL reviewer)",
+        "sha256": "4b8e42729b5ec0dd242764809e36cd4fe3465c5ddbeb26a01aef849bee385b84",
+        "validator": "validate_post_review_payload"
+      },
+      "check_count": 2,
+      "expected_check_ids": [
+        "EXACT_PDF_VISUAL_REVIEW",
+        "WEEKLY_RENDERED_PAGE_REVIEW"
+      ],
+      "output_rel": "sources/2026-W34/publication/v2/visual-review-v2.json",
+      "packet_bytes": 5908,
+      "packet_path": "notes/rephase-1-reader-validation-20261226/post/W34-visual.json",
+      "packet_sha256": "4b8e42729b5ec0dd242764809e36cd4fe3465c5ddbeb26a01aef849bee385b84",
+      "page_count": 15,
+      "record_output_recorded_at_expected": "2026-12-26T14:09:54Z",
+      "reviewed_at": "2026-12-26T14:09:54Z",
+      "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh author-independent post-render VISUAL reviewer)"
+    }
+  ],
+  "pre_tex_reviews": {
+    "2026-W34": {
+      "bytes": 20769,
+      "gate_expected_recorded_at": "2026-12-25T18:01:10Z",
+      "gate_expected_semantic_authority_recorded_at": "2026-12-25T18:01:10Z",
+      "gate_expected_semantic_authority_reviewed_at": "2026-12-25T18:01:10Z",
+      "path": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+      "recorded_at": "2026-12-25T18:01:10Z",
+      "recorded_at_equals_reviewed_at": true,
+      "review_sha256": "da3b0d6cd25ecbb8d8b86cae902b38a39052996464b1ba1d210ba180682909dd",
+      "reviewed_at": "2026-12-25T18:01:10Z",
+      "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent pre-TeX semantic/editorial reviewer)",
+      "sha256": "f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195",
+      "surface_path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "surface_sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+    },
+    "SP-efficient-llm-2026": {
+      "bytes": 24467,
+      "gate_expected_recorded_at": "2026-12-25T18:58:42Z",
+      "gate_expected_semantic_authority_recorded_at": "2026-12-25T18:58:42Z",
+      "gate_expected_semantic_authority_reviewed_at": "2026-12-25T18:58:42Z",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+      "recorded_at": "2026-12-25T18:58:42Z",
+      "recorded_at_equals_reviewed_at": true,
+      "review_sha256": "24fb55821187c014e5348b2382e2097e4702139de4be3b45c350f0d0c67e1542",
+      "reviewed_at": "2026-12-25T18:58:42Z",
+      "reviewed_by": "opencode-go/deepseek-v4.1-flash (independent formal pre-TeX semantic/editorial reviewer; fresh R3 review)",
+      "sha256": "b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1",
+      "surface_path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "surface_sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+    }
+  },
+  "pre_tex_time_handling": {
+    "2026-W34": {
+      "gate_recorded_at_expected": "2026-12-25T18:01:10Z",
+      "gate_semantic_authority_recorded_at_expected": "2026-12-25T18:01:10Z",
+      "gate_semantic_authority_reviewed_at_expected": "2026-12-25T18:01:10Z",
+      "post_review_to_record_recorded_at": {
+        "SEMANTIC_EDITORIAL": "2026-12-26T13:34:19Z",
+        "VISUAL": "2026-12-26T14:09:54Z"
+      },
+      "pre_tex_recorded_at": "2026-12-25T18:01:10Z",
+      "pre_tex_reviewed_at": "2026-12-25T18:01:10Z",
+      "stage_validation_cli_recorded_at": "2026-12-26T14:20:00Z"
+    },
+    "SP-efficient-llm-2026": {
+      "gate_recorded_at_expected": "2026-12-25T18:58:42Z",
+      "gate_semantic_authority_recorded_at_expected": "2026-12-25T18:58:42Z",
+      "gate_semantic_authority_reviewed_at_expected": "2026-12-25T18:58:42Z",
+      "post_review_to_record_recorded_at": {
+        "SEMANTIC_EDITORIAL": "2026-12-26T13:51:04Z",
+        "VISUAL": "2026-12-26T14:09:54Z"
+      },
+      "pre_tex_recorded_at": "2026-12-25T18:58:42Z",
+      "pre_tex_reviewed_at": "2026-12-25T18:58:42Z",
+      "stage_validation_cli_recorded_at": "2026-12-26T14:20:00Z"
+    }
+  },
+  "preserved_pins": {
+    "sources/2026-W34/architecture-v2.json": {
+      "bytes": 24447,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/architecture-v2.json",
+      "sha256": "9a76294ef05688c11fa6e114e96c98723e47c418522998ce835385c12a595615"
+    },
+    "sources/2026-W34/gates/architecture-approval.json": {
+      "bytes": 674,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/gates/architecture-approval.json",
+      "sha256": "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065"
+    },
+    "sources/2026-W34/production-profile.json": {
+      "bytes": 2371,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/production-profile.json",
+      "sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1"
+    },
+    "sources/2026-W34/production-state.json": {
+      "bytes": 5467,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/production-state.json",
+      "sha256": "9c105141b584e8d988273452f8ef8e4da82ae4820ddea47e50f88e96aa21fcab"
+    },
+    "sources/2026-W34/publication/v2/interactive-semantic-publication-input.json": {
+      "bytes": 103352,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/interactive-semantic-publication-input.json",
+      "sha256": "e4c8d970c12f4f5684da86967fd17b2af3521c0fc66739601b3c97b5039266e6"
+    },
+    "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json": {
+      "bytes": 2729,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+      "sha256": "cde895e877660aabc154fece4a4b3d3163f548e3165dc71a29af88e193ace6b1"
+    },
+    "sources/2026-W34/publication/v2/quality/identifier-preservation.json": {
+      "bytes": 13906,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/quality/identifier-preservation.json",
+      "sha256": "9cf52b3902ce1a8fc62a07f1532c1af91f98c75c90104ad603a5c4d2b203dcb8"
+    },
+    "sources/2026-W34/publication/v2/quality/pdf-preflight.json": {
+      "bytes": 7085,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/quality/pdf-preflight.json",
+      "sha256": "ebe852b3ef4ed4924a0e4c5f2aa96da0b58989cbe5429bcd817547d9cbbcaf6e"
+    },
+    "sources/2026-W34/publication/v2/quality/subject-entity-property-binding.json": {
+      "bytes": 14700,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/quality/subject-entity-property-binding.json",
+      "sha256": "294cd00e09730ebd22a7c2c5b52aee3fae3af102b551ed718384df4dc00586de"
+    },
+    "sources/2026-W34/publication/v2/reader-manuscript-v2.json": {
+      "bytes": 18053,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+      "sha256": "06cea6777da59bf855b2861347e05d9f171e3ee29370c3777f623fbcdd2ba5a7"
+    },
+    "sources/2026-W34/publication/v2/reader-surface-input-v2.json": {
+      "bytes": 101135,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+    },
+    "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json": {
+      "bytes": 20769,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+      "sha256": "f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195"
+    },
+    "sources/2026-W34/publication/v2/validated-source-manifest.json": {
+      "bytes": 171490,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/validated-source-manifest.json",
+      "sha256": "fe6eec1a0f2faea532c30d54a4870a02b77e97328857c30bc9364fef7d7a5b1c"
+    },
+    "sources/SP-efficient-llm-2026/architecture-v2.json": {
+      "bytes": 33219,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/architecture-v2.json",
+      "sha256": "4af84ab37d60145407adf393a519077aeb5debaea33f0f8305fda636a858396c"
+    },
+    "sources/SP-efficient-llm-2026/gates/architecture-approval.json": {
+      "bytes": 700,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/gates/architecture-approval.json",
+      "sha256": "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54"
+    },
+    "sources/SP-efficient-llm-2026/production-profile.json": {
+      "bytes": 13748,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/production-profile.json",
+      "sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+    },
+    "sources/SP-efficient-llm-2026/production-state.json": {
+      "bytes": 5623,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/production-state.json",
+      "sha256": "6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/interactive-semantic-publication-input.json": {
+      "bytes": 224133,
+      "mode": "0o644",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/interactive-semantic-publication-input.json",
+      "sha256": "647c6e6125269a47e503d9397235188cb529b626274217b7f91a87ad176899aa"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json": {
+      "bytes": 3531,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+      "sha256": "6a53599fe88848836e480dac39251d52d8d5c2c8ce4ef4f33c18fd9df20f6a62"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/quality/empty-wrapper-suppression.json": {
+      "bytes": 7787,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/quality/empty-wrapper-suppression.json",
+      "sha256": "a045ac0de54f5d3163d32c60ca05228209b4cc9d79e66753dc65956330a63f54"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/quality/identifier-preservation.json": {
+      "bytes": 24689,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/quality/identifier-preservation.json",
+      "sha256": "4acbf12e155a55a8dc9b8caba50b4ebca5e1b98c98bcde4f71bce738cd47fb4d"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/quality/pdf-preflight.json": {
+      "bytes": 7219,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/quality/pdf-preflight.json",
+      "sha256": "42cc81554c2ee958d18e9e1f9bb8ec31ec8b8a8f3ecf04bf4c05e95f9716e729"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/quality/subject-entity-property-binding.json": {
+      "bytes": 254068,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/quality/subject-entity-property-binding.json",
+      "sha256": "9c1f2fa388db0e3433ac041db9a872c8dcc91670741d01aa15e4d4db77988b1e"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json": {
+      "bytes": 20387,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+      "sha256": "1561b7a1c4e128607cc5634fe2f1a815dfeb1597619fb0558219a05d3044100e"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json": {
+      "bytes": 256796,
+      "mode": "0o644",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json": {
+      "bytes": 24467,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+      "sha256": "b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json": {
+      "bytes": 83597,
+      "mode": "0o644",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+      "sha256": "e3980a5a3a7ea234ab61dbc48da58faa9d8a05e858f460c6062035c800f8ee40"
+    },
+    "surveys/special/efficient-llm-2026/jgaisurvey.sty": {
+      "bytes": 6620,
+      "mode": "0o644",
+      "rel": "surveys/special/efficient-llm-2026/jgaisurvey.sty",
+      "sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11"
+    },
+    "surveys/special/efficient-llm-2026/main.log": {
+      "bytes": 117542,
+      "mode": "0o664",
+      "rel": "surveys/special/efficient-llm-2026/main.log",
+      "sha256": "19cc227d211685e065fe10de8bc29b631595cf7934e02d62d465f15ddf0f82cb"
+    },
+    "surveys/special/efficient-llm-2026/main.pdf": {
+      "bytes": 748333,
+      "mode": "0o664",
+      "rel": "surveys/special/efficient-llm-2026/main.pdf",
+      "sha256": "347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93"
+    },
+    "surveys/special/efficient-llm-2026/main.pdf.sha256": {
+      "bytes": 75,
+      "mode": "0o644",
+      "rel": "surveys/special/efficient-llm-2026/main.pdf.sha256",
+      "sha256": "8381bd76ba4f24c2f93d8561a07b7f98da0d3f92907a010648ba5396b673b241"
+    },
+    "surveys/special/efficient-llm-2026/main.tex": {
+      "bytes": 251038,
+      "mode": "0o644",
+      "rel": "surveys/special/efficient-llm-2026/main.tex",
+      "sha256": "be39d51810c060da3502fa4db4d85ac654ce76f6242177dfb9ca3f86b93680e3"
+    },
+    "surveys/special/efficient-llm-2026/references.bib": {
+      "bytes": 28702,
+      "mode": "0o644",
+      "rel": "surveys/special/efficient-llm-2026/references.bib",
+      "sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080"
+    },
+    "surveys/weekly/2026-W34/jgaisurvey.sty": {
+      "bytes": 6620,
+      "mode": "0o664",
+      "rel": "surveys/weekly/2026-W34/jgaisurvey.sty",
+      "sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11"
+    },
+    "surveys/weekly/2026-W34/main.log": {
+      "bytes": 99109,
+      "mode": "0o664",
+      "rel": "surveys/weekly/2026-W34/main.log",
+      "sha256": "dc274d308e36d4a7dba395d4f361dd36761c1a653e16a8b83ea6e630ea0828e4"
+    },
+    "surveys/weekly/2026-W34/main.pdf": {
+      "bytes": 380581,
+      "mode": "0o664",
+      "rel": "surveys/weekly/2026-W34/main.pdf",
+      "sha256": "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b"
+    },
+    "surveys/weekly/2026-W34/main.pdf.sha256": {
+      "bytes": 75,
+      "mode": "0o644",
+      "rel": "surveys/weekly/2026-W34/main.pdf.sha256",
+      "sha256": "e42277b24f8fb3563eaa508d9155c244081ba44d086f8651019202c9f86fefc9"
+    },
+    "surveys/weekly/2026-W34/main.tex": {
+      "bytes": 54260,
+      "mode": "0o664",
+      "rel": "surveys/weekly/2026-W34/main.tex",
+      "sha256": "72002cab58fab06760848728a64ebbcd959a3ad54f78f781b3913ce7adaf1d19"
+    },
+    "surveys/weekly/2026-W34/references.bib": {
+      "bytes": 12701,
+      "mode": "0o664",
+      "rel": "surveys/weekly/2026-W34/references.bib",
+      "sha256": "c5bdc3f950a73001dd55750541810bb380f009e28c7acd23a513c84919dcab46"
+    }
+  },
+  "route_facts": {
+    "2026-W34": {
+      "architecture_rel": "sources/2026-W34/architecture-v2.json",
+      "artifact_refs": {
+        "publication-pdf": "surveys/weekly/2026-W34/main.pdf",
+        "quality-regression-bundle": "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+        "reader-manuscript": "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+        "reader-surface-gate": "sources/2026-W34/publication/v2/reader-surface-gate-v2.json",
+        "semantic-review": "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+        "validated-source": "surveys/weekly/2026-W34/main.tex",
+        "visual-review": "sources/2026-W34/publication/v2/visual-review-v2.json"
+      },
+      "bundle_pin": [
+        2729,
+        "cde895e877660aabc154fece4a4b3d3163f548e3165dc71a29af88e193ace6b1"
+      ],
+      "bundle_rel": "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+      "gate_derivation_route": "WEEKLY_GENERATED_V2",
+      "gate_derivation_scope": "WEEKLY_MAIN_BIB_STYLE",
+      "gate_rel": "sources/2026-W34/publication/v2/reader-surface-gate-v2.json",
+      "main_pin": [
+        54260,
+        "72002cab58fab06760848728a64ebbcd959a3ad54f78f781b3913ce7adaf1d19"
+      ],
+      "main_rel": "surveys/weekly/2026-W34/main.tex",
+      "manuscript_pin": [
+        18053,
+        "06cea6777da59bf855b2861347e05d9f171e3ee29370c3777f623fbcdd2ba5a7"
+      ],
+      "manuscript_rel": "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+      "pdf_pin": [
+        380581,
+        "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b"
+      ],
+      "pdf_rel": "surveys/weekly/2026-W34/main.pdf",
+      "pre_tex_recorded_at": "2026-12-25T18:01:10Z",
+      "pre_tex_review_pin": [
+        20769,
+        "f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195"
+      ],
+      "pre_tex_review_rel": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+      "pre_tex_review_sha": "da3b0d6cd25ecbb8d8b86cae902b38a39052996464b1ba1d210ba180682909dd",
+      "pre_tex_reviewed_at": "2026-12-25T18:01:10Z",
+      "pre_tex_surface_pin": [
+        101135,
+        "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+      ],
+      "pre_tex_surface_rel": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "profile_pin": [
+        2371,
+        "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1"
+      ],
+      "profile_rel": "sources/2026-W34/production-profile.json",
+      "publication_profile": "WEEKLY_MAGAZINE",
+      "receipt_pin": [
+        171490,
+        "fe6eec1a0f2faea532c30d54a4870a02b77e97328857c30bc9364fef7d7a5b1c"
+      ],
+      "receipt_rel": "sources/2026-W34/publication/v2/validated-source-manifest.json",
+      "research_profile": "WEEKLY",
+      "reviews": {
+        "SEMANTIC_EDITORIAL": {
+          "adapter_validator": {
+            "bytes": 19793,
+            "check_count": 11,
+            "check_ids": [
+              "ARCHITECTURE_CONTENT_FIDELITY",
+              "BIBLIOGRAPHY_METADATA",
+              "FINAL_SYNTHESIS_QUALITY",
+              "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+              "PUBLICATION_BOUNDARY",
+              "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+              "WEEKLY_CARRY_OVER_DISPOSITION",
+              "WEEKLY_COMMUNITY_MOVEMENT",
+              "WEEKLY_LATE_BREAKING_SINGLE_HOME",
+              "WEEKLY_WATCHLIST_READER_SEMANTICS",
+              "WEEKLY_WHY_THIS_ISSUE"
+            ],
+            "decision": "PASS",
+            "issue_id": "2026-W34",
+            "page_count": 15,
+            "path": "notes/rephase-1-reader-validation-20261226/post/W34-semantic.json",
+            "review_kind": "SEMANTIC_EDITORIAL",
+            "reviewed_at": "2026-12-26T13:34:19Z",
+            "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent post-render SEMANTIC_EDITORIAL reviewer)",
+            "sha256": "903a131d514190c1eb10edf3d3bd7e0f9f0e899dbfe7960a060d2512fd539e83",
+            "validator": "validate_post_review_payload"
+          },
+          "check_count": 11,
+          "expected_check_ids": [
+            "ARCHITECTURE_CONTENT_FIDELITY",
+            "BIBLIOGRAPHY_METADATA",
+            "FINAL_SYNTHESIS_QUALITY",
+            "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+            "PUBLICATION_BOUNDARY",
+            "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+            "WEEKLY_CARRY_OVER_DISPOSITION",
+            "WEEKLY_COMMUNITY_MOVEMENT",
+            "WEEKLY_LATE_BREAKING_SINGLE_HOME",
+            "WEEKLY_WATCHLIST_READER_SEMANTICS",
+            "WEEKLY_WHY_THIS_ISSUE"
+          ],
+          "output_rel": "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+          "packet_bytes": 19793,
+          "packet_path": "notes/rephase-1-reader-validation-20261226/post/W34-semantic.json",
+          "packet_sha256": "903a131d514190c1eb10edf3d3bd7e0f9f0e899dbfe7960a060d2512fd539e83",
+          "page_count": 15,
+          "record_output_recorded_at_expected": "2026-12-26T13:34:19Z",
+          "reviewed_at": "2026-12-26T13:34:19Z",
+          "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent post-render SEMANTIC_EDITORIAL reviewer)"
+        },
+        "VISUAL": {
+          "adapter_validator": {
+            "bytes": 5908,
+            "check_count": 2,
+            "check_ids": [
+              "EXACT_PDF_VISUAL_REVIEW",
+              "WEEKLY_RENDERED_PAGE_REVIEW"
+            ],
+            "decision": "PASS",
+            "issue_id": "2026-W34",
+            "page_count": 15,
+            "path": "notes/rephase-1-reader-validation-20261226/post/W34-visual.json",
+            "review_kind": "VISUAL",
+            "reviewed_at": "2026-12-26T14:09:54Z",
+            "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh author-independent post-render VISUAL reviewer)",
+            "sha256": "4b8e42729b5ec0dd242764809e36cd4fe3465c5ddbeb26a01aef849bee385b84",
+            "validator": "validate_post_review_payload"
+          },
+          "check_count": 2,
+          "expected_check_ids": [
+            "EXACT_PDF_VISUAL_REVIEW",
+            "WEEKLY_RENDERED_PAGE_REVIEW"
+          ],
+          "output_rel": "sources/2026-W34/publication/v2/visual-review-v2.json",
+          "packet_bytes": 5908,
+          "packet_path": "notes/rephase-1-reader-validation-20261226/post/W34-visual.json",
+          "packet_sha256": "4b8e42729b5ec0dd242764809e36cd4fe3465c5ddbeb26a01aef849bee385b84",
+          "page_count": 15,
+          "record_output_recorded_at_expected": "2026-12-26T14:09:54Z",
+          "reviewed_at": "2026-12-26T14:09:54Z",
+          "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh author-independent post-render VISUAL reviewer)"
+        }
+      },
+      "short": "W34",
+      "stage_report_rel": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-postbuild-W34-20261226T142000Z.json",
+      "state_pin": [
+        5467,
+        "9c105141b584e8d988273452f8ef8e4da82ae4820ddea47e50f88e96aa21fcab"
+      ],
+      "state_rel": "sources/2026-W34/production-state.json"
+    },
+    "SP-efficient-llm-2026": {
+      "architecture_rel": "sources/SP-efficient-llm-2026/architecture-v2.json",
+      "artifact_refs": {
+        "publication-pdf": "surveys/special/efficient-llm-2026/main.pdf",
+        "quality-regression-bundle": "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+        "reader-manuscript": "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+        "reader-surface-gate": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json",
+        "semantic-review": "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+        "validated-source": "surveys/special/efficient-llm-2026/main.tex",
+        "visual-review": "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json"
+      },
+      "bundle_pin": [
+        3531,
+        "6a53599fe88848836e480dac39251d52d8d5c2c8ce4ef4f33c18fd9df20f6a62"
+      ],
+      "bundle_rel": "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+      "gate_derivation_route": "LONGFORM_GENERATED_V1",
+      "gate_derivation_scope": "LONGFORM_MAIN_BIB_STYLE",
+      "gate_rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json",
+      "main_pin": [
+        251038,
+        "be39d51810c060da3502fa4db4d85ac654ce76f6242177dfb9ca3f86b93680e3"
+      ],
+      "main_rel": "surveys/special/efficient-llm-2026/main.tex",
+      "manuscript_pin": [
+        20387,
+        "1561b7a1c4e128607cc5634fe2f1a815dfeb1597619fb0558219a05d3044100e"
+      ],
+      "manuscript_rel": "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+      "pdf_pin": [
+        748333,
+        "347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93"
+      ],
+      "pdf_rel": "surveys/special/efficient-llm-2026/main.pdf",
+      "pre_tex_recorded_at": "2026-12-25T18:58:42Z",
+      "pre_tex_review_pin": [
+        24467,
+        "b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1"
+      ],
+      "pre_tex_review_rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+      "pre_tex_review_sha": "24fb55821187c014e5348b2382e2097e4702139de4be3b45c350f0d0c67e1542",
+      "pre_tex_reviewed_at": "2026-12-25T18:58:42Z",
+      "pre_tex_surface_pin": [
+        256796,
+        "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+      ],
+      "pre_tex_surface_rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "profile_pin": [
+        13748,
+        "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+      ],
+      "profile_rel": "sources/SP-efficient-llm-2026/production-profile.json",
+      "publication_profile": "LONGFORM_SPECIAL",
+      "receipt_pin": [
+        83597,
+        "e3980a5a3a7ea234ab61dbc48da58faa9d8a05e858f460c6062035c800f8ee40"
+      ],
+      "receipt_rel": "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+      "research_profile": "THEMATIC",
+      "reviews": {
+        "SEMANTIC_EDITORIAL": {
+          "adapter_validator": {
+            "bytes": 31949,
+            "check_count": 9,
+            "check_ids": [
+              "ARCHITECTURE_CONTENT_FIDELITY",
+              "BIBLIOGRAPHY_METADATA",
+              "FINAL_SYNTHESIS_QUALITY",
+              "LONGFORM_TECHNICAL_DEPTH",
+              "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+              "PUBLICATION_BOUNDARY",
+              "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+              "THEMATIC_HISTORICAL_ATTRIBUTION",
+              "THEMATIC_RESEARCH_CLOSURE"
+            ],
+            "decision": "PASS",
+            "issue_id": "SP-efficient-llm-2026",
+            "page_count": 65,
+            "path": "notes/rephase-1-reader-validation-20261226/post/SP-semantic.json",
+            "review_kind": "SEMANTIC_EDITORIAL",
+            "reviewed_at": "2026-12-26T13:51:04Z",
+            "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent post-render SEMANTIC_EDITORIAL reviewer)",
+            "sha256": "21636be53bdd5ee7d53fece40a0102273e31a058424cbd8db2a4044aebc7b3f9",
+            "validator": "validate_post_review_payload"
+          },
+          "check_count": 9,
+          "expected_check_ids": [
+            "ARCHITECTURE_CONTENT_FIDELITY",
+            "BIBLIOGRAPHY_METADATA",
+            "FINAL_SYNTHESIS_QUALITY",
+            "LONGFORM_TECHNICAL_DEPTH",
+            "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+            "PUBLICATION_BOUNDARY",
+            "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+            "THEMATIC_HISTORICAL_ATTRIBUTION",
+            "THEMATIC_RESEARCH_CLOSURE"
+          ],
+          "output_rel": "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+          "packet_bytes": 31949,
+          "packet_path": "notes/rephase-1-reader-validation-20261226/post/SP-semantic.json",
+          "packet_sha256": "21636be53bdd5ee7d53fece40a0102273e31a058424cbd8db2a4044aebc7b3f9",
+          "page_count": 65,
+          "record_output_recorded_at_expected": "2026-12-26T13:51:04Z",
+          "reviewed_at": "2026-12-26T13:51:04Z",
+          "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent post-render SEMANTIC_EDITORIAL reviewer)"
+        },
+        "VISUAL": {
+          "adapter_validator": {
+            "bytes": 11203,
+            "check_count": 5,
+            "check_ids": [
+              "EXACT_PDF_VISUAL_REVIEW",
+              "LONGFORM_MIXED_LAYOUT",
+              "LONGFORM_PAGE_BALANCE",
+              "TECHNICAL_NOTES_TAIL_NEEDSPACE",
+              "TOC_HIERARCHY"
+            ],
+            "decision": "PASS",
+            "issue_id": "SP-efficient-llm-2026",
+            "page_count": 65,
+            "path": "notes/rephase-1-reader-validation-20261226/post/SP-visual.json",
+            "review_kind": "VISUAL",
+            "reviewed_at": "2026-12-26T14:09:54Z",
+            "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh author-independent post-render VISUAL reviewer)",
+            "sha256": "0c7bd7a2cbadaa600cac2d84eb05126657f1c29d94b66db8883272e660cbaeb1",
+            "validator": "validate_post_review_payload"
+          },
+          "check_count": 5,
+          "expected_check_ids": [
+            "EXACT_PDF_VISUAL_REVIEW",
+            "LONGFORM_MIXED_LAYOUT",
+            "LONGFORM_PAGE_BALANCE",
+            "TECHNICAL_NOTES_TAIL_NEEDSPACE",
+            "TOC_HIERARCHY"
+          ],
+          "output_rel": "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json",
+          "packet_bytes": 11203,
+          "packet_path": "notes/rephase-1-reader-validation-20261226/post/SP-visual.json",
+          "packet_sha256": "0c7bd7a2cbadaa600cac2d84eb05126657f1c29d94b66db8883272e660cbaeb1",
+          "page_count": 65,
+          "record_output_recorded_at_expected": "2026-12-26T14:09:54Z",
+          "reviewed_at": "2026-12-26T14:09:54Z",
+          "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh author-independent post-render VISUAL reviewer)"
+        }
+      },
+      "short": "SP",
+      "stage_report_rel": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-postbuild-SP-20261226T142000Z.json",
+      "state_pin": [
+        5623,
+        "6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed"
+      ],
+      "state_rel": "sources/SP-efficient-llm-2026/production-state.json"
+    }
+  },
+  "run_paths": {
+    "expected_run_dir_name": "run-post-build-01",
+    "fresh_only": true,
+    "run_dir_parent": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build",
+    "run_dir_prefix": "run-",
+    "scratch_path": "/tmp/opencode/reader-validation-post-build-01"
+  },
+  "schema": "rephase-1-reader-validation-post-build-v1",
+  "scope": "SP_THEN_W34_POST_REVIEWS_GATE_STAGE_VALIDATION",
+  "source_api_and_cli": {
+    "cli_output_expected": "stdout exact absolute report path + newline; stderr empty; rc0 on success",
+    "files": {
+      "gate": {
+        "bytes": 116372,
+        "path": ".rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work/scripts/survey_reader_surface_gate_v2.py",
+        "sha256": "1fda4ed21405a21fb3d2dc5ff2529cca2d658debb993e8cf37591294ad612923"
+      },
+      "production": {
+        "bytes": 58572,
+        "path": ".rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work/scripts/survey_production_v2.py",
+        "sha256": "cdc6474b3c46e42ba51559562f925a320f2b64aeefaa866602e218d7fc9052ce"
+      },
+      "reader": {
+        "bytes": 51361,
+        "path": ".rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work/scripts/survey_reader_publication_v2.py",
+        "sha256": "2713eec45e55e6126ef8642d0890beacc2fcf56f36831b165f5143ea0212aabc"
+      },
+      "stage": {
+        "bytes": 113110,
+        "path": ".rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work/scripts/survey_stage_validation_v2.py",
+        "sha256": "cd0fa5c8a6a0cf590fe01ce5e067936effef0a995241c5dedb8fd4229bf06c3c"
+      }
+    },
+    "signatures": {
+      "build_reader_surface_gate": {
+        "args": [
+          "repo_root",
+          "manuscript_path",
+          "semantic_review_path"
+        ],
+        "kwonly": [
+          "suppressions_path",
+          "output_path",
+          "evaluated_by",
+          "recorded_at",
+          "state_path"
+        ],
+        "module": "reader",
+        "signature": "repo_root: Path, manuscript_path: Path, semantic_review_path: Path, *, suppressions_path: Path | None=None, output_path: Path | None=None, evaluated_by: str='Core v2 Pre-Publication Reader-Surface Gate', recorded_at: datetime | None=None, state_path: Path | None=None"
+      },
+      "build_review_record": {
+        "args": [
+          "repo_root",
+          "manuscript_path",
+          "pdf_path",
+          "page_count",
+          "review_kind",
+          "checks",
+          "reviewed_by",
+          "recorded_at",
+          "output_path"
+        ],
+        "kwonly": [
+          "renewal_source_proof_ref",
+          "state_path"
+        ],
+        "module": "reader",
+        "signature": "repo_root: Path, manuscript_path: Path, pdf_path: Path, page_count: int, review_kind: str, checks: list[dict[str, Any]], reviewed_by: str, recorded_at: datetime, output_path: Path, *, renewal_source_proof_ref: dict[str, Any] | None=None, state_path: Path | None=None"
+      },
+      "validate_reader_surface_gate": {
+        "args": [
+          "repo_root",
+          "path"
+        ],
+        "kwonly": [
+          "issue_id",
+          "publication_profile",
+          "expected_manuscript_path",
+          "state_path",
+          "expected_proof_ref",
+          "expected_receipt_ref"
+        ],
+        "module": "gate",
+        "signature": "repo_root: Path, path: Path, *, issue_id: str | None=None, publication_profile: str | None=None, expected_manuscript_path: Path | None=None, state_path: Path | None=None, expected_proof_ref: dict[str, Any] | None=None, expected_receipt_ref: dict[str, Any] | None=None"
+      },
+      "validate_review_record": {
+        "args": [
+          "repo_root",
+          "path"
+        ],
+        "kwonly": [
+          "issue_id",
+          "expected_kind",
+          "renewal_source_proof_ref"
+        ],
+        "module": "reader",
+        "signature": "repo_root: Path, path: Path, *, issue_id: str | None=None, expected_kind: str | None=None, renewal_source_proof_ref: dict[str, Any] | None=None"
+      },
+      "validate_stage": {
+        "args": [
+          "repo_root",
+          "cfg",
+          "state_path",
+          "supplied",
+          "output_path",
+          "recorded_at"
+        ],
+        "kwonly": [],
+        "module": "stage",
+        "signature": "repo_root: Path, cfg: dict[str, Any], state_path: Path, supplied: dict[str, Path], output_path: Path, recorded_at: datetime"
+      }
+    },
+    "source_facts": {
+      "build_gate_overwrites_recorded_at_from_pre_tex": true,
+      "build_gate_passes_recorded_at_to_evaluate": true,
+      "gate_self_digest": true,
+      "gate_semantic_recorded_at": true,
+      "gate_semantic_reviewed_at": true,
+      "gate_ts_from_recorded_at": true,
+      "review_record_calls_validator": true,
+      "review_record_recorded_at": true,
+      "review_record_self_digest": true,
+      "stage_cli_args_present": true,
+      "stage_cli_artifact_append": true,
+      "stage_cli_error_code_2": true,
+      "stage_cli_json_error_rc": true,
+      "stage_cli_prints_path": true,
+      "stage_report_check_id": true,
+      "stage_report_from_state": true,
+      "stage_report_impl_from_repo_head": true,
+      "stage_report_recorded_at": true,
+      "stage_report_status": true,
+      "stage_report_to_state": true
+    },
+    "stage_report_expected_contract_keys": [
+      "pipeline_contract_sha256",
+      "pipeline_contract_version",
+      "publication_profile_sha256",
+      "publication_profile_version",
+      "quality_contract_sha256",
+      "quality_contract_version",
+      "research_profile_sha256",
+      "research_profile_version"
+    ],
+    "stage_report_expected_keys": [
+      "artifacts",
+      "check_id",
+      "contract",
+      "from_state",
+      "implementation_commit_sha",
+      "issue_id",
+      "production_profile",
+      "production_state",
+      "recorded_at",
+      "schema_version",
+      "status",
+      "to_state"
+    ]
+  },
+  "status": "PLAN_PREPARED_PENDING_INDEPENDENT_CONFIRMATION_AND_ROOT_DISPATCH",
+  "step_order": [
+    "SP_SEMANTIC_REVIEW",
+    "SP_VISUAL_REVIEW",
+    "SP_READER_SURFACE_GATE",
+    "SP_STAGE_VALIDATION",
+    "W34_SEMANTIC_REVIEW",
+    "W34_VISUAL_REVIEW",
+    "W34_READER_SURFACE_GATE",
+    "W34_STAGE_VALIDATION"
+  ],
+  "steps": [
+    {
+      "action": "build-review-record",
+      "allowed_existing_dir_metadata_change": [
+        "sources/SP-efficient-llm-2026/publication/v2"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'build-review-record', '--route', 'SP-efficient-llm-2026', '--kind', 'semantic']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n"
+        ],
+        "child_umask": "0o002",
+        "code": "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'build-review-record', '--route', 'SP-efficient-llm-2026', '--kind', 'semantic']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n",
+        "code_sha256": "ebcf0c87ce49555b15d2ccf00ddf7b99fedaf8a3095404724d0e280337cb6d8f",
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+        "env_template": {
+          "GIT_ASKPASS": "/bin/false",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_SYSTEM": "/dev/null",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_SSH_COMMAND": "/bin/false",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HOME": "{scratch}/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "{scratch}/iso-tmp",
+          "XDG_CONFIG_HOME": "{scratch}/iso-xdg"
+        },
+        "term_grace_sec": 5,
+        "timeout_sec": 1200
+      },
+      "expected_check_ids": [
+        "ARCHITECTURE_CONTENT_FIDELITY",
+        "BIBLIOGRAPHY_METADATA",
+        "FINAL_SYNTHESIS_QUALITY",
+        "LONGFORM_TECHNICAL_DEPTH",
+        "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+        "PUBLICATION_BOUNDARY",
+        "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+        "THEMATIC_HISTORICAL_ATTRIBUTION",
+        "THEMATIC_RESEARCH_CLOSURE"
+      ],
+      "expected_count_delta": {
+        "dirs": 0,
+        "files": 1
+      },
+      "expected_effect": "Persist exact independent post review via build_review_record + validate_review_record; recorded_at maps post reviewed_at; self/file SHA distinct.",
+      "expected_new_dirs": [],
+      "expected_new_files": [
+        {
+          "bytes": null,
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+          "sha256": null
+        }
+      ],
+      "issue_id": "SP-efficient-llm-2026",
+      "key": "SP_SEMANTIC_REVIEW",
+      "kind": "post_build_action",
+      "kind_arg": "semantic",
+      "output_json_check": {
+        "expected_check_ids": [
+          "ARCHITECTURE_CONTENT_FIDELITY",
+          "BIBLIOGRAPHY_METADATA",
+          "FINAL_SYNTHESIS_QUALITY",
+          "LONGFORM_TECHNICAL_DEPTH",
+          "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+          "PUBLICATION_BOUNDARY",
+          "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+          "THEMATIC_HISTORICAL_ATTRIBUTION",
+          "THEMATIC_RESEARCH_CLOSURE"
+        ],
+        "fixed_fields": {
+          "issue_id": "SP-efficient-llm-2026",
+          "publication_profile": "LONGFORM_SPECIAL",
+          "recorded_at": "2026-12-26T13:51:04Z",
+          "research_profile": "THEMATIC",
+          "review_kind": "SEMANTIC_EDITORIAL",
+          "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent post-render SEMANTIC_EDITORIAL reviewer)",
+          "schema_version": "2.0-rc1",
+          "status": "PASSED"
+        },
+        "rel": "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+        "require_distinct_file_and_self_sha": true,
+        "self_digest_key": "review_sha256",
+        "verify_review_refs": true
+      },
+      "raw_files": {
+        "data": "SP-semantic-review-DATA.json",
+        "failure": "SP-semantic-review-failure.json",
+        "marker": "raw-marker-SP-semantic-review.json",
+        "post": "SP-semantic-review-post.json",
+        "real": "SP-semantic-review-REAL.json",
+        "stderr": "SP-semantic-review.stderr.log",
+        "stdout": "SP-semantic-review.stdout.log",
+        "supervision": "SP-semantic-review-supervision.json"
+      },
+      "readback_binding": null,
+      "required_absent_paths": [
+        "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json"
+      ],
+      "required_present_paths": [
+        "sources/SP-efficient-llm-2026/production-profile.json",
+        "sources/SP-efficient-llm-2026/production-state.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "surveys/special/efficient-llm-2026/main.pdf",
+        "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json"
+      ],
+      "route": "SP-efficient-llm-2026",
+      "stdout_spec": {
+        "fixed": {
+          "issue_id": "SP-efficient-llm-2026",
+          "recorded_at": "2026-12-26T13:51:04Z",
+          "review_kind": "SEMANTIC_EDITORIAL",
+          "reviewed_at": "2026-12-26T13:51:04Z",
+          "route": "SP",
+          "status": "SP_SEMANTIC_REVIEW_RECORDED"
+        },
+        "keys": [
+          "status",
+          "route",
+          "issue_id",
+          "review_kind",
+          "reviewed_at",
+          "recorded_at",
+          "file_sha256",
+          "review_sha256",
+          "check_ids",
+          "outputs"
+        ],
+        "list_rules": {
+          "check_ids": {
+            "all_nonempty_str": true,
+            "max_items": 9,
+            "min_items": 9,
+            "unique": true
+          }
+        },
+        "output_paths": {
+          "review": "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json"
+        },
+        "types": {
+          "check_ids": "list[str]",
+          "file_sha256": "hex64",
+          "outputs": "outputs_map",
+          "recorded_at": "str",
+          "review_sha256": "hex64",
+          "reviewed_at": "str"
+        }
+      }
+    },
+    {
+      "action": "build-review-record",
+      "allowed_existing_dir_metadata_change": [
+        "sources/SP-efficient-llm-2026/publication/v2"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'build-review-record', '--route', 'SP-efficient-llm-2026', '--kind', 'visual']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n"
+        ],
+        "child_umask": "0o002",
+        "code": "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'build-review-record', '--route', 'SP-efficient-llm-2026', '--kind', 'visual']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n",
+        "code_sha256": "8699b48ba8236f9913729dd756829e1d984c1b32ebac2a3c89090e3e5bd71cc7",
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+        "env_template": {
+          "GIT_ASKPASS": "/bin/false",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_SYSTEM": "/dev/null",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_SSH_COMMAND": "/bin/false",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HOME": "{scratch}/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "{scratch}/iso-tmp",
+          "XDG_CONFIG_HOME": "{scratch}/iso-xdg"
+        },
+        "term_grace_sec": 5,
+        "timeout_sec": 1200
+      },
+      "expected_check_ids": [
+        "EXACT_PDF_VISUAL_REVIEW",
+        "LONGFORM_MIXED_LAYOUT",
+        "LONGFORM_PAGE_BALANCE",
+        "TECHNICAL_NOTES_TAIL_NEEDSPACE",
+        "TOC_HIERARCHY"
+      ],
+      "expected_count_delta": {
+        "dirs": 0,
+        "files": 1
+      },
+      "expected_effect": "Persist exact independent post review via build_review_record + validate_review_record; recorded_at maps post reviewed_at; self/file SHA distinct.",
+      "expected_new_dirs": [],
+      "expected_new_files": [
+        {
+          "bytes": null,
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json",
+          "sha256": null
+        }
+      ],
+      "issue_id": "SP-efficient-llm-2026",
+      "key": "SP_VISUAL_REVIEW",
+      "kind": "post_build_action",
+      "kind_arg": "visual",
+      "output_json_check": {
+        "expected_check_ids": [
+          "EXACT_PDF_VISUAL_REVIEW",
+          "LONGFORM_MIXED_LAYOUT",
+          "LONGFORM_PAGE_BALANCE",
+          "TECHNICAL_NOTES_TAIL_NEEDSPACE",
+          "TOC_HIERARCHY"
+        ],
+        "fixed_fields": {
+          "issue_id": "SP-efficient-llm-2026",
+          "publication_profile": "LONGFORM_SPECIAL",
+          "recorded_at": "2026-12-26T14:09:54Z",
+          "research_profile": "THEMATIC",
+          "review_kind": "VISUAL",
+          "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh author-independent post-render VISUAL reviewer)",
+          "schema_version": "2.0-rc1",
+          "status": "PASSED"
+        },
+        "rel": "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json",
+        "require_distinct_file_and_self_sha": true,
+        "self_digest_key": "review_sha256",
+        "verify_review_refs": true
+      },
+      "raw_files": {
+        "data": "SP-visual-review-DATA.json",
+        "failure": "SP-visual-review-failure.json",
+        "marker": "raw-marker-SP-visual-review.json",
+        "post": "SP-visual-review-post.json",
+        "real": "SP-visual-review-REAL.json",
+        "stderr": "SP-visual-review.stderr.log",
+        "stdout": "SP-visual-review.stdout.log",
+        "supervision": "SP-visual-review-supervision.json"
+      },
+      "readback_binding": null,
+      "required_absent_paths": [
+        "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json"
+      ],
+      "required_present_paths": [
+        "sources/SP-efficient-llm-2026/production-profile.json",
+        "sources/SP-efficient-llm-2026/production-state.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "surveys/special/efficient-llm-2026/main.pdf",
+        "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json"
+      ],
+      "route": "SP-efficient-llm-2026",
+      "stdout_spec": {
+        "fixed": {
+          "issue_id": "SP-efficient-llm-2026",
+          "recorded_at": "2026-12-26T14:09:54Z",
+          "review_kind": "VISUAL",
+          "reviewed_at": "2026-12-26T14:09:54Z",
+          "route": "SP",
+          "status": "SP_VISUAL_REVIEW_RECORDED"
+        },
+        "keys": [
+          "status",
+          "route",
+          "issue_id",
+          "review_kind",
+          "reviewed_at",
+          "recorded_at",
+          "file_sha256",
+          "review_sha256",
+          "check_ids",
+          "outputs"
+        ],
+        "list_rules": {
+          "check_ids": {
+            "all_nonempty_str": true,
+            "max_items": 5,
+            "min_items": 5,
+            "unique": true
+          }
+        },
+        "output_paths": {
+          "review": "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json"
+        },
+        "types": {
+          "check_ids": "list[str]",
+          "file_sha256": "hex64",
+          "outputs": "outputs_map",
+          "recorded_at": "str",
+          "review_sha256": "hex64",
+          "reviewed_at": "str"
+        }
+      }
+    },
+    {
+      "action": "build-reader-surface-gate",
+      "allowed_existing_dir_metadata_change": [
+        "sources/SP-efficient-llm-2026/publication/v2"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'build-reader-surface-gate', '--route', 'SP-efficient-llm-2026']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n"
+        ],
+        "child_umask": "0o002",
+        "code": "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'build-reader-surface-gate', '--route', 'SP-efficient-llm-2026']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n",
+        "code_sha256": "cb1cf6cb0931c7c3c0a0a74f2e7939f922bc9b7d8e407d0bf8aee7e3ab43e415",
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+        "env_template": {
+          "GIT_ASKPASS": "/bin/false",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_SYSTEM": "/dev/null",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_SSH_COMMAND": "/bin/false",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HOME": "{scratch}/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "{scratch}/iso-tmp",
+          "XDG_CONFIG_HOME": "{scratch}/iso-xdg"
+        },
+        "term_grace_sec": 5,
+        "timeout_sec": 1200
+      },
+      "expected_check_ids": null,
+      "expected_count_delta": {
+        "dirs": 0,
+        "files": 1
+      },
+      "expected_effect": "Build Reader-Surface Gate from canonical pre-TeX review; Gate recorded_at/semantic times bind pre-TeX recorded_at/reviewed_at.",
+      "expected_new_dirs": [],
+      "expected_new_files": [
+        {
+          "bytes": null,
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json",
+          "sha256": null
+        }
+      ],
+      "issue_id": "SP-efficient-llm-2026",
+      "key": "SP_READER_SURFACE_GATE",
+      "kind": "post_build_action",
+      "kind_arg": null,
+      "output_json_check": {
+        "fixed_fields": {
+          "issue_id": "SP-efficient-llm-2026",
+          "publication_profile": "LONGFORM_SPECIAL",
+          "recorded_at": "2026-12-25T18:58:42Z",
+          "schema_version": "2.0-rc1",
+          "status": "PASSED"
+        },
+        "nested_fixed_fields": {
+          "derivation.receipt.path": "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+          "derivation.receipt.sha256": "e3980a5a3a7ea234ab61dbc48da58faa9d8a05e858f460c6062035c800f8ee40",
+          "derivation.route": "LONGFORM_GENERATED_V1",
+          "derivation.scope": "LONGFORM_MAIN_BIB_STYLE",
+          "semantic_authority.recorded_at": "2026-12-25T18:58:42Z",
+          "semantic_authority.review_path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+          "semantic_authority.review_sha256": "24fb55821187c014e5348b2382e2097e4702139de4be3b45c350f0d0c67e1542",
+          "semantic_authority.reviewed_at": "2026-12-25T18:58:42Z",
+          "semantic_authority.surface_path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+          "semantic_authority.surface_sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+        },
+        "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json",
+        "require_distinct_file_and_self_sha": true,
+        "self_digest_key": "gate_sha256",
+        "verify_gate_report": true
+      },
+      "raw_files": {
+        "data": "SP-reader-surface-gate-DATA.json",
+        "failure": "SP-reader-surface-gate-failure.json",
+        "marker": "raw-marker-SP-reader-surface-gate.json",
+        "post": "SP-reader-surface-gate-post.json",
+        "real": "SP-reader-surface-gate-REAL.json",
+        "stderr": "SP-reader-surface-gate.stderr.log",
+        "stdout": "SP-reader-surface-gate.stdout.log",
+        "supervision": "SP-reader-surface-gate-supervision.json"
+      },
+      "readback_binding": null,
+      "required_absent_paths": [
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json"
+      ],
+      "required_present_paths": [
+        "sources/SP-efficient-llm-2026/production-profile.json",
+        "sources/SP-efficient-llm-2026/production-state.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "surveys/special/efficient-llm-2026/main.pdf",
+        "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "surveys/special/efficient-llm-2026/main.pdf",
+        "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json"
+      ],
+      "route": "SP-efficient-llm-2026",
+      "stdout_spec": {
+        "fixed": {
+          "gate_recorded_at": "2026-12-25T18:58:42Z",
+          "gate_status": "PASSED",
+          "issue_id": "SP-efficient-llm-2026",
+          "pre_tex_recorded_at": "2026-12-25T18:58:42Z",
+          "pre_tex_reviewed_at": "2026-12-25T18:58:42Z",
+          "route": "SP",
+          "semantic_authority_recorded_at": "2026-12-25T18:58:42Z",
+          "semantic_authority_reviewed_at": "2026-12-25T18:58:42Z",
+          "status": "SP_READER_SURFACE_GATE_BUILT"
+        },
+        "keys": [
+          "status",
+          "route",
+          "issue_id",
+          "gate_status",
+          "pre_tex_recorded_at",
+          "pre_tex_reviewed_at",
+          "gate_recorded_at",
+          "semantic_authority_recorded_at",
+          "semantic_authority_reviewed_at",
+          "gate_sha256",
+          "file_sha256",
+          "outputs"
+        ],
+        "output_paths": {
+          "gate": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json"
+        },
+        "types": {
+          "file_sha256": "hex64",
+          "gate_sha256": "hex64",
+          "outputs": "outputs_map"
+        }
+      }
+    },
+    {
+      "action": "run-stage-validation",
+      "allowed_existing_dir_metadata_change": [
+        "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'run-stage-validation', '--route', 'SP-efficient-llm-2026']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n"
+        ],
+        "child_umask": "0o002",
+        "code": "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'run-stage-validation', '--route', 'SP-efficient-llm-2026']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n",
+        "code_sha256": "154e4a176652892b1763b75b2741062c43332d74bab67572af337b00a835f8ea",
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+        "env_template": {
+          "GIT_ASKPASS": "/bin/false",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_SYSTEM": "/dev/null",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_SSH_COMMAND": "/bin/false",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HOME": "{scratch}/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "{scratch}/iso-tmp",
+          "XDG_CONFIG_HOME": "{scratch}/iso-xdg"
+        },
+        "term_grace_sec": 5,
+        "timeout_sec": 1200
+      },
+      "expected_check_ids": null,
+      "expected_count_delta": {
+        "dirs": 0,
+        "files": 1
+      },
+      "expected_effect": "Run normal stage_validation CLI on seven canonical artifacts; fresh CORE_STAGE_CONTRACT report; no State advance.",
+      "expected_new_dirs": [],
+      "expected_new_files": [
+        {
+          "bytes": null,
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-postbuild-SP-20261226T142000Z.json",
+          "sha256": null
+        }
+      ],
+      "issue_id": "SP-efficient-llm-2026",
+      "key": "SP_STAGE_VALIDATION",
+      "kind": "post_build_action",
+      "kind_arg": null,
+      "output_json_check": {
+        "expected_artifact_refs": {
+          "publication-pdf": "surveys/special/efficient-llm-2026/main.pdf",
+          "quality-regression-bundle": "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+          "reader-manuscript": "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+          "reader-surface-gate": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json",
+          "semantic-review": "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+          "validated-source": "surveys/special/efficient-llm-2026/main.tex",
+          "visual-review": "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json"
+        },
+        "expected_contract_keys": [
+          "pipeline_contract_sha256",
+          "pipeline_contract_version",
+          "publication_profile_sha256",
+          "publication_profile_version",
+          "quality_contract_sha256",
+          "quality_contract_version",
+          "research_profile_sha256",
+          "research_profile_version"
+        ],
+        "fixed_fields": {
+          "check_id": "CORE_STAGE_CONTRACT",
+          "from_state": "DRAFT_COMPLETE",
+          "implementation_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+          "issue_id": "SP-efficient-llm-2026",
+          "recorded_at": "2026-12-26T14:20:00Z",
+          "schema_version": "2.0-rc1",
+          "status": "PASS",
+          "to_state": "VALIDATED_DRAFT"
+        },
+        "rel": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-postbuild-SP-20261226T142000Z.json",
+        "verify_stage_report": true
+      },
+      "raw_files": {
+        "data": "SP-stage-validation-DATA.json",
+        "failure": "SP-stage-validation-failure.json",
+        "marker": "raw-marker-SP-stage-validation.json",
+        "post": "SP-stage-validation-post.json",
+        "real": "SP-stage-validation-REAL.json",
+        "stderr": "SP-stage-validation.stderr.log",
+        "stdout": "SP-stage-validation.stdout.log",
+        "supervision": "SP-stage-validation-supervision.json"
+      },
+      "readback_binding": null,
+      "required_absent_paths": [
+        "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-postbuild-SP-20261226T142000Z.json"
+      ],
+      "required_present_paths": [
+        "sources/SP-efficient-llm-2026/production-profile.json",
+        "sources/SP-efficient-llm-2026/production-state.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "surveys/special/efficient-llm-2026/main.pdf",
+        "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "surveys/special/efficient-llm-2026/main.pdf",
+        "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json"
+      ],
+      "route": "SP-efficient-llm-2026",
+      "stdout_spec": {
+        "fixed": {
+          "check_id": "CORE_STAGE_CONTRACT",
+          "cli_output_path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work/sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-postbuild-SP-20261226T142000Z.json",
+          "from_state": "DRAFT_COMPLETE",
+          "implementation_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+          "issue_id": "SP-efficient-llm-2026",
+          "report_recorded_at": "2026-12-26T14:20:00Z",
+          "route": "SP",
+          "status": "SP_STAGE_VALIDATION_PASS",
+          "to_state": "VALIDATED_DRAFT"
+        },
+        "keys": [
+          "status",
+          "route",
+          "issue_id",
+          "report_recorded_at",
+          "implementation_commit_sha",
+          "from_state",
+          "to_state",
+          "check_id",
+          "artifact_names",
+          "cli_output_path",
+          "file_sha256",
+          "outputs"
+        ],
+        "list_rules": {
+          "artifact_names": {
+            "all_nonempty_str": true,
+            "max_items": 7,
+            "min_items": 7,
+            "unique": true
+          }
+        },
+        "output_paths": {
+          "report": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-postbuild-SP-20261226T142000Z.json"
+        },
+        "types": {
+          "artifact_names": "list[str]",
+          "file_sha256": "hex64",
+          "outputs": "outputs_map"
+        }
+      }
+    },
+    {
+      "action": "build-review-record",
+      "allowed_existing_dir_metadata_change": [
+        "sources/2026-W34/publication/v2"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'build-review-record', '--route', '2026-W34', '--kind', 'semantic']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n"
+        ],
+        "child_umask": "0o002",
+        "code": "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'build-review-record', '--route', '2026-W34', '--kind', 'semantic']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n",
+        "code_sha256": "76ac61273dfcb9401904515821caa4a52ee910041843e764e27df8b175d86ff9",
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+        "env_template": {
+          "GIT_ASKPASS": "/bin/false",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_SYSTEM": "/dev/null",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_SSH_COMMAND": "/bin/false",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HOME": "{scratch}/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "{scratch}/iso-tmp",
+          "XDG_CONFIG_HOME": "{scratch}/iso-xdg"
+        },
+        "term_grace_sec": 5,
+        "timeout_sec": 1200
+      },
+      "expected_check_ids": [
+        "ARCHITECTURE_CONTENT_FIDELITY",
+        "BIBLIOGRAPHY_METADATA",
+        "FINAL_SYNTHESIS_QUALITY",
+        "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+        "PUBLICATION_BOUNDARY",
+        "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+        "WEEKLY_CARRY_OVER_DISPOSITION",
+        "WEEKLY_COMMUNITY_MOVEMENT",
+        "WEEKLY_LATE_BREAKING_SINGLE_HOME",
+        "WEEKLY_WATCHLIST_READER_SEMANTICS",
+        "WEEKLY_WHY_THIS_ISSUE"
+      ],
+      "expected_count_delta": {
+        "dirs": 0,
+        "files": 1
+      },
+      "expected_effect": "Persist exact independent post review via build_review_record + validate_review_record; recorded_at maps post reviewed_at; self/file SHA distinct.",
+      "expected_new_dirs": [],
+      "expected_new_files": [
+        {
+          "bytes": null,
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+          "sha256": null
+        }
+      ],
+      "issue_id": "2026-W34",
+      "key": "W34_SEMANTIC_REVIEW",
+      "kind": "post_build_action",
+      "kind_arg": "semantic",
+      "output_json_check": {
+        "expected_check_ids": [
+          "ARCHITECTURE_CONTENT_FIDELITY",
+          "BIBLIOGRAPHY_METADATA",
+          "FINAL_SYNTHESIS_QUALITY",
+          "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+          "PUBLICATION_BOUNDARY",
+          "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+          "WEEKLY_CARRY_OVER_DISPOSITION",
+          "WEEKLY_COMMUNITY_MOVEMENT",
+          "WEEKLY_LATE_BREAKING_SINGLE_HOME",
+          "WEEKLY_WATCHLIST_READER_SEMANTICS",
+          "WEEKLY_WHY_THIS_ISSUE"
+        ],
+        "fixed_fields": {
+          "issue_id": "2026-W34",
+          "publication_profile": "WEEKLY_MAGAZINE",
+          "recorded_at": "2026-12-26T13:34:19Z",
+          "research_profile": "WEEKLY",
+          "review_kind": "SEMANTIC_EDITORIAL",
+          "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent post-render SEMANTIC_EDITORIAL reviewer)",
+          "schema_version": "2.0-rc1",
+          "status": "PASSED"
+        },
+        "rel": "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+        "require_distinct_file_and_self_sha": true,
+        "self_digest_key": "review_sha256",
+        "verify_review_refs": true
+      },
+      "raw_files": {
+        "data": "W34-semantic-review-DATA.json",
+        "failure": "W34-semantic-review-failure.json",
+        "marker": "raw-marker-W34-semantic-review.json",
+        "post": "W34-semantic-review-post.json",
+        "real": "W34-semantic-review-REAL.json",
+        "stderr": "W34-semantic-review.stderr.log",
+        "stdout": "W34-semantic-review.stdout.log",
+        "supervision": "W34-semantic-review-supervision.json"
+      },
+      "readback_binding": null,
+      "required_absent_paths": [
+        "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json"
+      ],
+      "required_present_paths": [
+        "sources/2026-W34/production-profile.json",
+        "sources/2026-W34/production-state.json",
+        "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+        "surveys/weekly/2026-W34/main.tex",
+        "surveys/weekly/2026-W34/main.pdf",
+        "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+        "sources/2026-W34/publication/v2/validated-source-manifest.json",
+        "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json"
+      ],
+      "route": "2026-W34",
+      "stdout_spec": {
+        "fixed": {
+          "issue_id": "2026-W34",
+          "recorded_at": "2026-12-26T13:34:19Z",
+          "review_kind": "SEMANTIC_EDITORIAL",
+          "reviewed_at": "2026-12-26T13:34:19Z",
+          "route": "W34",
+          "status": "W34_SEMANTIC_REVIEW_RECORDED"
+        },
+        "keys": [
+          "status",
+          "route",
+          "issue_id",
+          "review_kind",
+          "reviewed_at",
+          "recorded_at",
+          "file_sha256",
+          "review_sha256",
+          "check_ids",
+          "outputs"
+        ],
+        "list_rules": {
+          "check_ids": {
+            "all_nonempty_str": true,
+            "max_items": 11,
+            "min_items": 11,
+            "unique": true
+          }
+        },
+        "output_paths": {
+          "review": "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json"
+        },
+        "types": {
+          "check_ids": "list[str]",
+          "file_sha256": "hex64",
+          "outputs": "outputs_map",
+          "recorded_at": "str",
+          "review_sha256": "hex64",
+          "reviewed_at": "str"
+        }
+      }
+    },
+    {
+      "action": "build-review-record",
+      "allowed_existing_dir_metadata_change": [
+        "sources/2026-W34/publication/v2"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'build-review-record', '--route', '2026-W34', '--kind', 'visual']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n"
+        ],
+        "child_umask": "0o002",
+        "code": "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'build-review-record', '--route', '2026-W34', '--kind', 'visual']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n",
+        "code_sha256": "bd4f16f4e83ce1ae00983ecafd68c3a4fec76de4b5b7d03aa4e52f9ff6db5b49",
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+        "env_template": {
+          "GIT_ASKPASS": "/bin/false",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_SYSTEM": "/dev/null",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_SSH_COMMAND": "/bin/false",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HOME": "{scratch}/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "{scratch}/iso-tmp",
+          "XDG_CONFIG_HOME": "{scratch}/iso-xdg"
+        },
+        "term_grace_sec": 5,
+        "timeout_sec": 1200
+      },
+      "expected_check_ids": [
+        "EXACT_PDF_VISUAL_REVIEW",
+        "WEEKLY_RENDERED_PAGE_REVIEW"
+      ],
+      "expected_count_delta": {
+        "dirs": 0,
+        "files": 1
+      },
+      "expected_effect": "Persist exact independent post review via build_review_record + validate_review_record; recorded_at maps post reviewed_at; self/file SHA distinct.",
+      "expected_new_dirs": [],
+      "expected_new_files": [
+        {
+          "bytes": null,
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/2026-W34/publication/v2/visual-review-v2.json",
+          "sha256": null
+        }
+      ],
+      "issue_id": "2026-W34",
+      "key": "W34_VISUAL_REVIEW",
+      "kind": "post_build_action",
+      "kind_arg": "visual",
+      "output_json_check": {
+        "expected_check_ids": [
+          "EXACT_PDF_VISUAL_REVIEW",
+          "WEEKLY_RENDERED_PAGE_REVIEW"
+        ],
+        "fixed_fields": {
+          "issue_id": "2026-W34",
+          "publication_profile": "WEEKLY_MAGAZINE",
+          "recorded_at": "2026-12-26T14:09:54Z",
+          "research_profile": "WEEKLY",
+          "review_kind": "VISUAL",
+          "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh author-independent post-render VISUAL reviewer)",
+          "schema_version": "2.0-rc1",
+          "status": "PASSED"
+        },
+        "rel": "sources/2026-W34/publication/v2/visual-review-v2.json",
+        "require_distinct_file_and_self_sha": true,
+        "self_digest_key": "review_sha256",
+        "verify_review_refs": true
+      },
+      "raw_files": {
+        "data": "W34-visual-review-DATA.json",
+        "failure": "W34-visual-review-failure.json",
+        "marker": "raw-marker-W34-visual-review.json",
+        "post": "W34-visual-review-post.json",
+        "real": "W34-visual-review-REAL.json",
+        "stderr": "W34-visual-review.stderr.log",
+        "stdout": "W34-visual-review.stdout.log",
+        "supervision": "W34-visual-review-supervision.json"
+      },
+      "readback_binding": null,
+      "required_absent_paths": [
+        "sources/2026-W34/publication/v2/visual-review-v2.json"
+      ],
+      "required_present_paths": [
+        "sources/2026-W34/production-profile.json",
+        "sources/2026-W34/production-state.json",
+        "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+        "surveys/weekly/2026-W34/main.tex",
+        "surveys/weekly/2026-W34/main.pdf",
+        "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+        "sources/2026-W34/publication/v2/validated-source-manifest.json",
+        "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json"
+      ],
+      "route": "2026-W34",
+      "stdout_spec": {
+        "fixed": {
+          "issue_id": "2026-W34",
+          "recorded_at": "2026-12-26T14:09:54Z",
+          "review_kind": "VISUAL",
+          "reviewed_at": "2026-12-26T14:09:54Z",
+          "route": "W34",
+          "status": "W34_VISUAL_REVIEW_RECORDED"
+        },
+        "keys": [
+          "status",
+          "route",
+          "issue_id",
+          "review_kind",
+          "reviewed_at",
+          "recorded_at",
+          "file_sha256",
+          "review_sha256",
+          "check_ids",
+          "outputs"
+        ],
+        "list_rules": {
+          "check_ids": {
+            "all_nonempty_str": true,
+            "max_items": 2,
+            "min_items": 2,
+            "unique": true
+          }
+        },
+        "output_paths": {
+          "review": "sources/2026-W34/publication/v2/visual-review-v2.json"
+        },
+        "types": {
+          "check_ids": "list[str]",
+          "file_sha256": "hex64",
+          "outputs": "outputs_map",
+          "recorded_at": "str",
+          "review_sha256": "hex64",
+          "reviewed_at": "str"
+        }
+      }
+    },
+    {
+      "action": "build-reader-surface-gate",
+      "allowed_existing_dir_metadata_change": [
+        "sources/2026-W34/publication/v2"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'build-reader-surface-gate', '--route', '2026-W34']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n"
+        ],
+        "child_umask": "0o002",
+        "code": "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'build-reader-surface-gate', '--route', '2026-W34']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n",
+        "code_sha256": "c279e9b9c70d24294c5ba63e85413e602624ffa5e90855fcabc0b824744dab48",
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+        "env_template": {
+          "GIT_ASKPASS": "/bin/false",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_SYSTEM": "/dev/null",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_SSH_COMMAND": "/bin/false",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HOME": "{scratch}/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "{scratch}/iso-tmp",
+          "XDG_CONFIG_HOME": "{scratch}/iso-xdg"
+        },
+        "term_grace_sec": 5,
+        "timeout_sec": 1200
+      },
+      "expected_check_ids": null,
+      "expected_count_delta": {
+        "dirs": 0,
+        "files": 1
+      },
+      "expected_effect": "Build Reader-Surface Gate from canonical pre-TeX review; Gate recorded_at/semantic times bind pre-TeX recorded_at/reviewed_at.",
+      "expected_new_dirs": [],
+      "expected_new_files": [
+        {
+          "bytes": null,
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/2026-W34/publication/v2/reader-surface-gate-v2.json",
+          "sha256": null
+        }
+      ],
+      "issue_id": "2026-W34",
+      "key": "W34_READER_SURFACE_GATE",
+      "kind": "post_build_action",
+      "kind_arg": null,
+      "output_json_check": {
+        "fixed_fields": {
+          "issue_id": "2026-W34",
+          "publication_profile": "WEEKLY_MAGAZINE",
+          "recorded_at": "2026-12-25T18:01:10Z",
+          "schema_version": "2.0-rc1",
+          "status": "PASSED"
+        },
+        "nested_fixed_fields": {
+          "derivation.receipt.path": "sources/2026-W34/publication/v2/validated-source-manifest.json",
+          "derivation.receipt.sha256": "fe6eec1a0f2faea532c30d54a4870a02b77e97328857c30bc9364fef7d7a5b1c",
+          "derivation.route": "WEEKLY_GENERATED_V2",
+          "derivation.scope": "WEEKLY_MAIN_BIB_STYLE",
+          "semantic_authority.recorded_at": "2026-12-25T18:01:10Z",
+          "semantic_authority.review_path": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+          "semantic_authority.review_sha256": "da3b0d6cd25ecbb8d8b86cae902b38a39052996464b1ba1d210ba180682909dd",
+          "semantic_authority.reviewed_at": "2026-12-25T18:01:10Z",
+          "semantic_authority.surface_path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+          "semantic_authority.surface_sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+        },
+        "rel": "sources/2026-W34/publication/v2/reader-surface-gate-v2.json",
+        "require_distinct_file_and_self_sha": true,
+        "self_digest_key": "gate_sha256",
+        "verify_gate_report": true
+      },
+      "raw_files": {
+        "data": "W34-reader-surface-gate-DATA.json",
+        "failure": "W34-reader-surface-gate-failure.json",
+        "marker": "raw-marker-W34-reader-surface-gate.json",
+        "post": "W34-reader-surface-gate-post.json",
+        "real": "W34-reader-surface-gate-REAL.json",
+        "stderr": "W34-reader-surface-gate.stderr.log",
+        "stdout": "W34-reader-surface-gate.stdout.log",
+        "supervision": "W34-reader-surface-gate-supervision.json"
+      },
+      "readback_binding": null,
+      "required_absent_paths": [
+        "sources/2026-W34/publication/v2/reader-surface-gate-v2.json"
+      ],
+      "required_present_paths": [
+        "sources/2026-W34/production-profile.json",
+        "sources/2026-W34/production-state.json",
+        "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+        "surveys/weekly/2026-W34/main.tex",
+        "surveys/weekly/2026-W34/main.pdf",
+        "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+        "sources/2026-W34/publication/v2/validated-source-manifest.json",
+        "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+        "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+        "surveys/weekly/2026-W34/main.tex",
+        "surveys/weekly/2026-W34/main.pdf",
+        "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+        "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+        "sources/2026-W34/publication/v2/visual-review-v2.json"
+      ],
+      "route": "2026-W34",
+      "stdout_spec": {
+        "fixed": {
+          "gate_recorded_at": "2026-12-25T18:01:10Z",
+          "gate_status": "PASSED",
+          "issue_id": "2026-W34",
+          "pre_tex_recorded_at": "2026-12-25T18:01:10Z",
+          "pre_tex_reviewed_at": "2026-12-25T18:01:10Z",
+          "route": "W34",
+          "semantic_authority_recorded_at": "2026-12-25T18:01:10Z",
+          "semantic_authority_reviewed_at": "2026-12-25T18:01:10Z",
+          "status": "W34_READER_SURFACE_GATE_BUILT"
+        },
+        "keys": [
+          "status",
+          "route",
+          "issue_id",
+          "gate_status",
+          "pre_tex_recorded_at",
+          "pre_tex_reviewed_at",
+          "gate_recorded_at",
+          "semantic_authority_recorded_at",
+          "semantic_authority_reviewed_at",
+          "gate_sha256",
+          "file_sha256",
+          "outputs"
+        ],
+        "output_paths": {
+          "gate": "sources/2026-W34/publication/v2/reader-surface-gate-v2.json"
+        },
+        "types": {
+          "file_sha256": "hex64",
+          "gate_sha256": "hex64",
+          "outputs": "outputs_map"
+        }
+      }
+    },
+    {
+      "action": "run-stage-validation",
+      "allowed_existing_dir_metadata_change": [
+        "sources/2026-W34/orchestration/v2/stage-validation"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'run-stage-validation', '--route', '2026-W34']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n"
+        ],
+        "child_umask": "0o002",
+        "code": "import runpy, sys\nsys.argv = ['reader_validation_post_adapter', 'run-stage-validation', '--route', '2026-W34']\nrunpy.run_path('/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-validation-20261226/post-build/code/build_adapter.py', run_name='__main__')\n",
+        "code_sha256": "640d3ecad1ee011b8b6f5996f5af104784ba051ac33ddf6cb9963db5e4fa9d6a",
+        "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+        "env_template": {
+          "GIT_ASKPASS": "/bin/false",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_SYSTEM": "/dev/null",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_SSH_COMMAND": "/bin/false",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HOME": "{scratch}/iso-home",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUSERBASE": "/home/eariver/.local",
+          "TMPDIR": "{scratch}/iso-tmp",
+          "XDG_CONFIG_HOME": "{scratch}/iso-xdg"
+        },
+        "term_grace_sec": 5,
+        "timeout_sec": 1200
+      },
+      "expected_check_ids": null,
+      "expected_count_delta": {
+        "dirs": 0,
+        "files": 1
+      },
+      "expected_effect": "Run normal stage_validation CLI on seven canonical artifacts; fresh CORE_STAGE_CONTRACT report; no State advance.",
+      "expected_new_dirs": [],
+      "expected_new_files": [
+        {
+          "bytes": null,
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-postbuild-W34-20261226T142000Z.json",
+          "sha256": null
+        }
+      ],
+      "issue_id": "2026-W34",
+      "key": "W34_STAGE_VALIDATION",
+      "kind": "post_build_action",
+      "kind_arg": null,
+      "output_json_check": {
+        "expected_artifact_refs": {
+          "publication-pdf": "surveys/weekly/2026-W34/main.pdf",
+          "quality-regression-bundle": "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+          "reader-manuscript": "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+          "reader-surface-gate": "sources/2026-W34/publication/v2/reader-surface-gate-v2.json",
+          "semantic-review": "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+          "validated-source": "surveys/weekly/2026-W34/main.tex",
+          "visual-review": "sources/2026-W34/publication/v2/visual-review-v2.json"
+        },
+        "expected_contract_keys": [
+          "pipeline_contract_sha256",
+          "pipeline_contract_version",
+          "publication_profile_sha256",
+          "publication_profile_version",
+          "quality_contract_sha256",
+          "quality_contract_version",
+          "research_profile_sha256",
+          "research_profile_version"
+        ],
+        "fixed_fields": {
+          "check_id": "CORE_STAGE_CONTRACT",
+          "from_state": "DRAFT_COMPLETE",
+          "implementation_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+          "issue_id": "2026-W34",
+          "recorded_at": "2026-12-26T14:20:00Z",
+          "schema_version": "2.0-rc1",
+          "status": "PASS",
+          "to_state": "VALIDATED_DRAFT"
+        },
+        "rel": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-postbuild-W34-20261226T142000Z.json",
+        "verify_stage_report": true
+      },
+      "raw_files": {
+        "data": "W34-stage-validation-DATA.json",
+        "failure": "W34-stage-validation-failure.json",
+        "marker": "raw-marker-W34-stage-validation.json",
+        "post": "W34-stage-validation-post.json",
+        "real": "W34-stage-validation-REAL.json",
+        "stderr": "W34-stage-validation.stderr.log",
+        "stdout": "W34-stage-validation.stdout.log",
+        "supervision": "W34-stage-validation-supervision.json"
+      },
+      "readback_binding": null,
+      "required_absent_paths": [
+        "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-postbuild-W34-20261226T142000Z.json"
+      ],
+      "required_present_paths": [
+        "sources/2026-W34/production-profile.json",
+        "sources/2026-W34/production-state.json",
+        "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+        "surveys/weekly/2026-W34/main.tex",
+        "surveys/weekly/2026-W34/main.pdf",
+        "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+        "sources/2026-W34/publication/v2/validated-source-manifest.json",
+        "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+        "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+        "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+        "surveys/weekly/2026-W34/main.tex",
+        "surveys/weekly/2026-W34/main.pdf",
+        "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+        "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+        "sources/2026-W34/publication/v2/visual-review-v2.json",
+        "sources/2026-W34/publication/v2/reader-surface-gate-v2.json"
+      ],
+      "route": "2026-W34",
+      "stdout_spec": {
+        "fixed": {
+          "check_id": "CORE_STAGE_CONTRACT",
+          "cli_output_path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work/sources/2026-W34/orchestration/v2/stage-validation/stage-validation-postbuild-W34-20261226T142000Z.json",
+          "from_state": "DRAFT_COMPLETE",
+          "implementation_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+          "issue_id": "2026-W34",
+          "report_recorded_at": "2026-12-26T14:20:00Z",
+          "route": "W34",
+          "status": "W34_STAGE_VALIDATION_PASS",
+          "to_state": "VALIDATED_DRAFT"
+        },
+        "keys": [
+          "status",
+          "route",
+          "issue_id",
+          "report_recorded_at",
+          "implementation_commit_sha",
+          "from_state",
+          "to_state",
+          "check_id",
+          "artifact_names",
+          "cli_output_path",
+          "file_sha256",
+          "outputs"
+        ],
+        "list_rules": {
+          "artifact_names": {
+            "all_nonempty_str": true,
+            "max_items": 7,
+            "min_items": 7,
+            "unique": true
+          }
+        },
+        "output_paths": {
+          "report": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-postbuild-W34-20261226T142000Z.json"
+        },
+        "types": {
+          "artifact_names": "list[str]",
+          "file_sha256": "hex64",
+          "outputs": "outputs_map"
+        }
+      }
+    }
+  ],
+  "supervisor": {
+    "bytes": 27790,
+    "helpers_source": "confirmed weekly-02 load_reviewed_pure_helpers (v5 helpers only; old runner not loaded)",
+    "old_runner_functions_absent": true,
+    "path": "notes/rephase-1-reader-validation-20261226/post-build/code/build_supervisor.py",
+    "sha256": "98d936ce1339b891c52c856d27e46848453f9d31a7876e616e33163e024523b7",
+    "weekly_02_supervisor_source": {
+      "bytes": 18824,
+      "path": "notes/rephase-1-reader-layout-20261226/weekly-02/code/weekly_supervisor.py",
+      "sha256": "9719fb8b476ae52d1960d2b1b6b06b95deaea7d8b23f82df646a9d9493e458c6"
+    }
+  },
+  "target_absence": {
+    "absent_verified": [
+      "sources/2026-W34/orchestration/v2/acceptance-revision.guard.json",
+      "sources/2026-W34/orchestration/v2/checkpoints/DRAFT_COMPLETE.json",
+      "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-postbuild-W34-20261226T142000Z.json",
+      "sources/2026-W34/publication/v2/reader-surface-gate-v2.json",
+      "sources/2026-W34/publication/v2/reader-surface-suppressions-v2.json",
+      "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+      "sources/2026-W34/publication/v2/visual-review-v2.json",
+      "sources/SP-efficient-llm-2026/orchestration/v2/acceptance-revision.guard.json",
+      "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/DRAFT_COMPLETE.json",
+      "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-postbuild-SP-20261226T142000Z.json",
+      "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json",
+      "sources/SP-efficient-llm-2026/publication/v2/reader-surface-suppressions-v2.json",
+      "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+      "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json"
+    ],
+    "no_state_advance_targets_absent": true,
+    "states_frozen_DRAFT_COMPLETE_pending": true
+  }
+}

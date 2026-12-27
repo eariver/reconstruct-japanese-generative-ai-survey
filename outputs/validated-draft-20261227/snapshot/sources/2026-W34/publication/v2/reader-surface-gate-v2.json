@@ -1,0 +1,231 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W34",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "status": "PASSED",
+  "scanned_surfaces": [
+    {
+      "path": "surveys/weekly/2026-W34/main.tex",
+      "sha256": "72002cab58fab06760848728a64ebbcd959a3ad54f78f781b3913ce7adaf1d19",
+      "kind": "PRIMARY_SOURCE",
+      "byte_count": 54260
+    },
+    {
+      "path": "surveys/weekly/2026-W34/references.bib",
+      "sha256": "c5bdc3f950a73001dd55750541810bb380f009e28c7acd23a513c84919dcab46",
+      "kind": "BIBLIOGRAPHY",
+      "byte_count": 12701
+    },
+    {
+      "path": "surveys/weekly/2026-W34/jgaisurvey.sty",
+      "sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11",
+      "kind": "SUPPORTING_SOURCE",
+      "byte_count": 6620
+    },
+    {
+      "path": "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+      "sha256": "06cea6777da59bf855b2861347e05d9f171e3ee29370c3777f623fbcdd2ba5a7",
+      "kind": "MANUSCRIPT_MANIFEST",
+      "byte_count": 18053
+    },
+    {
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a",
+      "kind": "STRUCTURED_READER_SURFACE",
+      "byte_count": 101135
+    }
+  ],
+  "rules_checked": [
+    {
+      "rule_id": "RSG-LEX-CORE-VOCAB",
+      "layer": "LEXICAL_LINT",
+      "description": "Core v2 pipeline and architecture internal terminology in reader-facing prose",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-SELECTION-SCREENING",
+      "layer": "LEXICAL_LINT",
+      "description": "Candidate screening, selection rounds, and negative selection decisions in reader prose",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-DISCOVERY-INTAKE",
+      "layer": "LEXICAL_LINT",
+      "description": "Discovery intake, observation metadata, and candidate reviews in reader prose",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-VERIFICATION-MATERIALITY",
+      "layer": "LEXICAL_LINT",
+      "description": "Internal verification obligations and materiality markers in reader prose",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-INTERNAL-IDENTIFIERS",
+      "layer": "LEXICAL_LINT",
+      "description": "Internal package identifiers and raw evidence IDs in reader prose",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-STAGE-LIFECYCLE",
+      "layer": "LEXICAL_LINT",
+      "description": "Internal stage and checkpoint lifecycle names used as publication prose",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-INTERNAL-PATHS",
+      "layer": "LEXICAL_LINT",
+      "description": "Internal repository, transport, or Grok paths in reader prose or URLs",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-BIBLIOGRAPHY-LEAKAGE",
+      "layer": "LEXICAL_LINT",
+      "description": "Internal evidence tags and materiality leaked into bibliography records",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-EDITORIAL-PROCESS",
+      "layer": "LEXICAL_LINT",
+      "description": "Internal editorial operations explained as prose rather than underlying facts",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-REVIEW-RATIONALE-COP-OUT",
+      "layer": "LEXICAL_LINT",
+      "description": "Architecture review meta-rebuttals and cop-out coverage assertions",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-SEM-PROCESS-LEAKAGE",
+      "layer": "SEMANTIC_REVIEW",
+      "description": "Reader-facing sentence requiring internal pipeline knowledge to make sense",
+      "severity": "BLOCKING"
+    }
+  ],
+  "suppressions": [],
+  "findings": [
+    {
+      "finding_id": "W34-R3-W01",
+      "rule_id": "RSG-SEM-PROCESS-LEAKAGE",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "bibliography[0..56].author",
+      "locator": "bibliography[0..56].author",
+      "text_span": "Unknown",
+      "severity": "WARNING",
+      "reason": "Every one of the 57 bibliography rows uses author 'Unknown' even where active accepted Evidence entities carry an organization (for example OpenAI, AWS, Anthropic, Google, CISA, Varonis / Microsoft). The body prose attributes correctly, and titles/URLs remain traceable, so this is a visible reference-quality/attribution limitation rather than a factual misstatement; it is nonblocking.",
+      "proposed_normalization": "Use the accepted entity organization/publisher for primary and supporting rows where available (for example OpenAI, AWS, Anthropic, Google, CISA, Varonis / Microsoft) and retain 'Unknown' only where no author/publisher is established; do not invent personal authors for arXiv papers.",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "W34-R3-W02",
+      "rule_id": "RSG-SEM-PROCESS-LEAKAGE",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[3].deck",
+      "locator": "packages[3].deck",
+      "text_span": "開発の pace 調整",
+      "severity": "WARNING",
+      "reason": "The P4 deck mixes decorative English 'pace' into Japanese where a natural Japanese equivalent exists; the style guide prefers Japanese when the English is merely decorative. Meaning remains understandable, so this is nonblocking editorial polish.",
+      "proposed_normalization": "開発ペースの調整（または「開発の速度調整」）",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "W34-R3-W03",
+      "rule_id": "RSG-SEM-PROCESS-LEAKAGE",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[0].blocks[10].text; community.blocks[0].text",
+      "locator": "packages[0].blocks[10].text; community.blocks[0].text",
+      "text_span": "保存されたX観測記録には8月21日17時29分36秒UTCの投稿の記述があるが、これは告知の手掛かりであって、時刻の権威や週内位置づけの確定には使わない（編集上の注意）。",
+      "severity": "WARNING",
+      "reason": "The phrases '保存されたX観測記録', '時刻の権威', and '読者向けリンクとしては採用せず' in the c066 bullet and community note read like saved-record/editorial-pipeline wording rather than ordinary reader prose. They remain comprehensible and do not require hidden pipeline state, so this is a nonblocking style/comprehension note.",
+      "proposed_normalization": "For the bullet: 「告知の手掛かりとして、8月21日17時29分36秒UTCの投稿の記述があるが、これは時刻や内容の裏付け、週内位置づけの確定には使わない（編集上の注意）。」 For the community note: 「X上での告知の手掛かりとして、2026年8月21日17時29分36秒UTCの投稿の記述があるが、本稿ではその投稿を時刻・内容の裏付けや読者向けリンクとしては採用しない（編集上の注意）。」",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "W34-R3-W04",
+      "rule_id": "RSG-SEM-PROCESS-LEAKAGE",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[4].blocks[4].rows[3].cells[3]",
+      "locator": "packages[4].blocks[4].rows[3].cells[3]",
+      "text_span": "秒・分が混在し比較不能",
+      "severity": "WARNING",
+      "reason": "'比較不能' is stronger than the bound accepted limitation for c020 ('non-normalized units; not independently verified'); the body paragraph correctly says not to compare as-is. This is a nuance/overstatement in a table cell, nonblocking.",
+      "proposed_normalization": "秒・分が混在し、そのままでは単純比較できない",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "W34-R3-W05",
+      "rule_id": "RSG-SEM-PROCESS-LEAKAGE",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[2].blocks[4].text",
+      "locator": "packages[2].blocks[4].text",
+      "text_span": "クラウドエージェントのセッション",
+      "severity": "INFO",
+      "reason": "The c100 accepted claims describe Copilot CLI/app agentic capabilities and a dedicated code channel; the accepted target wording mentions cloud-agent sessions, and c101 explicitly describes cloud sessions. This is a minor attribution nuance, not a contradiction; nonblocking.",
+      "proposed_normalization": "CopilotのエージェントセッションをSlackの会話や専用コードチャネルに持ち込み",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "W34-R3-W06",
+      "rule_id": "RSG-SEM-PROCESS-LEAKAGE",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "packages[1].blocks[0].text",
+      "locator": "packages[1].blocks[0].text",
+      "text_span": "本人確認",
+      "severity": "INFO",
+      "reason": "c007 limitation-2 uses 'identity'; '本人確認' is more specific (KYC-like) than the bound wording, though it appears inside a list of implementation details not known beyond the announcement. Nonblocking wording nuance.",
+      "proposed_normalization": "決済・ID（本人確認を含む）・リスク管理・実際の処理の仕組み",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "W34-R3-W07",
+      "rule_id": "RSG-SEM-PROCESS-LEAKAGE",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "final_summary.paragraphs[0]",
+      "locator": "final_summary.paragraphs[0]",
+      "text_span": "どの支払い方法で",
+      "severity": "INFO",
+      "reason": "The four cited pricing/distribution moves do not themselves discuss payment methods; this is editorial synthesis in the final summary rather than a sourced claim, but the concrete term '支払い方法' is not tied to the named items. Nonblocking editorial note.",
+      "proposed_normalization": "どの地域で、どの契約・利用条件で、どの上限の下で使うか",
+      "disposition": "UNRESOLVED"
+    }
+  ],
+  "summary": {
+    "total_findings": 7,
+    "blocking_findings": 0,
+    "warning_findings": 4,
+    "suppressed_findings": 0,
+    "normalized_findings": 0,
+    "verdict": "PASSED"
+  },
+  "evaluated_by": "Core v2 Pre-Publication Reader-Surface Gate",
+  "recorded_at": "2026-12-25T18:01:10Z",
+  "derivation": {
+    "route": "WEEKLY_GENERATED_V2",
+    "scope": "WEEKLY_MAIN_BIB_STYLE",
+    "receipt": {
+      "path": "sources/2026-W34/publication/v2/validated-source-manifest.json",
+      "sha256": "fe6eec1a0f2faea532c30d54a4870a02b77e97328857c30bc9364fef7d7a5b1c"
+    }
+  },
+  "semantic_authority": {
+    "status": "PASSED",
+    "decision": "PASS",
+    "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent pre-TeX semantic/editorial reviewer)",
+    "surface_path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+    "surface_sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a",
+    "recorded_at": "2026-12-25T18:01:10Z",
+    "reviewed_at": "2026-12-25T18:01:10Z",
+    "review_path": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+    "review_sha256": "da3b0d6cd25ecbb8d8b86cae902b38a39052996464b1ba1d210ba180682909dd",
+    "summary": "Bound semantic review passed"
+  },
+  "gate_sha256": "86e2ab1017e22c743b5008c0ce560b0526425271b154ba8be613555ee668e0b7"
+}

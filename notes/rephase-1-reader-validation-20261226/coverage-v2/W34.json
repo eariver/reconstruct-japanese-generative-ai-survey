@@ -1,0 +1,136 @@
+{
+  "architecture_coverage": [
+    {
+      "package_id": "P1-frontier-distribution-pricing",
+      "requirement": "weekly:current-relevance frontier distribution/pricing deltas with first-party dated bytes",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 1「値段と配り方が動いた週 — 安い入口の条件」本文（GPT-5.6 Sol期間限定価格・Bedrock広域推論・Grok 4.6・Imagen移行・DeepSeek料金・Alibaba表の段落）",
+        "Section 1 表「対象／一次情報で確認できる動き／価格・条件（単位）／残る不確かさ」",
+        "Section 1 周辺の動き（DeepSeek V4-Flash-Vision-Exp・Qwen3.8-27B・OpenAI地域選択・Grok Botの箇条書き）"
+      ],
+      "detail": "第1節本文と表は、GPT-5.6 Solの期間限定価格（入力4ドル・保存済み入力0.40ドル・出力20ドル/100万トークン、少なくとも2026年11月21日までの期間限定）、AWS Bedrockの広域推論（8月17日対応・20日詳説、25超の地域）、Grok 4.6のBedrock一般提供（8月19日）、GoogleのImagen 4系からgemini-3.1-flash-imageへの8月17日移行、DeepSeekの8月16日16時UTCのピーク/閑散切替、Alibaba Model Studioのkimi-k3・wan3.0-video-prime表を、一次情報の確認日と日付水準で示す。周辺の動きも日付のみの境界未確定を明示し、9月3日付AWS転載は対象期間外、DeepSeekの新単価細目は二次情報のため金額を出さない。Vertex AI側の6月30日表示と8月17日のGemini API側の差、時刻欠落、地域別可否の管理画面確認は未解決として残る。"
+    },
+    {
+      "package_id": "P1-frontier-distribution-pricing",
+      "requirement": "weekly:technical-significance buyer-caution for license/cost disclosure without deployment claim",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 1 買い手向けの背景「The Commercial Tax」段落",
+        "Section 1 表の注記「Solの表示単価は100万トークンあたり…単純な安さ比べには使わない」",
+        "Section 1 判断例「（編集上の判断）実際にコード生成APIを試すなら…」"
+      ],
+      "detail": "第1節の表の注記と判断例、買い手向けの背景「The Commercial Tax」は、単価の単位・条件を揃えない安さ比べを退け、プロモーション終了後の価格・地域別提供可否・管理画面確認を購入前の確認項目として示す。論文部分は13種類・8社の埋め込みモデルを固定手順で比べた著者報告として、索引・埋め込み・回答の費用分解とライセンス/費用の開示監査だけを扱い、独立再現・有意性検定・別監査なし、新規検索導入や事業者裏付け・今週の製品発表ではないと限定する。価格・性能・導入規模の数値は提供元発表であり、利用条件・データ保存場所の保証・契約条件は未確認のまま残す。"
+    },
+    {
+      "package_id": "P2-agent-platform-GA",
+      "requirement": "weekly:current-relevance agent pay-and-collaborate GA with mechanism description, outcomes not measured",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 2「支払いと協働を始めたエージェント — 誰が払い、誰が動かすか」本文（Alipay・AgentCore Payments・Claude Platform・Slack Code・Mistral Agentic Search・Dogwood Policy Authoring・Runway・AgentCore Memoryの段落）",
+        "Section 2 表「対象／今週確認できる仕組み／支払い・操作・確認の設計／確認できていないこと」",
+        "Section 2 判断例「（編集上の判断）社内の経費精算や購買APIをエージェントに触らせる前に…」"
+      ],
+      "detail": "第2節はAlipayの商取引基盤（8月17日）、AgentCore Payments（8月18日一般提供、HTTP 402起点、ステーブルコイン対応ウォレット、x402/MPP、上限付き価格・利用枠・期限強制、認証情報分離と監査）、Claude Platformの画面操作/Skills/Files（8月20日）、Slack Codeチャネル、Mistral Agentic Search、Dogwood/Cedar方策作成、RunwayのMCPワークフロー、AgentCore Memoryを、支払い・操作・協働の仕組みとして説明する。事業者規模や出力品質、速度向上、ファイル保持範囲は未確認または提供元説明に留め、安全に大規模に使えるという表現は仕組みの説明であって成果を測ったものではないと明記する。"
+    },
+    {
+      "package_id": "P2-agent-platform-GA",
+      "requirement": "weekly:technical-significance serving shift and scaffold-dependent robustness as AUTHOR_CLAIM background",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 2 背景の論文「From LLM Inference to Agentic Workloads」の箇条書き",
+        "Section 2 背景の論文「A Jagged Frontier」の箇条書き",
+        "Section 2 論文背景の導入「いずれも著者報告で、独立した再現や有意性検定、別の監査はなく…」"
+      ],
+      "detail": "第2節の背景論文2本は、エージェント作業負荷への移行を示す「From LLM Inference to Agentic Workloads」と、土台・課題条件で堅牢性が変わる「A Jagged Frontier」を著者報告として置く。前者は待ち時間29〜40%減、通信考慮配置で最大4.5倍、状態退避で記憶1/4.6、重複作業35.2%減などを報告するが、特定製品配備や今週の発表ではなく所属は帰属に留める。後者は最大6.7ポイントの平均解決率低下、16条件中6条件の有意な低下、単純な土台の堅牢性、条件をまたぐ順位の非移転を報告するが、独立再現・有意性検定・別監査はなく特定配備を否定しない。両者とも提供元の一般提供の主張に対する比較材料であり、製品発表や導入の証明として扱わない。"
+    },
+    {
+      "package_id": "P3-enterprise-developer-surfaces",
+      "requirement": "weekly:current-relevance enterprise snapshots with explicit snapshot/scope qualifiers",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 3「企業と開発者の使い方が広がる — 記録・承認・監査の境界」本文（Computer History・Apple Messages・Copilot 3場面・Antigravity・Kimi Code CLI・Replitの段落）",
+        "Section 3 表「対象／今週確認できること／適用範囲・日付の限定／未確認の点」"
+      ],
+      "detail": "第3節は、Mac向けComputer History（8月14日記載は日付のみ、8月20日のEEA・スイス・英国Pro拡張が差分）、Apple Messages連携（8月20日注記、既定の送信承認・受信者指定）、GitHub CopilotのJetBrains/Slack/Teamsの3場面（9月8日確認時点で週内日付は変更履歴の文脈による推定）、Antigravityの企業契約Standard/Plusと管理者有効化（8月20日確認、8月21日Cloudブログ追加は時刻なし）、Kimi Code CLI v0.37.0/v0.38.0、ReplitのGPT-5.6 Luna無料モードを、確認時点・日付・対象範囲の限定つきで並べる。一部は二次情報で未検証、注記本文を超えるプライバシー特性や提供条件は確認できないと記す。"
+    },
+    {
+      "package_id": "P3-enterprise-developer-surfaces",
+      "requirement": "weekly:technical-significance admin/IDE/chat integration without quality/limit overclaim",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 3 Copilotの3場面（JetBrainsの企業統制・Slackのセッション共有・TeamsのPR追加承認）の箇条書き",
+        "Section 3 Antigravityの管理者有効化とIDE拡張・トークン枠・予算・監査・統制の段落",
+        "Section 3 Kimi Code CLIとApple Messagesの承認・操作記述の段落",
+        "Section 3 判断例「（編集上の判断）開発チームがMacのMessages連携やCopilotのTeams連携を試すなら…」"
+      ],
+      "detail": "第3節はJetBrainsのプラグイン/マーケットプレイス統制・MCP許可拒否・管理OpenTelemetry・権限モード、Slackのクラウドエージェントセッション共有・コードチャネル・HTMLプレビュー・PR作業、Teamsの共同セッションとリポジトリ管理者による追加承認、AntigravityのIDE拡張・プールトークン・予算上限・監査ログ・サンドボックス/MCP/ブラウザ統制、Kimi Code CLIの複数技能・待ち行列・診断、Messagesの送信承認を、管理/IDE/チャット統合として説明する。出力品質やレビュー負担の改善、Lunaの能力、値下げ因果、展開・プラン細目は未確認で、品質・上限の過大主張をしない。"
+    },
+    {
+      "package_id": "P4-safety-security-governance",
+      "requirement": "weekly:current-relevance deployment terms with verbatim limits and researcher/vendor separation",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 4「安全に使う条件が定まる — 使わせる条件、止める条件」本文（ChatGPT for Teens・Astra開発速度調整・ZDR/Private Safety Processing・CISA KEVの段落）",
+        "Section 4 表「対象／一次情報で確認できること／誰の説明か／残る不確かさ」",
+        "Section 4 判断例「（編集上の判断）新しいエージェントやモデルを社内展開する前に…」"
+      ],
+      "detail": "第4節はChatGPT for Teensの年齢別振り分け（公開日は本文から未確認）、Astraの一部強化学習の約2週間停止と最大計画保留（「排除できない」は暫定、監視計算約20%は提供元試算）、ZDRとPrivate Safety Processingのプレビュー（技術白書は9月予定で本文未実証、対象条件・CSAM例外は法的文書ではない）、CISA KEVのRay/CVE-2025-62593追加（掲載事実のみ、悪用範囲・修正完全性は別資料、HTML頁は不使用）を、誰の説明かと残る不確かさの表つきで整理する。提供元と研究者の説明を分け、具体的な限界と未確認範囲を保持する。"
+    },
+    {
+      "package_id": "P4-safety-security-governance",
+      "requirement": "weekly:technical-significance safety-mechanism note as AUTHOR_CLAIM without closed-source proof",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 4「ReFrame」の箇条書き（テスト時の安全調整・著者報告・独立再現なし）",
+        "Section 4 Astraの監視・隔離・自動レッドチーミング記述の段落",
+        "Section 4 補足の報告（Anthropic透かし・Varonis研究者報告・The Defender's Window）の箇条書き"
+      ],
+      "detail": "第4節のReFrameは公開評価集付録B.2のみを使う著者報告で、最良平均正解率37.28→45.95、POPE・数学・物理の改善、Computerでの低下なしを報告するが、独立再現・有意性検定・別監査はなく、テスト時の機構に限られ非公開大規模モデルでの再学習なし配備証明ではなく、ジェイルブレイク・安全性認識・過剰拒否の範囲も著者設定である。Astraの監視・隔離・レッドチーミングは提供元の暫定的説明で評価スコアや外部検証はなく、補足の透かし・研究者報告・Defender's Window論考も提供者/研究者の主張として分離する。"
+    },
+    {
+      "package_id": "P5-infra-economics-creative",
+      "requirement": "weekly:current-relevance capital/compute/creative distribution deltas",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 5「お金と計算と創作の動き — 利用料の先にある設備と権利」本文（Stripe/OpenRouter・PORTS-Pike・Firefly・Pikaの段落）",
+        "Section 5 表「対象／今週の動き／条件・単位／残る不確かさ」"
+      ],
+      "detail": "第5節はStripeのOpenRouter買収合意（8月19日、名称・製品・ロードマップ継続、取引額・条件は一次情報になし、報道の70億〜80億ドルは不使用、規模数値は提供元報告）、PORTS-Pikeの約8GW-IT計算設備合意（8月17日、完成容量支払い、NVIDIAの4.25GW信用支援・3.75GW選択権・15億ドル出資、2028年800MW等は計画・報道）、Adobe Fireflyの音楽・音声・効果音提供（8月20日、「商用に安全」はAdobe表現で約款確認要）、Pika Audioの4モデル（8月14日、8月18日は追補、秒/分混在単価、倍率は非正規化の提供者報告）を、日付・単位・条件つきで示す。"
+    },
+    {
+      "package_id": "P5-infra-economics-creative",
+      "requirement": "weekly:technical-significance business/technical mix kept without measured-fact upgrade",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 5 Pika Audioの単価・単位と提供者倍率の段落",
+        "Section 5 Fireflyの「商用に安全」表現と約款確認の段落",
+        "Section 5 PORTS-Pikeの計画・報道と設備投資の切り分け段落",
+        "Section 5 判断例「（編集上の判断）音声・音楽生成を制作フローに組み込むか決めるなら…」"
+      ],
+      "detail": "第5節はFireflyのライセンス表現とElevenLabs選択時の同等性、Pikaの秒・分混在単価と提供者倍率、PORTS-Pikeの設備投資・完成時期・資金調達を計画/報道として切り分け、OpenRouterの規模数値を提供元報告に留める。判断例は音声・音楽制作の試作コストと約款確認、設備投資をモデル性能や調達判断と分離する読み方を示す。取引額・条件、品質・対応範囲、提供者側の主張・倍率の非正規化、設備から学習性能・モデル発表への直接導出は未確認/不成立として、事業・技術の混合を実測事実へ格上げしない。"
+    }
+  ],
+  "reader_requirements": [
+    {
+      "requirement_id": "FINAL_SYNTHESIS",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 7「今週の総括 — 分布と統治の週」第1段落（分布と統治の週・安い入口の条件）",
+        "Section 7「今週の総括 — 分布と統治の週」第2段落（5領域の結び）",
+        "Section 7「今週の総括 — 分布と統治の週」第3段落（分からない点を分けたまま読む）"
+      ],
+      "detail": "第7節の最終総括は3段落で、安い入口と支払い・操作・監査・停止条件の同時進行、5領域（配布と価格、エージェント、企業と開発者、安全と統治、お金と計算と創作）の結び、分からない点を分けたまま読む姿勢を述べる。各節の提供元発表・著者報告・確認範囲の限定を継承し、独立検証や新しい測定結果を主張しない。実際の見出し「今週の総括 — 分布と統治の週」に対応する。"
+    },
+    {
+      "requirement_id": "WEEKLY_COMMUNITY_MOVEMENT",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 6「コミュニティの動き — 確認できた範囲」の編集上の確認範囲段落",
+        "Section 6「コミュニティの動き — 確認できた範囲」本文（Grok Botプラン拡大の告知手掛かり）",
+        "Section 1 周辺の動き（Grok Botのプラン拡大・ページ更新日・無料試用/Enterprise待機リストに関する注記）"
+      ],
+      "detail": "第6節のコミュニティ欄は、採り上げた資料の範囲で確認できた告知の手掛かりだけを記し、Grok Botのプラン拡大について保存されたX観測記録の8月21日17時29分36秒UTC投稿の記述を告知の手掛かりとして留め、時刻・内容の権威や読者向けリンクには採用しないと明記する。プラン名（SuperGrok Plus、Cursor Pro+、すべてのCursor Teamsプラン）、ページが8月26日付に更新されたこと、無料試用・Enterprise待機リストが8月21日以降の編集を含む可能性は、第6節ではなく第1節の周辺の動きの箇条書きに置かれている。コミュニティ全体の傾向や追加の反応は扱わない範囲限定である。"
+    }
+  ]
+}

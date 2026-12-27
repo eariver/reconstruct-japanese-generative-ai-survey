@@ -1,0 +1,39 @@
+# Independent coverage review — 2026-12-26
+
+Author-independent substantive review of `coverage/W34.json` and `coverage/SP.json` against the exact candidate worktree, approved Architecture, Human dossier/decision, active typed supersession evidence, Draft and actual TeX/PDF. Read-only: no project import, Git, network, subagent, runtime edit or State/Gate action. Only this file was written.
+
+## Verified scope and authority
+
+- Worktree `.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work` (acde3d9f). W34 `main.tex` 54,260 B `72002cab…`, `main.pdf` 380,581 B `ac61e780…` (strict pypdf 15 pp); SP `main.tex` 251,038 B `be39d518…`, `main.pdf` 748,333 B `347e0dd1…` (strict pypdf 65 pp). Spot-read confirms headings/pages and Draft-to-reader alignment.
+- Approvals: W34 `architecture-approval.json` `55b39bc1…` binds `architecture-v2.json` `9a76294e…`; SP `472d89ba…` binds `4af84ab3…`. Human decision is the genuine ARCHITECTURE_REVIEW approval at reviewed snapshot `2454e54e…`; SP dossier §6 controlling thesis (editorial co-design arrangement, not universal measured-effect proof), D165 existence/PR-scope only, D032 announcement narrowness, HOLD choices and O13–O15 limitations remain binding.
+- **Active typed supersession completeness (not inactive canonical):**
+  - W34 `research/v2/acceptance-revisions/w34-repaired-20261112-r2/candidate/profile-completeness.json` `d869027a…` (71,532 B; 2 LIMITATION + 1 SATISFIED; active checkpoint record `73ab28ea…`).
+  - SP `research/v2/acceptance-revisions/sp-repaired-20261112-r2/candidate/profile-completeness.json` `b4378609…` (34,249 B; 2 SATISFIED EFF-O01/O07 + 13 LIMITATION; active checkpoint record `2a528ed5…`).
+  - `evidence.md:32,41` instead cites the inactive canonical `sources/.../profile-completeness-v2.json` (`e8c432dd…` / `d67f7f83…`, SP 33,683 B, stale EFF-O10 rationale and basis). This is a metadata/evidence-binding defect; coverage JSONs themselves carry no profile hash. Replace with active paths/hashes and active SP EFF-O10 rationale.
+
+## Structural and semantic frame
+
+- W34: 10/10 exact `(package_id, must_cover_requirement)` pairs across 5 packages; reader requirements exactly `{FINAL_SYNTHESIS, WEEKLY_COMMUNITY_MOVEMENT}`. SP: 15/15 exact pairs across 9 packages; reader requirement exactly `{FINAL_SYNTHESIS}`. No duplicate pairs/locations; exact schema fields; all details nonempty; SP locations are exactly the 11 unstarred numbered `Section N — title` strings (verified against TeX; no numbered subsections; all visible blocks nonempty). Static check found no lexical-gate pattern hits.
+- `status:"FULFILLED"` is schema-`const` (reader-manuscript-v2/manifest schema). The builder itself states a FULFILLED author assertion is only an accountability claim; semantic adequacy is review, not machine proof. Both files visibly preserve limitations in `detail`; I found **no fabricated research satisfaction** and no HOLD/SATISFIED promotion. However, the exact detail/reference corrections below are required before treating the maps as truthful approved limited coverage.
+
+## W34 verdict: CHANGES_REQUIRED (bounded detail/location/metadata; limited coverage otherwise sound)
+
+1. `W34.json:132` `WEEKLY_COMMUNITY_MOVEMENT`: detail attributes plan names (SuperGrok Plus, Cursor Pro+, all Cursor Teams), Aug-26 page re-dating and free-trial/Enterprise-waitlist details to Section 6. Actual Section 6 (`main.tex:202`) only records the X-observation lead and refusal to use it as timing/content authority or reader link; those plan/page/waitlist details are in Section 1's peripheral bullet (`main.tex:43`). Add the Section 1 location or narrow the detail to actual Section 6 text.
+2. `W34.json:111` P5 technical-significance: `"値下げ因果"` is absent from Section 5 and belongs to Section 3 Replit (`main.tex:118`). Remove or replace with Section 5 limits (terms, quality, equipment vs performance separation).
+3. `W34.json:12` P1 current-relevance: `"2026年11月21日までの期間限定"` omits TeX's `"少なくとも"` (`main.tex:33`); add it to avoid overstating the end date.
+4. `evidence.md:32,41,95–108`: use active profile-completeness paths/hashes above rather than canonical; record W34's 2 LIMITATION obligations and 5 residual limitations (including SOCIAL-only and date precision) as limitations, not closed satisfaction.
+5. Subject to these fixes, FULFILLED is truthful limited coverage: all 10 must-cover rows and both reader requirements are supported by actual TeX/PDF (FINAL_SYNTHESIS has the three actual paragraphs; locations/anchors exist; W34 residuals are disclosed).
+
+## SP verdict: CHANGES_REQUIRED (detail overclaims/omissions; structural coverage valid and limitation-aware)
+
+1. `SP.json:124` EFF-O10: `"先行/並行の特化事例の系譜探索…本文の対象外"` is unsupported by §8 TeX or Draft. EFF-O10's obligation includes precedent exploration; only API-spec detail/calibration measurements are expressly out of scope in prose. Remove the unsupported "本文の対象外" assertion and record this as an uncovered reader gap (consistent with LIMITATION), or add explicit reader-prose scope disclosure if separately authorized. Also add the must-cover architecture claim (`"新しいモデル構成"` is provider announcement, architecture detail limited to sampler/output semantics) and active limitations absent from reader prose: vLLM recipe/Dynamo dev current-only quarantine (Appendix-A), D142 body unfetched, architecture attribution via V4.1 S2.4.3/README.
+2. `SP.json:115` EFF-O15: `"後続の調査項目は将来扱いとして保留"` is not in `main.tex:2153` (which says only the 2026 secondary survey is unused and formulation/price staleness remains unresolved). Correct the detail or disclose the boundary-preservation gap; retain fragility conditions.
+3. `SP.json:86` EFF-O06: `"数値は引用しないか提供者測定として隔離する"` contradicts TeX, which quotes conditioned paper-reported figures (e.g. GPTQ 3–4 bit, SparseGPT 50–60%, BitNet b1.58 3B; `main.tex:1786,1800`). Reword to: quoted figures remain conditioned paper/provider reports, never independent reproduction.
+4. `SP.json:47` EFF-O04: add the active limitation's outstanding license/permission pins (Kimi report non-commercial/no-modification; per-figure B/C pins) alongside the existing table/ablation/scaffold gaps.
+5. `SP.json:38` EFF-O03: active LIMITATION includes D117/DeeBERT supplement-bound body outstanding; reader §3 has LayerSkip/early-exit but no DeeBERT. Record that absence/D117 body outstanding; keep V4.1-MoE/GLM/MiniMax/gpt-oss absences already stated.
+6. `SP.json:65` EFF-O05: add DSpark's current-only/pinned-2026-09-20 UNVERIFIED status and unresolved exact recipes-repo path from active rationale; retain "not in §5, only fragments elsewhere, no independent confirmation".
+7. `SP.json:74` EFF-O14: add deferred survey follow-ups D152/D156 and effort-control only via serving-doc/current-only mention to the current gaps; preserve adaptive-taxonomy/production-binding out-of-scope statement.
+8. `SP.json:135` EFF-O11: make V3.2-Exp announcement-only scope (D032; mechanism not proved) explicit; card drift/per-figure/harness pins are already largely present.
+9. `SP.json:56` EFF-O13: distinguish reader prose (names kNN-LM/RETRO/Qwen-PLE absent; states parallel/unresolved and search-precedent boundary evaluation out of scope) from active Evidence where kNN-LM/RETRO boundary precedents are recorded consumed. Avoid implying they were never consumed; static-lookup fusion/allocation-curve outstanding is correct.
+10. `evidence.md:41,110–152` and §4: replace canonical `d67f7f83…`/33,683 B with active `b4378609…`/34,249 B and active EFF-O10 rationale; confirm 13 LIMITATION rows (EFF-O02–O06, O08–O15) are not upgraded to SATISFIED.
+11. After these corrections, FULFILLED is truthful limited reader coverage, not research satisfaction; the structural mapping, all 11 Section locations and the explicit O13–O15 limitations check out. 2 SATISFIED obligations (O01/O07) are correctly scoped and not silently extended to the LIMITATION rows.

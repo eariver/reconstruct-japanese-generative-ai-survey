@@ -1,0 +1,10 @@
+# Independent initial-build-v2 recheck — 2026-12-26
+
+Read-only independent recheck per AGENTS §3 and `astra-resolution.md` §4. No Git command, project import/execution/runner, network, subagent or runtime edit; only this file and `initial-build-v2/independent-confirmation.json` written. Exact candidate worktree `reader-layout-real-20261226T081207Z/candidate-work` verified at transfer-post baseline (`6983b887…` worktree / `1ee96884…` Git / index `7ecf6296…`).
+
+## Verdict: PASS — genuine independent confirmation issued
+
+- `initial-build-v2/code/build_adapter.py` separates the preserved W34 subject result from the six new measured results. `validate_preserved_weekly_subject_document` verifies the exact legacy file hash/keys/45 unique bindings against the pinned independent measurement file (`bfe30159…`, problems empty, all 45 binding detail flags true, counts/order match), requires no `measurement_environment` on that legacy file, and does not rewrite it; `validate_measured_result_document` remains applied to the six new results with required environment and page/subject-count checks. Both validators are exercised in DATA preflight.
+- `plan.json` (`2e4d6d99…`) and `data-preflight-initial-build-v2.json` (`f6c313cd…`) agree on operation `run-initial-build-v2-01`, scope `SP_THEN_W34_MANUSCRIPT_RESULTS_BUNDLE_V2`, adapter/supervisor/controller pins, all 10 new files/1 dir, 29 preserved pins, target absence, and six-step SP→W34 ordering. Code pins and command hashes match; supervisor/planner path boundaries and confirmation schema match; no run/refusal/scratch slots exist.
+- Coverage wording recheck: `coverage-v2/W34.json` unchanged (`bad7536c…`); `coverage-v3/SP.json` unchanged (`7e8492b7…`) with exactly three wording-only line fixes (`:47` O04, `:74` O14, `:124` O10) resolving `independent-coverage-v2.md`. Quality script and seven result pins are unchanged; genuine PASS predicates and measurement environment verified; quality result input refs remain valid.
+- Prior v1 artifacts and independent review remain preserved; no other blocking finding.

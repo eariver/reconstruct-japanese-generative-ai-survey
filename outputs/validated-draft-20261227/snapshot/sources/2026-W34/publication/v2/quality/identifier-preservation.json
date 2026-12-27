@@ -1,0 +1,305 @@
+{
+  "bibliography_sha256": "c5bdc3f950a73001dd55750541810bb380f009e28c7acd23a513c84919dcab46",
+  "check_id": "IDENTIFIER_PRESERVATION",
+  "citation_key_checks": {
+    "all_unique_keys": true,
+    "bibliography_entry_count": 57,
+    "bibliography_unique_key_count": 57,
+    "citation_key_occurrence_count": 167,
+    "citation_unique_key_count": 57,
+    "cited_keys_missing_from_bibliography": [],
+    "uncited_bibliography_keys": []
+  },
+  "failures": [],
+  "inputs": {
+    "candidate_matrix": {
+      "bytes": 683098,
+      "path": "sources/2026-W34/candidate-matrix-v2.json",
+      "sha256": "f4469c85b819d8436d37eecbaac68e07551e4942f0d86f124e6b6469480261af"
+    },
+    "main_pdf": {
+      "bytes": 380581,
+      "path": "surveys/weekly/2026-W34/main.pdf",
+      "sha256": "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b"
+    },
+    "main_tex": {
+      "bytes": 54260,
+      "path": "surveys/weekly/2026-W34/main.tex",
+      "sha256": "72002cab58fab06760848728a64ebbcd959a3ad54f78f781b3913ce7adaf1d19"
+    },
+    "manifest": {
+      "bytes": 171490,
+      "path": "sources/2026-W34/publication/v2/validated-source-manifest.json",
+      "sha256": "fe6eec1a0f2faea532c30d54a4870a02b77e97328857c30bc9364fef7d7a5b1c"
+    },
+    "reader_surface": {
+      "bytes": 101135,
+      "path": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+    },
+    "references_bib": {
+      "bytes": 12701,
+      "path": "surveys/weekly/2026-W34/references.bib",
+      "sha256": "c5bdc3f950a73001dd55750541810bb380f009e28c7acd23a513c84919dcab46"
+    }
+  },
+  "inspected_identifiers": [
+    "2026-W34",
+    "GPT-5.6 Sol promotional pricing",
+    "Bedrock GPT-5.6 cross-Region inference",
+    "Grok 4.6 on Amazon Bedrock",
+    "Imagen API shutdown / Gemini Image migration",
+    "DeepSeek V4-Pro pricing/access change",
+    "Alibaba Model Studio kimi-k3 availability",
+    "Alibaba Model Studio wan3.0-video-prime availability"
+  ],
+  "inspected_identifiers_scope": "W34 exact real stdout identifier_tokens list",
+  "issue_id": "2026-W34",
+  "limitations": [
+    "Read-only deterministic measurement; no project module import, Git command, network, subagent, or runtime write.",
+    "TeX source comparison applies disclosed TeX escape unescaping (\\&, \\%, \\_, \\#, \\$, \\{, \\}) in addition to raw exact counts; no other source normalization.",
+    "PDF text comparison uses pypdf extract_text(); raw exact, quote+whitespace-collapsed, and quote+whitespace-removed match counts are all reported. Whitespace removal resolves line wrapping and glyph-kerning spacing artifacts and is not a semantic equality proof.",
+    "Citation bibliography URI integrity is separately checked against exact PDF /URI link annotations and references.bib URL entries, without text extraction normalization.",
+    "Recognized version tokens are a deterministic bounded set extracted from unique bibliography titles (and SP selected Technical Note titles) by the disclosed VERSION_RE regex; this is not an exhaustive audit of every version mentioned in prose."
+  ],
+  "manifest_verification": {
+    "output_refs_ok": true,
+    "receipt_self_sha256_matches": true,
+    "refs_failures": [],
+    "refs_verified": 429,
+    "surface_ref_ok": true
+  },
+  "measurement_environment": {
+    "dont_write_bytecode": true,
+    "executable": "/usr/bin/python3",
+    "git_used": false,
+    "network_used": false,
+    "nice": 10,
+    "project_modules_imported": false,
+    "pypdf_version": "6.16.2",
+    "python": "3.14.4",
+    "rlimit_as_hard_bytes": 4294967296,
+    "rlimit_as_soft_bytes": 4294967296,
+    "rlimit_as_within_4gib": true,
+    "runtime_writes": false,
+    "script": {
+      "bytes": 126264,
+      "path": "notes/rephase-1-reader-validation-20261226/quality/measure_quality.py",
+      "sha256": "9875e871342064876023aa488d152f36ffee33c6e660cbdc40fdacdc8329467b"
+    },
+    "serial": true,
+    "subagents_used": false
+  },
+  "normalization": {
+    "pdf_text": {
+      "extractor": "pypdf.PdfReader(strict=True) page.extract_text() joined by newline",
+      "layers": {
+        "exact": "no transformation",
+        "quote_ws": "U+2018/U+2019 -> apostrophe; U+201C/U+201D -> quote; collapse whitespace runs to single space",
+        "quote_ws_removed": "same quote map; remove all whitespace"
+      },
+      "unicode_normalization": "none (NFC/NFKC not applied)"
+    },
+    "tex_source": {
+      "applied_to": [
+        "main.tex",
+        "references.bib"
+      ],
+      "raw_counts_reported": true,
+      "unescape_map": {
+        "\\#": "#",
+        "\\$": "$",
+        "\\%": "%",
+        "\\&": "&",
+        "\\_": "_",
+        "\\{": "{",
+        "\\}": "}"
+      }
+    }
+  },
+  "pdf_sha256": "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b",
+  "recognized_version_regex": "(?<![A-Za-z0-9])(?:v\\d+(?:\\.\\d+)+|[A-Z][A-Za-z0-9]*(?:[-.][0-9]+(?:\\.[0-9]+)*)+(?:-[A-Za-z0-9]+)?|[0-9]+(?:\\.[0-9]+)+[A-Za-z0-9-]*)(?![A-Za-z0-9])",
+  "recognized_versions": [
+    "4.6",
+    "CVE-2025-62593",
+    "CVE-2026-24301",
+    "GPT-5.6",
+    "Qwen3.8-27B",
+    "v0.37.0",
+    "v0.38.0"
+  ],
+  "schema_version": "2.0-rc1",
+  "source_sha256": "72002cab58fab06760848728a64ebbcd959a3ad54f78f781b3913ce7adaf1d19",
+  "status": "PASS",
+  "stdout_evidence": {
+    "identical_secondary_log": {
+      "bytes": 830,
+      "path": "notes/rephase-1-reader-layout-20261226/weekly-02/run-weekly-02/W34-source.stdout.log",
+      "sha256": "ce1924772eca66849965db1d878dfaaeacf8a366dfeef1863c617d3be6a70516",
+      "tokens_equal": true
+    },
+    "matches_recomputed": true,
+    "primary_log": {
+      "bytes": 830,
+      "identifier_tokens": [
+        "2026-W34",
+        "GPT-5.6 Sol promotional pricing",
+        "Bedrock GPT-5.6 cross-Region inference",
+        "Grok 4.6 on Amazon Bedrock",
+        "Imagen API shutdown / Gemini Image migration",
+        "DeepSeek V4-Pro pricing/access change",
+        "Alibaba Model Studio kimi-k3 availability",
+        "Alibaba Model Studio wan3.0-video-prime availability"
+      ],
+      "issue_id": "2026-W34",
+      "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/W34-source.stdout.log",
+      "sha256": "ce1924772eca66849965db1d878dfaaeacf8a366dfeef1863c617d3be6a70516"
+    },
+    "recomputed_from_surface_and_matrix": [
+      "2026-W34",
+      "GPT-5.6 Sol promotional pricing",
+      "Bedrock GPT-5.6 cross-Region inference",
+      "Grok 4.6 on Amazon Bedrock",
+      "Imagen API shutdown / Gemini Image migration",
+      "DeepSeek V4-Pro pricing/access change",
+      "Alibaba Model Studio kimi-k3 availability",
+      "Alibaba Model Studio wan3.0-video-prime availability"
+    ],
+    "token_rules": {
+      "issue_id_first": true,
+      "materiality_source": "candidate-matrix-v2.json row materiality",
+      "max_tokens": 8,
+      "title_source": "surface primary bibliography row title.strip() in primary-row order"
+    }
+  },
+  "token_measurements": {
+    "all_bibliography_titles": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "all_bibliography_titles",
+      "pdf_exact_mismatches": [
+        "A Jagged Frontier: Evaluating Robustness of Code Agents to Semantics-Preserving Transformations",
+        "From LLM Inference to Agentic Workloads: Characterization and Implications for Serving Systems",
+        "The Defender's Window"
+      ],
+      "pdf_quote_ws_mismatches": [],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 42,
+      "pdf_text_quote_ws_normalized": 45,
+      "pdf_text_quote_ws_removed_normalized": 45,
+      "source_bundle_raw_exact": 45,
+      "source_bundle_tex_unescaped_exact": 45,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 45,
+      "token_set_sha256": "e58d3d97344cc010db4c4ead1814a40beded3767b0205c123c68b4cf9da1cb7b"
+    },
+    "bibliography_uri_set": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "bibliography_uri_set",
+      "pdf_exact_mismatches": [
+        "https://aws.amazon.com/blogs/machine-learning/asynchronous-patterns-for-calling-amazon-bedrock-agentcore-agents-in-serverless-pipelines/",
+        "https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-cross-region-inference-for-openai-gpt-5-6-models-on-amazon-bedrock/",
+        "https://aws.amazon.com/blogs/security/propagate-user-authorization-context-in-ai-agents-with-amazon-bedrock-agentcore",
+        "https://blog.adobe.com/en/publish/2026/08/20/adobe-firefly-expands-its-creative-ai-studio-generate-music-speech-and-sound-effects-in-one-place",
+        "https://cloud.google.com/blog/products/ai-machine-learning/expanding-google-antigravity-for-enterprise-customers"
+      ],
+      "pdf_quote_ws_mismatches": [
+        "https://aws.amazon.com/blogs/machine-learning/asynchronous-patterns-for-calling-amazon-bedrock-agentcore-agents-in-serverless-pipelines/",
+        "https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-cross-region-inference-for-openai-gpt-5-6-models-on-amazon-bedrock/",
+        "https://aws.amazon.com/blogs/security/propagate-user-authorization-context-in-ai-agents-with-amazon-bedrock-agentcore",
+        "https://blog.adobe.com/en/publish/2026/08/20/adobe-firefly-expands-its-creative-ai-studio-generate-music-speech-and-sound-effects-in-one-place",
+        "https://cloud.google.com/blog/products/ai-machine-learning/expanding-google-antigravity-for-enterprise-customers"
+      ],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 47,
+      "pdf_text_quote_ws_normalized": 47,
+      "pdf_text_quote_ws_removed_normalized": 53,
+      "source_bundle_raw_exact": 53,
+      "source_bundle_tex_unescaped_exact": 53,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 53,
+      "token_set_sha256": "f5f630db875c58eed74006968dc1805fd001f42a7ee8ab1699cdeb80050d8b15"
+    },
+    "issue_identifier": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "issue_identifier",
+      "pdf_exact_mismatches": [],
+      "pdf_quote_ws_mismatches": [],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 1,
+      "pdf_text_quote_ws_normalized": 1,
+      "pdf_text_quote_ws_removed_normalized": 1,
+      "source_bundle_raw_exact": 1,
+      "source_bundle_tex_unescaped_exact": 1,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 1,
+      "token_set_sha256": "1bb3478c73aca2a4add03ba90c9f3860341706440bf0a8bbbfda36e6aafe44f5"
+    },
+    "primary_bibliography_titles": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "primary_bibliography_titles",
+      "pdf_exact_mismatches": [
+        "A Jagged Frontier: Evaluating Robustness of Code Agents to Semantics-Preserving Transformations",
+        "From LLM Inference to Agentic Workloads: Characterization and Implications for Serving Systems",
+        "The Defender's Window"
+      ],
+      "pdf_quote_ws_mismatches": [],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 42,
+      "pdf_text_quote_ws_normalized": 45,
+      "pdf_text_quote_ws_removed_normalized": 45,
+      "source_bundle_raw_exact": 45,
+      "source_bundle_tex_unescaped_exact": 45,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 45,
+      "token_set_sha256": "e58d3d97344cc010db4c4ead1814a40beded3767b0205c123c68b4cf9da1cb7b"
+    },
+    "recognized_versions": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "recognized_versions",
+      "pdf_exact_mismatches": [],
+      "pdf_quote_ws_mismatches": [],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 7,
+      "pdf_text_quote_ws_normalized": 7,
+      "pdf_text_quote_ws_removed_normalized": 7,
+      "source_bundle_raw_exact": 7,
+      "source_bundle_tex_unescaped_exact": 7,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 7,
+      "token_set_sha256": "607b56ea360a38b2895530c8c1d5903014da48b7f98e9510ae62469951e1188c"
+    },
+    "weekly_stdout_identifier_tokens": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "weekly_stdout_identifier_tokens",
+      "pdf_exact_mismatches": [],
+      "pdf_quote_ws_mismatches": [],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 8,
+      "pdf_text_quote_ws_normalized": 8,
+      "pdf_text_quote_ws_removed_normalized": 8,
+      "source_bundle_raw_exact": 8,
+      "source_bundle_tex_unescaped_exact": 8,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 8,
+      "token_set_sha256": "88c402223792ef821011a0c98f318dfa70a59551fc9cb4cbf91eed923137f4ca"
+    }
+  },
+  "uri_set_checks": {
+    "bibliography_equals_pdf_annotations": true,
+    "extra_in_pdf_annotations": [],
+    "main_tex_uri_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "main_tex_url_command_uri_count": 0,
+    "main_tex_url_commands_note": "W34 main.tex uses bibliography printing; no \\url commands; URI set checked on references.bib + surface + PDF link annotations",
+    "missing_from_pdf_annotations": [],
+    "pdf_annotation_uri_set_sha256": "f5f630db875c58eed74006968dc1805fd001f42a7ee8ab1699cdeb80050d8b15",
+    "pdf_uri_annotation_target_count": 53,
+    "references_bib_uri_count": 53,
+    "references_bib_uri_set_sha256": "f5f630db875c58eed74006968dc1805fd001f42a7ee8ab1699cdeb80050d8b15",
+    "surface_bibliography_uri_count": 53,
+    "surface_equals_bibliography": true,
+    "surface_equals_pdf_annotations": true,
+    "surface_uri_set_sha256": "f5f630db875c58eed74006968dc1805fd001f42a7ee8ab1699cdeb80050d8b15"
+  }
+}

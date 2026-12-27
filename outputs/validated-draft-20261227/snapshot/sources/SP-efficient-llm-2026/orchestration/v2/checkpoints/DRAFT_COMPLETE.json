@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "from_state": "DRAFT_COMPLETE",
+  "to_state": "VALIDATED_DRAFT",
+  "checkpoints": [
+    "validation"
+  ],
+  "recorded_at": "2026-12-26T18:41:50Z",
+  "implementation": {
+    "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "0f575e6d97caec72b2bf8b7f6b78a562d97ca67b2071193417b968ba3d73e6e8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "a6859559dd1b9d42ab8fb4402b74b7bdd8611dbe65c8e02a7b022b545c20f4eb"
+  },
+  "artifacts": [
+    {
+      "name": "publication-pdf",
+      "path": "surveys/special/efficient-llm-2026/main.pdf",
+      "sha256": "347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93"
+    },
+    {
+      "name": "quality-regression-bundle",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+      "sha256": "6a53599fe88848836e480dac39251d52d8d5c2c8ce4ef4f33c18fd9df20f6a62"
+    },
+    {
+      "name": "reader-manuscript",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+      "sha256": "1561b7a1c4e128607cc5634fe2f1a815dfeb1597619fb0558219a05d3044100e"
+    },
+    {
+      "name": "reader-surface-gate",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json",
+      "sha256": "4a5019396d31373f6aabab8b36756c420451de3a51867adc4b9a577409417e7f"
+    },
+    {
+      "name": "semantic-review",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+      "sha256": "37d9bcd0330fa51eb16a2ba65753cc9217ab9e4262d7be232067ee1726ba5ad0"
+    },
+    {
+      "name": "validated-source",
+      "path": "surveys/special/efficient-llm-2026/main.tex",
+      "sha256": "be39d51810c060da3502fa4db4d85ac654ce76f6242177dfb9ca3f86b93680e3"
+    },
+    {
+      "name": "visual-review",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json",
+      "sha256": "ceded8aef5893ad82f92fd0347c47b25fb8acedf00ce32b4dc2ab3cfe303a0d0"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "scripts.survey_stage_validation_v2@acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+      "evidence": "Actual post-build-v2 CORE_STAGE_CONTRACT report sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-post-build-v2-SP.json 2782 B sha256 6cbdf56e3ee9b8caa44bc4dae90a6d5ccf01f3bbedf0539bc2e18d0d96588b5b recorded_at 2026-12-26T17:55:57Z for SP-efficient-llm-2026 DRAFT_COMPLETE->VALIDATED_DRAFT with seven exact artifacts, State sha256 6f4324f08adafa9003762d7fd67892357c272b07a16c7734271042afc50f6bed, Profile sha256 aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45, implementation acde3d9f874bfe7e38babbbf38279c9b3049dcb8; normal advance-stage review input without caller status.",
+      "result": {
+        "path": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-post-build-v2-SP.json",
+        "sha256": "6cbdf56e3ee9b8caa44bc4dae90a6d5ccf01f3bbedf0539bc2e18d0d96588b5b"
+      }
+    }
+  ],
+  "summary": "SP-efficient-llm-2026 DRAFT_COMPLETE->VALIDATED_DRAFT: normal advance-stage from actual post-build-v2 CORE_STAGE_CONTRACT report with seven exact artifacts; no Candidate, Preview, Human decision or publication action."
+}

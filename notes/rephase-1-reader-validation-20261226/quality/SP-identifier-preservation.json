@@ -1,0 +1,419 @@
+{
+  "bibliography_sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080",
+  "check_id": "IDENTIFIER_PRESERVATION",
+  "citation_key_checks": {
+    "all_unique_keys": true,
+    "bibliography_entry_count": 132,
+    "bibliography_unique_key_count": 132,
+    "citation_key_occurrence_count": 1015,
+    "citation_unique_key_count": 132,
+    "cited_keys_missing_from_bibliography": [],
+    "uncited_bibliography_keys": []
+  },
+  "failures": [],
+  "inputs": {
+    "candidate_matrix": {
+      "bytes": 239359,
+      "path": "sources/SP-efficient-llm-2026/candidate-matrix-v2.json",
+      "sha256": "2f62e2a82af38ce0d8d9eaa405399a1b24df5b70d62a9872f3d5aa8549d81a8b"
+    },
+    "main_pdf": {
+      "bytes": 748333,
+      "path": "surveys/special/efficient-llm-2026/main.pdf",
+      "sha256": "347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93"
+    },
+    "main_tex": {
+      "bytes": 251038,
+      "path": "surveys/special/efficient-llm-2026/main.tex",
+      "sha256": "be39d51810c060da3502fa4db4d85ac654ce76f6242177dfb9ca3f86b93680e3"
+    },
+    "manifest": {
+      "bytes": 83597,
+      "path": "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+      "sha256": "e3980a5a3a7ea234ab61dbc48da58faa9d8a05e858f460c6062035c800f8ee40"
+    },
+    "reader_surface": {
+      "bytes": 256796,
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+    },
+    "references_bib": {
+      "bytes": 28702,
+      "path": "surveys/special/efficient-llm-2026/references.bib",
+      "sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080"
+    }
+  },
+  "inspected_identifiers": [
+    "SP-efficient-llm-2026",
+    "1.13",
+    "1.58",
+    "2.0",
+    "EAGLE-2",
+    "FlashAttention-2",
+    "FlashAttention-3",
+    "GLM-5",
+    "GLM-5.3-Flash",
+    "Qwen3.8-Flash",
+    "Qwen3.8-Next",
+    "V3.2",
+    "V3.2-Exp",
+    "V4.1-Flash",
+    "v1.0"
+  ],
+  "inspected_identifiers_scope": "SP issue identifier plus recognized version tokens; full token sets in token_measurements",
+  "issue_id": "SP-efficient-llm-2026",
+  "limitations": [
+    "Read-only deterministic measurement; no project module import, Git command, network, subagent, or runtime write.",
+    "TeX source comparison applies disclosed TeX escape unescaping (\\&, \\%, \\_, \\#, \\$, \\{, \\}) in addition to raw exact counts; no other source normalization.",
+    "PDF text comparison uses pypdf extract_text(); raw exact, quote+whitespace-collapsed, and quote+whitespace-removed match counts are all reported. Whitespace removal resolves line wrapping and glyph-kerning spacing artifacts and is not a semantic equality proof.",
+    "Citation bibliography URI integrity is separately checked against exact PDF /URI link annotations and references.bib URL entries, without text extraction normalization.",
+    "Recognized version tokens are a deterministic bounded set extracted from unique bibliography titles (and SP selected Technical Note titles) by the disclosed VERSION_RE regex; this is not an exhaustive audit of every version mentioned in prose.",
+    "SP real stdout emits no identifier_tokens field; source identifier checks use the actual selected Technical Note titles, note primary URLs, bibliography titles/URIs, and recognized versions. The legacy interactive-base hardcoded token list is not current-route output and is not used."
+  ],
+  "manifest_verification": {
+    "output_refs_ok": true,
+    "receipt_self_sha256_matches": true,
+    "refs_failures": [],
+    "refs_verified": 188,
+    "surface_ref_ok": true
+  },
+  "measurement_environment": {
+    "dont_write_bytecode": true,
+    "executable": "/usr/bin/python3",
+    "git_used": false,
+    "network_used": false,
+    "nice": 10,
+    "project_modules_imported": false,
+    "pypdf_version": "6.16.2",
+    "python": "3.14.4",
+    "rlimit_as_hard_bytes": 4294967296,
+    "rlimit_as_soft_bytes": 4294967296,
+    "rlimit_as_within_4gib": true,
+    "runtime_writes": false,
+    "script": {
+      "bytes": 126264,
+      "path": "notes/rephase-1-reader-validation-20261226/quality/measure_quality.py",
+      "sha256": "9875e871342064876023aa488d152f36ffee33c6e660cbdc40fdacdc8329467b"
+    },
+    "serial": true,
+    "subagents_used": false
+  },
+  "normalization": {
+    "pdf_text": {
+      "extractor": "pypdf.PdfReader(strict=True) page.extract_text() joined by newline",
+      "layers": {
+        "exact": "no transformation",
+        "quote_ws": "U+2018/U+2019 -> apostrophe; U+201C/U+201D -> quote; collapse whitespace runs to single space",
+        "quote_ws_removed": "same quote map; remove all whitespace"
+      },
+      "unicode_normalization": "none (NFC/NFKC not applied)"
+    },
+    "tex_source": {
+      "applied_to": [
+        "main.tex",
+        "references.bib"
+      ],
+      "raw_counts_reported": true,
+      "unescape_map": {
+        "\\#": "#",
+        "\\$": "$",
+        "\\%": "%",
+        "\\&": "&",
+        "\\_": "_",
+        "\\{": "{",
+        "\\}": "}"
+      }
+    }
+  },
+  "pdf_sha256": "347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93",
+  "recognized_version_regex": "(?<![A-Za-z0-9])(?:v\\d+(?:\\.\\d+)+|[A-Z][A-Za-z0-9]*(?:[-.][0-9]+(?:\\.[0-9]+)*)+(?:-[A-Za-z0-9]+)?|[0-9]+(?:\\.[0-9]+)+[A-Za-z0-9-]*)(?![A-Za-z0-9])",
+  "recognized_versions": [
+    "1.13",
+    "1.58",
+    "2.0",
+    "EAGLE-2",
+    "FlashAttention-2",
+    "FlashAttention-3",
+    "GLM-5",
+    "GLM-5.3-Flash",
+    "Qwen3.8-Flash",
+    "Qwen3.8-Next",
+    "V3.2",
+    "V3.2-Exp",
+    "V4.1-Flash",
+    "v1.0"
+  ],
+  "schema_version": "2.0-rc1",
+  "source_sha256": "be39d51810c060da3502fa4db4d85ac654ce76f6242177dfb9ca3f86b93680e3",
+  "status": "PASS",
+  "stdout_evidence": {
+    "note": "Actual SP LONGFORM_GENERATED_V1 stdout has no identifier_tokens key; selected-note population and recognized version tokens are measured from actual source data instead.",
+    "primary_log": {
+      "bytes": 443,
+      "identifier_tokens": null,
+      "issue_id": "SP-efficient-llm-2026",
+      "keys": [
+        "bibliography",
+        "issue_id",
+        "main_tex",
+        "source_manifest",
+        "source_root",
+        "style",
+        "survey_root"
+      ],
+      "path": "notes/rephase-1-reader-source-20261226/source-operation-v2/run-source-01/SP-source.stdout.log",
+      "sha256": "23dd0b6f60d09697798ef27b040ed13aaca2c3c4260cd5c36ad9643bd6573081"
+    }
+  },
+  "token_measurements": {
+    "all_bibliography_titles": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "all_bibliography_titles",
+      "pdf_exact_mismatches": [
+        "AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration (Lin et al., 2023)",
+        "DeepSpeed-Ulysses: System Optimizations for Enabling Training of Extreme Long Sequence Transformer Models (Jacobs et al., 2023)",
+        "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized LLM Serving (Zhong et al., 2024)",
+        "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty (ICML'24)",
+        "Efficient Memory Management for LLM Serving with PagedAttention (Kwon et al., SOSP'23)",
+        "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (Shah et al., 2024)",
+        "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen et al., 2023)",
+        "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers (Frantar et al., 2022)",
+        "GQA: Training Generalized Multi-Query Transformers from Multi-Head Checkpoints (Ainslie et al., 2023)",
+        "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding (Lepikhin et al., 2020)",
+        "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models (Zhang et al., 2023)",
+        "Humanity's Last Exam (Phan et al., 2025)",
+        "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale (Dettmers et al., 2022)",
+        "LiveCodeBench: Holistic and Contamination Free Evaluation of LLMs for Code (Jain et al., 2024)",
+        "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads (Cai et al., 2024)",
+        "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (Shoeybi et al., 2019)",
+        "Mixture-of-Depths: Dynamically allocating compute in transformer-based language models (Raposo et al., 2024)",
+        "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention (Yuan et al., 2025)",
+        "Orca: A Distributed Serving System for Transformer Generative Models (OSDI'22)",
+        "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (Shazeer et al., 2017)",
+        "PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling (Cai et al., 2024)",
+        "RULER: What is the Real Context Size of Your Long-Context Language Models? (Hsieh et al., 2024)",
+        "Ring Attention with Blockwise Transformers for Near-Infinite Context (Liu et al., 2023)",
+        "Router-LLM fragility analysis（EACL 2026 Findings、要約範囲）",
+        "SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills (Agrawal et al., 2023)",
+        "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks? (Deng et al.)",
+        "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters (Snell et al., 2024)",
+        "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models (Xiao et al., 2022)",
+        "SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot (Frantar & Alistarh, 2023)",
+        "Terminal-Bench 2.0: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces (Merrill et al.)",
+        "ThinkPrune: Pruning Long Chain-of-Thought of LLMs via Reinforcement Learning (Hou et al., 2025)",
+        "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (Rajbhandari et al., 2019)"
+      ],
+      "pdf_quote_ws_mismatches": [
+        "AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration (Lin et al., 2023)",
+        "Router-LLM fragility analysis（EACL 2026 Findings、要約範囲）"
+      ],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 100,
+      "pdf_text_quote_ws_normalized": 130,
+      "pdf_text_quote_ws_removed_normalized": 132,
+      "source_bundle_raw_exact": 123,
+      "source_bundle_tex_unescaped_exact": 132,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 132,
+      "token_set_sha256": "57af26dad709d9d5b86b6ffaf985a8dc9277480b8ae0796516a4fe2e207a5b40"
+    },
+    "bibliography_uri_set": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "bibliography_uri_set",
+      "pdf_exact_mismatches": [
+        "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/dba1be0a40aa45a94ad051997016db3960a90277/README.md",
+        "https://qwen.ai/blog?from=research.latest-advancements-list&id=4074cca80393150c248e508aa62983f9cb7d27cd",
+        "https://raw.githubusercontent.com/huggingface/transformers/main/docs/source/en/model_doc/glm5_next.md"
+      ],
+      "pdf_quote_ws_mismatches": [
+        "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/dba1be0a40aa45a94ad051997016db3960a90277/README.md",
+        "https://qwen.ai/blog?from=research.latest-advancements-list&id=4074cca80393150c248e508aa62983f9cb7d27cd",
+        "https://raw.githubusercontent.com/huggingface/transformers/main/docs/source/en/model_doc/glm5_next.md"
+      ],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 127,
+      "pdf_text_quote_ws_normalized": 127,
+      "pdf_text_quote_ws_removed_normalized": 131,
+      "source_bundle_raw_exact": 131,
+      "source_bundle_tex_unescaped_exact": 131,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 131,
+      "token_set_sha256": "1df2bc5fb80849699c4a1e1677e60558f78de9278d3753e49434cb11f89f9602"
+    },
+    "issue_identifier": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "issue_identifier",
+      "pdf_exact_mismatches": [],
+      "pdf_quote_ws_mismatches": [],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 1,
+      "pdf_text_quote_ws_normalized": 1,
+      "pdf_text_quote_ws_removed_normalized": 1,
+      "source_bundle_raw_exact": 1,
+      "source_bundle_tex_unescaped_exact": 1,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 1,
+      "token_set_sha256": "68eef9f6c9eb23713ef6bed552506ca907ef5924914f2989e1ecd7764b2385bb"
+    },
+    "primary_bibliography_titles": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "primary_bibliography_titles",
+      "pdf_exact_mismatches": [
+        "AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration (Lin et al., 2023)",
+        "DeepSpeed-Ulysses: System Optimizations for Enabling Training of Extreme Long Sequence Transformer Models (Jacobs et al., 2023)",
+        "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized LLM Serving (Zhong et al., 2024)",
+        "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty (ICML'24)",
+        "Efficient Memory Management for LLM Serving with PagedAttention (Kwon et al., SOSP'23)",
+        "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (Shah et al., 2024)",
+        "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen et al., 2023)",
+        "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers (Frantar et al., 2022)",
+        "GQA: Training Generalized Multi-Query Transformers from Multi-Head Checkpoints (Ainslie et al., 2023)",
+        "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding (Lepikhin et al., 2020)",
+        "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models (Zhang et al., 2023)",
+        "Humanity's Last Exam (Phan et al., 2025)",
+        "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale (Dettmers et al., 2022)",
+        "LiveCodeBench: Holistic and Contamination Free Evaluation of LLMs for Code (Jain et al., 2024)",
+        "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads (Cai et al., 2024)",
+        "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (Shoeybi et al., 2019)",
+        "Mixture-of-Depths: Dynamically allocating compute in transformer-based language models (Raposo et al., 2024)",
+        "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention (Yuan et al., 2025)",
+        "Orca: A Distributed Serving System for Transformer Generative Models (OSDI'22)",
+        "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (Shazeer et al., 2017)",
+        "PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling (Cai et al., 2024)",
+        "RULER: What is the Real Context Size of Your Long-Context Language Models? (Hsieh et al., 2024)",
+        "Ring Attention with Blockwise Transformers for Near-Infinite Context (Liu et al., 2023)",
+        "Router-LLM fragility analysis（EACL 2026 Findings、要約範囲）",
+        "SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills (Agrawal et al., 2023)",
+        "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks? (Deng et al.)",
+        "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters (Snell et al., 2024)",
+        "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models (Xiao et al., 2022)",
+        "SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot (Frantar & Alistarh, 2023)",
+        "Terminal-Bench 2.0: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces (Merrill et al.)",
+        "ThinkPrune: Pruning Long Chain-of-Thought of LLMs via Reinforcement Learning (Hou et al., 2025)",
+        "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (Rajbhandari et al., 2019)"
+      ],
+      "pdf_quote_ws_mismatches": [
+        "AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration (Lin et al., 2023)",
+        "Router-LLM fragility analysis（EACL 2026 Findings、要約範囲）"
+      ],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 98,
+      "pdf_text_quote_ws_normalized": 128,
+      "pdf_text_quote_ws_removed_normalized": 130,
+      "source_bundle_raw_exact": 122,
+      "source_bundle_tex_unescaped_exact": 130,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 130,
+      "token_set_sha256": "cd42059030f664fcb043ae052469daa3ba645520a66a323ea1fb0ec6ec7cc1dc"
+    },
+    "recognized_versions": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "recognized_versions",
+      "pdf_exact_mismatches": [],
+      "pdf_quote_ws_mismatches": [],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 14,
+      "pdf_text_quote_ws_normalized": 14,
+      "pdf_text_quote_ws_removed_normalized": 14,
+      "source_bundle_raw_exact": 14,
+      "source_bundle_tex_unescaped_exact": 14,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 14,
+      "token_set_sha256": "05a1e6fe8ba51aed96eff08560aef9a7780370a1ae33527ea19baf320f41cde6"
+    },
+    "selected_note_primary_urls_unique": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "selected_note_primary_urls_unique",
+      "pdf_exact_mismatches": [
+        "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/dba1be0a40aa45a94ad051997016db3960a90277/README.md",
+        "https://qwen.ai/blog?from=research.latest-advancements-list&id=4074cca80393150c248e508aa62983f9cb7d27cd",
+        "https://raw.githubusercontent.com/huggingface/transformers/main/docs/source/en/model_doc/glm5_next.md"
+      ],
+      "pdf_quote_ws_mismatches": [
+        "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/dba1be0a40aa45a94ad051997016db3960a90277/README.md",
+        "https://qwen.ai/blog?from=research.latest-advancements-list&id=4074cca80393150c248e508aa62983f9cb7d27cd",
+        "https://raw.githubusercontent.com/huggingface/transformers/main/docs/source/en/model_doc/glm5_next.md"
+      ],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 125,
+      "pdf_text_quote_ws_normalized": 125,
+      "pdf_text_quote_ws_removed_normalized": 129,
+      "source_bundle_raw_exact": 129,
+      "source_bundle_tex_unescaped_exact": 129,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 129,
+      "token_set_sha256": "eef5a0fb485b00ca0b400abb55f15e776cb2c58839683b299ea0edcf1c29a61d"
+    },
+    "selected_note_titles": {
+      "all_match_under_final_disclosed_normalization": true,
+      "name": "selected_note_titles",
+      "pdf_exact_mismatches": [
+        "AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration (Lin et al., 2023)",
+        "DeepSpeed-Ulysses: System Optimizations for Enabling Training of Extreme Long Sequence Transformer Models (Jacobs et al., 2023)",
+        "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized LLM Serving (Zhong et al., 2024)",
+        "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty (ICML'24)",
+        "Efficient Memory Management for LLM Serving with PagedAttention (Kwon et al., SOSP'23)",
+        "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (Shah et al., 2024)",
+        "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen et al., 2023)",
+        "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers (Frantar et al., 2022)",
+        "GQA: Training Generalized Multi-Query Transformers from Multi-Head Checkpoints (Ainslie et al., 2023)",
+        "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding (Lepikhin et al., 2020)",
+        "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models (Zhang et al., 2023)",
+        "Humanity's Last Exam (Phan et al., 2025)",
+        "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale (Dettmers et al., 2022)",
+        "LiveCodeBench: Holistic and Contamination Free Evaluation of LLMs for Code (Jain et al., 2024)",
+        "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads (Cai et al., 2024)",
+        "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (Shoeybi et al., 2019)",
+        "Mixture-of-Depths: Dynamically allocating compute in transformer-based language models (Raposo et al., 2024)",
+        "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention (Yuan et al., 2025)",
+        "Orca: A Distributed Serving System for Transformer Generative Models (OSDI'22)",
+        "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (Shazeer et al., 2017)",
+        "PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling (Cai et al., 2024)",
+        "RULER: What is the Real Context Size of Your Long-Context Language Models? (Hsieh et al., 2024)",
+        "Ring Attention with Blockwise Transformers for Near-Infinite Context (Liu et al., 2023)",
+        "SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills (Agrawal et al., 2023)",
+        "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks? (Deng et al.)",
+        "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters (Snell et al., 2024)",
+        "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models (Xiao et al., 2022)",
+        "SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot (Frantar & Alistarh, 2023)",
+        "Terminal-Bench 2.0: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces (Merrill et al.)",
+        "ThinkPrune: Pruning Long Chain-of-Thought of LLMs via Reinforcement Learning (Hou et al., 2025)",
+        "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (Rajbhandari et al., 2019)"
+      ],
+      "pdf_quote_ws_mismatches": [
+        "AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration (Lin et al., 2023)"
+      ],
+      "pdf_quote_ws_removed_mismatches": [],
+      "pdf_text_exact": 99,
+      "pdf_text_quote_ws_normalized": 129,
+      "pdf_text_quote_ws_removed_normalized": 130,
+      "source_bundle_raw_exact": 122,
+      "source_bundle_tex_unescaped_exact": 130,
+      "source_mismatches_after_tex_unescape": [],
+      "token_count": 130,
+      "token_set_sha256": "4c4ca696ed40c53d7bb750f9a66ec8890f2dc7e9cb4333c9cba1c4056606945b"
+    }
+  },
+  "uri_set_checks": {
+    "bibliography_equals_pdf_annotations": true,
+    "extra_in_pdf_annotations": [],
+    "main_tex_equals_surface": true,
+    "main_tex_missing_from_surface": [],
+    "main_tex_uri_set_sha256": "1df2bc5fb80849699c4a1e1677e60558f78de9278d3753e49434cb11f89f9602",
+    "main_tex_url_command_uri_count": 131,
+    "missing_from_pdf_annotations": [],
+    "pdf_annotation_uri_set_sha256": "1df2bc5fb80849699c4a1e1677e60558f78de9278d3753e49434cb11f89f9602",
+    "pdf_uri_annotation_target_count": 131,
+    "references_bib_uri_count": 131,
+    "references_bib_uri_set_sha256": "1df2bc5fb80849699c4a1e1677e60558f78de9278d3753e49434cb11f89f9602",
+    "surface_bibliography_uri_count": 131,
+    "surface_equals_bibliography": true,
+    "surface_equals_pdf_annotations": true,
+    "surface_missing_from_main_tex": [],
+    "surface_uri_set_sha256": "1df2bc5fb80849699c4a1e1677e60558f78de9278d3753e49434cb11f89f9602"
+  }
+}

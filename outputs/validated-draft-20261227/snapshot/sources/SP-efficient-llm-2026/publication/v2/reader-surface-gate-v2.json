@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "publication_profile": "LONGFORM_SPECIAL",
+  "status": "PASSED",
+  "scanned_surfaces": [
+    {
+      "path": "surveys/special/efficient-llm-2026/main.tex",
+      "sha256": "be39d51810c060da3502fa4db4d85ac654ce76f6242177dfb9ca3f86b93680e3",
+      "kind": "PRIMARY_SOURCE",
+      "byte_count": 251038
+    },
+    {
+      "path": "surveys/special/efficient-llm-2026/references.bib",
+      "sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080",
+      "kind": "BIBLIOGRAPHY",
+      "byte_count": 28702
+    },
+    {
+      "path": "surveys/special/efficient-llm-2026/jgaisurvey.sty",
+      "sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11",
+      "kind": "SUPPORTING_SOURCE",
+      "byte_count": 6620
+    },
+    {
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+      "sha256": "1561b7a1c4e128607cc5634fe2f1a815dfeb1597619fb0558219a05d3044100e",
+      "kind": "MANUSCRIPT_MANIFEST",
+      "byte_count": 20387
+    },
+    {
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411",
+      "kind": "STRUCTURED_READER_SURFACE",
+      "byte_count": 256796
+    }
+  ],
+  "rules_checked": [
+    {
+      "rule_id": "RSG-LEX-CORE-VOCAB",
+      "layer": "LEXICAL_LINT",
+      "description": "Core v2 pipeline and architecture internal terminology in reader-facing prose",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-SELECTION-SCREENING",
+      "layer": "LEXICAL_LINT",
+      "description": "Candidate screening, selection rounds, and negative selection decisions in reader prose",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-DISCOVERY-INTAKE",
+      "layer": "LEXICAL_LINT",
+      "description": "Discovery intake, observation metadata, and candidate reviews in reader prose",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-VERIFICATION-MATERIALITY",
+      "layer": "LEXICAL_LINT",
+      "description": "Internal verification obligations and materiality markers in reader prose",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-INTERNAL-IDENTIFIERS",
+      "layer": "LEXICAL_LINT",
+      "description": "Internal package identifiers and raw evidence IDs in reader prose",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-STAGE-LIFECYCLE",
+      "layer": "LEXICAL_LINT",
+      "description": "Internal stage and checkpoint lifecycle names used as publication prose",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-INTERNAL-PATHS",
+      "layer": "LEXICAL_LINT",
+      "description": "Internal repository, transport, or Grok paths in reader prose or URLs",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-BIBLIOGRAPHY-LEAKAGE",
+      "layer": "LEXICAL_LINT",
+      "description": "Internal evidence tags and materiality leaked into bibliography records",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-EDITORIAL-PROCESS",
+      "layer": "LEXICAL_LINT",
+      "description": "Internal editorial operations explained as prose rather than underlying facts",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-LEX-REVIEW-RATIONALE-COP-OUT",
+      "layer": "LEXICAL_LINT",
+      "description": "Architecture review meta-rebuttals and cop-out coverage assertions",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "RSG-SEM-PROCESS-LEAKAGE",
+      "layer": "SEMANTIC_REVIEW",
+      "description": "Reader-facing sentence requiring internal pipeline knowledge to make sense",
+      "severity": "BLOCKING"
+    }
+  ],
+  "suppressions": [],
+  "findings": [
+    {
+      "finding_id": "SP-R3-I01",
+      "rule_id": "EDITORIAL-SHARED-TEMPLATE-EXPRESSION",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "visible_text.strapline; visible_text English labels",
+      "locator": "cover strapline and shared visible_text labels",
+      "text_span": "一次情報・論文・OSS・X上の技術反応を分離し、検証可能なEvidence chainとして編成する",
+      "severity": "INFO",
+      "reason": "Carried forward from prior SP-R2-F08: shared template still uses capitalized 'Evidence' in Japanese cover copy and English section labels. Reader can understand the cover/sections; this is nonblocking style/pipeline-independence polish and was not part of the authorized R3 prose changes.",
+      "proposed_normalization": "Optional future shared-template localization (e.g., 検証可能な根拠の連鎖として編成する); no change required for this R3 surface.",
+      "disposition": "UNRESOLVED"
+    },
+    {
+      "finding_id": "SP-R3-I02",
+      "rule_id": "BIBLIOGRAPHY-METADATA-NOTE",
+      "artifact": "reader-surface-input-v2.json",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "field_or_block": "bibliography rows EFF-D062 (supporting), EFF-D093 (supporting), EFF-D157",
+      "locator": "bibliography supporting author Unknown; D157 venue as author and Japanese scope parenthetical in title",
+      "text_span": "Unknown",
+      "severity": "INFO",
+      "reason": "Carried forward from prior SP-R2-F09: D062/D093 supporting rows display author 'Unknown'; D157 bibliography uses venue 'EACL 2026' and title 'Router-LLM fragility analysis（EACL 2026 Findings、要約範囲）' while the note title differs. Note limitations disclose authorship uncertainty and summary scope; deliberate/contract-reviewed, no invented authors, no factual error, nonblocking.",
+      "proposed_normalization": "Optional future renderer/editorial standardization (e.g., 'Unknown (supporting URL)' clarification or aligned D157 punctuation) while preserving disclosed limitations; no change required for this R3 surface.",
+      "disposition": "UNRESOLVED"
+    }
+  ],
+  "summary": {
+    "total_findings": 2,
+    "blocking_findings": 0,
+    "warning_findings": 0,
+    "suppressed_findings": 0,
+    "normalized_findings": 0,
+    "verdict": "PASSED"
+  },
+  "evaluated_by": "Core v2 Pre-Publication Reader-Surface Gate",
+  "recorded_at": "2026-12-25T18:58:42Z",
+  "derivation": {
+    "route": "LONGFORM_GENERATED_V1",
+    "scope": "LONGFORM_MAIN_BIB_STYLE",
+    "receipt": {
+      "path": "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+      "sha256": "e3980a5a3a7ea234ab61dbc48da58faa9d8a05e858f460c6062035c800f8ee40"
+    }
+  },
+  "semantic_authority": {
+    "status": "PASSED",
+    "decision": "PASS",
+    "reviewed_by": "opencode-go/deepseek-v4.1-flash (independent formal pre-TeX semantic/editorial reviewer; fresh R3 review)",
+    "surface_path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+    "surface_sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411",
+    "recorded_at": "2026-12-25T18:58:42Z",
+    "reviewed_at": "2026-12-25T18:58:42Z",
+    "review_path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+    "review_sha256": "24fb55821187c014e5348b2382e2097e4702139de4be3b45c350f0d0c67e1542",
+    "summary": "Bound semantic review passed"
+  },
+  "gate_sha256": "7dfd3c04b509a62c298c9d82407864a1a819cdefd76f4306251e56600f577cdb"
+}

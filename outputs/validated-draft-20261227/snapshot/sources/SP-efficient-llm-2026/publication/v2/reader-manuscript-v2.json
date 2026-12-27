@@ -1,0 +1,196 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "research_profile": "THEMATIC",
+  "publication_profile": "LONGFORM_SPECIAL",
+  "status": "READER_FACING_AUTHORED",
+  "production_profile": {
+    "path": "sources/SP-efficient-llm-2026/production-profile.json",
+    "sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+  },
+  "architecture": {
+    "path": "sources/SP-efficient-llm-2026/architecture-v2.json",
+    "sha256": "4af84ab37d60145407adf393a519077aeb5debaea33f0f8305fda636a858396c"
+  },
+  "architecture_approval": {
+    "path": "sources/SP-efficient-llm-2026/gates/architecture-approval.json",
+    "sha256": "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54"
+  },
+  "primary_source": {
+    "path": "surveys/special/efficient-llm-2026/main.tex",
+    "sha256": "be39d51810c060da3502fa4db4d85ac654ce76f6242177dfb9ca3f86b93680e3",
+    "byte_count": 251038
+  },
+  "supporting_files": [
+    {
+      "role": "BIBLIOGRAPHY",
+      "path": "surveys/special/efficient-llm-2026/references.bib",
+      "sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080",
+      "byte_count": 28702
+    },
+    {
+      "role": "STYLE",
+      "path": "surveys/special/efficient-llm-2026/jgaisurvey.sty",
+      "sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11",
+      "byte_count": 6620
+    }
+  ],
+  "architecture_coverage": [
+    {
+      "package_id": "p1-bottleneck",
+      "requirement": "EFF-O01",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 1 — 詰まりの場所を見分ける物差し"
+      ],
+      "detail": "第1節の「規模拡大の出発点と配分の見直し」「生成の二相を分ける」と見取り図で、学習と推論、前処理と復号、計算・記憶帯域・通信、遅延とスループット、計算量と記憶移動量、総パラメータと活性パラメータ、KVキャッシュと重み、エネルギーと利用率、トークン単価とタスク完了費用を別々の物差しとして整理する。Kaplan/Chinchillaは要旨水準、Orcaは反復スケジューリングと位相分離の枠組みに限定し、係数表・等計算量曲線・スケジューリング詳細・速度数値は未確認であり、約20トークン毎パラメータを普遍の定数として扱わない。横断ランキングや実測の高速化としては主張しない。"
+    },
+    {
+      "package_id": "p2-scaling-adaptation",
+      "requirement": "EFF-O02",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 2 — 学びを安くし適応を軽くする"
+      ],
+      "detail": "第2節はFP8形式とDeepSeek-V3の混合精度学習・DeepGEMM・Muon、データ重複除去と混合比調整（DoReMi）、蒸留と低ランク適応（LoRA）・DeepSeek-R1の推論蒸留、分散並列（Megatron-LM・GPipe・ZeRO・ZeRO-Offload・活性チェックポインティング・FSDP・DeepSpeed-Ulysses・Ring Attention）を、Qwen3-Nextの告知を介してQwen系・DeepSeek系の学習効率の系譜に接続する。FP8のスケーリング則本文や層別レシピ、DeepGEMMのコードと数値解析、DeepSeek-V3の学習基盤・評価表、Qwen3-Nextの告知本文、各並列手法の通信解析と表は未確認であり、数値は論文報告で独立再現ではない。FP8とDoReMiのURL表記不一致は未解消と明記する。"
+    },
+    {
+      "package_id": "p2-scaling-adaptation",
+      "requirement": "EFF-O09",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 2 — 学びを安くし適応を軽くする",
+        "Section 6 — 精度を落とさず軽く持つ"
+      ],
+      "detail": "蒸留史・推論蒸留・低ランク適応は第2節が扱い、量子化モデルの低ランク微調整（QLoRA）と一発の疎化（SparseGPT）は第6節が扱う。Hinton蒸留、LoRA、DeepSeek-R1の推論蒸留、Qwen3-Nextのハイブリッド、QLoRA、SparseGPTを仕組みと位置づけの水準で示すが、温度実験・順位走査・強化学習管路・蒸留評価表・枝刈り再学習の詳細、質と容量のトレードオフの定量は未確認で独立再現もない。汎用チュートリアルにはせず、境界外の追加の蒸留・枝刈り項目は扱わない。"
+    },
+    {
+      "package_id": "p3-moe",
+      "requirement": "EFF-O03",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 3 — 必要な部分だけ計算する"
+      ],
+      "detail": "第3節はShazeerの疎ゲート、GShardの専門家並列と容量係数、Switchの上位1件選択、Mixtral、DeepSeekMoEの細粒度・共有専門家、DeepSeek-V2の多頭潜在注意との結合、Qwen3の幅、V4系の技術報告とV4-Flashモデルカード、DeepEP・MegaBlocks・Expert Choice・Mixture-of-Depths・LayerSkip・KTransformersを系譜と役割に沿って整理する。LayerSkip/早期終了は扱うが、対比されるDeeBERTに相当する項目は第3節本文になく、上流の受理記録でも本文未確認（補足記録で同定のみ）とされる。V2/V3からV4系への継承は技術ノートで述べるが、V4.1固有のMoE詳細は第3節になく、GLMのMoE系譜やMiniMax/gpt-ossの機構は本稿の記述にない。ゲート式・粒度走査・MLA評価表・通信カーネル速度表・容量配分/脱落スケジュール・V4-Flashカード本文・ミラー別許諾/精度文字列・コードは未確認で、数値比較をせず未確認の他系統モデルを扱わない。"
+    },
+    {
+      "package_id": "p4-attention-engram",
+      "requirement": "EFF-O04",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 4 — 注意と記憶を分け持つ"
+      ],
+      "detail": "第4節はMQA/GQAのKV共有、FlashAttention 1/2/3のIO効率、Mistralのスライディングウィンドウ、NSA、Mambaの選択的状態空間、Gated DeltaNet、Qwen3.8の3対1ハイブリッド、Kimi Linear/KDA、DeepSeek V3.2の疎注意、V4.1のCSA2・SWA有界再生、GLM-5の疎注意採用、H2O/StreamingLLM/SnapKV/PyramidKV/LMCacheを、正確さを保つIO効率と計算・記憶の漸近を変える設計の区別に沿って整理する。表ごとの分解・課題ごとの表・図ごとの数値と評価スキャフォールド・図ごとの付録ピン留め・報告書/重み許諾条件の版・詳細ピン留め（本文はKimi報告書の非商用・改変不可と重み許諾の区別を明記）・索引器の温め手順・配分曲線・カーネルの数値/コード/監査・独立再現は未確認で、提供者・著者側の比率は条件付きとして隔離する。要求にあるCausal Encoder–Decoderという名称は本文になく、符号化8B・復号16B構成とCSA2/SWA有界再生の記述に限る。"
+    },
+    {
+      "package_id": "p4-attention-engram",
+      "requirement": "EFF-O13",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 4 — 注意と記憶を分け持つ"
+      ],
+      "detail": "第4節はEngramの疎な参照による条件付き記憶（トークナイザ圧縮・多頭ハッシュ・文脈付きゲート・多分岐統合）、混合専門家の計算と静的記憶の配分を入れ替えるスパース配分則、27B規模の著者報告、公式リポジトリの公開を扱い、Qwen側のホストn-gram表との関係を派生と断定せず並行・未解決とする。読者面ではkNN-LM/RETROの名称や検索先行例の境界評価、Qwen-PLEの並列系譜評価は記述されず、検索先行例の境界とQwen側の派生関係の評価は本文の対象外と明記されている。上流の受理記録ではkNN-LM/RETROの境界先行例は消費済み、Qwen-PLE系譜は並行・未解決と判定されており、読者面の未反映ギャップとして残る（充足に読み替えない）。配分曲線の点・学習費用の会計・コード/デモ/図の中身・独立再現は未確認で、静的参照の融合や配分曲線の詳細も未確認である。"
+    },
+    {
+      "package_id": "p5-decoding-testtime",
+      "requirement": "EFF-O05",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 5 — 推測で速め試行で整える"
+      ],
+      "detail": "第5節は推測的復号の草案/検証と分布を保つ受容基準、Medusaの複数出力頭と木検証、EAGLEの特徴水準草案とEAGLE-2の動的木、vLLM文書が記す対象モデル内蔵型の複数トークン予測経路を扱い、受容率や倍率は著者報告として条件付きで示す。受容基準の証明・木の作りと受容表・検証器学習詳細・バッチサイズ敏感性・貪欲無損失性・品質との相互作用・訓練費用は未確認である。要求にあるDSpark固有の機構とQwenの複数トークン予測の個別検証は第5節になく、他節の断片的な言及に留まる。DSparkは現行の提供文書に依存する一部条件（トポロジー条件・DSparkのみ/MTP無効・AMD条件）の記述に限られ、2026-09-20時点の版として未確認（UNVERIFIED）のまま扱われ、過去版の検証済み扱いには正確なレシピ用リポジトリ経路が未解決であり、独立確認はない。"
+    },
+    {
+      "package_id": "p5-decoding-testtime",
+      "requirement": "EFF-O14",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 5 — 推測で速め試行で整える"
+      ],
+      "detail": "第5節はSnellらの計算最適なテスト時計算配分（検証器探索と分布修正、FLOPs同等比較で小モデル+計算が14倍モデルを上回る例）、s1の約5万9千件からの問い集め約1千件と予算強制、ThinkPruneの強化学習による長い思考の切り詰め、過剰思考の山と谷・反転比・費用を入れた効用と早期停止を、条件付きの報告として整理する。検証器学習詳細・修正モデルのアブレーション・特定モデル/数学種目を超える一般化・学習費用・反転機構の因果分析・表の全体は未確認で、独立再現はない。テスト時計算の分類を扱う後続の調査項目は上流で保留（2件）とされ本文にない。上流の受理記録では実運用の努力量制御は現行版文書への言及に留まり独立確認がなく、本文では適応的テスト時計算の分類や実運用の努力量制御の結びつけを対象外と明記する。"
+    },
+    {
+      "package_id": "p6-precision-local",
+      "requirement": "EFF-O06",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 6 — 精度を落とさず軽く持つ",
+        "Section 2 — 学びを安くし適応を軽くする",
+        "Section 4 — 注意と記憶を分け持つ",
+        "Section 9 — 旗艦と計り方を整える"
+      ],
+      "detail": "第6節はLLM.int8()、GPTQ、SmoothQuant、AWQ、QLoRA、SparseGPT、BitNet/BitNet b1.58、マイクロスケーリング仕様とMXFP4を、学習後量子化・重みのみ/重みと活性・量子化対応学習・ネイティブ低ビット・数値形式/容れ物/実行環境の層に分けて整理し、GGUFを量子化アルゴリズムではなく容れ物と明記する。FP8混合精度学習は第2節、FP4大域KVとFP4 KVの保持設計およびMXFP4/MXFP8の配信条件は第4節・第9節が扱う。外れ値生起・層別誤差・平滑化係数・顕著さ・最適化解法・訓練安定性・仕様書/評価表の全体・コード監査・独立再構築/測定・量子化品質の独立検証・産業配備の有無は未確認である。本文に引用される数値（重み3〜4ビット、50〜60%の疎化、3B規模の三値重み比較など）も条件付きの論文・提供者報告であり、提供者測定は隔離して独立再現や普遍的な性能保証として扱わない。"
+    },
+    {
+      "package_id": "p6-precision-local",
+      "requirement": "EFF-O07",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 6 — 精度を落とさず軽く持つ",
+        "Section 3 — 必要な部分だけ計算する"
+      ],
+      "detail": "第6節はGGUFの容れ物仕様（テンソル配置・メタデータ・メモリマップ読み込み）、llama.cppのGGML来歴/GGUF実行系/k量子化/CPU-GPU分割、Qwen3.8-Flash-Next向けマージ済み移植（PR 27742）の存在と変更範囲、vLLM AscendとUnslothの量子化GLM-5.3-Flash実行案内を扱い、異種CPU/GPU実行のKTransformersは第3節を参照する。仕様頁・コード・リポジトリの監査、移植の正しさ/性能の独立確認、独立再構築/測定、GGUF品質数値の独立検証、版結びつけ、工業的普及の有無、文書本文の取得は未確認で、Unslothの数値は提供者測定として隔離する。総パラメータ・活性パラメータ・記憶容量・帯域を分けて読む枠組みは保つ。"
+    },
+    {
+      "package_id": "p7-serving-routing",
+      "requirement": "EFF-O08",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 7 — 捌きと振り分けを整える",
+        "Section 1 — 詰まりの場所を見分ける物差し"
+      ],
+      "detail": "第7節はPagedAttention/vLLMのブロックKV管理、自動接頭辞キャッシュ、SGLang/RadixAttention、FlashMLA/FlashMLA-ETAP/FlashInfer/TensorRT-LLM、vLLMのDeepSeek V4.1文書、Splitwise/DistServe/Mooncakeの前後段分離とKV共有プール、SARATHI/Sarathi-Serveのチャンク前処理と復号の同居を扱い、構成単体で費用や速さを決めず、遅延・スループット・グッドプットを分けて読む。Orcaの反復スケジューリングと前処理/復号分離の起点は第1節で要旨水準に扱う。コード・計測手順・版結びつけ・配置/グッドプット/評価表・スケジューラ設計・カーネル速度表・Mooncake/SARATHIの本文全体は未確認で、数値は独立検証されていない。TensorRT-LLMは対応表明の範囲に留める。"
+    },
+    {
+      "package_id": "p7-serving-routing",
+      "requirement": "EFF-O15",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 7 — 捌きと振り分けを整える"
+      ],
+      "detail": "第7節はFrugalGPTの採点・経路選択・停止判定の連鎖と費用削減表、RouteLLMの好みデータによる勝率予測と評価、分布ずれによる経路の脆さと利得の条件性を扱い、価格の古さ、節約表/経路設計のアブレーション、連鎖最適化の定式、振る舞いの独立確認を未確認として残す。2026年の二次的な統一解説は本稿で用いず、連鎖最適化の定式と価格の古さを未解決として残し、経路の脆さの条件を外して利得だけを引用しない。上流の受理記録では統一解説は二次資料として設計され後続の調査項目が保留とされるが、本文に後続項目の将来扱いを述べる記述はなく、境界保持の未カバーとして残る。一部の除外候補は本稿で扱わない。"
+    },
+    {
+      "package_id": "p8-specialization-jev",
+      "requirement": "EFF-O10",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 8 — 作らずに済ませる特化"
+      ],
+      "detail": "第8節はJev/System Oneモデルを必須事例として、型付きの確率的出力、並列サンプラ、RLCDの学習説明、応答時間70〜500ミリ秒や193.6倍高速・444.6倍安価という提供者主張、評価環境/上位利得の偏りへの注意、Jev 1.13.0の別名解決・毎秒25万トークン/毎分1200リクエストの利用上限・微調整/LoRA不使用・非英語/CJKの弱さを、提供者文書の保存版と公開告知の範囲で扱う。告知が掲げる「新しいモデル構成」は提供者側の表明で、本文の構成説明は並列サンプラと出力の意味の範囲に限る。RLCD内部、較正の品質、非英語精度、API仕様詳細、契約仕様・較正計算の本文、較正実測、独立ベンチマーク/再現は未確認で、提供者の速度・価格・精度主張は実測として扱わない。提供者側のvLLMレシピとDynamo開発版の文書はcurrent-only（as-of対象時点外）の隔離資料で、独立検証には用いず、モデル構成の帰属はV4.1技術文書と履歴READMEに依るが本文で独立に検証していない。先行/並行の特化事例の系譜探索は本文に記述がなく、読者面の未カバー領域として残る（充足として扱わない）。1.13.0の歴史的記述に後日の1.14.0のずれを投影しない。"
+    },
+    {
+      "package_id": "p9-capstones-measurement",
+      "requirement": "EFF-O11",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 9 — 旗艦と計り方を整える",
+        "Section 4 — 注意と記憶を分け持つ",
+        "Section 10 — 4系列の設計判断を条件つきで並べる"
+      ],
+      "detail": "DeepSeek V4.1-Flash/V3.2-Exp/Qwen3.8-Flash-Next/GLM-5.3-Flashのモデルカード・発表・ブログ・文書範囲の記述は第9節、V3.2-Expは公式発表の告知本文の範囲に限り索引器の式・同等性検証手順・機構の証明は本文で扱わず、Kimi Linear/KDAの設計と課題範囲は第4節、GLM/Qwen/DeepSeek/Kimiの4系列の非順位づけ横断比較は第10節が扱う。履歴READMEの範囲で確認した構成は示すが、現在のカードとのずれ・図ごとの数値・評価スキャフォールド・ハーネス/版の結びつけ・測定条件・カード本文・Qwenブログ本文・課題集/採点手順の全体は未確認で、公開/商用/非公開を混ぜず横断ランキングをしない。MiniMax-M2.xやgpt-ossは機構の寄与が未確認のため本版で扱わず、GLMは要旨・カード・文書の範囲に限定し、Kimiの独立再現は未了である。"
+    },
+    {
+      "package_id": "p9-capstones-measurement",
+      "requirement": "EFF-O12",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 9 — 旗艦と計り方を整える"
+      ],
+      "detail": "第9節は知識・科学・試験・コード・課題解決のseed benchmarks（MMLU-Pro、GPQA、Humanity's Last Exam、LiveCodeBench、SWE-bench/SWE-bench Pro/Verified、Terminal-Bench 2.0、BFCL、tau-bench、RULER）と、シナリオ・到着過程・遅延境界・出力速度/初回トークン/間隔・ハーネス・透明性を扱う効率計測（MLPerf Inference、GenAI-Perf/AIPerf、lm-evaluation-harness、HELM）を整理し、全数値に条件を結びつけ、公開/商用/非公開を混ぜず、SWE-bench Verified/Proの妥当性を一級の例として扱う。課題集・採点手順・本文の全体、SWE-bench Proの節単位確認、追補Verifiedの本文、AIPerf単独製品面、ハーネス/版/図ごとのピン、全benchmark史は未確認で、条件差のある横断比較や順位づけはしない。"
+    }
+  ],
+  "reader_requirements": [
+    {
+      "requirement_id": "FINAL_SYNTHESIS",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "Section 11 — この号の総括"
+      ],
+      "detail": "第11節「この号の総括」は3段落で、dense巨大化から必要な計算・記憶・生成・waste削減・生成回避への転換、各層の資源分離、原典の性格と未確認事項（図ごとの数値、評価スキャフォールド/ハーネス/版結び、Jevの保存版、Qwen3.8移植のマージ存在のみ、条件付き記憶・test-time分類・routing定式/価格鮮度）、実務での確認手順を結ぶ。個別数値の再検証や新規主張は追加せず、各節・各技術ノートの限界を継承する。"
+    }
+  ],
+  "authored_by": "General Co-Worker reader-validation initial-build",
+  "recorded_at": "2026-12-26T12:49:00Z",
+  "manifest_sha256": "804ffdf421731b5478021c6ff875d8945d597515fefb61cf8ba368643a8651ec"
+}

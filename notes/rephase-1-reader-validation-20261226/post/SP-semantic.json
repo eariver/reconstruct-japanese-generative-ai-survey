@@ -1,0 +1,206 @@
+{
+  "issue_id": "SP-efficient-llm-2026",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh independent post-render SEMANTIC_EDITORIAL reviewer)",
+  "reviewed_at": "2026-12-26T13:51:04Z",
+  "manuscript_sha256": "1561b7a1c4e128607cc5634fe2f1a815dfeb1597619fb0558219a05d3044100e",
+  "pdf_sha256": "347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93",
+  "page_count": 65,
+  "decision": "PASS",
+  "checks": [
+    {
+      "check_id": "ARCHITECTURE_CONTENT_FIDELITY",
+      "status": "PASS",
+      "detail": "Fresh reading of the actual installed 65-page PDF and actual main.tex against the approved Architecture (4af84ab3..., Human Owner ARCHITECTURE_REVIEW approval 472d89ba..., 2026-12-05T11:29:46Z) and coverage-v3/SP.json (7e8492b7...; 15 (package_id, requirement) rows across 9 packages plus FINAL_SYNTHESIS). All 15 approved pairs are present in approved order and substantively developed at the limited approved scope in Sections 1-10, with the closing synthesis in Section 11. Observed: p1-bottleneck EFF-O01 Section 1 pp.3-4 (Kaplan/Chinchilla abstract-level, Orca framework, separate resource axes; no coefficient tables/isoFLOP curves/scheduling or speed numbers); p2-scaling-adaptation EFF-O02/EFF-O09 Sections 2 and 6 pp.5-12,34-39 (FP8 E4M3/E5M2, DeepSeek-V3 671B/DeepGEMM, Muon, dedup 61-word/60k/10x/4%+, DoReMi 280M->8B 2.6x/6.5pt, Hinton, LoRA, R1 reasoning distillation, Megatron-LM, GPipe, ZeRO/ZeRO-Offload, activation checkpointing, FSDP, Ulysses, Ring Attention, Qwen3-Next 3:1 lineage, QLoRA/SparseGPT); p3-moe EFF-O03 Section 3 pp.13-18 (Shazeer, GShard, Switch, Mixtral 8/2/13B, DeepSeekMoE, DeepSeek-V2 236B/21B, Qwen3 0.6-235B, V4 report and V4-Flash card 284B/13B, DeepEP, MegaBlocks, Expert Choice, Mixture-of-Depths, LayerSkip, KTransformers); p4-attention-engram EFF-O04/EFF-O13 Section 4 pp.19-28 (MQA/GQA, FlashAttention 1/2/3, Mistral SWA, NSA, Mamba, Gated DeltaNet, Qwen3.8 3:1 + 51B host n-gram/125B-6B, Kimi Linear/KDA 48B/3B/75%/6x@1M with report-vs-weight license distinction, V3.2 DSA, V4.1 CSA2/FP4 KV/SWA bounded replay, GLM-5 DSA adoption, H2O/StreamingLLM/SnapKV/PyramidKV/LMCache, Engram with Qwen parallel/unresolved); p5-decoding-testtime EFF-O05/EFF-O14 Section 5 pp.29-33 (Leviathan/Chen acceptance, Medusa, EAGLE, EAGLE-2, vLLM MTP docs, Snell 4x+/14x, s1 59K->1K/27%/50->57%, ThinkPrune 4k->3k/<=10%/half length, overthinking 8K/6K CIs, 32x cost, lambda=1.0); p6-precision-local EFF-O06/EFF-O07 Sections 6 and 3 pp.34-39,13-18 (LLM.int8, GPTQ, SmoothQuant, AWQ, QLoRA, SparseGPT, BitNet/b1.58, MX spec and paper, GGUF as container not algorithm, llama.cpp, PR 27742 merge scope, vLLM Ascend, Unsloth vendor measurements, KTransformers cross-reference); p7-serving-routing EFF-O08/EFF-O15 Sections 7 and 1 pp.40-46,3-4 (PagedAttention/vLLM, prefix caching, SGLang/RadixAttention, FlashMLA/ETAP/FlashInfer/TensorRT-LLM, vLLM V4.1 docs, Splitwise/DistServe/Mooncake, SARATHI/Sarathi-Serve, FrugalGPT 50-98%/OVERRULING 73%, RouteLLM 65K/120K/$700, fragility); p8-specialization-jev EFF-O10 Section 8 pp.47-48 (System One/TypeSafe vendor claims 70-500ms/193.6x/444.6x, RLCD name-only, Jev 1.13.0 saved versions, aliases, 250k tok/s and 1200 req-min platform caps, no fine-tune/LoRA, text-only, non-English/CJK weakness); p9-capstones-measurement EFF-O11/EFF-O12 Sections 9,4,10 pp.49-58 (V4.1 card historical README 552B+196B/8B-16B/890B FP4 KV/SWA/DSpark/B200-class dependency, V3.2-Exp announcement, Qwen blog partial 4-aspect, GLM-5.3 card/docs 3.01x/4.44x vs 3.0x/4.4x, MMLU-Pro/GPQA/HLE/LiveCodeBench/SWE-bench/Pro 41 repos-1865-<45%/>70%/731, Terminal-Bench 2.0 89-<65%, BFCL/tau-bench/RULER, MLPerf/GenAI-Perf/lm-eval/HELM, AIPerf open, 4-family non-ranking table); FINAL_SYNTHESIS Section 11 pp.58-59. Approved gaps remain gaps: DeeBERT, kNN-LM/RETRO, Qwen-PLE, GLM/MiniMax/gpt-oss mechanisms, DSpark-specific mechanism absent from Section 5 (fragments only in Sections 7/9), Causal Encoder-Decoder name absent (8B/16B described), no table/figure/scaffold/version pins; no numeric cross-model ranking. Coverage FULFILLED is limited-treatment accountability only and does not change active completeness 2 SATISFIED (EFF-O01/O07) + 13 LIMITATION. Nonblocking: actual section page lengths differ from the Architecture page_plan note's informal per-package estimates but total 65 pp is within target 60/max 75; '4方面の改良のうち' names three aspects; some abbreviations (GDN/QSA/DSA/CSA2/SWA/MTP/SimpleGDN) are not expanded at first use.",
+      "evidence_locations": [
+        "package:p1-bottleneck",
+        "package:p2-scaling-adaptation",
+        "package:p3-moe",
+        "package:p4-attention-engram",
+        "package:p5-decoding-testtime",
+        "package:p6-precision-local",
+        "package:p7-serving-routing",
+        "package:p8-specialization-jev",
+        "package:p9-capstones-measurement",
+        "Section 1 — 詰まりの場所を見分ける物差し",
+        "Section 2 — 学びを安くし適応を軽くする",
+        "Section 6 — 精度を落とさず軽く持つ",
+        "Section 3 — 必要な部分だけ計算する",
+        "Section 4 — 注意と記憶を分け持つ",
+        "Section 5 — 推測で速め試行で整える",
+        "Section 9 — 旗艦と計り方を整える",
+        "Section 7 — 捌きと振り分けを整える",
+        "Section 8 — 作らずに済ませる特化",
+        "Section 10 — 4系列の設計判断を条件つきで並べる",
+        "Section 11 — この号の総括",
+        "surveys/special/efficient-llm-2026/main.pdf pp.1-65",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "sources/SP-efficient-llm-2026/architecture-v2.json",
+        "sources/SP-efficient-llm-2026/gates/architecture-approval.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json#/architecture_coverage",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json#/reader_requirements",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+        "notes/rephase-1-reader-validation-20261226/coverage-v3/SP.json",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/candidate/profile-completeness.json",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/request.json#/completeness"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_METADATA",
+      "status": "PASS",
+      "detail": "Actual PDF pp.59-65 prints References / Source Notes [1]-[132]. All 132 citation keys are unique and all are cited (132 unique cited keys; 1,015 key occurrences); 0 keys missing from bibliography, 0 uncited bibliography keys. 132 rows = 130 primary rows (one per selected note) plus 2 supporting URL rows for EFF-D062 (Sarathi-Serve, https://arxiv.org/abs/2403.02310) and EFF-D093 (SWE-Bench Pro full text v2, https://arxiv.org/html/2509.16941v2); there are 131 unique URLs because EFF-D127 and EFF-D145 both resolve the QwenLM/Qwen3.8-Flash-Next GitHub URL. PDF /URI annotations exactly equal the bibliography/TeX/surface URI set (131 unique; PDF_PREFLIGHT exact set equality and IDENTIFIER_PRESERVATION URI equality), every title/URL is traceable to the bound surface and accepted Evidence/Discovery/supplement authority, and every primary note URL matches its accepted projected source. Access dates are 2026-09-22 for most rows, 2026-11-01 for 12 rows and 2026-11-06 for the three Jev rows, matching recorded access/capture times. Authors: 130 primary rows match accepted entity organizations; the two supporting rows [105] (D062) and [114] (D093) literally print 'Unknown.'; D157 [107] uses venue 'EACL 2026' as author and a bibliography-only title with Japanese parenthetical '（EACL 2026 Findings、要約範囲）'; D094 and D145 use the authorized reference_title overrides (Terminal-Bench 2.0; QwenLM/Qwen3.8-Flash-Next). Several vendor/web titles are descriptive canonical/transformed labels rather than verbatim publisher headlines. No author, title or URL is fabricated. Nonblocking reference-quality limitations (WARNING-class): two 'Unknown.' authors, venue-as-author D157, one mixed Japanese parenthetical bibliography title, descriptive vendor titles, and the shared Qwen repo URL kept as two distinct accepted DIDs [64]/[118]. No internal note fields appear on any reference entry.",
+      "evidence_locations": [
+        "surveys/special/efficient-llm-2026/main.pdf pp.59-65 (References / Source Notes [1]-[132])",
+        "surveys/special/efficient-llm-2026/references.bib",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/bibliography",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json#/supporting_files",
+        "sources/SP-efficient-llm-2026/publication/v2/quality/identifier-preservation.json",
+        "sources/SP-efficient-llm-2026/publication/v2/quality/pdf-preflight.json",
+        "sources/SP-efficient-llm-2026/publication/v2/quality/subject-entity-property-binding.json",
+        "notes/rephase-1-reader-validation-20261226/quality/SP-identifier-preservation.json",
+        "notes/rephase-1-reader-validation-20261226/quality/SP-pdf-preflight.json",
+        "notes/rephase-1-reader-validation-20261226/quality/SP-subject-entity-property-binding.json",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/request.json#/records",
+        "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json"
+      ]
+    },
+    {
+      "check_id": "FINAL_SYNTHESIS_QUALITY",
+      "status": "PASS",
+      "detail": "Section 11 'この号の総括' on PDF pp.58-59 (ISSUE SYNTHESIS kicker) has the fixed SP final heading and three paragraphs. Paragraph 1 synthesizes the issue-wide shift from dense scaling/full attention to conditional compute/memory/generation/waste avoidance across training (allocation, low precision, optimizer, distillation/adaptation, parallelism) and inference (prefill/decode split, KV, sparse/linear attention, speculative decoding, test-time compute, quantization/local runtime, KV management/routing), and warns against calling all of it one speedup without separating latency/throughput/memory/communication/cost. Paragraph 2 states the heterogeneous source character (abstracts/sections/announcements/cards/repo docs; figure numbers, evaluation scaffolds, harnesses and version bindings unconfirmed), Jev's vendor saved-version limits, Qwen3.8 port merge-existence only, and unresolved conditional memory, test-time-compute classification/production effort control, and routing formulation/price freshness. Paragraph 3 gives practical comparison checks (prefill/decode workload balance, memory/bandwidth, numeric format/runtime alignment, scenario/harness match) and forbids mixing public/commercial/held-out figures, treating vendor numbers as independently verified, or universalizing a single speedup. No new unsupported factual claim is introduced; the closure statements are consistent with package claim boundaries and the active 2 SATISFIED/13 LIMITATION completeness. Nonblocking limitations: paragraph 3 reads as a generic checklist and does not re-enumerate the 9 packages or 13 obligations; some abbreviations remain unexpanded elsewhere. Depth markers bind the exact final location, reader role and final package.",
+      "evidence_locations": [
+        "Section 11 — この号の総括",
+        "reader-role:final-synthesis",
+        "package:p9-capstones-measurement",
+        "surveys/special/efficient-llm-2026/main.pdf pp.58-59 (Section 11, three paragraphs)",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/final_summary",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cross_family_synthesis",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json#/reader_requirements",
+        "sources/SP-efficient-llm-2026/architecture-v2.json#/packages",
+        "notes/rephase-1-reader-validation-20261226/coverage-v3/SP.json"
+      ]
+    },
+    {
+      "check_id": "LONGFORM_TECHNICAL_DEPTH",
+      "status": "PASS",
+      "detail": "Actual installed PDF is 65 pages / 748,333 B (strict pypdf 65 pages, A4, unencrypted; pdfinfo 65 pages; main.log 'Output written on main.pdf (65 pages, 748333 bytes)', 0 missing characters, 0 overfull/underfull boxes), within Architecture target 60 pages and max 75 pages, so no below-target page-plan/density marker is required. Content depth: 9 packages; 130 Source-backed Technical Notes (per package 3/19/15/27/11/15/16/3/21) each with chronology, 2 technical points (260 total), limitation/attribution and URL; 22 narrative sections/48 paragraphs; 30 theme_at_a_glance rows; 31 timeline rows; 18 package synthesis paragraphs; 10 claim-boundary blocks; 19 tabularx blocks, 19 multicols blocks and 9 wideflow blocks; a 4x4 cross-family comparison; 3 final-summary paragraphs; 132 bibliography rows. EMPTY_WRAPPER_SUPPRESSION confirms all counted environments have substantive visible content (0 empty claim-boundary/itemize/multicols/tabularx wrappers; 11 numbered + 1 starred sections; 0 numbered + 49 starred subsections, so no numbered subsection claim exists). Technical treatment is at mechanism/lineage/condition level with per-note source and limitation scopes across all 9 package markers and 10 coverage locations. Active completeness remains 2 SATISFIED (EFF-O01/O07) + 13 LIMITATION; thinner packages (p1 3 notes; p8 3 notes) and abstract-only/vendor items are disclosed rather than padded. Nonblocking: abbreviations GDN/QSA/DSA/CSA2/SWA/MTP/SimpleGDN are not expanded at first use; several notes repeat '取得しておらず/未確認' meta phrasing. This depth judgment is bounded to the approved limited Architecture and is not a claim of independent reproduction or research completeness.",
+      "evidence_locations": [
+        "package:p1-bottleneck",
+        "package:p2-scaling-adaptation",
+        "package:p3-moe",
+        "package:p4-attention-engram",
+        "package:p5-decoding-testtime",
+        "package:p6-precision-local",
+        "package:p7-serving-routing",
+        "package:p8-specialization-jev",
+        "package:p9-capstones-measurement",
+        "Section 1 — 詰まりの場所を見分ける物差し",
+        "Section 2 — 学びを安くし適応を軽くする",
+        "Section 6 — 精度を落とさず軽く持つ",
+        "Section 3 — 必要な部分だけ計算する",
+        "Section 4 — 注意と記憶を分け持つ",
+        "Section 5 — 推測で速め試行で整える",
+        "Section 9 — 旗艦と計り方を整える",
+        "Section 7 — 捌きと振り分けを整える",
+        "Section 8 — 作らずに済ませる特化",
+        "Section 10 — 4系列の設計判断を条件つきで並べる",
+        "Section 11 — この号の総括",
+        "surveys/special/efficient-llm-2026/main.pdf pp.1-65",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+        "sources/SP-efficient-llm-2026/architecture-v2.json#/page_plan",
+        "sources/SP-efficient-llm-2026/publication/v2/quality/empty-wrapper-suppression.json",
+        "sources/SP-efficient-llm-2026/publication/v2/quality/pdf-preflight.json",
+        "notes/rephase-1-reader-validation-20261226/coverage-v3/SP.json",
+        "notes/rephase-1-reader-validation-20261226/quality/SP-empty-wrapper-suppression.json"
+      ]
+    },
+    {
+      "check_id": "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+      "status": "PASS",
+      "detail": "Compared the exact installed PDF (SHA 347e0dd1..., 748,333 B, 65 pp) with the actual main.tex (be39d518..., 251,038 B), references.bib (cc3917cb..., 28,702 B), bound reader-surface-input-v2.json (28b3b802..., 256,796 B) and reader-manuscript-v2.json (file 1561b7a1..., 20,387 B; internal manifest_sha256 804ffdf4... independently recomputed and matched). Read rendered text of all 65 pages (layout extraction plus raw-order spot checks); confirmed 11 numbered sections, 1 starred front heading, 49 starred subsections, 130 technical-note cards, all 130 note titles/chronologies/260 technical points/limitations/130 primary URLs present, supporting URLs and references [1]-[132] present, 3 final-summary paragraphs and the 4x4 table present. TeX parsing confirms 132 bib entries, 11 numbered sections, 49 starred subsections; cover, frontmatter, TOC and final heading present. Observed differences are typographic/layout only: Japanese/Latin spacing, line wrap/hyphenation, curly quotes/apostrophes (e.g., EAGLE, ICML'24, Humanity's Last Exam), numeric citation rendering, URL line breaks, table wrapping. No semantic content or limitation was dropped or altered; TOC page numbers match actual section starts (1->3, 2->5, 3->13, 4->19, 5->29, 6->34, 7->40, 8->47, 9->49, 10/11->58); no missing characters or replacement glyphs in PDF/log. Packet deterministic results (read and hash-checked, not executed by me) corroborate PASS for PDF_PREFLIGHT, IDENTIFIER_PRESERVATION and EMPTY_WRAPPER_SUPPRESSION. Scope: text extraction and TeX/log inspection only; visual page appearance is a separate review.",
+      "evidence_locations": [
+        "surveys/special/efficient-llm-2026/main.pdf all 65 pages",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "surveys/special/efficient-llm-2026/references.bib",
+        "surveys/special/efficient-llm-2026/main.log",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/quality/pdf-preflight.json",
+        "sources/SP-efficient-llm-2026/publication/v2/quality/identifier-preservation.json",
+        "sources/SP-efficient-llm-2026/publication/v2/quality/empty-wrapper-suppression.json",
+        "notes/rephase-1-reader-validation-20261226/quality/SP-pdf-preflight.json",
+        "notes/rephase-1-reader-validation-20261226/quality/SP-identifier-preservation.json",
+        "notes/rephase-1-reader-validation-20261226/quality/SP-empty-wrapper-suppression.json"
+      ]
+    },
+    {
+      "check_id": "PUBLICATION_BOUNDARY",
+      "status": "PASS",
+      "detail": "Read all rendered prose, claim boundaries and references. No internal IDs (EFF-D/EFF-O), package/discovery/state IDs, selection/HOLD/DROP/SATISFIED/LIMITATION statuses, Evidence-card/materiality/claim-boundary schema keys, internal file paths (/tmp, sources/, surveys/), JSON field names, TODO/TBD or review-finding labels appear in reader-visible text. In-text citations are numeric; bibliography entries carry only author/title/url/access date with no internal note fields. Visible English/Japanese editorial labels ('Scope / attribution boundary', 'Claim boundary', 'Theme at a glance', 'Transition timeline', 'Source-backed Technical Notes', 'Chronology:', 'Limitation / attribution:', 'Primary URL:', '関連URL:', 'Cross-family comparison', 'References / Source Notes', 'Thematic Longform Special', 'Evidence chain') are transparent reader framing; 'Thematic history / as of 2026-09-21 16:10:00 UTC' states the issue scope. No raw URL in prose; URLs only in note URL fields and bibliography. Nonblocking boundary/style limitations: the cover strapline's 'Evidence chain' and recurring 'URL 表記が別資料を指す不一致'/'本文は取得しておらず'/'未確認' meta phrasing (plus one '下流記録' note wording) read as editorial-process language (same class as pre-TeX SP-R3-I01 INFO; still understandable without internal pipeline knowledge); 'PR 27742' and 'DSpark' are public PR/component names, not private pipeline identifiers. No hidden pipeline state or boundary breach found.",
+      "evidence_locations": [
+        "surveys/special/efficient-llm-2026/main.pdf pp.1-65",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "surveys/special/efficient-llm-2026/references.bib",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+        "sources/SP-efficient-llm-2026/production-profile.json"
+      ]
+    },
+    {
+      "check_id": "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+      "status": "PASS",
+      "detail": "Read all claim boundaries and technical notes; every one of the 130 notes carries a Limitation / attribution line and source-scoped wording. Representative verified risk cases: (p1) Kaplan/Chinchilla coefficients/isoFLOP/ablations and Orca scheduling/throughput unconfirmed; '~20 tokens/parameter' explicitly a headline prescription, not a universal constant or measured speedup [1]-[3]. (p2) FP8 scaling/recipe and DeepGEMM code/numbers, V3 training-infra/eval tables, Qwen3-Next announcement body, distillation/parallel tables unconfirmed; FP8 and DoReMi URL-notation mismatch unresolved with cited-original URLs/dates; paper numbers (dedup 61-word/60k/10x/4%+, DoReMi 2.6x/+6.5pt) remain paper reports, not independent reproduction [4],[11]. (p3) DSA/MoE gate equations, granularity sweeps, capacity/drop schedules, kernel speedups unconfirmed; V4.1-specific MoE and GLM/MiniMax/gpt-oss mechanisms not in draft; V4-Flash card body unfetched (abstract/report scope); D117/DeeBERT body outstanding and absent; no cross-model numeric comparison [23]-[37]. (p4) Kimi Linear 48B/3B, 75% KV / 6x@1M identical-recipe report; per-task tables section-scope/no independent reproduction; report license CC BY-NC-ND distinct from model weights; V4.1 552B/8B-16B/CSA2/FP4 KV 890B/tok/SWA 1/8/45T report scope with figures/scaffolds unconfirmed; Engram O(1)/27B author report with allocation curve/training cost unconfirmed; Qwen n-gram vs Engram parallel/unresolved, exhaustive search not claimed; kNN-LM/RETRO/Qwen-PLE names absent; GLM-5 744B/40B/async-RL and RULER ablations report-only [38],[40]-[43],[49],[51],[53],[60],[62],[64],[112],[118]. (p5-p9) EAGLE v3 vs ICML'24 title/date; Medusa greedy-only lossless caveat; EAGLE-2 2.5-5x report; Snell 4x+/14x conditional on non-trivial success; s1 27%/50->57% benchmark-bound; ThinkPrune 4k->3k/<=10% drop/R1-Distill-Qwen-1.5B-bound with eval protocol and RL cost unconfirmed; overthinking 8K CI [1.21,1.68] vs 6K [0.71,1.05], 32x cost, lambda=1.0, no point estimates or causal claims; FrugalGPT 50-98%/OVERRULING 1%/73% dataset-bound with stale pricing/formulation unconfirmed; RouteLLM 65K/120K/$700 with preference staleness/savings tables unextracted; fragility summary-only with authors unconfirmed; Jev claims vendor-only (70-500ms/193.6x/444.6x, bias admissions), RLCD internals undisclosed, saved 1.13.0 versions, 1.14.0 drift post-cutoff not projected, 250k tok/s and 1200 req-min platform caps not throughput, text-only, group calibration without per-answer guarantee, no fine-tune/LoRA, non-English/CJK weak, API details/calibration measurements out of scope; SWE-bench Pro 41 repos/1865/<45%/>70% and 731-question follow-up body not captured; Terminal-Bench 2.0 89/<65% with version warning; AIPerf standalone open; GLM-5.3 3.01x/4.44x vs 3.0x/4.4x same-condition unconfirmed; Qwen preview 262K vs production 1M distinct [65]-[74],[76]-[90],[95],[106],[107],[108]-[110],[113],[114],[115],[126]. Project/capstone context: Qwen blog partial 4-aspect enumeration; V4.1 launch page unfetched; V3.2-Exp launch 2025-09-29 announcement-only while indexer/parity belong to report; V4.1 card historical README commit dba1be0 with current-card drift unconfirmed; PR 27742 merge/change scope only with PR validation not adopted; Unsloth vendor measurements isolated; GGUF spec page unfetched; BitNet b1.58 3B-scale parity, GPTQ 3-4 bit, SparseGPT 50-60%, MX sub-8-bit minimal loss; Qwen3.8 report vendor ratios quarantined; Qwen3.8 README config corroborated without card body; only paper/report/vendor claims as labeled; 'all source-specific qualifiers' not merely extracted as JSON but reflected in reader-visible limitations. Nonblocking: some source qualifiers appear only in the technical-note limitation line while body text is less explicit, and meta '未確認' phrasing recurs; no false independent-verification claim found.",
+      "evidence_locations": [
+        "surveys/special/efficient-llm-2026/main.pdf pp.2-65 (claim boundaries and 130 technical notes)",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json#/architecture_coverage",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/request.json#/records",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/candidate/profile-completeness.json",
+        "sources/SP-efficient-llm-2026/publication/v2/quality/subject-entity-property-binding.json",
+        "notes/rephase-1-reader-validation-20261226/coverage-v3/SP.json",
+        "notes/rephase-1-reader-validation-20261226/quality/SP-subject-entity-property-binding.json"
+      ]
+    },
+    {
+      "check_id": "THEMATIC_HISTORICAL_ATTRIBUTION",
+      "status": "PASS",
+      "detail": "The edition is explicitly framed as 'Thematic history / as of 2026-09-21 16:10:00 UTC' on cover p.1 and in frontmatter pp.1-2. All 130 notes carry chronology plus primary URL and access date; dates match accepted overrides (D151 overthinking published 2026-04-12; EAGLE is v3 2025-03-04 while the title retains ICML'24; Jev served versions 2026-09-20T20:50:53Z / 2026-09-21T03:30:22Z / 2026-09-21T04:13:55Z; V4.1 card historical README commit dba1be0 at 2026-09-10; V4.1 report 2026-09-17; V3.2-Exp launch 2025-09-29; Qwen3.8 report 2026-08-31; Kimi Linear 2025-11-01). Historical versions are kept distinct: Jev is 1.13.0-only in the saved 2026-09-20/21 versions, and the later 1.14.0 observation (reference date 2026-11-06) is labeled post-cutoff and not projected backward; 255-cardinality/D142 API details are not used; V4.1 card relies on historical README with current-card drift unconfirmed; V3.2-Exp launch and its technical-report scope are separated; V3.2 report is compared to V3.1-Terminus; Qwen preview 262K and production 1M variants are distinguished; Terminal-Bench 2.0 vs 1.x version distinction is explicit. Attribution separates source classes: vendor/author speed/ratio/price/accuracy claims are labeled as reports, not independent measurement; abstract/section/announcement/card/docs/repo scopes are stated per note and package; headline qualifiers (Section 6 lossless caveat; Section 1 '~20 tokens/parameter' not universal; no ranking) prevent overreading. Lineages are attributed with explicit qualification (Kaplan/Chinchilla; Orca; FP8/V3/MX; Qwen3-Next->Qwen3.8; Shazeer/GShard/Switch/Mixtral/DeepSeekMoE/V2/V4; MQA/GQA/MLA/FA; Mistral SWA/NSA; Mamba/Gated DeltaNet/Kimi; V3.2->V4.1; Engram vs Qwen n-gram parallel/unresolved). Access dates 2026-11-01 for 12 notes and 2026-11-06 for 3 Jev notes are access/capture dates, not as-of claims. Nonblocking: some 2026 arXiv IDs and reference dates require per-note chronology; two bibliography authors 'Unknown.' and D157 venue-as-author/authorship unconfirmed; 'Thematic history' wording is terse.",
+      "evidence_locations": [
+        "surveys/special/efficient-llm-2026/main.pdf pp.1-65 (cover, frontmatter, chronologies, technical notes)",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "surveys/special/efficient-llm-2026/references.bib",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/cover",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/frontmatter",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/bibliography",
+        "sources/SP-efficient-llm-2026/architecture-v2.json",
+        "sources/SP-efficient-llm-2026/gates/architecture-approval.json",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/request.json#/records",
+        "notes/rephase-1-reader-validation-20261226/coverage-v3/SP.json"
+      ]
+    },
+    {
+      "check_id": "THEMATIC_RESEARCH_CLOSURE",
+      "status": "PASS",
+      "detail": "Active typed authority is sp-repaired-20261112-r2 (checkpoint record 2a528ed5...; candidate/profile-completeness b4378609..., 34,249 B): overall LIMITED with 15 obligations = 2 SATISFIED (EFF-O01 efficiency_fundamentals; EFF-O07 model_representation_local_inference) and 13 LIMITATION (EFF-O02, O03, O04, O05, O06, O08, O09, O10, O11, O12, O13, O14, O15). The active request (1587dbb7..., 160 records) has 152 PARTIAL + 8 VERIFIED; the 130 selected notes are 122 PARTIAL + 8 VERIFIED (D032, D036, D148, D149, D150, D151, D154, D165), with 126 MATERIAL + 4 CONTEXT. Residual limitations include wrong-identity canonical locators remaining for D005/D061/D062/D093/D094/D098/D112/D117/D139 (supplement is citing authority; reader discloses the URL-notation mismatch without IDs for the cited ones), full-body section/ablation gaps, thin Jev independent reproduction, AIPerf standalone surface unconsumed, MiniMax/gpt-oss watches held (mechanism contributions unconfirmed, not placed in reader), and per-figure/harness/version pins. The rendered edition preserves these limits: it never presents abstracts/repos/vendor claims/current-only D163 recipe as facts, and it explicitly leaves unresolved conditional memory, test-time classification/effort control, routing formulation/price freshness, Qwen3.8 port correctness, and Jev independence; no ranking. Gaps recorded in coverage-v3 and not counted as satisfied include DeeBERT/D117, kNN-LM/RETRO and Qwen-PLE names/boundary assessment, DSpark-specific mechanism absent from Section 5 (fragments only in Sections 7/9), GLM/MiniMax/gpt-oss mechanisms, AIPerf standalone, and D142/D163 detail not reader-visible. Coverage-v3's 15 FULFILLED rows are limited-treatment accountability only; they do not upgrade the active 2 SATISFIED/13 LIMITATION status and are not a research-closure proof. No unsupported research-closure or quality-satisfaction claim was found. Nonblocking: some active limitations live only in coverage/profile metadata rather than reader prose, and the reader does not enumerate every obligation or residual limit.",
+      "evidence_locations": [
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/candidate/profile-completeness.json",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/request.json#/completeness",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/checkpoint/record.json",
+        "sources/SP-efficient-llm-2026/architecture-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json#/packages",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json#/architecture_coverage",
+        "surveys/special/efficient-llm-2026/main.pdf pp.1-59",
+        "surveys/special/efficient-llm-2026/main.tex",
+        "notes/rephase-1-reader-validation-20261226/coverage-v3/SP.json",
+        "sources/SP-efficient-llm-2026/publication/v2/quality/subject-entity-property-binding.json"
+      ]
+    }
+  ]
+}

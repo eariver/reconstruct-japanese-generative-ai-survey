@@ -1,0 +1,8 @@
+# Reader-validation initial-build-v2 plan (2026-12-26)
+
+**Status: `PLAN_PREPARED_PENDING_INDEPENDENT_CONFIRMATION_AND_ROOT_DISPATCH`; DATA preflight `DATA_PREFLIGHT_PASS`.** No project execution/adapter action, markers, children, network, Git command, subagents or runtime writes. Previous `initial-build/` plans/data preserved unchanged.
+
+- Fixes `independent-initial-build.md`: the preserved W34 strict Weekly writer subject result is validated as legacy format (exact recorded file hash `294cd00e…`, exact six schema keys, 45 bindings verified against the independent measurement file `bfe30159…`) with **no** `measurement_environment` requirement and no rewrite. New six measured results use the measured-result validator requiring `measurement_environment`. Both validators are exercised at DATA time and recorded in `result_validator_checks`.
+- `plan.json` 87,335 B `2e4d6d99…`: `run-initial-build-v2-01`, scope `SP_THEN_W34_MANUSCRIPT_RESULTS_BUNDLE_V2`; same six §3 steps; 10 new files, 1 new dir, 6 result copies, 2 bundles; existing W34 subject kept.
+- `data-preflight-initial-build-v2.json` 43,272 B `f6c313cd…`: `DATA_PREFLIGHT_PASS`; both formats exercised (`new_measured_result_v1` ×6 PASS, `preserved_weekly_writer_strict_legacy_v1` 45 bindings PASS, measurement_environment_required false); baseline/pins/quality/coverage/API/schema/self-check verified; no markers/children/project imports/real builder; copy/Git unchanged.
+- Code: `build_adapter.py` `c741e972…`, `build_supervisor.py` `50c6b0a9…`, `build_planner.py` `498f6f08…`. Pending independent review, `initial-build-v2/independent-confirmation.json`, and root dispatch.

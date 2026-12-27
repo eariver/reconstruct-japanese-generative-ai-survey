@@ -1,0 +1,40 @@
+{
+  "issue_id": "2026-W34",
+  "review_kind": "VISUAL",
+  "reviewed_by": "opencode-go/deepseek-v4.1-flash (fresh author-independent post-render VISUAL reviewer)",
+  "reviewed_at": "2026-12-26T14:09:54Z",
+  "manuscript_sha256": "06cea6777da59bf855b2861347e05d9f171e3ee29370c3777f623fbcdd2ba5a7",
+  "pdf_sha256": "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b",
+  "page_count": 15,
+  "decision": "PASS",
+  "checks": [
+    {
+      "check_id": "EXACT_PDF_VISUAL_REVIEW",
+      "status": "PASS",
+      "detail": "Fresh offline PyMuPDF 1.28.2 renders (all 15 pages sequentially at 130 dpi plus salient detailed crops at 200-220 dpi) of the exact installed PDF (380,581 bytes; A4 595.276 x 841.890 pt; PDF 1.7/LuaLaTeX) were visually inspected against the reader-manuscript-v2.json file (18,053 bytes; file SHA256 06cea677...; internal manifest_sha256 088155bf...), actual main.tex (54,260 bytes; SHA256 72002cab...) and references/style. Cover p1 shows title 'Japanese Generative AI Technical Survey', issue '2026-W34', date 2026-08-21, cover headline/deck/anchors and bottom Editorial cutoff/Repository/Build table and strapline without clipping; p2-15 show consistent running headers ('Japanese Generative AI Technical Survey' / '2026-W34'), hairline rule and centered page numbers 2-15. Frontmatter p2 has heading '今週の読み方 — 安い入口と、その先の権限', lede, full-width purple 'Evidence / scope boundary' box with four scope paragraphs, then Section 1; Sections 1-7 appear at pp.2,4,7,8,10,11,11 with numbered headings, blue kickers, bold decks and two-column body; p11-12 Section 7 is full width; pp.12-15 'References / Source Notes' are one-column hanging-indent entries [1]-[57]. Five full-width booktabs tables render at pp.3-4 (P1), p6 (P2), p8 (P3), pp.9-10 (P4) and p11 (P5): headers repeat on continuation pages p4 and p10, all cells wrap inside their columns, no row is clipped or overlapping, rules/margins align. All rendered text is inside the page with no overlaps or missing glyphs/tofu; 14 subset-embedded fonts; 230 link annotations (167 named citation links + 63 URI rects covering 53 unique URLs) all resolve to valid destinations; 7 level-1 PDF bookmarks match the seven section pages (2,4,7,8,10,11,11). Minor nonblocking polish observed: cover headline wraps as '...止 / めるのか' (p1); several narrow-column section headings split words at line end (p4 'エージェン / ト', p8 '使わ / せる', p10 '利用 / 料', p11 '確認でき / た'); citation groups can wrap between numbers at line ends (e.g. pp.4,5,7,8,10). No blocking visual/fidelity defect was found; text, headings, tables, synthesis and references match the manuscript/surface contents and actual block locations.",
+      "evidence_locations": [
+        "surveys/weekly/2026-W34/main.pdf p.1 cover (all 15 pages inspected sequentially)",
+        "surveys/weekly/2026-W34/main.pdf pp.2-12 body Sections 1-7, scope box, tables and full-width synthesis",
+        "surveys/weekly/2026-W34/main.pdf pp.12-15 References / Source Notes entries [1]-[57]",
+        "surveys/weekly/2026-W34/main.pdf p.1 cover headline wrap and p.4/p.8/p.10/p.11 heading wraps",
+        "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+        "surveys/weekly/2026-W34/main.tex",
+        "surveys/weekly/2026-W34/jgaisurvey.sty"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_RENDERED_PAGE_REVIEW",
+      "status": "PASS",
+      "detail": "Page-by-page visual checklist on all 15 rendered pages: no blank, missing, duplicate or corrupted page; p1 cover is clear and uncluttered; p2 frontmatter and purple scope box sit above the two-column start of Section 1; pp.2-4 Section 1 body and its table (table starts at p3 bottom with header and first row; p4 repeats the header and completes the remaining rows without splitting a row); pp.4-6 Section 2 with a single-page p6 table; pp.7-8 Section 3 with p8 table; pp.8-10 Section 4 with pp.9-10 table (header repeated on p10); pp.10-11 Section 5 with p11 table; p11 Section 6 community note and Section 7 closing heading; pp.11-12 full-width synthesis; pp.12-15 References. Two-column body uses aligned left block x=51.0-287.7 pt and right block x=307.6-544.3 pt (~19.9 pt gutter); long tables and Section 7 span the full ~493.3 pt measure; page footer numbers and header rules are consistent; no overlap, clipping, overflow, stray ink or unreachable text was seen at page or crop scale. Nonblocking layout blemishes recorded: on p4 the right column top shows a standalone citation '[19]' at y~503 pt detached from the preceding Ant Group paragraph at the bottom of the left column, directly above the AWS paragraph (readable but visually awkward); p4/p11 headings wrap mid-word; p11 Section 6 is a very short two-column region where the left column holds the heading plus two lines and the right column starts the continuation 'を記す。Grok Bot...' at the top beside the heading; p15 contains only references [53]-[57] with ~560 pt blank below (natural end-of-bibliography tail, not a structural blank page). These are polish limitations only; page flow, content legibility and page/table/reference rendering remain acceptable.",
+      "evidence_locations": [
+        "surveys/weekly/2026-W34/main.pdf p.1 cover, p.2 frontmatter/scope box, pp.2-12 Sections 1-7",
+        "surveys/weekly/2026-W34/main.pdf pp.3-4 P1 table (header repeated p4), p.6 P2 table, p.8 P3 table, pp.9-10 P4 table (header repeated p10), p.11 P5 table",
+        "surveys/weekly/2026-W34/main.pdf p.4 right column top standalone citation [19]",
+        "surveys/weekly/2026-W34/main.pdf p.11 Section 6 two-column region and Section 7 heading",
+        "surveys/weekly/2026-W34/main.pdf pp.12-15 References / Source Notes; p.15 tail entries [53]-[57]",
+        "surveys/weekly/2026-W34/main.tex",
+        "surveys/weekly/2026-W34/jgaisurvey.sty"
+      ]
+    }
+  ]
+}
