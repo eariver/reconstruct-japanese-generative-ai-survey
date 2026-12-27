@@ -1,0 +1,2944 @@
+{
+  "adapter_config": {
+    "actions": [
+      "advance-stage"
+    ],
+    "bytes": 34018,
+    "path": "notes/rephase-1-publication-candidate-20261227/advance-v3/code/advance_adapter.py",
+    "pure_validators_exercised": [
+      "validate_report",
+      "validate_review_input",
+      "expected_cli_stdout_obj",
+      "expected_cli_stdout_bytes"
+    ],
+    "routes": [
+      "2026-W34",
+      "SP-efficient-llm-2026"
+    ],
+    "sha256": "2bda6b580b10c9c01bd195affa8dd1fb66f2b9271a9e8170bcd27e40c926c8d9",
+    "top_level_imports": [
+      "__future__",
+      "argparse",
+      "copy",
+      "datetime",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "stat",
+      "subprocess",
+      "sys"
+    ]
+  },
+  "adapter_sha256": "2bda6b580b10c9c01bd195affa8dd1fb66f2b9271a9e8170bcd27e40c926c8d9",
+  "baseline_git": {
+    "content_digest": "e117c2ac07a2327cb81d345fb447382bba0edaa1abd250bc9ef4e237d0e5b162",
+    "dirs": 279,
+    "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+    "files": 3909,
+    "index_bytes": 2658670,
+    "index_mode": "0o664",
+    "index_sha256": "7ecf629611a7bc27ae9d7e6a282b0930fc85382328e33daf5a83e8ea40edd54a",
+    "inventory_sha256": "1ee968847d2db0d0f4d6453779cae1144bfe0946775747e163ca9336b9e0b3bf",
+    "nodes_meta_digest": "39a571263cc18e43e4312f151fde8c4cd56d4b58f92abc73416fe297f710491d",
+    "total_bytes": 84156384
+  },
+  "baseline_state_hashes": {
+    "git": {
+      "content_digest": "e117c2ac07a2327cb81d345fb447382bba0edaa1abd250bc9ef4e237d0e5b162",
+      "count": 3909,
+      "dir_count": 279,
+      "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+      "inventory_sha256": "1ee968847d2db0d0f4d6453779cae1144bfe0946775747e163ca9336b9e0b3bf",
+      "nodes_meta_digest": "39a571263cc18e43e4312f151fde8c4cd56d4b58f92abc73416fe297f710491d",
+      "total_bytes": 84156384
+    },
+    "index_sha256": "7ecf629611a7bc27ae9d7e6a282b0930fc85382328e33daf5a83e8ea40edd54a",
+    "worktree": {
+      "content_digest": "9d4de47b29f0ca30489dfe2884a4faafc25326d0b59796ef608d02c5e9225268",
+      "count": 12408,
+      "dir_count": 283,
+      "dirs_digest": "28bc5bd205295e2fe0671d3de8bf522d36e015dfbdff94ec08915a12f7f6ac35",
+      "inventory_sha256": "2d4b3ae2c599e2ce7aed9e74ac31510a9eea73cc9181a8b3422cbc89e1651b79",
+      "nodes_meta_digest": "cf30bcc8ebf38bfe752550b5737e1afca572a2469f5a3852cd7c79b737c88f4d",
+      "total_bytes": 353272829
+    }
+  },
+  "baseline_worktree": {
+    "content_digest": "9d4de47b29f0ca30489dfe2884a4faafc25326d0b59796ef608d02c5e9225268",
+    "dirs": 283,
+    "dirs_digest": "28bc5bd205295e2fe0671d3de8bf522d36e015dfbdff94ec08915a12f7f6ac35",
+    "files": 12408,
+    "inventory_sha256": "2d4b3ae2c599e2ce7aed9e74ac31510a9eea73cc9181a8b3422cbc89e1651b79",
+    "nodes_meta_digest": "cf30bcc8ebf38bfe752550b5737e1afca572a2469f5a3852cd7c79b737c88f4d",
+    "total_bytes": 353272829
+  },
+  "boundary": "Preparation/DATA preflight only; no real advance-stage CLI action, State/checkpoint write, runtime write, marker, child, project import, Git command, network or confirmation. Pending independent confirmation and root dispatch.",
+  "candidate_build_run": {
+    "bytes": 85559,
+    "completed_steps": [
+      "SP_CANDIDATE",
+      "SP_STAGE_VALIDATION",
+      "W34_CANDIDATE"
+    ],
+    "failure_step": "W34_STAGE_VALIDATION",
+    "old_failed_w34_report_absent": true,
+    "path": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/run-evidence.json",
+    "sha256": "62ceb0369254e1c36381fa6564d1346ba24c8922aba510ae236d49972c5b7e79",
+    "sp_candidate_first_success": true,
+    "sp_report_first_success": true,
+    "status": "FAILED",
+    "w34_candidate_success": true
+  },
+  "checks": {
+    "dirs_775": true,
+    "git_index": true,
+    "git_transfer_post": true,
+    "head_expected": true,
+    "nlink1": true,
+    "no_bad": true,
+    "no_commondir_alternates_worktrees": true,
+    "no_index_lock": true,
+    "no_pycache": true,
+    "shallow_expected": true,
+    "worktree_weekly_validation_04_post": true
+  },
+  "child_umask": "0o002",
+  "children_launched": [],
+  "constraints": {
+    "nice_after": 10,
+    "nice_before": 0,
+    "nice_increment": 10,
+    "rlimit_as_hard_bytes": 4294967296,
+    "rlimit_as_soft_bytes": 4294967296
+  },
+  "copy": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+  "copy_unchanged_after_data_preflight": true,
+  "data_real_chain": "Two steps SP then W34; each runtime DATA/REAL precondition must equal exact previous verified post (initial = weekly-validation-04 post baseline; W34 baseline must equal exact SP post); exclusive marker, pre-State raw, supervised child; full inventory post and prior evidence final recheck.",
+  "executor_self_check": {
+    "command": [
+      "python3",
+      "-B",
+      "-c",
+      "import importlib.util,json,sys\nspec=importlib.util.spec_from_file_location('advance_supervisor_selfcheck',sys.argv[1])\nmod=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(mod)\nprint(json.dumps(mod.verify_own_config(),sort_keys=True))\n",
+      "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-publication-candidate-20261227/advance-v3/code/advance_supervisor.py"
+    ],
+    "cwd": "/tmp/opencode/publication-candidate-advance-stage-preflight-20261227T102805Z",
+    "method": "isolated python3 -B importlib load of advance_supervisor.py + verify_own_config(); pinned weekly-02 pure helpers only; no project import/writer/marker/child",
+    "passed": true,
+    "result": {
+      "child_umask": "0o002",
+      "helpers_source": "confirmed weekly-02 load_reviewed_pure_helpers (v5 pins verified)",
+      "inherited_rlimit_as_bytes": 4294967296,
+      "loaded_helpers": [
+        "PrepError",
+        "apply_low_priority_and_rlimit",
+        "data_check",
+        "jdigest",
+        "read_json_regular",
+        "real_preflight",
+        "resolve_env",
+        "run_supervised",
+        "s256_bytes",
+        "s256_file",
+        "snapshot_state",
+        "state_hashes",
+        "states_equal",
+        "utc",
+        "validate_stdout_spec",
+        "verify_pin_list",
+        "walk_tree",
+        "write_json_replace",
+        "write_json_x"
+      ],
+      "low_priority_nice": 10,
+      "no_concurrent_heavy_work": true,
+      "old_runner_functions_absent": true,
+      "per_child_timeout_sec": 1200,
+      "precondition_checks_expected_child_umask": "0o002",
+      "precondition_checks_expected_term_grace_sec": 5,
+      "precondition_checks_expected_timeout_sec": 1200,
+      "precondition_checks_shared_by_data_and_real": true,
+      "precondition_checks_source": "notes/rephase-1-reader-layout-20261226/source-operation/code/source_supervisor.py",
+      "pure_helper_source": {
+        "bytes": 53467,
+        "path": "notes/rephase-1-reader-layout-20261226/source-operation/code/source_supervisor.py",
+        "sha256": "3ec11f40b9cfeea8ff11c459ae4e083226c44a1e454e3b6a62dcabbdcdc86b17"
+      },
+      "script": "notes/rephase-1-publication-candidate-20261227/advance-v3/code/advance_supervisor.py",
+      "script_bytes": 56069,
+      "script_sha256": "da0e047d8e715e866a513daa956f7321bf13986b9a12ebb96a9111f439bf7ae6",
+      "status": "PUBLICATION_CANDIDATE_ADVANCE_SUPERVISOR_CONFIG_VERIFIED",
+      "term_grace_sec": 5,
+      "v5_blocks_verified": true,
+      "weekly_02_supervisor_source": {
+        "bytes": 18824,
+        "path": "notes/rephase-1-reader-layout-20261226/weekly-02/code/weekly_supervisor.py",
+        "sha256": "9719fb8b476ae52d1960d2b1b6b06b95deaea7d8b23f82df646a9d9493e458c6"
+      }
+    },
+    "returncode": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 1691,
+    "stdout_sha256": "192b381a4f5ee19f59f1898a18f57da32d1cb4b8a305f6c485e36bab3c8420d5"
+  },
+  "git_unchanged_after_data_preflight": true,
+  "markers_created": [],
+  "network": false,
+  "operation": "run-advance-stage-v3-01",
+  "plan_path": "notes/rephase-1-publication-candidate-20261227/advance-v3/plan.json",
+  "plan_sha256": "96b5f4c600ffc259f872bf0923062672bf85b5f7c71ddced66e94f5a12460a0c",
+  "planner_sha256": "58f05d248a841ea6bb585c6e53fa07588bd021a6ff23aa33b20826240675791b",
+  "post_weekly_validation_04": {
+    "bytes": 45182,
+    "final_state_matches_baseline": true,
+    "outputs": {
+      "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-04-W34.json": {
+        "bytes": 1466,
+        "mode": "0o664",
+        "path": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-04-W34.json",
+        "sha256": "4d32b1205c696560de3bf9fcb651056a3d8c8585bef0ea2d112f74994878b585"
+      },
+      "sources/2026-W34/publication/v2/publication-candidate-v2.json": {
+        "bytes": 1506,
+        "mode": "0o664",
+        "path": "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+        "sha256": "24dd3b1a87141be987472e7b06c193216d8c2dfd9abde1fb6e1ed60f6010da2c"
+      },
+      "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-publication-candidate-SP.json": {
+        "bytes": 1518,
+        "mode": "0o664",
+        "path": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-publication-candidate-SP.json",
+        "sha256": "3a51ba8d64d531d1f99c501a0487492292a66864888e4398346d242db72cbbdd"
+      },
+      "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json": {
+        "bytes": 1596,
+        "mode": "0o664",
+        "path": "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json",
+        "sha256": "040d75a3271d26484d084e1378c8158056b6c28d7736bc9d540547685408c495"
+      }
+    },
+    "path": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/run-evidence.json",
+    "sha256": "e4b640c50d74066f23c774eccbedd587f6a05ba75c2fdecce817b80b7a660dbf",
+    "status": "WEEKLY_VALIDATION_04_PASS"
+  },
+  "pre_post_hashes": {
+    "git_content_digest": "e117c2ac07a2327cb81d345fb447382bba0edaa1abd250bc9ef4e237d0e5b162",
+    "git_inventory_sha256": "1ee968847d2db0d0f4d6453779cae1144bfe0946775747e163ca9336b9e0b3bf",
+    "index_sha256": "7ecf629611a7bc27ae9d7e6a282b0930fc85382328e33daf5a83e8ea40edd54a",
+    "worktree_content_digest": "9d4de47b29f0ca30489dfe2884a4faafc25326d0b59796ef608d02c5e9225268",
+    "worktree_inventory_sha256": "2d4b3ae2c599e2ce7aed9e74ac31510a9eea73cc9181a8b3422cbc89e1651b79",
+    "worktree_nodes_meta_digest": "cf30bcc8ebf38bfe752550b5737e1afca572a2469f5a3852cd7c79b737c88f4d"
+  },
+  "preserved_pins": {
+    "config/survey-production-v2.json": {
+      "bytes": 19097,
+      "mode": "0o664",
+      "rel": "config/survey-production-v2.json",
+      "sha256": "95fe3c283f54b356c02ebcb4964eea02282c239c93d7c7e748f28001fb4d8dc8"
+    },
+    "schemas/publication-candidate-v2.schema.json": {
+      "bytes": 3301,
+      "mode": "0o664",
+      "rel": "schemas/publication-candidate-v2.schema.json",
+      "sha256": "a3fe0bc8dc21f79668e7017914f1e14b8933e1fb1cd7826c3a6515e01b42ed59"
+    },
+    "schemas/stage-checkpoint-v2.schema.json": {
+      "bytes": 11682,
+      "mode": "0o664",
+      "rel": "schemas/stage-checkpoint-v2.schema.json",
+      "sha256": "a1b97759c36174bb86567952f86729e5d06d4727a9fa0d26afa452cc085a5573"
+    },
+    "schemas/survey-production-profile.schema.json": {
+      "bytes": 5241,
+      "mode": "0o664",
+      "rel": "schemas/survey-production-profile.schema.json",
+      "sha256": "6ed6b4987a347bc91ebbaa21b55fc4dbcff86fabc7b1e2f82e1ddb83c51e5e4f"
+    },
+    "schemas/survey-production-state.schema.json": {
+      "bytes": 7557,
+      "mode": "0o664",
+      "rel": "schemas/survey-production-state.schema.json",
+      "sha256": "774e5fac94855e58f7e16d6d698d54d4fd37d83aea01c3bbe6eea687094ba8bd"
+    },
+    "scripts/survey_agent_control_v2.py": {
+      "bytes": 212639,
+      "mode": "0o664",
+      "rel": "scripts/survey_agent_control_v2.py",
+      "sha256": "1d168549035bc232fde7732525e4d292163ce89a14fb2ac6ca6aa9fd009c5be3"
+    },
+    "scripts/survey_drafting_v2.py": {
+      "bytes": 23733,
+      "mode": "0o664",
+      "rel": "scripts/survey_drafting_v2.py",
+      "sha256": "73f85ef4a349cbe2f6f82668a8b61991794c53525279843e20a11aa39119a532"
+    },
+    "scripts/survey_production_v2.py": {
+      "bytes": 58572,
+      "mode": "0o664",
+      "rel": "scripts/survey_production_v2.py",
+      "sha256": "cdc6474b3c46e42ba51559562f925a320f2b64aeefaa866602e218d7fc9052ce"
+    },
+    "scripts/survey_publication_set_v2.py": {
+      "bytes": 143853,
+      "mode": "0o664",
+      "rel": "scripts/survey_publication_set_v2.py",
+      "sha256": "08af39f2289cdf080f2db01436ba659c2b68c4e16ff49d42bbd044ec3e2a3775"
+    },
+    "scripts/survey_publication_v2.py": {
+      "bytes": 155658,
+      "mode": "0o664",
+      "rel": "scripts/survey_publication_v2.py",
+      "sha256": "705bcee32557a634c229acbbb58c42d8b34babd90d331f442c158ed59a67482d"
+    },
+    "scripts/survey_quality_v2.py": {
+      "bytes": 14422,
+      "mode": "0o664",
+      "rel": "scripts/survey_quality_v2.py",
+      "sha256": "9492deb010e0273a9b0c5b470b79de6f5fe2b906e4504bdcb67f7bf0add544b5"
+    },
+    "scripts/survey_reader_publication_v2.py": {
+      "bytes": 51361,
+      "mode": "0o664",
+      "rel": "scripts/survey_reader_publication_v2.py",
+      "sha256": "2713eec45e55e6126ef8642d0890beacc2fcf56f36831b165f5143ea0212aabc"
+    },
+    "scripts/survey_reader_surface_gate_v2.py": {
+      "bytes": 116372,
+      "mode": "0o664",
+      "rel": "scripts/survey_reader_surface_gate_v2.py",
+      "sha256": "1fda4ed21405a21fb3d2dc5ff2529cca2d658debb993e8cf37591294ad612923"
+    },
+    "scripts/survey_research_authority_v2.py": {
+      "bytes": 309483,
+      "mode": "0o664",
+      "rel": "scripts/survey_research_authority_v2.py",
+      "sha256": "fd788b7444e5c38988d9946eec2542e35c5b9671e1bfaf9cddac5420120e5bf1"
+    },
+    "scripts/survey_review_attention_v2.py": {
+      "bytes": 7796,
+      "mode": "0o664",
+      "rel": "scripts/survey_review_attention_v2.py",
+      "sha256": "10126da7482ff5203aa47663c5795ff96c14a452b67ed60b74d690a86d0e5718"
+    },
+    "scripts/survey_schema_v2.py": {
+      "bytes": 12381,
+      "mode": "0o664",
+      "rel": "scripts/survey_schema_v2.py",
+      "sha256": "fb246e5187436860db6c43026d7fa92cce12326b62facb5ba556f642fba30153"
+    },
+    "scripts/survey_stage_validation_v2.py": {
+      "bytes": 113110,
+      "mode": "0o664",
+      "rel": "scripts/survey_stage_validation_v2.py",
+      "sha256": "cd0fa5c8a6a0cf590fe01ce5e067936effef0a995241c5dedb8fd4229bf06c3c"
+    },
+    "sources/2026-W34/architecture-review-attention-v2.json": {
+      "bytes": 18437,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/architecture-review-attention-v2.json",
+      "sha256": "d68b5f319e996a73076338b939f6661e46648ef9fd5b3033346e17ccfe6f5b92"
+    },
+    "sources/2026-W34/architecture-review-summary-v2.json": {
+      "bytes": 314350,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/architecture-review-summary-v2.json",
+      "sha256": "1b7f6076b11c5b47f41ab838ce70da7e5b2f4d856a3d309f6e8859828040eff7"
+    },
+    "sources/2026-W34/architecture-v2.json": {
+      "bytes": 24447,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/architecture-v2.json",
+      "sha256": "9a76294ef05688c11fa6e114e96c98723e47c418522998ce835385c12a595615"
+    },
+    "sources/2026-W34/gates/architecture-approval.json": {
+      "bytes": 674,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/gates/architecture-approval.json",
+      "sha256": "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065"
+    },
+    "sources/2026-W34/gates/review-index.json": {
+      "bytes": 362,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/gates/review-index.json",
+      "sha256": "c33cd6a2ef0a604dba35b8db22e7839851c0400fcef03b6bc10e2b9bd16f6486"
+    },
+    "sources/2026-W34/gates/reviews/approvals/architecture-r1.json": {
+      "bytes": 674,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/gates/reviews/approvals/architecture-r1.json",
+      "sha256": "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065"
+    },
+    "sources/2026-W34/gates/reviews/architecture-r1.json": {
+      "bytes": 1514,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/gates/reviews/architecture-r1.json",
+      "sha256": "d2c3e5e1fd23dcd5a809effa7e9928bccdf981861b1205548f74172eb744d326"
+    },
+    "sources/2026-W34/orchestration/v2/checkpoints/DRAFT_COMPLETE.json": {
+      "bytes": 3715,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/orchestration/v2/checkpoints/DRAFT_COMPLETE.json",
+      "sha256": "8d0925ddea0e9953f0f4358a4236be76bbcc21d96e1043e0ecc9609b034dbfdc"
+    },
+    "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-post-build-v2-W34.json": {
+      "bytes": 2656,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-post-build-v2-W34.json",
+      "sha256": "fca07ec7c1ce9c71b7f9e1792b62985c8637f6784c318a14d186bd77cfcaa6eb"
+    },
+    "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-04-W34.json": {
+      "bytes": 1466,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-04-W34.json",
+      "sha256": "4d32b1205c696560de3bf9fcb651056a3d8c8585bef0ea2d112f74994878b585"
+    },
+    "sources/2026-W34/production-profile.json": {
+      "bytes": 2371,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/production-profile.json",
+      "sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1"
+    },
+    "sources/2026-W34/publication/v2/interactive-semantic-publication-input.json": {
+      "bytes": 103352,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/interactive-semantic-publication-input.json",
+      "sha256": "e4c8d970c12f4f5684da86967fd17b2af3521c0fc66739601b3c97b5039266e6"
+    },
+    "sources/2026-W34/publication/v2/publication-candidate-v2.json": {
+      "bytes": 1506,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+      "sha256": "24dd3b1a87141be987472e7b06c193216d8c2dfd9abde1fb6e1ed60f6010da2c"
+    },
+    "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json": {
+      "bytes": 2729,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+      "sha256": "cde895e877660aabc154fece4a4b3d3163f548e3165dc71a29af88e193ace6b1"
+    },
+    "sources/2026-W34/publication/v2/quality/identifier-preservation.json": {
+      "bytes": 13906,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/quality/identifier-preservation.json",
+      "sha256": "9cf52b3902ce1a8fc62a07f1532c1af91f98c75c90104ad603a5c4d2b203dcb8"
+    },
+    "sources/2026-W34/publication/v2/quality/pdf-preflight.json": {
+      "bytes": 7085,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/quality/pdf-preflight.json",
+      "sha256": "ebe852b3ef4ed4924a0e4c5f2aa96da0b58989cbe5429bcd817547d9cbbcaf6e"
+    },
+    "sources/2026-W34/publication/v2/quality/subject-entity-property-binding.json": {
+      "bytes": 14700,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/quality/subject-entity-property-binding.json",
+      "sha256": "294cd00e09730ebd22a7c2c5b52aee3fae3af102b551ed718384df4dc00586de"
+    },
+    "sources/2026-W34/publication/v2/reader-manuscript-v2.json": {
+      "bytes": 18053,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+      "sha256": "06cea6777da59bf855b2861347e05d9f171e3ee29370c3777f623fbcdd2ba5a7"
+    },
+    "sources/2026-W34/publication/v2/reader-surface-gate-v2.json": {
+      "bytes": 11899,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/reader-surface-gate-v2.json",
+      "sha256": "b671d1d83de137e7957021b84fd596aa92a59537f046c85e6079a3a764bf65b2"
+    },
+    "sources/2026-W34/publication/v2/reader-surface-input-v2.json": {
+      "bytes": 101135,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/reader-surface-input-v2.json",
+      "sha256": "f4f029ee6c21e1aa866e4484e4b98570e6053ad8b9543dc4dc93bcdcb83ca31a"
+    },
+    "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json": {
+      "bytes": 20769,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/reader-surface-semantic-review-v2.json",
+      "sha256": "f2e97dc28c93e819d552f4e37e0e54a1a934bd3df8372ebd437c59565141a195"
+    },
+    "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json": {
+      "bytes": 20508,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+      "sha256": "66b41c5b8058ab633ff27faaa335194e6d912fa645f0e8b04370b6fb30650b0b"
+    },
+    "sources/2026-W34/publication/v2/validated-source-manifest.json": {
+      "bytes": 171490,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/validated-source-manifest.json",
+      "sha256": "fe6eec1a0f2faea532c30d54a4870a02b77e97328857c30bc9364fef7d7a5b1c"
+    },
+    "sources/2026-W34/publication/v2/visual-review-v2.json": {
+      "bytes": 6623,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/publication/v2/visual-review-v2.json",
+      "sha256": "2e8d74307a4f01625cb392d880498eddee16c07899f8e2fbffb8b0e4aa862203"
+    },
+    "sources/2026-W34/research/v2/acceptance-revisions/w34-repaired-20261112-r2/checkpoint/record.json": {
+      "bytes": 6054,
+      "mode": "0o664",
+      "rel": "sources/2026-W34/research/v2/acceptance-revisions/w34-repaired-20261112-r2/checkpoint/record.json",
+      "sha256": "73ab28ea79da8bb13d7083d30eda7fa3188f060f0dbaa96a65e2407daae3ac48"
+    },
+    "sources/SP-efficient-llm-2026/architecture-review-attention-v2.json": {
+      "bytes": 15918,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/architecture-review-attention-v2.json",
+      "sha256": "482f3c215597e1d91726506149356f3dbd5190ac173233f1f6ee84acd362dd9f"
+    },
+    "sources/SP-efficient-llm-2026/architecture-review-summary-v2.json": {
+      "bytes": 67700,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/architecture-review-summary-v2.json",
+      "sha256": "d0092e132ecb9d094cf04a8ee97b1603bfaa777a18508f834a7a5a55c022a341"
+    },
+    "sources/SP-efficient-llm-2026/architecture-v2.json": {
+      "bytes": 33219,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/architecture-v2.json",
+      "sha256": "4af84ab37d60145407adf393a519077aeb5debaea33f0f8305fda636a858396c"
+    },
+    "sources/SP-efficient-llm-2026/gates/architecture-approval.json": {
+      "bytes": 700,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/gates/architecture-approval.json",
+      "sha256": "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54"
+    },
+    "sources/SP-efficient-llm-2026/gates/review-index.json": {
+      "bytes": 388,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/gates/review-index.json",
+      "sha256": "03d06ca184cd944f75bea1f4bb90ba7f944ea9881512d767bf06dec7e6867938"
+    },
+    "sources/SP-efficient-llm-2026/gates/reviews/approvals/architecture-r1.json": {
+      "bytes": 700,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/gates/reviews/approvals/architecture-r1.json",
+      "sha256": "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54"
+    },
+    "sources/SP-efficient-llm-2026/gates/reviews/architecture-r1.json": {
+      "bytes": 1605,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/gates/reviews/architecture-r1.json",
+      "sha256": "fc842409cc96bf15a473584d82db751bbdbc4a44aa26ea3193783e37951bb035"
+    },
+    "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/DRAFT_COMPLETE.json": {
+      "bytes": 3865,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/DRAFT_COMPLETE.json",
+      "sha256": "ca2fcb24be66ad65077356e609d8f013089ec3f3793c9f45a9c4772d5e9601ea"
+    },
+    "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-post-build-v2-SP.json": {
+      "bytes": 2782,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-post-build-v2-SP.json",
+      "sha256": "6cbdf56e3ee9b8caa44bc4dae90a6d5ccf01f3bbedf0539bc2e18d0d96588b5b"
+    },
+    "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-publication-candidate-SP.json": {
+      "bytes": 1518,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-publication-candidate-SP.json",
+      "sha256": "3a51ba8d64d531d1f99c501a0487492292a66864888e4398346d242db72cbbdd"
+    },
+    "sources/SP-efficient-llm-2026/production-profile.json": {
+      "bytes": 13748,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/production-profile.json",
+      "sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/interactive-semantic-publication-input.json": {
+      "bytes": 224133,
+      "mode": "0o644",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/interactive-semantic-publication-input.json",
+      "sha256": "647c6e6125269a47e503d9397235188cb529b626274217b7f91a87ad176899aa"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json": {
+      "bytes": 1596,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json",
+      "sha256": "040d75a3271d26484d084e1378c8158056b6c28d7736bc9d540547685408c495"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json": {
+      "bytes": 3531,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+      "sha256": "6a53599fe88848836e480dac39251d52d8d5c2c8ce4ef4f33c18fd9df20f6a62"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/quality/empty-wrapper-suppression.json": {
+      "bytes": 7787,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/quality/empty-wrapper-suppression.json",
+      "sha256": "a045ac0de54f5d3163d32c60ca05228209b4cc9d79e66753dc65956330a63f54"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/quality/identifier-preservation.json": {
+      "bytes": 24689,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/quality/identifier-preservation.json",
+      "sha256": "4acbf12e155a55a8dc9b8caba50b4ebca5e1b98c98bcde4f71bce738cd47fb4d"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/quality/pdf-preflight.json": {
+      "bytes": 7219,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/quality/pdf-preflight.json",
+      "sha256": "42cc81554c2ee958d18e9e1f9bb8ec31ec8b8a8f3ecf04bf4c05e95f9716e729"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/quality/subject-entity-property-binding.json": {
+      "bytes": 254068,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/quality/subject-entity-property-binding.json",
+      "sha256": "9c1f2fa388db0e3433ac041db9a872c8dcc91670741d01aa15e4d4db77988b1e"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json": {
+      "bytes": 20387,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+      "sha256": "1561b7a1c4e128607cc5634fe2f1a815dfeb1597619fb0558219a05d3044100e"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json": {
+      "bytes": 7476,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json",
+      "sha256": "4a5019396d31373f6aabab8b36756c420451de3a51867adc4b9a577409417e7f"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json": {
+      "bytes": 256796,
+      "mode": "0o644",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-input-v2.json",
+      "sha256": "28b3b802fea2ec667835d1c08979b22f50256bfd654170ea4065bd1bada58411"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json": {
+      "bytes": 24467,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-semantic-review-v2.json",
+      "sha256": "b4e26a0e70e93428a9625c3b47c9006fd6e7936f2ec4c1ae339edd6e289176f1"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json": {
+      "bytes": 32716,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+      "sha256": "37d9bcd0330fa51eb16a2ba65753cc9217ab9e4262d7be232067ee1726ba5ad0"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json": {
+      "bytes": 83597,
+      "mode": "0o644",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/validated-source-manifest.json",
+      "sha256": "e3980a5a3a7ea234ab61dbc48da58faa9d8a05e858f460c6062035c800f8ee40"
+    },
+    "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json": {
+      "bytes": 11970,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json",
+      "sha256": "ceded8aef5893ad82f92fd0347c47b25fb8acedf00ce32b4dc2ab3cfe303a0d0"
+    },
+    "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/checkpoint/record.json": {
+      "bytes": 6300,
+      "mode": "0o664",
+      "rel": "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/checkpoint/record.json",
+      "sha256": "2a528ed533010da6acc9efaef0e24fb59be62417724b00919e0c2f6983fec9f5"
+    },
+    "surveys/special/efficient-llm-2026/jgaisurvey.sty": {
+      "bytes": 6620,
+      "mode": "0o644",
+      "rel": "surveys/special/efficient-llm-2026/jgaisurvey.sty",
+      "sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11"
+    },
+    "surveys/special/efficient-llm-2026/main.log": {
+      "bytes": 117542,
+      "mode": "0o664",
+      "rel": "surveys/special/efficient-llm-2026/main.log",
+      "sha256": "19cc227d211685e065fe10de8bc29b631595cf7934e02d62d465f15ddf0f82cb"
+    },
+    "surveys/special/efficient-llm-2026/main.pdf": {
+      "bytes": 748333,
+      "mode": "0o664",
+      "rel": "surveys/special/efficient-llm-2026/main.pdf",
+      "sha256": "347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93"
+    },
+    "surveys/special/efficient-llm-2026/main.pdf.sha256": {
+      "bytes": 75,
+      "mode": "0o644",
+      "rel": "surveys/special/efficient-llm-2026/main.pdf.sha256",
+      "sha256": "8381bd76ba4f24c2f93d8561a07b7f98da0d3f92907a010648ba5396b673b241"
+    },
+    "surveys/special/efficient-llm-2026/main.tex": {
+      "bytes": 251038,
+      "mode": "0o644",
+      "rel": "surveys/special/efficient-llm-2026/main.tex",
+      "sha256": "be39d51810c060da3502fa4db4d85ac654ce76f6242177dfb9ca3f86b93680e3"
+    },
+    "surveys/special/efficient-llm-2026/references.bib": {
+      "bytes": 28702,
+      "mode": "0o644",
+      "rel": "surveys/special/efficient-llm-2026/references.bib",
+      "sha256": "cc3917cb5f8532de75270bcad7dfa9928acf6a39fb98a8d39effb3d6b4679080"
+    },
+    "surveys/weekly/2026-W34/jgaisurvey.sty": {
+      "bytes": 6620,
+      "mode": "0o664",
+      "rel": "surveys/weekly/2026-W34/jgaisurvey.sty",
+      "sha256": "b1f92004d2f4dc4d42001d72893a4d31ac1490715db08848abaae66742459d11"
+    },
+    "surveys/weekly/2026-W34/main.log": {
+      "bytes": 99109,
+      "mode": "0o664",
+      "rel": "surveys/weekly/2026-W34/main.log",
+      "sha256": "dc274d308e36d4a7dba395d4f361dd36761c1a653e16a8b83ea6e630ea0828e4"
+    },
+    "surveys/weekly/2026-W34/main.pdf": {
+      "bytes": 380581,
+      "mode": "0o664",
+      "rel": "surveys/weekly/2026-W34/main.pdf",
+      "sha256": "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b"
+    },
+    "surveys/weekly/2026-W34/main.pdf.sha256": {
+      "bytes": 75,
+      "mode": "0o644",
+      "rel": "surveys/weekly/2026-W34/main.pdf.sha256",
+      "sha256": "e42277b24f8fb3563eaa508d9155c244081ba44d086f8651019202c9f86fefc9"
+    },
+    "surveys/weekly/2026-W34/main.tex": {
+      "bytes": 54260,
+      "mode": "0o664",
+      "rel": "surveys/weekly/2026-W34/main.tex",
+      "sha256": "72002cab58fab06760848728a64ebbcd959a3ad54f78f781b3913ce7adaf1d19"
+    },
+    "surveys/weekly/2026-W34/references.bib": {
+      "bytes": 12701,
+      "mode": "0o664",
+      "rel": "surveys/weekly/2026-W34/references.bib",
+      "sha256": "c5bdc3f950a73001dd55750541810bb380f009e28c7acd23a513c84919dcab46"
+    }
+  },
+  "preserved_pins_verified": 80,
+  "prior_evidence": {
+    "notes/rephase-1-publication-candidate-20261227/advance-v2/code/advance_adapter.py": {
+      "bytes": 33611,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance-v2/code/advance_adapter.py",
+      "sha256": "df6e7ee6bc882408b0621f6ae7465ea427d1491dfeafe3770529efff1c50f740"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance-v2/code/advance_planner.py": {
+      "bytes": 123997,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance-v2/code/advance_planner.py",
+      "sha256": "870474b9198e2a65011edf0ba9d1348d26f22c776d9ed6cfcfeb3b1e69345228"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance-v2/code/advance_supervisor.py": {
+      "bytes": 55959,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance-v2/code/advance_supervisor.py",
+      "sha256": "f01b2fe0ad9fd33b11f6def7e7f6fc15a3599e08e8a41cc2279b5e8b588270ba"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance-v2/inputs/SP-before-state.json": {
+      "bytes": 5992,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance-v2/inputs/SP-before-state.json",
+      "sha256": "a3c06fe2262f12a095a9f818b39fec846b99e376757b58ba5b11bf191390d63f"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance-v2/inputs/SP-reviews.json": {
+      "bytes": 1023,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance-v2/inputs/SP-reviews.json",
+      "sha256": "4bd921bc19c2e5cadfb20298764167b46325db1b810c18536afab1fdf28d2ab4"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance-v2/inputs/W34-before-state.json": {
+      "bytes": 5823,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance-v2/inputs/W34-before-state.json",
+      "sha256": "196c3bf82e5ab24383498e5d37abeb3ed37a017cb0492c81d7ffa47d4f4a5083"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance-v2/inputs/W34-reviews.json": {
+      "bytes": 983,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance-v2/inputs/W34-reviews.json",
+      "sha256": "e6bec9e2ddc01bab0eb98dd6a1d1700493ef1bf248df9202881b60e67b18d7b3"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance-v2/plan.json": {
+      "bytes": 132070,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance-v2/plan.json",
+      "sha256": "1d3f200ad140420b3bb7ad8401915e2492884ee3b405e80420a0695f60a3bd61"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance/code/advance_adapter.py": {
+      "bytes": 33596,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance/code/advance_adapter.py",
+      "sha256": "c355a2ef724c6c61ca185877f59df4ab9ff57a818150386e4179d92453f93a59"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance/code/advance_planner.py": {
+      "bytes": 116752,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance/code/advance_planner.py",
+      "sha256": "36ff6c32eddeafce50dc927d29aa326ec17486d2d9173a00b4f2766456938995"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance/code/advance_supervisor.py": {
+      "bytes": 53928,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance/code/advance_supervisor.py",
+      "sha256": "5808524a95c7780c43525a7f20f4a3bd65b3d9e287ddf19b32a8ba77c0ee0668"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance/data-preflight-advance-stage.json": {
+      "bytes": 112988,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance/data-preflight-advance-stage.json",
+      "sha256": "7baa037f777d71ad3b8d10211728905cad10e2b846bed7c975781ae23b3ebe32"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance/inputs/SP-before-state.json": {
+      "bytes": 5992,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance/inputs/SP-before-state.json",
+      "sha256": "a3c06fe2262f12a095a9f818b39fec846b99e376757b58ba5b11bf191390d63f"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance/inputs/SP-reviews.json": {
+      "bytes": 1023,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance/inputs/SP-reviews.json",
+      "sha256": "4bd921bc19c2e5cadfb20298764167b46325db1b810c18536afab1fdf28d2ab4"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance/inputs/W34-before-state.json": {
+      "bytes": 5823,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance/inputs/W34-before-state.json",
+      "sha256": "196c3bf82e5ab24383498e5d37abeb3ed37a017cb0492c81d7ffa47d4f4a5083"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance/inputs/W34-reviews.json": {
+      "bytes": 983,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance/inputs/W34-reviews.json",
+      "sha256": "e6bec9e2ddc01bab0eb98dd6a1d1700493ef1bf248df9202881b60e67b18d7b3"
+    },
+    "notes/rephase-1-publication-candidate-20261227/advance/plan.json": {
+      "bytes": 127547,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/advance/plan.json",
+      "sha256": "c2cdc61d25f19eb6640e80fe69a8e43a734d6092bba9f06543cdb9236939caf1"
+    },
+    "notes/rephase-1-publication-candidate-20261227/astra-advance-correction.md": {
+      "bytes": 797,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/astra-advance-correction.md",
+      "sha256": "84db4d8871c70c0b64970812eae06d508865059408b3f4e254e9de3e2d594650"
+    },
+    "notes/rephase-1-publication-candidate-20261227/astra-advance-order.md": {
+      "bytes": 681,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/astra-advance-order.md",
+      "sha256": "42f38631741991aa58158fb1bbbac6e302ed0733b6424479d7398d7d2d6b7334"
+    },
+    "notes/rephase-1-publication-candidate-20261227/astra-advance.md": {
+      "bytes": 1438,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/astra-advance.md",
+      "sha256": "6e609221ef851c320256d373ecd8e667001b1e4f8db2c8c59a43ae785e8a92b9"
+    },
+    "notes/rephase-1-publication-candidate-20261227/astra-continuation.md": {
+      "bytes": 923,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/astra-continuation.md",
+      "sha256": "85426fea73c8deb4b7ed5d743f26b72522157dd7200a8ffe77bbf1f3880afb99"
+    },
+    "notes/rephase-1-publication-candidate-20261227/astra-resolution.md": {
+      "bytes": 5491,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/astra-resolution.md",
+      "sha256": "2c296648ef12363ae4b3fafbac1fceec15f29aed87a2c205e23be37d3c4ee3e8"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/code/candidate_adapter.py": {
+      "bytes": 41423,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/code/candidate_adapter.py",
+      "sha256": "96d5b2a72c024edcf1e2076b1d193aecec09541c52cf1915d06d9ce5edfdf5b5"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/code/candidate_planner.py": {
+      "bytes": 78894,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/code/candidate_planner.py",
+      "sha256": "453855dcf563fb2ededb57d50a8e4b073c2e19875fd94070587aaa7c5b721963"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/code/candidate_supervisor.py": {
+      "bytes": 30444,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/code/candidate_supervisor.py",
+      "sha256": "2740f3c8c767ce4aabfc948b5dbdb786801e2c8c460c1895059ae05c684b4d3b"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/data-preflight-candidate-build.json": {
+      "bytes": 53745,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/data-preflight-candidate-build.json",
+      "sha256": "08bae9ba8d3b9bf8a1c7386ed24b0ac9d1a0e75e57502daff354a0efa6546efb"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/failed-plan-attempt-1.json": {
+      "bytes": 86536,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/failed-plan-attempt-1.json",
+      "sha256": "3dd73d2ac4f3d033f76cb10adba85df4135db5cae911d844a29268401ae35f56"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/independent-confirmation.json": {
+      "bytes": 729,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/independent-confirmation.json",
+      "sha256": "54ff53f6ade9f389455ad77579114501004833993690caab6e559ecf331e5767"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/plan.json": {
+      "bytes": 86536,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/plan.json",
+      "sha256": "2abecd9d0fa22cd7dea4780b732152c99ccb5b658faec10a535aa7ee0757f332"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate-DATA.json": {
+      "bytes": 15209,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate-DATA.json",
+      "sha256": "70b94e252dcc505261ee71768f0ba92fdd8e9c0a94219b68adcd433db3700527"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate-REAL.json": {
+      "bytes": 15528,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate-REAL.json",
+      "sha256": "d0cec454ea4ec1afbbcbd4af07b62ad9008eefb2ef404ec290c3edc0e3a8fc29"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate-post.json": {
+      "bytes": 18022,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate-post.json",
+      "sha256": "fc9b26dcb2f5f7e103c94e31924a51022256b420c7273ec0b3a6c30b667b6763"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate-supervision.json": {
+      "bytes": 2748,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate-supervision.json",
+      "sha256": "e8a43a7056e6f56b33b2bff486b68f8e242b0fc1b8e89cc4442d2b1bb0905670"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate.stderr.log": {
+      "bytes": 0,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate.stdout.log": {
+      "bytes": 584,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate.stdout.log",
+      "sha256": "ace29dcad9b8130a857dcc6bf39be4644d07ceef35c473b3ef9de38d937634b1"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation-DATA.json": {
+      "bytes": 15216,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation-DATA.json",
+      "sha256": "9c19c4f70bb43e16ca2c525c1a1628a8f6ce71133fa78e7de9608ca08b6def54"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation-REAL.json": {
+      "bytes": 15542,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation-REAL.json",
+      "sha256": "9d9a415db705c2dda9475b1a7e58df23a35b68d5f4175173a933f9c09b1962bc"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation-post.json": {
+      "bytes": 19057,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation-post.json",
+      "sha256": "16758a89cc08550ad97e01bc7b83db0ecaf8f1af74c6a7feb367af3eb2080285"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation-supervision.json": {
+      "bytes": 2753,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation-supervision.json",
+      "sha256": "f1a3b43174ae95f5372da4a3de20059e7b3a28af2b1c25189f9e6c4bd6db258d"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation.stderr.log": {
+      "bytes": 0,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation.stdout.log": {
+      "bytes": 873,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation.stdout.log",
+      "sha256": "590fe2724e65bf1b623b877874978bb537b3b178a758c089101b19d0207cd013"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate-DATA.json": {
+      "bytes": 15210,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate-DATA.json",
+      "sha256": "b75cc3b98d65d47f757b0eef297718027464338d42fd7bde7794a39b87eaec4b"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate-REAL.json": {
+      "bytes": 15530,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate-REAL.json",
+      "sha256": "6ad16a8786dd082e8b94415f066edcb40f1cad6666f65adc9b8702ef2fc6146c"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate-post.json": {
+      "bytes": 17935,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate-post.json",
+      "sha256": "3cdfdab1a6adc1a770c646f965d8885dfd84189377013ebda992bf5fd8ec883a"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate-supervision.json": {
+      "bytes": 2733,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate-supervision.json",
+      "sha256": "015b766c9e331c8791d43379df0818f950b1509bc2d9b24ed74f5286cfa6d789"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate.stderr.log": {
+      "bytes": 0,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate.stdout.log": {
+      "bytes": 559,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate.stdout.log",
+      "sha256": "fb884989861634cf8bc8eb67e3664fa5c84f880746645cba250e8704816bdf8c"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation-DATA.json": {
+      "bytes": 15217,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation-DATA.json",
+      "sha256": "e1e6ec77fc60f6f00b13c104b1e69bf8561081bb116e4cd2a7d053353933bf61"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation-REAL.json": {
+      "bytes": 15544,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation-REAL.json",
+      "sha256": "5aba9127b25accbb5cf9704eeafe93d5c3d8c6877bf9f8ef3af1a905ac14e45a"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation-failure.json": {
+      "bytes": 1040,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation-failure.json",
+      "sha256": "1ff0fed994e999295260f9174b12a5bdc0504e210e6d1aae7b45c710b6eda617"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation-supervision.json": {
+      "bytes": 3243,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation-supervision.json",
+      "sha256": "fb8649a4dfab381711d694508cc6bc328df028512318e3845c5b7c14632e54eb"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation.stderr.log": {
+      "bytes": 0,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation.stdout.log": {
+      "bytes": 0,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/raw-marker-SP-candidate.json": {
+      "bytes": 2194,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/raw-marker-SP-candidate.json",
+      "sha256": "dde8bc2f6bf8af2ead68256e7f3fad65efa36ae064a33a12d5bcbe5121f75244"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/raw-marker-SP-stage-validation.json": {
+      "bytes": 2207,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/raw-marker-SP-stage-validation.json",
+      "sha256": "2dc238d149b55edf08bfd904694e3174f2a72fb1eb53230a598de72ce4092e38"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/raw-marker-W34-candidate.json": {
+      "bytes": 2169,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/raw-marker-W34-candidate.json",
+      "sha256": "569ba118066f0b49c055dffbd3307805f487ee3ebf0549047aa84dc5ca61f371"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/raw-marker-W34-stage-validation.json": {
+      "bytes": 2182,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/raw-marker-W34-stage-validation.json",
+      "sha256": "1229dd14ddac67aaea82529682b436e21db8e180e119bc00ca89a4e618627fbd"
+    },
+    "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/run-evidence.json": {
+      "bytes": 85559,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/run-evidence.json",
+      "sha256": "62ceb0369254e1c36381fa6564d1346ba24c8922aba510ae236d49972c5b7e79"
+    },
+    "notes/rephase-1-publication-candidate-20261227/entry-machine.json": {
+      "bytes": 34241,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/entry-machine.json",
+      "sha256": "e5444f7285119ed088481468604c76628f8f7974229b628f3fedcdfde26d0a89"
+    },
+    "notes/rephase-1-publication-candidate-20261227/entry.md": {
+      "bytes": 18937,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/entry.md",
+      "sha256": "1ec80525e353f3fc9ea4d16e944ed3e73d23366606038ef549e6c7968d503fa9"
+    },
+    "notes/rephase-1-publication-candidate-20261227/independent-advance-plan.md": {
+      "bytes": 10114,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/independent-advance-plan.md",
+      "sha256": "b0d11295a251e7bc69483fc319de189b1e0956a21206825185ac183a1afff458"
+    },
+    "notes/rephase-1-publication-candidate-20261227/independent-build-plan.md": {
+      "bytes": 12684,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/independent-build-plan.md",
+      "sha256": "ef585ce230c7c794013b2c40e9e9a3cfba63d80a8f3a5656f81cfc56ec6c7424"
+    },
+    "notes/rephase-1-publication-candidate-20261227/independent-timeout-machine.json": {
+      "bytes": 20540,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/independent-timeout-machine.json",
+      "sha256": "a4c456c9d432a2ab382254123704db0b959ea5fb6f3869bce8e5ef1e50ff0a78"
+    },
+    "notes/rephase-1-publication-candidate-20261227/independent-timeout.md": {
+      "bytes": 11799,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/independent-timeout.md",
+      "sha256": "2e0e72678a219fc015c2fb7c204e2ab96e930e9c6079b7c9577203fd4a466712"
+    },
+    "notes/rephase-1-publication-candidate-20261227/independent-weekly-03.md": {
+      "bytes": 4860,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/independent-weekly-03.md",
+      "sha256": "44bcd2d8cb590cf5db3487d3193176832d073e97e8e83317ebfdc90be39e85b4"
+    },
+    "notes/rephase-1-publication-candidate-20261227/independent-weekly-04.md": {
+      "bytes": 9103,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/independent-weekly-04.md",
+      "sha256": "f5bdd533dc0a28fdc7c05080c52377d21dbc224a6a92fc82060b645cf4830ee8"
+    },
+    "notes/rephase-1-publication-candidate-20261227/independent-weekly-plan.md": {
+      "bytes": 9471,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/independent-weekly-plan.md",
+      "sha256": "c56bf39e1e43a0b421c49f62a40b9ada43f77772cb18943ca556f6cfe8baa268"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/code/weekly_validation_adapter.py": {
+      "bytes": 20404,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/code/weekly_validation_adapter.py",
+      "sha256": "4a561a83fdff99eca85409e6b05e284d0d7a5a89ea6f9a85de1bbb7e8e9f9b99"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/code/weekly_validation_planner.py": {
+      "bytes": 68484,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/code/weekly_validation_planner.py",
+      "sha256": "330c7d23b56a91866ac7c5964fb72c0d0777d519dd616c9d9750f49c83eb9cb7"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/code/weekly_validation_supervisor.py": {
+      "bytes": 30943,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/code/weekly_validation_supervisor.py",
+      "sha256": "401126ff5a3aec8933da36efde5d59756337e4ac418e85dd93c3f4cd228a37fe"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/data-preflight-weekly-validation-02.json": {
+      "bytes": 31076,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/data-preflight-weekly-validation-02.json",
+      "sha256": "2bb66ae10346a6c2634b6f397305a8ee7d500225cba8acfe8768f9431c674a36"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/independent-confirmation.json": {
+      "bytes": 725,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/independent-confirmation.json",
+      "sha256": "4e6547e3ea6f11e4d22ee019f98f483a32c4654a6fcea8b98b36d3db1ee79101"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/plan.json": {
+      "bytes": 41913,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/plan.json",
+      "sha256": "c8e8d98740b633c7b8d44e0eb7ff7c8d9b41efb72a98d41d3309dd595e1f8feb"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/code/weekly_validation_adapter.py": {
+      "bytes": 20998,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/code/weekly_validation_adapter.py",
+      "sha256": "5e70ac4badabfc32cca026f762fe589455be5fb1c917636c685ffe2af7395a46"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/code/weekly_validation_planner.py": {
+      "bytes": 74042,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/code/weekly_validation_planner.py",
+      "sha256": "9bf3816ed1f634901094c3305c7e431b83a20438b7177a14767e6d51f5e61c54"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/code/weekly_validation_supervisor.py": {
+      "bytes": 31703,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/code/weekly_validation_supervisor.py",
+      "sha256": "cc1e6a410340a65ee58f46ce6c0bf1ff19ebba3fe6be040fa103abeeff046804"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/data-preflight-weekly-validation-03.json": {
+      "bytes": 34248,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/data-preflight-weekly-validation-03.json",
+      "sha256": "4ff0160bc44fd0abbd9bfca27d12de777f4a72d940a9b54c2759e4344be0bccc"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/independent-confirmation.json": {
+      "bytes": 725,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/independent-confirmation.json",
+      "sha256": "a65989b218fdc1794ae5e9da7aef64a1d9383a2048fc98571a44442dc90f625c"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/plan.json": {
+      "bytes": 45918,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/plan.json",
+      "sha256": "c97f0c685c7141354407cca75ea49c869969c8abc344d8d0bdb262bd786f4404"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/run-weekly-validation-03/W34-stage-validation-03-failure.json": {
+      "bytes": 1313,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/run-weekly-validation-03/W34-stage-validation-03-failure.json",
+      "sha256": "56b019269f36b869926e19dbd9a67db8be1c8c61ad4af46a78917c9294d95a7f"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/run-weekly-validation-03/run-evidence.json": {
+      "bytes": 11817,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-03/run-weekly-validation-03/run-evidence.json",
+      "sha256": "a785fe713bd326a1dc7b81358b692ffcc26acf3e453fe7f843917dc2b70ffae8"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/code/corrected_precondition_checks.py": {
+      "bytes": 3008,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/code/corrected_precondition_checks.py",
+      "sha256": "f47553074f51772927f7fc81fb96450e4a03a52378950599bab9186cd60d1388"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/code/weekly_validation_adapter.py": {
+      "bytes": 21313,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/code/weekly_validation_adapter.py",
+      "sha256": "f588f57c1b98e34f90f8cf110c9a75eddd66a5e2b4cd3f02055585140f976847"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/code/weekly_validation_planner.py": {
+      "bytes": 88317,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/code/weekly_validation_planner.py",
+      "sha256": "9c07a841f7ac000994483915eb3a0ddeeb9db1d33c99dfc01f72c4bad9d64fa3"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/code/weekly_validation_supervisor.py": {
+      "bytes": 39397,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/code/weekly_validation_supervisor.py",
+      "sha256": "203e5d214de87f1b219ed1c01e512ad65a0568f1f696b29cf64f40376a847e47"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/data-preflight-weekly-validation-04.json": {
+      "bytes": 43458,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/data-preflight-weekly-validation-04.json",
+      "sha256": "8c1bdaad7800665a447ad3fd2e19379a5d9cf5dfc77135aad2fa52b1f6ee10a3"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/independent-confirmation.json": {
+      "bytes": 725,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/independent-confirmation.json",
+      "sha256": "56c2fdb2ffb9c498824a2d4b3dbc35da4e9f9845641c2a6e8a5a68dca11ae52f"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/plan.json": {
+      "bytes": 52746,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/plan.json",
+      "sha256": "d999689996311e9ff07807b238189ce81c8f88815f9b395b036d900e0af448ef"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/W34-stage-validation-04-DATA.json": {
+      "bytes": 11433,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/W34-stage-validation-04-DATA.json",
+      "sha256": "b4161432fba2cc0691c9c497c3e88a78104bf7eccf36c4a4742f9eaa110f22ff"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/W34-stage-validation-04-REAL.json": {
+      "bytes": 11770,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/W34-stage-validation-04-REAL.json",
+      "sha256": "496353f60edf2a6944b7f4d3aa9210aeba1f6fe1df1cc415257efe3ae49c6948"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/W34-stage-validation-04-post.json": {
+      "bytes": 15037,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/W34-stage-validation-04-post.json",
+      "sha256": "3a15f43ea7c6f3431e07d068850abf07486ea41801f193b5e9b1134ffe4226d0"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/W34-stage-validation-04-supervision.json": {
+      "bytes": 2782,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/W34-stage-validation-04-supervision.json",
+      "sha256": "08254e847065b418cf2729b54bb16b828b260a1686aa6d84b94cd5a447b76826"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/W34-stage-validation-04.stderr.log": {
+      "bytes": 0,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/W34-stage-validation-04.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/W34-stage-validation-04.stdout.log": {
+      "bytes": 849,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/W34-stage-validation-04.stdout.log",
+      "sha256": "27352369e7b15de0e721856ba7328c28bf350d61071d732dbbe4ad05350d5195"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/raw-marker-W34-stage-validation-04.json": {
+      "bytes": 2189,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/raw-marker-W34-stage-validation-04.json",
+      "sha256": "28b7f9e52378843bfa4c6f228dc57228a24eb19d1336d153907252fb76ab1674"
+    },
+    "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/run-evidence.json": {
+      "bytes": 45182,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-04/run-weekly-validation-04/run-evidence.json",
+      "sha256": "e4b640c50d74066f23c774eccbedd587f6a05ba75c2fdecce817b80b7a660dbf"
+    }
+  },
+  "production_config": {
+    "bytes": 19097,
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic",
+    "path": ".rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work/config/survey-production-v2.json",
+    "sha256": "95fe3c283f54b356c02ebcb4964eea02282c239c93d7c7e748f28001fb4d8dc8"
+  },
+  "project_imports": [],
+  "real_action_executed": false,
+  "real_writer_executed": false,
+  "route_facts": {
+    "2026-W34": {
+      "approval_pins": {
+        "sources/2026-W34/gates/architecture-approval.json": [
+          674,
+          "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065"
+        ],
+        "sources/2026-W34/gates/review-index.json": [
+          362,
+          "c33cd6a2ef0a604dba35b8db22e7839851c0400fcef03b6bc10e2b9bd16f6486"
+        ],
+        "sources/2026-W34/gates/reviews/approvals/architecture-r1.json": [
+          674,
+          "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065"
+        ],
+        "sources/2026-W34/gates/reviews/architecture-r1.json": [
+          1514,
+          "d2c3e5e1fd23dcd5a809effa7e9928bccdf981861b1205548f74172eb744d326"
+        ]
+      },
+      "artifacts": [
+        {
+          "bytes": 1506,
+          "mode": "0o664",
+          "name": "publication-candidate",
+          "path": "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+          "sha256": "24dd3b1a87141be987472e7b06c193216d8c2dfd9abde1fb6e1ed60f6010da2c"
+        },
+        {
+          "bytes": 380581,
+          "mode": "0o664",
+          "name": "publication-pdf",
+          "path": "surveys/weekly/2026-W34/main.pdf",
+          "sha256": "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b"
+        },
+        {
+          "bytes": 2729,
+          "mode": "0o664",
+          "name": "quality-regression-bundle",
+          "path": "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+          "sha256": "cde895e877660aabc154fece4a4b3d3163f548e3165dc71a29af88e193ace6b1"
+        },
+        {
+          "bytes": 18053,
+          "mode": "0o664",
+          "name": "reader-manuscript",
+          "path": "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+          "sha256": "06cea6777da59bf855b2861347e05d9f171e3ee29370c3777f623fbcdd2ba5a7"
+        },
+        {
+          "bytes": 11899,
+          "mode": "0o664",
+          "name": "reader-surface-gate",
+          "path": "sources/2026-W34/publication/v2/reader-surface-gate-v2.json",
+          "sha256": "b671d1d83de137e7957021b84fd596aa92a59537f046c85e6079a3a764bf65b2"
+        },
+        {
+          "bytes": 20508,
+          "mode": "0o664",
+          "name": "semantic-review",
+          "path": "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+          "sha256": "66b41c5b8058ab633ff27faaa335194e6d912fa645f0e8b04370b6fb30650b0b"
+        },
+        {
+          "bytes": 54260,
+          "mode": "0o664",
+          "name": "validated-source",
+          "path": "surveys/weekly/2026-W34/main.tex",
+          "sha256": "72002cab58fab06760848728a64ebbcd959a3ad54f78f781b3913ce7adaf1d19"
+        },
+        {
+          "bytes": 6623,
+          "mode": "0o664",
+          "name": "visual-review",
+          "path": "sources/2026-W34/publication/v2/visual-review-v2.json",
+          "sha256": "2e8d74307a4f01625cb392d880498eddee16c07899f8e2fbffb8b0e4aa862203"
+        }
+      ],
+      "before_state_file": {
+        "bytes": 5823,
+        "path": "notes/rephase-1-publication-candidate-20261227/advance-v3/inputs/W34-before-state.json",
+        "sha256": "196c3bf82e5ab24383498e5d37abeb3ed37a017cb0492c81d7ffa47d4f4a5083"
+      },
+      "checkpoint_rel": "sources/2026-W34/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+      "contract": {
+        "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+        "pipeline_contract_version": "2.0-rc1",
+        "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb",
+        "publication_profile_version": "2.0-rc1",
+        "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+        "quality_contract_version": "2.0-rc1",
+        "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+        "research_profile_version": "2.0-rc1"
+      },
+      "expected_checkpoint_checkpoints": [],
+      "expected_checkpoint_keys": [
+        "schema_version",
+        "issue_id",
+        "from_state",
+        "to_state",
+        "checkpoints",
+        "recorded_at",
+        "implementation",
+        "contract",
+        "artifacts",
+        "reviews",
+        "summary"
+      ],
+      "expected_cli_stdout": {
+        "checkpoint": "sources/2026-W34/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+        "lifecycle_state": "RELEASE_CANDIDATE",
+        "next_action": "PUBLICATION_PREVIEW",
+        "state": "sources/2026-W34/production-state.json",
+        "terminal_reason": "HUMAN_GATE_REACHED"
+      },
+      "expected_cli_stdout_bytes": 267,
+      "expected_cli_stdout_sha256": "c7e6063da97db72c6f068480a2623144c875347ee6c7d003134828e68069935f",
+      "expected_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+      "expected_history_entry": {
+        "from": "VALIDATED_DRAFT",
+        "recorded_at_source": "checkpoint.recorded_at",
+        "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+        "to": "RELEASE_CANDIDATE"
+      },
+      "expected_post_control": {
+        "lifecycle_state": "RELEASE_CANDIDATE",
+        "next_action": "PUBLICATION_PREVIEW",
+        "terminal_reason": "HUMAN_GATE_REACHED"
+      },
+      "expected_state_preview_pending": true,
+      "expected_state_validation_provenance_preserved": true,
+      "guard_rel": "sources/2026-W34/orchestration/v2/acceptance-revision.guard.json",
+      "issue_id": "2026-W34",
+      "normalized_reviews": [
+        {
+          "check_id": "CORE_STAGE_CONTRACT",
+          "evidence": "Actual weekly-validation-04 CORE_STAGE_CONTRACT report sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-04-W34.json 1466 B sha256 4d32b1205c696560de3bf9fcb651056a3d8c8585bef0ea2d112f74994878b585 recorded_at 2026-12-27T03:48:39Z for 2026-W34 VALIDATED_DRAFT->RELEASE_CANDIDATE with single exact publication-candidate artifact, State sha256 196c3bf82e5ab24383498e5d37abeb3ed37a017cb0492c81d7ffa47d4f4a5083, Profile sha256 2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1, implementation acde3d9f874bfe7e38babbbf38279c9b3049dcb8; normal advance-stage review input without caller status.",
+          "executor": "scripts.survey_stage_validation_v2@acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+          "kind": "DETERMINISTIC",
+          "result": {
+            "path": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-04-W34.json",
+            "sha256": "4d32b1205c696560de3bf9fcb651056a3d8c8585bef0ea2d112f74994878b585"
+          },
+          "status": "PASS"
+        }
+      ],
+      "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic",
+      "page_count": 15,
+      "prearch_record_rel": "sources/2026-W34/research/v2/acceptance-revisions/w34-repaired-20261112-r2/checkpoint/record.json",
+      "prearch_record_sha": "73ab28ea79da8bb13d7083d30eda7fa3188f060f0dbaa96a65e2407daae3ac48",
+      "preview_approval_rel": "sources/2026-W34/gates/publication-preview-approval.json",
+      "profile_mode": "0o664",
+      "profile_pin": [
+        2371,
+        "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1"
+      ],
+      "profile_rel": "sources/2026-W34/production-profile.json",
+      "publication_profile": "WEEKLY_MAGAZINE",
+      "report_pin": [
+        1466,
+        "4d32b1205c696560de3bf9fcb651056a3d8c8585bef0ea2d112f74994878b585"
+      ],
+      "report_recorded_at": "2026-12-27T03:48:39Z",
+      "report_rel": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-04-W34.json",
+      "required_present_paths": [
+        "sources/2026-W34/gates/architecture-approval.json",
+        "sources/2026-W34/gates/review-index.json",
+        "sources/2026-W34/gates/reviews/approvals/architecture-r1.json",
+        "sources/2026-W34/gates/reviews/architecture-r1.json",
+        "sources/2026-W34/orchestration/v2/checkpoints/DRAFT_COMPLETE.json",
+        "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-post-build-v2-W34.json",
+        "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-04-W34.json",
+        "sources/2026-W34/production-profile.json",
+        "sources/2026-W34/production-state.json",
+        "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+        "sources/2026-W34/publication/v2/quality-regression-bundle-v2.json",
+        "sources/2026-W34/publication/v2/reader-manuscript-v2.json",
+        "sources/2026-W34/publication/v2/reader-surface-gate-v2.json",
+        "sources/2026-W34/publication/v2/semantic-editorial-review-v2.json",
+        "sources/2026-W34/publication/v2/visual-review-v2.json",
+        "sources/2026-W34/research/v2/acceptance-revisions/w34-repaired-20261112-r2/checkpoint/record.json",
+        "surveys/weekly/2026-W34/main.pdf",
+        "surveys/weekly/2026-W34/main.tex"
+      ],
+      "research_profile": "WEEKLY",
+      "review_input": {
+        "bytes": 983,
+        "mode": "0o664",
+        "rel": "sources/2026-W34/orchestration/v2/stage-reviews/publication-candidate-advance-stage-W34.json",
+        "sha256": "e6bec9e2ddc01bab0eb98dd6a1d1700493ef1bf248df9202881b60e67b18d7b3"
+      },
+      "review_input_file": {
+        "bytes": 983,
+        "path": "notes/rephase-1-publication-candidate-20261227/advance-v3/inputs/W34-reviews.json",
+        "sha256": "e6bec9e2ddc01bab0eb98dd6a1d1700493ef1bf248df9202881b60e67b18d7b3"
+      },
+      "short": "W34",
+      "state_mode": "0o664",
+      "state_pin": [
+        5823,
+        "196c3bf82e5ab24383498e5d37abeb3ed37a017cb0492c81d7ffa47d4f4a5083"
+      ],
+      "state_rel": "sources/2026-W34/production-state.json",
+      "summary": "2026-W34 VALIDATED_DRAFT->RELEASE_CANDIDATE: normal advance-stage from actual weekly-validation-04 CORE_STAGE_CONTRACT report with one exact publication-candidate artifact; validation provenance preserved and Preview pending; no Preview approval, Human decision or publication action.",
+      "validation_checkpoint_pin": [
+        3715,
+        "8d0925ddea0e9953f0f4358a4236be76bbcc21d96e1043e0ecc9609b034dbfdc"
+      ],
+      "validation_checkpoint_recorded_at": "2026-12-26T18:43:42Z",
+      "validation_checkpoint_rel": "sources/2026-W34/orchestration/v2/checkpoints/DRAFT_COMPLETE.json"
+    },
+    "SP-efficient-llm-2026": {
+      "approval_pins": {
+        "sources/SP-efficient-llm-2026/gates/architecture-approval.json": [
+          700,
+          "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54"
+        ],
+        "sources/SP-efficient-llm-2026/gates/review-index.json": [
+          388,
+          "03d06ca184cd944f75bea1f4bb90ba7f944ea9881512d767bf06dec7e6867938"
+        ],
+        "sources/SP-efficient-llm-2026/gates/reviews/approvals/architecture-r1.json": [
+          700,
+          "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54"
+        ],
+        "sources/SP-efficient-llm-2026/gates/reviews/architecture-r1.json": [
+          1605,
+          "fc842409cc96bf15a473584d82db751bbdbc4a44aa26ea3193783e37951bb035"
+        ]
+      },
+      "artifacts": [
+        {
+          "bytes": 1596,
+          "mode": "0o664",
+          "name": "publication-candidate",
+          "path": "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json",
+          "sha256": "040d75a3271d26484d084e1378c8158056b6c28d7736bc9d540547685408c495"
+        },
+        {
+          "bytes": 748333,
+          "mode": "0o664",
+          "name": "publication-pdf",
+          "path": "surveys/special/efficient-llm-2026/main.pdf",
+          "sha256": "347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93"
+        },
+        {
+          "bytes": 3531,
+          "mode": "0o664",
+          "name": "quality-regression-bundle",
+          "path": "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+          "sha256": "6a53599fe88848836e480dac39251d52d8d5c2c8ce4ef4f33c18fd9df20f6a62"
+        },
+        {
+          "bytes": 20387,
+          "mode": "0o664",
+          "name": "reader-manuscript",
+          "path": "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+          "sha256": "1561b7a1c4e128607cc5634fe2f1a815dfeb1597619fb0558219a05d3044100e"
+        },
+        {
+          "bytes": 7476,
+          "mode": "0o664",
+          "name": "reader-surface-gate",
+          "path": "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json",
+          "sha256": "4a5019396d31373f6aabab8b36756c420451de3a51867adc4b9a577409417e7f"
+        },
+        {
+          "bytes": 32716,
+          "mode": "0o664",
+          "name": "semantic-review",
+          "path": "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+          "sha256": "37d9bcd0330fa51eb16a2ba65753cc9217ab9e4262d7be232067ee1726ba5ad0"
+        },
+        {
+          "bytes": 251038,
+          "mode": "0o644",
+          "name": "validated-source",
+          "path": "surveys/special/efficient-llm-2026/main.tex",
+          "sha256": "be39d51810c060da3502fa4db4d85ac654ce76f6242177dfb9ca3f86b93680e3"
+        },
+        {
+          "bytes": 11970,
+          "mode": "0o664",
+          "name": "visual-review",
+          "path": "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json",
+          "sha256": "ceded8aef5893ad82f92fd0347c47b25fb8acedf00ce32b4dc2ab3cfe303a0d0"
+        }
+      ],
+      "before_state_file": {
+        "bytes": 5992,
+        "path": "notes/rephase-1-publication-candidate-20261227/advance-v3/inputs/SP-before-state.json",
+        "sha256": "a3c06fe2262f12a095a9f818b39fec846b99e376757b58ba5b11bf191390d63f"
+      },
+      "checkpoint_rel": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+      "contract": {
+        "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+        "pipeline_contract_version": "2.0-rc1",
+        "publication_profile_sha256": "a6859559dd1b9d42ab8fb4402b74b7bdd8611dbe65c8e02a7b022b545c20f4eb",
+        "publication_profile_version": "2.0-rc1",
+        "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+        "quality_contract_version": "2.0-rc1",
+        "research_profile_sha256": "0f575e6d97caec72b2bf8b7f6b78a562d97ca67b2071193417b968ba3d73e6e8",
+        "research_profile_version": "2.0-rc1"
+      },
+      "expected_checkpoint_checkpoints": [],
+      "expected_checkpoint_keys": [
+        "schema_version",
+        "issue_id",
+        "from_state",
+        "to_state",
+        "checkpoints",
+        "recorded_at",
+        "implementation",
+        "contract",
+        "artifacts",
+        "reviews",
+        "summary"
+      ],
+      "expected_cli_stdout": {
+        "checkpoint": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+        "lifecycle_state": "RELEASE_CANDIDATE",
+        "next_action": "PUBLICATION_PREVIEW",
+        "state": "sources/SP-efficient-llm-2026/production-state.json",
+        "terminal_reason": "HUMAN_GATE_REACHED"
+      },
+      "expected_cli_stdout_bytes": 293,
+      "expected_cli_stdout_sha256": "19902be3d9e105f861103f5a31bd90a90ce494015a1228ec0db753f015e7fc56",
+      "expected_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+      "expected_history_entry": {
+        "from": "VALIDATED_DRAFT",
+        "recorded_at_source": "checkpoint.recorded_at",
+        "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+        "to": "RELEASE_CANDIDATE"
+      },
+      "expected_post_control": {
+        "lifecycle_state": "RELEASE_CANDIDATE",
+        "next_action": "PUBLICATION_PREVIEW",
+        "terminal_reason": "HUMAN_GATE_REACHED"
+      },
+      "expected_state_preview_pending": true,
+      "expected_state_validation_provenance_preserved": true,
+      "guard_rel": "sources/SP-efficient-llm-2026/orchestration/v2/acceptance-revision.guard.json",
+      "issue_id": "SP-efficient-llm-2026",
+      "normalized_reviews": [
+        {
+          "check_id": "CORE_STAGE_CONTRACT",
+          "evidence": "Actual publication-candidate CORE_STAGE_CONTRACT report sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-publication-candidate-SP.json 1518 B sha256 3a51ba8d64d531d1f99c501a0487492292a66864888e4398346d242db72cbbdd recorded_at 2026-12-27T02:29:47Z for SP-efficient-llm-2026 VALIDATED_DRAFT->RELEASE_CANDIDATE with single exact publication-candidate artifact, State sha256 a3c06fe2262f12a095a9f818b39fec846b99e376757b58ba5b11bf191390d63f, Profile sha256 aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45, implementation acde3d9f874bfe7e38babbbf38279c9b3049dcb8; normal advance-stage review input without caller status.",
+          "executor": "scripts.survey_stage_validation_v2@acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+          "kind": "DETERMINISTIC",
+          "result": {
+            "path": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-publication-candidate-SP.json",
+            "sha256": "3a51ba8d64d531d1f99c501a0487492292a66864888e4398346d242db72cbbdd"
+          },
+          "status": "PASS"
+        }
+      ],
+      "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic",
+      "page_count": 65,
+      "prearch_record_rel": "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/checkpoint/record.json",
+      "prearch_record_sha": "2a528ed533010da6acc9efaef0e24fb59be62417724b00919e0c2f6983fec9f5",
+      "preview_approval_rel": "sources/SP-efficient-llm-2026/gates/publication-preview-approval.json",
+      "profile_mode": "0o664",
+      "profile_pin": [
+        13748,
+        "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+      ],
+      "profile_rel": "sources/SP-efficient-llm-2026/production-profile.json",
+      "publication_profile": "LONGFORM_SPECIAL",
+      "report_pin": [
+        1518,
+        "3a51ba8d64d531d1f99c501a0487492292a66864888e4398346d242db72cbbdd"
+      ],
+      "report_recorded_at": "2026-12-27T02:29:47Z",
+      "report_rel": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-publication-candidate-SP.json",
+      "required_present_paths": [
+        "sources/SP-efficient-llm-2026/gates/architecture-approval.json",
+        "sources/SP-efficient-llm-2026/gates/review-index.json",
+        "sources/SP-efficient-llm-2026/gates/reviews/approvals/architecture-r1.json",
+        "sources/SP-efficient-llm-2026/gates/reviews/architecture-r1.json",
+        "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/DRAFT_COMPLETE.json",
+        "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-post-build-v2-SP.json",
+        "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-publication-candidate-SP.json",
+        "sources/SP-efficient-llm-2026/production-profile.json",
+        "sources/SP-efficient-llm-2026/production-state.json",
+        "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/quality-regression-bundle-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-manuscript-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/reader-surface-gate-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/semantic-editorial-review-v2.json",
+        "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json",
+        "sources/SP-efficient-llm-2026/research/v2/acceptance-revisions/sp-repaired-20261112-r2/checkpoint/record.json",
+        "surveys/special/efficient-llm-2026/main.pdf",
+        "surveys/special/efficient-llm-2026/main.tex"
+      ],
+      "research_profile": "THEMATIC",
+      "review_input": {
+        "bytes": 1023,
+        "mode": "0o664",
+        "rel": "sources/SP-efficient-llm-2026/orchestration/v2/stage-reviews/publication-candidate-advance-stage-SP.json",
+        "sha256": "4bd921bc19c2e5cadfb20298764167b46325db1b810c18536afab1fdf28d2ab4"
+      },
+      "review_input_file": {
+        "bytes": 1023,
+        "path": "notes/rephase-1-publication-candidate-20261227/advance-v3/inputs/SP-reviews.json",
+        "sha256": "4bd921bc19c2e5cadfb20298764167b46325db1b810c18536afab1fdf28d2ab4"
+      },
+      "short": "SP",
+      "state_mode": "0o664",
+      "state_pin": [
+        5992,
+        "a3c06fe2262f12a095a9f818b39fec846b99e376757b58ba5b11bf191390d63f"
+      ],
+      "state_rel": "sources/SP-efficient-llm-2026/production-state.json",
+      "summary": "SP-efficient-llm-2026 VALIDATED_DRAFT->RELEASE_CANDIDATE: normal advance-stage from actual publication-candidate CORE_STAGE_CONTRACT report with one exact publication-candidate artifact; validation provenance preserved and Preview pending; no Preview approval, Human decision or publication action.",
+      "validation_checkpoint_pin": [
+        3865,
+        "ca2fcb24be66ad65077356e609d8f013089ec3f3793c9f45a9c4772d5e9601ea"
+      ],
+      "validation_checkpoint_recorded_at": "2026-12-26T18:41:50Z",
+      "validation_checkpoint_rel": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/DRAFT_COMPLETE.json"
+    }
+  },
+  "runtime_data_real_guard_checks": {
+    "command": [
+      "python3",
+      "-B",
+      "-c",
+      "import importlib.util,json,sys\nspec=importlib.util.spec_from_file_location('publication_candidate_advance_guard_check',sys.argv[1])\nmod=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(mod)\nprint(json.dumps(mod.preparation_guard_checks(sys.argv[2]),sort_keys=True))\n",
+      "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-publication-candidate-20261227/advance-v3/code/advance_supervisor.py",
+      "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-publication-candidate-20261227/advance-v3/plan.json"
+    ],
+    "cwd": "/tmp/opencode/publication-candidate-advance-stage-guard-20261227T102805Z",
+    "method": "isolated python3 -B subprocess loads advance_supervisor.py and calls preparation_guard_checks(plan.json) with same runtime H.data_check/H.real_preflight; inherited planner nice/RLIMIT_AS",
+    "passed": true,
+    "result": {
+      "child_launched": false,
+      "confirmation_absent": true,
+      "copy_unchanged": true,
+      "correct_real_missing_marker_checks": [
+        {
+          "real_preflight_error_after_precondition": "exclusive marker missing at real preflight",
+          "step_key": "SP_ADVANCE_STAGE"
+        },
+        {
+          "real_preflight_error_after_precondition": "exclusive marker missing at real preflight",
+          "step_key": "W34_ADVANCE_STAGE"
+        }
+      ],
+      "marker_created": false,
+      "missing_marker_absent_before_after": true,
+      "plan_steps_timeout_grace": {
+        "child_umask": "0o002",
+        "term_grace_sec": 5,
+        "timeout_sec": 1200
+      },
+      "positive_data_checks": [
+        {
+          "data_check_preconditions": {
+            "equals_exact_previous_post": true
+          },
+          "data_check_status": "DATA_PASS",
+          "step_key": "SP_ADVANCE_STAGE"
+        },
+        {
+          "data_check_preconditions": {
+            "equals_exact_previous_post": true
+          },
+          "data_check_status": "DATA_PASS",
+          "step_key": "W34_ADVANCE_STAGE"
+        }
+      ],
+      "precondition_expected_child_umask": "0o002",
+      "precondition_expected_term_grace_sec": 5,
+      "precondition_expected_timeout_sec": 1200,
+      "precondition_source_old_helper": "notes/rephase-1-reader-layout-20261226/source-operation/code/source_supervisor.py",
+      "precondition_used_by_data_and_real": true,
+      "process_nice": 10,
+      "process_rlimit_as": [
+        4294967296,
+        4294967296
+      ],
+      "refusals_absent": true,
+      "run_dir_absent": true,
+      "scratch_absent": true,
+      "status": "RUNTIME_DATA_REAL_GUARD_CHECK_PASS",
+      "wrong_guard_checks": [
+        {
+          "data_check_error": "step timeout/umask mismatch",
+          "field": "timeout_sec",
+          "real_preflight_error": "step timeout/umask mismatch",
+          "step_key": "SP_ADVANCE_STAGE",
+          "value": 3600
+        },
+        {
+          "data_check_error": "step timeout/umask mismatch",
+          "field": "timeout_sec",
+          "real_preflight_error": "step timeout/umask mismatch",
+          "step_key": "SP_ADVANCE_STAGE",
+          "value": 1199
+        },
+        {
+          "data_check_error": "step timeout/umask mismatch",
+          "field": "term_grace_sec",
+          "real_preflight_error": "step timeout/umask mismatch",
+          "step_key": "SP_ADVANCE_STAGE",
+          "value": 4
+        },
+        {
+          "data_check_error": "step timeout/umask mismatch",
+          "field": "term_grace_sec",
+          "real_preflight_error": "step timeout/umask mismatch",
+          "step_key": "SP_ADVANCE_STAGE",
+          "value": 6
+        },
+        {
+          "data_check_error": "step timeout/umask mismatch",
+          "field": "timeout_sec",
+          "real_preflight_error": "step timeout/umask mismatch",
+          "step_key": "W34_ADVANCE_STAGE",
+          "value": 3600
+        },
+        {
+          "data_check_error": "step timeout/umask mismatch",
+          "field": "term_grace_sec",
+          "real_preflight_error": "step timeout/umask mismatch",
+          "step_key": "W34_ADVANCE_STAGE",
+          "value": 6
+        }
+      ]
+    },
+    "returncode": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 2409,
+    "stdout_sha256": "9cc007c07fdf64d43b5ba89e2ead8ced0c170179dd4bcdc71f814d08c20b3c51"
+  },
+  "runtime_writes": false,
+  "schema": "rephase-1-publication-candidate-advance-stage-v3-data-preflight-v1",
+  "scope": "SP_THEN_W34_NORMAL_ADVANCE_STAGE_VALIDATED_DRAFT_TO_RELEASE_CANDIDATE",
+  "single_child_timeout_sec": 1200,
+  "source_api_and_cli": {
+    "artifact_row_key_order": [
+      "name",
+      "path",
+      "sha256"
+    ],
+    "artifact_rows_sorted_by_name": true,
+    "authority_key_order": [
+      "path",
+      "sha256"
+    ],
+    "config_facts": {
+      "candidate_schema_status_const": "READY_FOR_PUBLICATION_PREVIEW",
+      "gate_at_state_architecture_established": "ARCHITECTURE_REVIEW",
+      "gate_at_state_release_candidate": "PUBLICATION_PREVIEW",
+      "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic",
+      "required_current_validated_draft": [
+        "publication-candidate"
+      ],
+      "stage_plan_validated_draft": {
+        "action_kind": "LOCAL_SCRIPT",
+        "artifacts": [
+          {
+            "name": "publication-candidate",
+            "path": "{source_root}/publication/v2/publication-candidate-v2.json"
+          }
+        ],
+        "checkpoints": [],
+        "handler": "stage:publication-candidate",
+        "handoff_required": false,
+        "next_state": "RELEASE_CANDIDATE",
+        "validator": "validate:publication-candidate",
+        "validator_version": "2.0-rc1"
+      },
+      "state_authority": {
+        "agent_checkpoint_dir": "orchestration/v2/checkpoints",
+        "architecture_approval_path": "gates/architecture-approval.json",
+        "authoritative_filename": "production-state.json",
+        "checkpoint_attestation_dir": "orchestration/v2/attestations",
+        "human_review_dir": "gates/reviews",
+        "human_review_index_path": "gates/review-index.json",
+        "legacy_filename": "pipeline-state.json",
+        "legacy_mode": "NON_AUTHORITATIVE_READ_ONLY",
+        "operator_invalidation_dir": "execution/operator-invalidations",
+        "profile_filename": "production-profile.json",
+        "publication_preview_approval_path": "gates/publication-preview-approval.json"
+      },
+      "status": "checked"
+    },
+    "contract_key_order": [
+      "pipeline_contract_version",
+      "pipeline_contract_sha256",
+      "quality_contract_version",
+      "quality_contract_sha256",
+      "research_profile_version",
+      "research_profile_sha256",
+      "publication_profile_version",
+      "publication_profile_sha256"
+    ],
+    "files": {
+      "agent": {
+        "bytes": 212639,
+        "path": ".rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work/scripts/survey_agent_control_v2.py",
+        "sha256": "1d168549035bc232fde7732525e4d292163ce89a14fb2ac6ca6aa9fd009c5be3"
+      },
+      "config": {
+        "bytes": 19097,
+        "path": ".rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work/config/survey-production-v2.json",
+        "sha256": "95fe3c283f54b356c02ebcb4964eea02282c239c93d7c7e748f28001fb4d8dc8"
+      },
+      "production": {
+        "bytes": 58572,
+        "path": ".rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work/scripts/survey_production_v2.py",
+        "sha256": "cdc6474b3c46e42ba51559562f925a320f2b64aeefaa866602e218d7fc9052ce"
+      },
+      "stage": {
+        "bytes": 113110,
+        "path": ".rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work/scripts/survey_stage_validation_v2.py",
+        "sha256": "cd0fa5c8a6a0cf590fe01ce5e067936effef0a995241c5dedb8fd4229bf06c3c"
+      }
+    },
+    "history_row_key_order": [
+      "from",
+      "to",
+      "recorded_at",
+      "repository_commit_sha"
+    ],
+    "implementation_key_order": [
+      "repository_commit_sha",
+      "orchestrator_version"
+    ],
+    "payload_key_order": [
+      "schema_version",
+      "issue_id",
+      "from_state",
+      "to_state",
+      "checkpoints",
+      "recorded_at",
+      "implementation",
+      "contract",
+      "artifacts",
+      "reviews",
+      "summary"
+    ],
+    "result_key_order": [
+      "path",
+      "sha256"
+    ],
+    "review_row_key_order": [
+      "check_id",
+      "kind",
+      "status",
+      "executor",
+      "evidence",
+      "result"
+    ],
+    "signatures": {
+      "_load_reviews": {
+        "args": [
+          "repo_root",
+          "path"
+        ],
+        "kwonly": [],
+        "module": "agent",
+        "signature": "repo_root: Path, path: Path | None"
+      },
+      "_validate_core_stage_report": {
+        "args": [
+          "repo_root",
+          "cfg",
+          "state",
+          "artifact_rows",
+          "reviews"
+        ],
+        "kwonly": [
+          "state_path",
+          "expected_contract",
+          "expected_implementation_sha"
+        ],
+        "module": "agent",
+        "signature": "repo_root: Path, cfg: dict[str, Any], state: dict[str, Any], artifact_rows: list[dict[str, str]], reviews: list[dict[str, Any]], *, state_path: Path | None=None, expected_contract: dict[str, Any] | None=None, expected_implementation_sha: str | None=None"
+      },
+      "_validate_stage_artifacts": {
+        "args": [
+          "repo_root",
+          "cfg",
+          "state",
+          "profile",
+          "artifacts"
+        ],
+        "kwonly": [],
+        "module": "agent",
+        "signature": "repo_root: Path, cfg: dict[str, Any], state: dict[str, Any], profile: dict[str, Any], artifacts: list[dict[str, str]]"
+      },
+      "advance_with_checkpoint": {
+        "args": [
+          "repo_root",
+          "cfg",
+          "state_path",
+          "checkpoint_path"
+        ],
+        "kwonly": [],
+        "module": "agent",
+        "signature": "repo_root: Path, cfg: dict[str, Any], state_path: Path, checkpoint_path: Path"
+      },
+      "build_stage_checkpoint": {
+        "args": [
+          "repo_root",
+          "cfg",
+          "state_path",
+          "artifacts",
+          "reviews_path",
+          "summary",
+          "recorded_at",
+          "implementation_sha"
+        ],
+        "kwonly": [],
+        "module": "agent",
+        "signature": "repo_root: Path, cfg: dict[str, Any], state_path: Path, artifacts: dict[str, Path], reviews_path: Path | None, summary: str, recorded_at: datetime, implementation_sha: str | None=None"
+      },
+      "contract_identity": {
+        "args": [
+          "repo_root",
+          "cfg",
+          "research_profile",
+          "publication_profile"
+        ],
+        "kwonly": [],
+        "module": "production",
+        "signature": "repo_root: Path, cfg: dict[str, Any], research_profile: str, publication_profile: str"
+      },
+      "derive_control_fields": {
+        "args": [
+          "state",
+          "cfg"
+        ],
+        "kwonly": [],
+        "module": "production",
+        "signature": "state: dict[str, Any], cfg: dict[str, Any]"
+      },
+      "refresh_state_control": {
+        "args": [
+          "state",
+          "cfg"
+        ],
+        "kwonly": [],
+        "module": "production",
+        "signature": "state: dict[str, Any], cfg: dict[str, Any]"
+      },
+      "validate_agent_state": {
+        "args": [
+          "repo_root",
+          "cfg",
+          "state"
+        ],
+        "kwonly": [],
+        "module": "agent",
+        "signature": "repo_root: Path, cfg: dict[str, Any], state: dict[str, Any]"
+      }
+    },
+    "source_facts": {
+      "agent_advance_history": true,
+      "agent_advance_validation": true,
+      "agent_checkpoint_loop": true,
+      "agent_checkpoint_recorded_at": true,
+      "agent_checkpoint_write": true,
+      "agent_checkpoints_payload": true,
+      "agent_cli_actual_now_fallback": true,
+      "agent_cli_stdout_checkpoint": true,
+      "agent_cli_stdout_indent2": true,
+      "agent_cli_stdout_lifecycle": true,
+      "agent_cli_stdout_next_action": true,
+      "agent_cli_stdout_state": true,
+      "agent_cli_stdout_terminal": true,
+      "agent_history_append": true,
+      "agent_history_row_fields": true,
+      "agent_now_utc": true,
+      "agent_refresh_control": true,
+      "agent_review_allowed_fields": true,
+      "agent_review_deterministic_result_path": true,
+      "agent_review_no_status_from_caller": true,
+      "agent_review_rejects_unsupported": true,
+      "agent_review_status_pass": true,
+      "agent_state_write": true,
+      "agent_summary_required": true,
+      "production_gate_at_state": true,
+      "production_human_gate_reached": true,
+      "production_iso_utc_seconds": true,
+      "production_json_bytes": true,
+      "production_refresh_control": true,
+      "production_rev_parse_head": true,
+      "production_write_json": true,
+      "stage_cli_actual_utc": true,
+      "stage_report_check_id": true,
+      "stage_report_from_state": true,
+      "stage_report_impl_from_repo_head": true,
+      "stage_report_recorded_at": true,
+      "stage_report_status": true,
+      "stage_report_to_state": true,
+      "stage_required_current_validated_draft": true
+    }
+  },
+  "state_advanced": false,
+  "status": "DATA_PREFLIGHT_PASS",
+  "step_summaries": [
+    {
+      "action": "advance-stage",
+      "code_sha256": "7414eb82d51b97b3b2d3f6a4bcfb108ef591321f80c8bf2b0f9704a623695152",
+      "expected_changed_files": [
+        {
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/SP-efficient-llm-2026/production-state.json"
+        }
+      ],
+      "expected_checkpoint": {
+        "artifacts": [
+          {
+            "name": "publication-candidate",
+            "path": "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json",
+            "sha256": "040d75a3271d26484d084e1378c8158056b6c28d7736bc9d540547685408c495"
+          }
+        ],
+        "checkpoints": [],
+        "contract": {
+          "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+          "pipeline_contract_version": "2.0-rc1",
+          "publication_profile_sha256": "a6859559dd1b9d42ab8fb4402b74b7bdd8611dbe65c8e02a7b022b545c20f4eb",
+          "publication_profile_version": "2.0-rc1",
+          "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+          "quality_contract_version": "2.0-rc1",
+          "research_profile_sha256": "0f575e6d97caec72b2bf8b7f6b78a562d97ca67b2071193417b968ba3d73e6e8",
+          "research_profile_version": "2.0-rc1"
+        },
+        "from_state": "VALIDATED_DRAFT",
+        "implementation": {
+          "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic",
+          "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8"
+        },
+        "issue_id": "SP-efficient-llm-2026",
+        "recorded_at_source": "actual advance CLI child UTC now serialized core.iso_utc seconds",
+        "rel": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+        "reviews": [
+          {
+            "check_id": "CORE_STAGE_CONTRACT",
+            "evidence": "Actual publication-candidate CORE_STAGE_CONTRACT report sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-publication-candidate-SP.json 1518 B sha256 3a51ba8d64d531d1f99c501a0487492292a66864888e4398346d242db72cbbdd recorded_at 2026-12-27T02:29:47Z for SP-efficient-llm-2026 VALIDATED_DRAFT->RELEASE_CANDIDATE with single exact publication-candidate artifact, State sha256 a3c06fe2262f12a095a9f818b39fec846b99e376757b58ba5b11bf191390d63f, Profile sha256 aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45, implementation acde3d9f874bfe7e38babbbf38279c9b3049dcb8; normal advance-stage review input without caller status.",
+            "executor": "scripts.survey_stage_validation_v2@acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+            "kind": "DETERMINISTIC",
+            "result": {
+              "path": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-publication-candidate-SP.json",
+              "sha256": "3a51ba8d64d531d1f99c501a0487492292a66864888e4398346d242db72cbbdd"
+            },
+            "status": "PASS"
+          }
+        ],
+        "schema_version": "2.0-rc1",
+        "summary": "SP-efficient-llm-2026 VALIDATED_DRAFT->RELEASE_CANDIDATE: normal advance-stage from actual publication-candidate CORE_STAGE_CONTRACT report with one exact publication-candidate artifact; validation provenance preserved and Preview pending; no Preview approval, Human decision or publication action.",
+        "to_state": "RELEASE_CANDIDATE"
+      },
+      "expected_delta": {
+        "dirs": 0,
+        "files": 2
+      },
+      "expected_history_entry": {
+        "from": "VALIDATED_DRAFT",
+        "recorded_at_source": "checkpoint.recorded_at",
+        "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+        "to": "RELEASE_CANDIDATE"
+      },
+      "expected_new_files": [
+        {
+          "bytes": 1023,
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/SP-efficient-llm-2026/orchestration/v2/stage-reviews/publication-candidate-advance-stage-SP.json",
+          "sha256": "4bd921bc19c2e5cadfb20298764167b46325db1b810c18536afab1fdf28d2ab4"
+        },
+        {
+          "bytes": null,
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+          "sha256": null
+        }
+      ],
+      "forbid_absent_after": [
+        "sources/2026-W34/gates/publication-preview-approval.json",
+        "sources/2026-W34/orchestration/v2/acceptance-revision.guard.json",
+        "sources/2026-W34/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+        "sources/2026-W34/orchestration/v2/stage-reviews/publication-candidate-advance-stage-W34.json",
+        "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-publication-candidate-W34.json",
+        "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-02-W34.json",
+        "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-03-W34.json",
+        "sources/SP-efficient-llm-2026/gates/publication-preview-approval.json",
+        "sources/SP-efficient-llm-2026/orchestration/v2/acceptance-revision.guard.json"
+      ],
+      "key": "SP_ADVANCE_STAGE",
+      "pre_state": {
+        "bytes": 5992,
+        "raw_files_key": "pre_state",
+        "rel": "sources/SP-efficient-llm-2026/production-state.json",
+        "sha256": "a3c06fe2262f12a095a9f818b39fec846b99e376757b58ba5b11bf191390d63f",
+        "snapshot_path": "notes/rephase-1-publication-candidate-20261227/advance-v3/inputs/SP-before-state.json"
+      },
+      "route": "SP-efficient-llm-2026",
+      "stdout_spec": {
+        "fixed": {
+          "checkpoint_rel": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+          "cli_returncode": 0,
+          "cli_stderr_bytes": 0,
+          "cli_stdout_bytes": 293,
+          "cli_stdout_sha256": "19902be3d9e105f861103f5a31bd90a90ce494015a1228ec0db753f015e7fc56",
+          "issue_id": "SP-efficient-llm-2026",
+          "review_input_bytes": 1023,
+          "review_input_rel": "sources/SP-efficient-llm-2026/orchestration/v2/stage-reviews/publication-candidate-advance-stage-SP.json",
+          "review_input_sha256": "4bd921bc19c2e5cadfb20298764167b46325db1b810c18536afab1fdf28d2ab4",
+          "route": "SP",
+          "state_rel": "sources/SP-efficient-llm-2026/production-state.json",
+          "status": "SP_ADVANCE_STAGE_PASS"
+        },
+        "keys": [
+          "status",
+          "route",
+          "issue_id",
+          "review_input_rel",
+          "review_input_sha256",
+          "review_input_bytes",
+          "advance_child_begin_utc",
+          "advance_child_end_utc",
+          "checkpoint_rel",
+          "checkpoint_recorded_at",
+          "checkpoint_sha256",
+          "state_rel",
+          "state_sha256",
+          "cli_stdout_sha256",
+          "cli_stdout_bytes",
+          "cli_returncode",
+          "cli_stderr_bytes",
+          "outputs"
+        ],
+        "output_paths": {
+          "checkpoint": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+          "review-input": "sources/SP-efficient-llm-2026/orchestration/v2/stage-reviews/publication-candidate-advance-stage-SP.json",
+          "state": "sources/SP-efficient-llm-2026/production-state.json"
+        },
+        "types": {
+          "advance_child_begin_utc": "str",
+          "advance_child_end_utc": "str",
+          "checkpoint_recorded_at": "str",
+          "checkpoint_sha256": "hex64",
+          "outputs": "outputs_map",
+          "state_sha256": "hex64"
+        }
+      }
+    },
+    {
+      "action": "advance-stage",
+      "code_sha256": "c491140914b931e7662193114456074423fbf2f430ef33ce44a2bc3d9682d01e",
+      "expected_changed_files": [
+        {
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/2026-W34/production-state.json"
+        }
+      ],
+      "expected_checkpoint": {
+        "artifacts": [
+          {
+            "name": "publication-candidate",
+            "path": "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+            "sha256": "24dd3b1a87141be987472e7b06c193216d8c2dfd9abde1fb6e1ed60f6010da2c"
+          }
+        ],
+        "checkpoints": [],
+        "contract": {
+          "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+          "pipeline_contract_version": "2.0-rc1",
+          "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb",
+          "publication_profile_version": "2.0-rc1",
+          "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+          "quality_contract_version": "2.0-rc1",
+          "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+          "research_profile_version": "2.0-rc1"
+        },
+        "from_state": "VALIDATED_DRAFT",
+        "implementation": {
+          "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic",
+          "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8"
+        },
+        "issue_id": "2026-W34",
+        "recorded_at_source": "actual advance CLI child UTC now serialized core.iso_utc seconds",
+        "rel": "sources/2026-W34/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+        "reviews": [
+          {
+            "check_id": "CORE_STAGE_CONTRACT",
+            "evidence": "Actual weekly-validation-04 CORE_STAGE_CONTRACT report sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-04-W34.json 1466 B sha256 4d32b1205c696560de3bf9fcb651056a3d8c8585bef0ea2d112f74994878b585 recorded_at 2026-12-27T03:48:39Z for 2026-W34 VALIDATED_DRAFT->RELEASE_CANDIDATE with single exact publication-candidate artifact, State sha256 196c3bf82e5ab24383498e5d37abeb3ed37a017cb0492c81d7ffa47d4f4a5083, Profile sha256 2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1, implementation acde3d9f874bfe7e38babbbf38279c9b3049dcb8; normal advance-stage review input without caller status.",
+            "executor": "scripts.survey_stage_validation_v2@acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+            "kind": "DETERMINISTIC",
+            "result": {
+              "path": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-04-W34.json",
+              "sha256": "4d32b1205c696560de3bf9fcb651056a3d8c8585bef0ea2d112f74994878b585"
+            },
+            "status": "PASS"
+          }
+        ],
+        "schema_version": "2.0-rc1",
+        "summary": "2026-W34 VALIDATED_DRAFT->RELEASE_CANDIDATE: normal advance-stage from actual weekly-validation-04 CORE_STAGE_CONTRACT report with one exact publication-candidate artifact; validation provenance preserved and Preview pending; no Preview approval, Human decision or publication action.",
+        "to_state": "RELEASE_CANDIDATE"
+      },
+      "expected_delta": {
+        "dirs": 0,
+        "files": 2
+      },
+      "expected_history_entry": {
+        "from": "VALIDATED_DRAFT",
+        "recorded_at_source": "checkpoint.recorded_at",
+        "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+        "to": "RELEASE_CANDIDATE"
+      },
+      "expected_new_files": [
+        {
+          "bytes": 983,
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/2026-W34/orchestration/v2/stage-reviews/publication-candidate-advance-stage-W34.json",
+          "sha256": "e6bec9e2ddc01bab0eb98dd6a1d1700493ef1bf248df9202881b60e67b18d7b3"
+        },
+        {
+          "bytes": null,
+          "json_object": true,
+          "mode": "0o664",
+          "nlink": 1,
+          "nonempty": true,
+          "rel": "sources/2026-W34/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+          "sha256": null
+        }
+      ],
+      "forbid_absent_after": [
+        "sources/2026-W34/gates/publication-preview-approval.json",
+        "sources/2026-W34/orchestration/v2/acceptance-revision.guard.json",
+        "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-publication-candidate-W34.json",
+        "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-02-W34.json",
+        "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-03-W34.json",
+        "sources/SP-efficient-llm-2026/gates/publication-preview-approval.json",
+        "sources/SP-efficient-llm-2026/orchestration/v2/acceptance-revision.guard.json"
+      ],
+      "key": "W34_ADVANCE_STAGE",
+      "pre_state": {
+        "bytes": 5823,
+        "raw_files_key": "pre_state",
+        "rel": "sources/2026-W34/production-state.json",
+        "sha256": "196c3bf82e5ab24383498e5d37abeb3ed37a017cb0492c81d7ffa47d4f4a5083",
+        "snapshot_path": "notes/rephase-1-publication-candidate-20261227/advance-v3/inputs/W34-before-state.json"
+      },
+      "route": "2026-W34",
+      "stdout_spec": {
+        "fixed": {
+          "checkpoint_rel": "sources/2026-W34/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+          "cli_returncode": 0,
+          "cli_stderr_bytes": 0,
+          "cli_stdout_bytes": 267,
+          "cli_stdout_sha256": "c7e6063da97db72c6f068480a2623144c875347ee6c7d003134828e68069935f",
+          "issue_id": "2026-W34",
+          "review_input_bytes": 983,
+          "review_input_rel": "sources/2026-W34/orchestration/v2/stage-reviews/publication-candidate-advance-stage-W34.json",
+          "review_input_sha256": "e6bec9e2ddc01bab0eb98dd6a1d1700493ef1bf248df9202881b60e67b18d7b3",
+          "route": "W34",
+          "state_rel": "sources/2026-W34/production-state.json",
+          "status": "W34_ADVANCE_STAGE_PASS"
+        },
+        "keys": [
+          "status",
+          "route",
+          "issue_id",
+          "review_input_rel",
+          "review_input_sha256",
+          "review_input_bytes",
+          "advance_child_begin_utc",
+          "advance_child_end_utc",
+          "checkpoint_rel",
+          "checkpoint_recorded_at",
+          "checkpoint_sha256",
+          "state_rel",
+          "state_sha256",
+          "cli_stdout_sha256",
+          "cli_stdout_bytes",
+          "cli_returncode",
+          "cli_stderr_bytes",
+          "outputs"
+        ],
+        "output_paths": {
+          "checkpoint": "sources/2026-W34/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+          "review-input": "sources/2026-W34/orchestration/v2/stage-reviews/publication-candidate-advance-stage-W34.json",
+          "state": "sources/2026-W34/production-state.json"
+        },
+        "types": {
+          "advance_child_begin_utc": "str",
+          "advance_child_end_utc": "str",
+          "checkpoint_recorded_at": "str",
+          "checkpoint_sha256": "hex64",
+          "outputs": "outputs_map",
+          "state_sha256": "hex64"
+        }
+      }
+    }
+  ],
+  "supervisor_prediction_checks": {
+    "both_routes_checkpoint_canonical_match": true,
+    "both_routes_plan_logical_match": true,
+    "both_routes_state_prediction_match": true,
+    "canonical_key_orders": {
+      "artifact_row": [
+        "name",
+        "path",
+        "sha256"
+      ],
+      "contract": [
+        "pipeline_contract_version",
+        "pipeline_contract_sha256",
+        "quality_contract_version",
+        "quality_contract_sha256",
+        "research_profile_version",
+        "research_profile_sha256",
+        "publication_profile_version",
+        "publication_profile_sha256"
+      ],
+      "history_row": [
+        "from",
+        "to",
+        "recorded_at",
+        "repository_commit_sha"
+      ],
+      "implementation": [
+        "repository_commit_sha",
+        "orchestrator_version"
+      ],
+      "payload": [
+        "schema_version",
+        "issue_id",
+        "from_state",
+        "to_state",
+        "checkpoints",
+        "recorded_at",
+        "implementation",
+        "contract",
+        "artifacts",
+        "reviews",
+        "summary"
+      ],
+      "review_result": [
+        "path",
+        "sha256"
+      ],
+      "review_row": [
+        "check_id",
+        "kind",
+        "status",
+        "executor",
+        "evidence",
+        "result"
+      ]
+    },
+    "loaded_plan_and_review_files_exercised": true,
+    "prior_seven_artifact_pins_preserved_per_route": true,
+    "probe_recorded_at": "2026-12-27T05:00:00Z",
+    "routes": {
+      "2026-W34": {
+        "adapter_canonicalizes_loaded_plan_normalized_reviews": true,
+        "adapter_checkpoint_bytes_from_loaded_plan_reviews": 2631,
+        "adapter_checkpoint_bytes_from_saved_review_files": 2631,
+        "adapter_checkpoint_sha256_from_loaded_plan_reviews": "8990a7b20881033f0f97828f1b19c6698d57a45bdc6bd32668c5b15e3e04040d",
+        "adapter_checkpoint_sha256_from_saved_review_files": "8990a7b20881033f0f97828f1b19c6698d57a45bdc6bd32668c5b15e3e04040d",
+        "canonical_contract_key_order": [
+          "pipeline_contract_version",
+          "pipeline_contract_sha256",
+          "quality_contract_version",
+          "quality_contract_sha256",
+          "research_profile_version",
+          "research_profile_sha256",
+          "publication_profile_version",
+          "publication_profile_sha256"
+        ],
+        "canonical_result_key_order": [
+          "path",
+          "sha256"
+        ],
+        "canonical_review_row_key_order": [
+          "check_id",
+          "kind",
+          "status",
+          "executor",
+          "evidence",
+          "result"
+        ],
+        "checkpoint_artifact_count": 1,
+        "checkpoint_prediction_matches_adapter_plan": true,
+        "loaded_plan_contract_key_order": [
+          "pipeline_contract_sha256",
+          "pipeline_contract_version",
+          "publication_profile_sha256",
+          "publication_profile_version",
+          "quality_contract_sha256",
+          "quality_contract_version",
+          "research_profile_sha256",
+          "research_profile_version"
+        ],
+        "loaded_plan_review_result_key_order": [
+          "path",
+          "sha256"
+        ],
+        "loaded_plan_review_row_key_order": [
+          "check_id",
+          "evidence",
+          "executor",
+          "kind",
+          "result",
+          "status"
+        ],
+        "loaded_plan_step_contract_key_order": [
+          "pipeline_contract_sha256",
+          "pipeline_contract_version",
+          "publication_profile_sha256",
+          "publication_profile_version",
+          "quality_contract_sha256",
+          "quality_contract_version",
+          "research_profile_sha256",
+          "research_profile_version"
+        ],
+        "loaded_plan_step_review_row_key_order": [
+          "check_id",
+          "evidence",
+          "executor",
+          "kind",
+          "result",
+          "status"
+        ],
+        "matches_independent_finding_probe_size": true,
+        "plan_canonical_checkpoint_bytes": 2631,
+        "plan_canonical_checkpoint_sha256": "8990a7b20881033f0f97828f1b19c6698d57a45bdc6bd32668c5b15e3e04040d",
+        "plan_expected_artifact_rows_match": true,
+        "plan_expected_checkpoint_artifact_rows": [
+          {
+            "name": "publication-candidate",
+            "path": "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+            "sha256": "24dd3b1a87141be987472e7b06c193216d8c2dfd9abde1fb6e1ed60f6010da2c"
+          }
+        ],
+        "plan_loaded_from_saved_file": true,
+        "plan_logical_expected_values_match": true,
+        "plan_sorted_logical_values_compared_separately": true,
+        "post_load_sorted_nested_order_differs_from_cli_order": true,
+        "predicted_checkpoint_artifact_row_key_order": [
+          "name",
+          "path",
+          "sha256"
+        ],
+        "predicted_checkpoint_artifact_rows": [
+          {
+            "name": "publication-candidate",
+            "path": "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+            "sha256": "24dd3b1a87141be987472e7b06c193216d8c2dfd9abde1fb6e1ed60f6010da2c"
+          }
+        ],
+        "predicted_checkpoint_contract_key_order": [
+          "pipeline_contract_version",
+          "pipeline_contract_sha256",
+          "quality_contract_version",
+          "quality_contract_sha256",
+          "research_profile_version",
+          "research_profile_sha256",
+          "publication_profile_version",
+          "publication_profile_sha256"
+        ],
+        "predicted_checkpoint_key_order": [
+          "schema_version",
+          "issue_id",
+          "from_state",
+          "to_state",
+          "checkpoints",
+          "recorded_at",
+          "implementation",
+          "contract",
+          "artifacts",
+          "reviews",
+          "summary"
+        ],
+        "predicted_checkpoint_result_key_order": [
+          "path",
+          "sha256"
+        ],
+        "predicted_checkpoint_review_row_key_order": [
+          "check_id",
+          "kind",
+          "status",
+          "executor",
+          "evidence",
+          "result"
+        ],
+        "prior_control_artifact_names": [
+          "publication-pdf",
+          "quality-regression-bundle",
+          "reader-manuscript",
+          "reader-surface-gate",
+          "semantic-review",
+          "validated-source",
+          "visual-review"
+        ],
+        "prior_control_artifact_pins_verified": 7,
+        "probe_recorded_at": "2026-12-27T05:00:00Z",
+        "review_files_loaded_from_saved_paths": true,
+        "saved_review_file_bytes": 983,
+        "saved_review_file_sha256": "e6bec9e2ddc01bab0eb98dd6a1d1700493ef1bf248df9202881b60e67b18d7b3",
+        "short": "W34",
+        "stage_report_artifact_rows": [
+          {
+            "name": "publication-candidate",
+            "path": "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+            "sha256": "24dd3b1a87141be987472e7b06c193216d8c2dfd9abde1fb6e1ed60f6010da2c"
+          }
+        ],
+        "stage_report_rows_match": true,
+        "successor_state": {
+          "adapter_state_bytes": 6031,
+          "adapter_state_sha256": "dc9f46265615fa5bc54079574f1432b0e380f194f16da4151cd308437ae0f904",
+          "history_appended": {
+            "from": "VALIDATED_DRAFT",
+            "recorded_at": "2026-12-27T05:00:00Z",
+            "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+            "to": "RELEASE_CANDIDATE"
+          },
+          "history_length_after": 9,
+          "plan_expected_history_entry_match": true,
+          "plan_expected_post_control_match": true,
+          "predicted_control": {
+            "lifecycle_state": "RELEASE_CANDIDATE",
+            "next_action": "PUBLICATION_PREVIEW",
+            "terminal_reason": "HUMAN_GATE_REACHED"
+          },
+          "predicted_state_key_order": [
+            "schema_version",
+            "issue_id",
+            "research_profile",
+            "publication_profile",
+            "lifecycle_state",
+            "profile",
+            "contract",
+            "implementation",
+            "human_gates",
+            "human_gate_provenance",
+            "target_gate",
+            "next_action",
+            "terminal_reason",
+            "exception_gate",
+            "machine_checkpoints",
+            "checkpoint_provenance",
+            "legacy_compatibility",
+            "history"
+          ],
+          "predicted_state_logical_match": true,
+          "preview_pending_preserved": true,
+          "state_history_row_key_order": [
+            "from",
+            "to",
+            "recorded_at",
+            "repository_commit_sha"
+          ],
+          "state_top_level_key_order_preserved": true,
+          "supervisor_adapter_state_bytes_match": true,
+          "supervisor_state_bytes": 6031,
+          "supervisor_state_sha256": "dc9f46265615fa5bc54079574f1432b0e380f194f16da4151cd308437ae0f904",
+          "validation_provenance_preserved": true
+        },
+        "supervisor_canonicalizes_loaded_plan_nested_fields": true,
+        "supervisor_checkpoint_bytes": 2631,
+        "supervisor_checkpoint_sha256": "8990a7b20881033f0f97828f1b19c6698d57a45bdc6bd32668c5b15e3e04040d",
+        "total_control_artifact_pins_verified": 8
+      },
+      "SP-efficient-llm-2026": {
+        "adapter_canonicalizes_loaded_plan_normalized_reviews": true,
+        "adapter_checkpoint_bytes_from_loaded_plan_reviews": 2711,
+        "adapter_checkpoint_bytes_from_saved_review_files": 2711,
+        "adapter_checkpoint_sha256_from_loaded_plan_reviews": "ba0e17ffeb250bbac2a3bf291d3db1e0c8afcca6ff6ac466388031293172bc8a",
+        "adapter_checkpoint_sha256_from_saved_review_files": "ba0e17ffeb250bbac2a3bf291d3db1e0c8afcca6ff6ac466388031293172bc8a",
+        "canonical_contract_key_order": [
+          "pipeline_contract_version",
+          "pipeline_contract_sha256",
+          "quality_contract_version",
+          "quality_contract_sha256",
+          "research_profile_version",
+          "research_profile_sha256",
+          "publication_profile_version",
+          "publication_profile_sha256"
+        ],
+        "canonical_result_key_order": [
+          "path",
+          "sha256"
+        ],
+        "canonical_review_row_key_order": [
+          "check_id",
+          "kind",
+          "status",
+          "executor",
+          "evidence",
+          "result"
+        ],
+        "checkpoint_artifact_count": 1,
+        "checkpoint_prediction_matches_adapter_plan": true,
+        "loaded_plan_contract_key_order": [
+          "pipeline_contract_sha256",
+          "pipeline_contract_version",
+          "publication_profile_sha256",
+          "publication_profile_version",
+          "quality_contract_sha256",
+          "quality_contract_version",
+          "research_profile_sha256",
+          "research_profile_version"
+        ],
+        "loaded_plan_review_result_key_order": [
+          "path",
+          "sha256"
+        ],
+        "loaded_plan_review_row_key_order": [
+          "check_id",
+          "evidence",
+          "executor",
+          "kind",
+          "result",
+          "status"
+        ],
+        "loaded_plan_step_contract_key_order": [
+          "pipeline_contract_sha256",
+          "pipeline_contract_version",
+          "publication_profile_sha256",
+          "publication_profile_version",
+          "quality_contract_sha256",
+          "quality_contract_version",
+          "research_profile_sha256",
+          "research_profile_version"
+        ],
+        "loaded_plan_step_review_row_key_order": [
+          "check_id",
+          "evidence",
+          "executor",
+          "kind",
+          "result",
+          "status"
+        ],
+        "matches_independent_finding_probe_size": true,
+        "plan_canonical_checkpoint_bytes": 2711,
+        "plan_canonical_checkpoint_sha256": "ba0e17ffeb250bbac2a3bf291d3db1e0c8afcca6ff6ac466388031293172bc8a",
+        "plan_expected_artifact_rows_match": true,
+        "plan_expected_checkpoint_artifact_rows": [
+          {
+            "name": "publication-candidate",
+            "path": "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json",
+            "sha256": "040d75a3271d26484d084e1378c8158056b6c28d7736bc9d540547685408c495"
+          }
+        ],
+        "plan_loaded_from_saved_file": true,
+        "plan_logical_expected_values_match": true,
+        "plan_sorted_logical_values_compared_separately": true,
+        "post_load_sorted_nested_order_differs_from_cli_order": true,
+        "predicted_checkpoint_artifact_row_key_order": [
+          "name",
+          "path",
+          "sha256"
+        ],
+        "predicted_checkpoint_artifact_rows": [
+          {
+            "name": "publication-candidate",
+            "path": "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json",
+            "sha256": "040d75a3271d26484d084e1378c8158056b6c28d7736bc9d540547685408c495"
+          }
+        ],
+        "predicted_checkpoint_contract_key_order": [
+          "pipeline_contract_version",
+          "pipeline_contract_sha256",
+          "quality_contract_version",
+          "quality_contract_sha256",
+          "research_profile_version",
+          "research_profile_sha256",
+          "publication_profile_version",
+          "publication_profile_sha256"
+        ],
+        "predicted_checkpoint_key_order": [
+          "schema_version",
+          "issue_id",
+          "from_state",
+          "to_state",
+          "checkpoints",
+          "recorded_at",
+          "implementation",
+          "contract",
+          "artifacts",
+          "reviews",
+          "summary"
+        ],
+        "predicted_checkpoint_result_key_order": [
+          "path",
+          "sha256"
+        ],
+        "predicted_checkpoint_review_row_key_order": [
+          "check_id",
+          "kind",
+          "status",
+          "executor",
+          "evidence",
+          "result"
+        ],
+        "prior_control_artifact_names": [
+          "publication-pdf",
+          "quality-regression-bundle",
+          "reader-manuscript",
+          "reader-surface-gate",
+          "semantic-review",
+          "validated-source",
+          "visual-review"
+        ],
+        "prior_control_artifact_pins_verified": 7,
+        "probe_recorded_at": "2026-12-27T05:00:00Z",
+        "review_files_loaded_from_saved_paths": true,
+        "saved_review_file_bytes": 1023,
+        "saved_review_file_sha256": "4bd921bc19c2e5cadfb20298764167b46325db1b810c18536afab1fdf28d2ab4",
+        "short": "SP",
+        "stage_report_artifact_rows": [
+          {
+            "name": "publication-candidate",
+            "path": "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json",
+            "sha256": "040d75a3271d26484d084e1378c8158056b6c28d7736bc9d540547685408c495"
+          }
+        ],
+        "stage_report_rows_match": true,
+        "successor_state": {
+          "adapter_state_bytes": 6200,
+          "adapter_state_sha256": "567f62949bb7eecfb9f5e3f1c9870cf537b3dfdadb95997ffff57348acb9571c",
+          "history_appended": {
+            "from": "VALIDATED_DRAFT",
+            "recorded_at": "2026-12-27T05:00:00Z",
+            "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+            "to": "RELEASE_CANDIDATE"
+          },
+          "history_length_after": 9,
+          "plan_expected_history_entry_match": true,
+          "plan_expected_post_control_match": true,
+          "predicted_control": {
+            "lifecycle_state": "RELEASE_CANDIDATE",
+            "next_action": "PUBLICATION_PREVIEW",
+            "terminal_reason": "HUMAN_GATE_REACHED"
+          },
+          "predicted_state_key_order": [
+            "schema_version",
+            "issue_id",
+            "research_profile",
+            "publication_profile",
+            "lifecycle_state",
+            "profile",
+            "contract",
+            "implementation",
+            "human_gates",
+            "human_gate_provenance",
+            "target_gate",
+            "next_action",
+            "terminal_reason",
+            "exception_gate",
+            "machine_checkpoints",
+            "checkpoint_provenance",
+            "legacy_compatibility",
+            "history"
+          ],
+          "predicted_state_logical_match": true,
+          "preview_pending_preserved": true,
+          "state_history_row_key_order": [
+            "from",
+            "to",
+            "recorded_at",
+            "repository_commit_sha"
+          ],
+          "state_top_level_key_order_preserved": true,
+          "supervisor_adapter_state_bytes_match": true,
+          "supervisor_state_bytes": 6200,
+          "supervisor_state_sha256": "567f62949bb7eecfb9f5e3f1c9870cf537b3dfdadb95997ffff57348acb9571c",
+          "validation_provenance_preserved": true
+        },
+        "supervisor_canonicalizes_loaded_plan_nested_fields": true,
+        "supervisor_checkpoint_bytes": 2711,
+        "supervisor_checkpoint_sha256": "ba0e17ffeb250bbac2a3bf291d3db1e0c8afcca6ff6ac466388031293172bc8a",
+        "total_control_artifact_pins_verified": 8
+      }
+    },
+    "single_current_candidate_predicted_per_route": true,
+    "successor_states_exercised": true,
+    "supervisor_script": "notes/rephase-1-publication-candidate-20261227/advance-v3/code/advance_supervisor.py",
+    "supervisor_sha256": "da0e047d8e715e866a513daa956f7321bf13986b9a12ebb96a9111f439bf7ae6"
+  },
+  "supervisor_sha256": "da0e047d8e715e866a513daa956f7321bf13986b9a12ebb96a9111f439bf7ae6",
+  "target_absence": {
+    "absent_verified": [
+      "sources/2026-W34/gates/publication-preview-approval.json",
+      "sources/2026-W34/orchestration/v2/acceptance-revision.guard.json",
+      "sources/2026-W34/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+      "sources/2026-W34/orchestration/v2/stage-reviews/publication-candidate-advance-stage-W34.json",
+      "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-publication-candidate-W34.json",
+      "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-02-W34.json",
+      "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-03-W34.json",
+      "sources/SP-efficient-llm-2026/gates/publication-preview-approval.json",
+      "sources/SP-efficient-llm-2026/orchestration/v2/acceptance-revision.guard.json",
+      "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/VALIDATED_DRAFT.json",
+      "sources/SP-efficient-llm-2026/orchestration/v2/stage-reviews/publication-candidate-advance-stage-SP.json"
+    ],
+    "checkpoint_parents_existing_non_symlink": true,
+    "dm022_guards_absent": true,
+    "old_failed_and_weekly_02_03_reports_absent": true,
+    "preview_pending_and_approval_absent": true,
+    "review_parents_existing_non_symlink": true,
+    "states_pre_VALIDATED_DRAFT_validation_passed": true,
+    "unmatched_slots_absent": true
+  },
+  "term_grace_sec": 5,
+  "time_and_stdout_policy": {
+    "advance_stage_recorded_at": "CLI _now() actual UTC at execution; checkpoint recorded_at is canonical UTC seconds verified within actual advance CLI child begin/end and supervisor child window",
+    "checkpoint_history_source": "advance_with_checkpoint appends exact history row with checkpoint recorded_at and current HEAD commit",
+    "cli_supplied_implementation_sha": false,
+    "cli_supplied_recorded_at": false,
+    "fixed_timestamp": null,
+    "one_artifact_only": true,
+    "preview_pending_preserved": true,
+    "review_input_policy": "exclusive new JSON installed by adapter inside existing candidate stage-reviews directory pointing at actual deterministic report, without caller status",
+    "stdout_source": "exact CLI print(json.dumps({state, checkpoint, lifecycle_state, next_action, terminal_reason}, indent=2))",
+    "summary_policy": "nonempty summary supplied by adapter and written verbatim into canonical checkpoint; source requires Stage Checkpoint summary",
+    "validation_provenance_preserved": true
+  },
+  "utc": "2026-12-27T10:28:41Z"
+}

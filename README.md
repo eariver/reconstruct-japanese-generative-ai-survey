@@ -1,5 +1,7 @@
 # reconstruct-japanese-generative-ai-survey
 
+**2026-12-27 最新：両版 `RELEASE_CANDIDATE` / Human Commit Point** — [Weekly 15ページ](outputs/publication-candidate-20261227/W34.pdf)・[Special 65ページ](outputs/publication-candidate-20261227/SP.pdf)の[作成結果](outputs/rephase-1-publication-candidate-assessment.md)。次は[正式なプレビュー提示に向けた保存準備](notes/rephase-1-publication-candidate-20261227/astra-closeout-resolution.md)。承認は保留中。以下は履歴。
+
 **2026-12-27 最新：両版 `VALIDATED_DRAFT` / Human Commit Point** — [Weekly 15ページ](outputs/validated-draft-20261227/W34.pdf)・[Special 65ページ](outputs/validated-draft-20261227/SP.pdf)の[読者向け検証結果](outputs/rephase-1-reader-validation-assessment.md)。[次工程](notes/rephase-1-reader-validation-20261226/astra-closeout-resolution.md)は公開候補の作成。以下は履歴。
 
 **2026-12-26 最新：組版修復・中断復旧完了 / Human Commit Point** — [Weekly 15ページ](outputs/reader-layout-20261226/W34.pdf)・[Special 65ページ](outputs/reader-layout-20261226/SP.pdf)のレイアウト診断合格。[修正前後の比較](outputs/rephase-1-reader-layout-assessment.md)・[次工程](notes/rephase-1-reader-layout-20261226/astra-closeout-resolution.md)。両版とも `DRAFT_COMPLETE`、正式な読者向け検証は次工程。以下は履歴。

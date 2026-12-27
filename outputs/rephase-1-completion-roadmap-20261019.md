@@ -1,5 +1,7 @@
 # Reconstruction 完了ロードマップ — 2026-10-19 再計画
 
+**2026-12-27 最新 / Human Commit Point** — [両版の公開候補作成](rephase-1-publication-candidate-assessment.md)完了。[次工程](../notes/rephase-1-publication-candidate-20261227/astra-closeout-resolution.md)は正式なプレビュー対象の保存準備。承認、監査、採用、総工数削減は未完了。以下は履歴。
+
 **2026-12-27 最新 / Human Commit Point** — [読者向け検証](rephase-1-reader-validation-assessment.md)完了。両版 `VALIDATED_DRAFT`。次は[公開候補の作成](../notes/rephase-1-reader-validation-20261226/astra-closeout-resolution.md)。Preview、監査、採用、総工数削減は未完了。以下は履歴。
 
 **2026-12-26 最新 / Human Commit Point** — [組版修復と中断復旧](rephase-1-reader-layout-assessment.md)完了。両版 `DRAFT_COMPLETE`。次は[引き継ぎ§4](../notes/rephase-1-reader-layout-20261226/astra-closeout-resolution.md)に従い、同一PDFで読者向け検証へ。Preview、監査、採用、総工数削減は未完了。以下は履歴。

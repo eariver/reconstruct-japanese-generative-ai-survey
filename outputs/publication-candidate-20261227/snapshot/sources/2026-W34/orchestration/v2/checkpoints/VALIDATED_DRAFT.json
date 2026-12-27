@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W34",
+  "from_state": "VALIDATED_DRAFT",
+  "to_state": "RELEASE_CANDIDATE",
+  "checkpoints": [],
+  "recorded_at": "2026-12-27T10:36:28Z",
+  "implementation": {
+    "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "publication-candidate",
+      "path": "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+      "sha256": "24dd3b1a87141be987472e7b06c193216d8c2dfd9abde1fb6e1ed60f6010da2c"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "scripts.survey_stage_validation_v2@acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+      "evidence": "Actual weekly-validation-04 CORE_STAGE_CONTRACT report sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-04-W34.json 1466 B sha256 4d32b1205c696560de3bf9fcb651056a3d8c8585bef0ea2d112f74994878b585 recorded_at 2026-12-27T03:48:39Z for 2026-W34 VALIDATED_DRAFT->RELEASE_CANDIDATE with single exact publication-candidate artifact, State sha256 196c3bf82e5ab24383498e5d37abeb3ed37a017cb0492c81d7ffa47d4f4a5083, Profile sha256 2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1, implementation acde3d9f874bfe7e38babbbf38279c9b3049dcb8; normal advance-stage review input without caller status.",
+      "result": {
+        "path": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-weekly-validation-04-W34.json",
+        "sha256": "4d32b1205c696560de3bf9fcb651056a3d8c8585bef0ea2d112f74994878b585"
+      }
+    }
+  ],
+  "summary": "2026-W34 VALIDATED_DRAFT->RELEASE_CANDIDATE: normal advance-stage from actual weekly-validation-04 CORE_STAGE_CONTRACT report with one exact publication-candidate artifact; validation provenance preserved and Preview pending; no Preview approval, Human decision or publication action."
+}

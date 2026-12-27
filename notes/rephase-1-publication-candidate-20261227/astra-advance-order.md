@@ -1,0 +1,3 @@
+# 11. Serialized prediction check
+
+The v2 DATA comparison stopped before real writes. The plan file sorts keys; the CLI's serialized payload preserves insertion order. Preserve v2. Prepare advance-v3 using the exact CLI ordering for contract, artifact, nested review and result keys. Compare the actual CLI-shaped byte predictions of the supervisor and adapter after loading saved plan and review files, and compare to the plan's exact logical values. Exercise the successor State predictions too. Require a new independent check under [§9](astra-advance.md) and [§10](astra-advance-correction.md). Execute once only on explicit root message. No other operation authorized here.

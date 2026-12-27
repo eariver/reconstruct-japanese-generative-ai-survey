@@ -1,0 +1,29 @@
+# Independent advance-v3 recheck — 2026-12-27
+
+Read-only independent recheck per AGENTS role contract and §11 of `astra-advance-order.md` for `advance-v3/` against `astra-advance.md` §9, §10 and actual `candidate-work`. No Git command, network, project/adapter/runner/CLI import or execution, subagent or runtime edit. Heavy inventory/hash/prediction checks ran serially under nice +10, RLIMIT_AS 4 GiB, `python3 -B`, stdlib only. Only this file and `advance-v3/independent-confirmation.json` were written.
+
+## Verdict: PASS — independent confirmation issued
+
+The single-artifact and loaded-plan ordering defects are resolved in `advance-v3`. Exact CLI-shaped checkpoint and successor-State predictions match across supervisor, adapter, saved plan logical values and saved review files; all prior v1/v2 evidence is preserved and the remaining guards are intact.
+
+## v3 pins, DATA and baseline
+
+- `advance-v3/plan.json` 136,376 B `96b5f4c600ffc259f872bf0923062672bf85b5f7c71ddced66e94f5a12460a0c`; `data-preflight-advance-stage.json` 137,435 B `70d27ba85cb92302bcf0075f634b15d7975e4e71f2de64a88aac8acbd8720e9b`; adapter 34,018 B `2bda6b580b10c9c01bd195affa8dd1fb66f2b9271a9e8170bcd27e40c926c8d9`; planner 137,048 B `58f05d248a841ea6bb585c6e53fa07588bd021a6ff23aa33b20826240675791b`; supervisor 56,069 B `da0e047d8e715e866a513daa956f7321bf13986b9a12ebb96a9111f439bf7ae6`. DATA plan/hash/code pins agree; status `DATA_PREFLIGHT_PASS`, operation `run-advance-stage-v3-01`, scope `SP_THEN_W34_NORMAL_ADVANCE_STAGE_VALIDATED_DRAFT_TO_RELEASE_CANDIDATE`; all plan/DATA route, source, target, preserved-pin and prior-evidence fields agree.
+- Current baseline recomputed unchanged: worktree **12,408 files / 283 dirs / 353,272,829 B** `inventory_sha256 2d4b3ae2…`; `.git` **3,909 / 279 / 84,156,384 B** `1ee96884…`; index 2,658,670 B `0o664` `7ecf6296…`; HEAD file `acde3d9f…`; shallow `774dd39a…`; no bad/nlink>1/pycache/lock/alternates. All **80** preserved pins, **96** prior-evidence pins and **6** requirement pins verified; all 12 preserved-absent paths and target-absence paths verified absent; v3 run/scratch/refusal/confirmation slots were absent before this review.
+
+## §11 loaded-plan ordering, single artifact and successor State
+
+- Source AST key-order inspection of actual `survey_agent_control_v2.py`/`survey_production_v2.py` confirms CLI order: contract `pipeline_contract_version, pipeline_contract_sha256, quality_contract_version, quality_contract_sha256, research_profile_version, research_profile_sha256, publication_profile_version, publication_profile_sha256`; artifact row `name, path, sha256`; review row `check_id, kind, status, executor, evidence, result`; result `path, sha256`; payload/implementation/history orders as pinned in `source_api_and_cli`. Saved plan JSON has sorted nested contract keys and sorted review-row keys; v3 adapter canonicalizes normalized review rows and supervisor canonicalizes contract/artifact/review/result rows after loading.
+- Independent prediction at probe `2026-12-27T05:00:00Z` matches DATA exactly for both routes:
+  - SP checkpoint **2,711 B** `ba0e17ffeb250bbac2a3bf291d3db1e0c8afcca6ff6ac466388031293172bc8a`; W34 checkpoint **2,631 B** `8990a7b20881033f0f97828f1b19c6698d57a45bdc6bd32668c5b15e3e04040d`. Supervisor, adapter-from-loaded-plan, adapter-from-saved-review-files and canonical plan-logical bytes all equal. Loaded sorted review/contract orders differ from CLI order and canonicalization is exercised.
+  - Predicted checkpoint has exactly one artifact `publication-candidate` with exact Candidate path/SHA, matching the actual stage-validation report row and plan step row; all seven prior control artifact pins are preserved per route and all eight control pins verified.
+  - Successor State predictions match exactly: SP **6,200 B** `567f62949bb7eecfb9f5e3f1c9870cf537b3dfdadb95997ffff57348acb9571c`; W34 **6,031 B** `dc9f46265615fa5bc54079574f1432b0e380f194f16da4151cd308437ae0f904`; supervisor and adapter bytes equal, top-level key order preserved, lifecycle `RELEASE_CANDIDATE`, history length 9 with exact appended row in source key order, `next_action PUBLICATION_PREVIEW`, `terminal_reason HUMAN_GATE_REACHED`, `target_gate` preserved `ARCHITECTURE_REVIEW`, `checkpoint_provenance`/`machine_checkpoints`/`human_gates`/`human_gate_provenance` unchanged, validation provenance still `DRAFT_COMPLETE`, Preview pending.
+
+## v1/v2 preservation and remaining guards
+
+- v1 `advance/` plan/data/code/inputs and prior `independent-advance-plan.md` remain byte-unchanged and match v3 prior evidence/requirements; v1 run/refusals/confirmation/scratch absent. v2 `advance-v2/` plan/code/inputs remain byte-unchanged and pinned in v3 prior evidence; v2 DATA preflight and all v2 run/refusal/confirmation/scratch outputs remain absent. No v1/v2 artifacts were overwritten or reused.
+- Remaining §9/§10 guards verified: v3 confirmation schema v3 and required-field pins; requirements include §9/§10/§11 and v1 finding; route control artifact eight-pin checks; steps exact `python3 -B -c` code hash/cwd, 1,200 s timeout, 5 s grace, `0o002` umask; exclusive review input/checkpoint/State delta of 2 new + 1 changed per step, zero new dirs; target checkpoint/review/guard/preview/old-report absence; chain SP post as exact W34 baseline; no approval, Preview, publication or direct State write; marker/raw/partial retention and no retry/cleanup; DATA/REAL guard self-checks pass positives plus wrong-timeout/wrong-grace/missing-marker refusals; no runtime writes, children, markers, project imports or network in DATA.
+
+## Limits
+
+Point-in-time read-only recheck; no actual execution, project/runner import, Git command, network, subagent or runtime edit. Confirmation applies only to the exact v3 plan/supervisor/baseline pins above; any change invalidates it. Root retains explicit dispatch authority for one execution.

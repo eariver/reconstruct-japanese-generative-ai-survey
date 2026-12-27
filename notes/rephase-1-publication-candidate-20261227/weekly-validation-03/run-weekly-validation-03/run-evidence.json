@@ -1,0 +1,227 @@
+{
+  "adapter_sha256": "5e70ac4badabfc32cca026f762fe589455be5fb1c917636c685ffe2af7395a46",
+  "child_constraints": {
+    "child_inherits_nice_and_rlimit_as": true,
+    "nice_after": 10,
+    "nice_before": 0,
+    "no_concurrent_heavy_work": true,
+    "requested_nice_increment": 10,
+    "rlimit_as_hard_bytes": 4294967296,
+    "rlimit_as_soft_bytes": 4294967296
+  },
+  "child_timeout_sec": 3600,
+  "child_umask": "0o002",
+  "completed_steps": [],
+  "confirmation_sha256": "a65989b218fdc1794ae5e9da7aef64a1d9383a2048fc98571a44442dc90f625c",
+  "controller_sha256": "9bf3816ed1f634901094c3305c7e431b83a20438b7177a14767e6d51f5e61c54",
+  "failure": {
+    "message": "step timeout/umask mismatch",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-publication-candidate-20261227/weekly-validation-03/code/weekly_validation_supervisor.py\", line 508, in run_weekly_validation_sequence\n    drec = H.data_check(plan, step, prev_state, copy)\n  File \"/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-layout-20261226/source-operation/code/source_supervisor.py\", line 649, in data_check\n    cur, rec = precondition_checks(plan, step, prev_state, copy)\n               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-reader-layout-20261226/source-operation/code/source_supervisor.py\", line 640, in precondition_checks\n    raise PrepError(\"step timeout/umask mismatch\")\nconfirmed_weekly02_supervisor.PrepError: step timeout/umask mismatch\n",
+    "type": "PrepError"
+  },
+  "failure_file": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-publication-candidate-20261227/weekly-validation-03/run-weekly-validation-03/W34-stage-validation-03-failure.json",
+  "failure_stage": "W34_STAGE_VALIDATION:DATA",
+  "failure_step": "W34_STAGE_VALIDATION",
+  "failures": [],
+  "finished_utc": "2026-12-27T03:35:58Z",
+  "initial_state_hashes": {
+    "git": {
+      "content_digest": "e117c2ac07a2327cb81d345fb447382bba0edaa1abd250bc9ef4e237d0e5b162",
+      "count": 3909,
+      "dir_count": 279,
+      "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+      "inventory_sha256": "1ee968847d2db0d0f4d6453779cae1144bfe0946775747e163ca9336b9e0b3bf",
+      "nodes_meta_digest": "39a571263cc18e43e4312f151fde8c4cd56d4b58f92abc73416fe297f710491d",
+      "total_bytes": 84156384
+    },
+    "index_sha256": "7ecf629611a7bc27ae9d7e6a282b0930fc85382328e33daf5a83e8ea40edd54a",
+    "worktree": {
+      "content_digest": "eec9f97e1ecfe87d902afd97fefb408efe05ae3dcca568c75385de960b46ef22",
+      "count": 12407,
+      "dir_count": 283,
+      "dirs_digest": "28bc5bd205295e2fe0671d3de8bf522d36e015dfbdff94ec08915a12f7f6ac35",
+      "inventory_sha256": "287fbe884b9e416b4bd6d896f4d9c2efb2c9a3fb411a0368826508c96cf30209",
+      "nodes_meta_digest": "9c21fb4843f116ba23bf9ba4a5899fc7516226749f0d6fccfb212d4d634a701f",
+      "total_bytes": 353271363
+    }
+  },
+  "operation": "run-weekly-validation-03",
+  "plan_ids": {
+    "adapter_sha256": "5e70ac4badabfc32cca026f762fe589455be5fb1c917636c685ffe2af7395a46",
+    "confirmation_sha256": "a65989b218fdc1794ae5e9da7aef64a1d9383a2048fc98571a44442dc90f625c",
+    "controller_sha256": "9bf3816ed1f634901094c3305c7e431b83a20438b7177a14767e6d51f5e61c54",
+    "plan_sha256": "c97f0c685c7141354407cca75ea49c869969c8abc344d8d0bdb262bd786f4404",
+    "supervisor_sha256": "cc1e6a410340a65ee58f46ce6c0bf1ff19ebba3fe6be040fa103abeeff046804"
+  },
+  "plan_sha256": "c97f0c685c7141354407cca75ea49c869969c8abc344d8d0bdb262bd786f4404",
+  "prior_failed_evidence_verified": {
+    "astra_resolution": {
+      "bytes": 5491,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/astra-resolution.md",
+      "sha256": "2c296648ef12363ae4b3fafbac1fceec15f29aed87a2c205e23be37d3c4ee3e8"
+    },
+    "candidate_build_confirmation": {
+      "bytes": 729,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/independent-confirmation.json",
+      "sha256": "54ff53f6ade9f389455ad77579114501004833993690caab6e559ecf331e5767"
+    },
+    "candidate_build_data_preflight": {
+      "bytes": 53745,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/data-preflight-candidate-build.json",
+      "sha256": "08bae9ba8d3b9bf8a1c7386ed24b0ac9d1a0e75e57502daff354a0efa6546efb"
+    },
+    "candidate_build_failed_plan": {
+      "bytes": 86536,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/failed-plan-attempt-1.json",
+      "sha256": "3dd73d2ac4f3d033f76cb10adba85df4135db5cae911d844a29268401ae35f56"
+    },
+    "candidate_build_plan": {
+      "bytes": 86536,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/plan.json",
+      "sha256": "2abecd9d0fa22cd7dea4780b732152c99ccb5b658faec10a535aa7ee0757f332"
+    },
+    "failed_run_evidence": {
+      "bytes": 85559,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/run-evidence.json",
+      "sha256": "62ceb0369254e1c36381fa6564d1346ba24c8922aba510ae236d49972c5b7e79"
+    },
+    "independent_timeout_machine": {
+      "bytes": 20540,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/independent-timeout-machine.json",
+      "sha256": "a4c456c9d432a2ab382254123704db0b959ea5fb6f3869bce8e5ef1e50ff0a78"
+    },
+    "independent_timeout_md": {
+      "bytes": 11799,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/independent-timeout.md",
+      "sha256": "2e0e72678a219fc015c2fb7c204e2ab96e930e9c6079b7c9577203fd4a466712"
+    },
+    "old_SP_candidate_post": {
+      "bytes": 18022,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-candidate-post.json",
+      "sha256": "fc9b26dcb2f5f7e103c94e31924a51022256b420c7273ec0b3a6c30b667b6763"
+    },
+    "old_SP_stage_post": {
+      "bytes": 19057,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/SP-stage-validation-post.json",
+      "sha256": "16758a89cc08550ad97e01bc7b83db0ecaf8f1af74c6a7feb367af3eb2080285"
+    },
+    "old_W34_candidate_post": {
+      "bytes": 17935,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-candidate-post.json",
+      "sha256": "3cdfdab1a6adc1a770c646f965d8885dfd84189377013ebda992bf5fd8ec883a"
+    },
+    "old_W34_data": {
+      "bytes": 15217,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation-DATA.json",
+      "sha256": "e1e6ec77fc60f6f00b13c104b1e69bf8561081bb116e4cd2a7d053353933bf61"
+    },
+    "old_W34_failure": {
+      "bytes": 1040,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation-failure.json",
+      "sha256": "1ff0fed994e999295260f9174b12a5bdc0504e210e6d1aae7b45c710b6eda617"
+    },
+    "old_W34_real": {
+      "bytes": 15544,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation-REAL.json",
+      "sha256": "5aba9127b25accbb5cf9704eeafe93d5c3d8c6877bf9f8ef3af1a905ac14e45a"
+    },
+    "old_W34_stderr": {
+      "bytes": 0,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old_W34_stdout": {
+      "bytes": 0,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old_W34_supervision": {
+      "bytes": 3243,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/W34-stage-validation-supervision.json",
+      "sha256": "fb8649a4dfab381711d694508cc6bc328df028512318e3845c5b7c14632e54eb"
+    },
+    "old_marker_W34_stage_validation": {
+      "bytes": 2182,
+      "mode": "0o644",
+      "rel": "notes/rephase-1-publication-candidate-20261227/candidate-build/run-candidate-build-01/raw-marker-W34-stage-validation.json",
+      "sha256": "1229dd14ddac67aaea82529682b436e21db8e180e119bc00ca89a4e618627fbd"
+    },
+    "weekly_validation_02_adapter": {
+      "bytes": 20404,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/code/weekly_validation_adapter.py",
+      "sha256": "4a561a83fdff99eca85409e6b05e284d0d7a5a89ea6f9a85de1bbb7e8e9f9b99"
+    },
+    "weekly_validation_02_confirmation": {
+      "bytes": 725,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/independent-confirmation.json",
+      "sha256": "4e6547e3ea6f11e4d22ee019f98f483a32c4654a6fcea8b98b36d3db1ee79101"
+    },
+    "weekly_validation_02_data_preflight": {
+      "bytes": 31076,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/data-preflight-weekly-validation-02.json",
+      "sha256": "2bb66ae10346a6c2634b6f397305a8ee7d500225cba8acfe8768f9431c674a36"
+    },
+    "weekly_validation_02_plan": {
+      "bytes": 41913,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/plan.json",
+      "sha256": "c8e8d98740b633c7b8d44e0eb7ff7c8d9b41efb72a98d41d3309dd595e1f8feb"
+    },
+    "weekly_validation_02_planner": {
+      "bytes": 68484,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/code/weekly_validation_planner.py",
+      "sha256": "330c7d23b56a91866ac7c5964fb72c0d0777d519dd616c9d9750f49c83eb9cb7"
+    },
+    "weekly_validation_02_supervisor": {
+      "bytes": 30943,
+      "mode": "0o664",
+      "rel": "notes/rephase-1-publication-candidate-20261227/weekly-validation-02/code/weekly_validation_supervisor.py",
+      "sha256": "401126ff5a3aec8933da36efde5d59756337e4ac418e85dd93c3f4cd228a37fe"
+    }
+  },
+  "run_dir": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-publication-candidate-20261227/weekly-validation-03/run-weekly-validation-03",
+  "schema": "rephase-1-publication-candidate-weekly-validation-03-run-v1",
+  "scope": "W34_STAGE_VALIDATION_ONLY_FROM_VERIFIED_CANDIDATE_POST",
+  "scope_note": "One fresh W34 stage-validation child only; no retry/rebuild/State advance/Preview/release",
+  "scratch": "/tmp/opencode/publication-candidate-weekly-validation-03",
+  "started_utc": "2026-12-27T03:35:54Z",
+  "status": "FAILED",
+  "steps": {
+    "W34_STAGE_VALIDATION": {
+      "raw_files": {
+        "data": "W34-stage-validation-03-DATA.json",
+        "failure": "W34-stage-validation-03-failure.json",
+        "marker": "raw-marker-W34-stage-validation-03.json",
+        "post": "W34-stage-validation-03-post.json",
+        "real": "W34-stage-validation-03-REAL.json",
+        "stderr": "W34-stage-validation-03.stderr.log",
+        "stdout": "W34-stage-validation-03.stdout.log",
+        "supervision": "W34-stage-validation-03-supervision.json"
+      },
+      "status": "RUNNING"
+    }
+  },
+  "supervisor_sha256": "cc1e6a410340a65ee58f46ce6c0bf1ff19ebba3fe6be040fa103abeeff046804",
+  "term_grace_sec": 5
+}

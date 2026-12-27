@@ -1,5 +1,7 @@
 # Re:Phase next-session implementation plan
 
+**CURRENT 2026-12-27 / Human Commit Point.** Both editions `RELEASE_CANDIDATE`. Follow [closeout §4](../notes/rephase-1-publication-candidate-20261227/astra-closeout-resolution.md) to prepare durable isolated review of the [exact candidates](publication-candidate-20261227/README.md); Human Preview pending. Earlier entries historical.
+
 **CURRENT 2026-12-27 — Human Commit Point.** Both editions reached `VALIDATED_DRAFT`. Follow [closeout §4](../notes/rephase-1-reader-validation-20261226/astra-closeout-resolution.md): verify the terminal inventory and assemble Candidates from the [exact validated drafts](validated-draft-20261227/README.md). Human Preview pending. Earlier entries historical.
 
 **CURRENT 2026-12-26 — Layout repair and recovery / Human Commit Point.** [Closeout §4](../notes/rephase-1-reader-layout-20261226/astra-closeout-resolution.md) controls. [W34 15 pp and SP 65 pp](reader-layout-20261226/README.md) layout checks passed. Next: exact artifact transfer, manuscript, quality, independent post-render reviews and reader validation. Both DRAFT_COMPLETE. Earlier entries historical.
