@@ -1,0 +1,285 @@
+{
+ "schema": "rephase-1-preview-retention-local-push-machine-v1",
+ "packet": "notes/rephase-1-preview-retention-20261228",
+ "role": "General operator per AGENTS.md role contract; dispatch only notes/rephase-1-preview-retention-20261228/astra-operation.md section 4 after independent-commit verification",
+ "scope": {
+  "permission": "Human explicitly permitted single isolated snapshot commit (already done), two Profile branch updates and local push; dispatch only operation section 4",
+  "new_candidate_work": ".rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+  "local_bare_origin": ".rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/review-origin.git",
+  "original_source_read_only": ".rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+  "allowed_writes": [
+   "copy local heads/tracking refs/logs via push + expected-old transaction",
+   "bare refs/objects via single atomic local push",
+   "notes/rephase-1-preview-retention-20261228/push.json",
+   "notes/rephase-1-preview-retention-20261228/push.md"
+  ],
+  "push_argv_intent": [
+   "git",
+   "--git-dir=<copy/.git>",
+   "--work-tree=<copy>",
+   "push",
+   "--atomic",
+   "--no-follow-tags",
+   "origin",
+   "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b:refs/heads/weekly/2026-W34-v2-work",
+   "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b:refs/heads/special/efficient-llm-2026-work"
+  ],
+  "no_force": true,
+  "no_tags": true,
+  "local_heads_transaction_after_push_success": true
+ },
+ "method": {
+  "python3_B": true,
+  "stdlib_only": true,
+  "serial": true,
+  "git_env": {
+   "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+   "HOME": "/nonexistent",
+   "LC_ALL": "C",
+   "LANG": "C",
+   "TZ": "UTC",
+   "GIT_NO_LAZY_FETCH": "1",
+   "GIT_OPTIONAL_LOCKS": "0",
+   "GIT_ALLOW_PROTOCOL": "file",
+   "GIT_CONFIG_GLOBAL": "/dev/null",
+   "GIT_CONFIG_NOSYSTEM": "1",
+   "GIT_TERMINAL_PROMPT": "0",
+   "GIT_AUTHOR_NAME": "OpenCode Preview Retention Operator",
+   "GIT_AUTHOR_EMAIL": "preview-retention@example.invalid",
+   "GIT_COMMITTER_NAME": "OpenCode Preview Retention Operator",
+   "GIT_COMMITTER_EMAIL": "preview-retention@example.invalid"
+  },
+  "env_scrubbed_inherited": true,
+  "git_cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+  "explicit_git_dir_and_work_tree": true,
+  "no_project_imports_runners": true,
+  "no_network": true,
+  "no_subagents": true,
+  "no_reconstruct_git": true,
+  "no_retries": true,
+  "python_version": "3.14.4",
+  "nice_value": 10,
+  "rlimit_as": [
+   4294967296,
+   4294967296
+  ]
+ },
+ "started_utc": "2026-12-27T20:08:13Z",
+ "checks": {
+  "nice_at_least_10": {
+   "ok": true,
+   "detail": {
+    "nice": 10
+   }
+  },
+  "rlimit_as_soft_4GiB": {
+   "ok": true,
+   "detail": [
+    4294967296,
+    4294967296
+   ]
+  },
+  "independent_machine_sha_matches_md": {
+   "ok": true,
+   "detail": {
+    "sha256": "e2eed0657fc6bf078dbcd2a92e2a6970ef2b490c1f8106415e26f81e61939441",
+    "bytes": 62597
+   }
+  },
+  "independent_machine_pass_and_no_ff_blocker": {
+   "ok": true,
+   "detail": {
+    "verdict": "INDEPENDENT_COMMIT_VERIFICATION_PASS_NO_FAST_FORWARD_BLOCKER",
+    "checks": [
+     380,
+     0
+    ]
+   }
+  },
+  "machine_commit_pins": {
+   "ok": true,
+   "detail": {
+    "oid": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+    "tree": "dca843ff88923b095e12048fa1a250168dc5acec",
+    "parent": [
+     "acde3d9f874bfe7e38babbbf38279c9b3049dcb8"
+    ],
+    "raw_sha256": "7bacfb254736a9f977e496db581e78e058750c852b66275f8d06806bfb08dd70"
+   }
+  },
+  "independent_md_binds_machine_sha": {
+   "ok": true,
+   "detail": {
+    "independent_md_sha256": "49a4689e78723471f88d09cc77dc76b32045fdd079ef9af49dc370576b7b676d",
+    "bytes": 14699
+   }
+  },
+  "machine_input_pins_match_except_expected_operation_section4_update": {
+   "ok": true,
+   "detail": {
+    "mismatches": [
+     {
+      "path": "notes/rephase-1-preview-retention-20261228/astra-operation.md",
+      "actual": {
+       "bytes": 3783,
+       "sha256": "559c84c64bc6c6a571c251f3dac2b26f589dded7505e0d9f6605c2890c00cf8f"
+      },
+      "pinned": {
+       "bytes": 2939,
+       "sha256": "8f2adb47b201c50ed84d3f4897ad2152d36996e044fd868bc14bc5812c26cc83"
+      }
+     }
+    ]
+   }
+  },
+  "current_operation_contains_section4_dispatch": {
+   "ok": true,
+   "detail": {
+    "operation_bytes": 3783,
+    "operation_sha256": "559c84c64bc6c6a571c251f3dac2b26f589dded7505e0d9f6605c2890c00cf8f"
+   }
+  },
+  "paths_exist_as_dirs": {
+   "ok": true,
+   "detail": [
+    "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+    "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work/.git",
+    "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+    "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/review-origin.git"
+   ]
+  },
+  "copy_base_contains_only_candidate_work": {
+   "ok": true,
+   "detail": [
+    "candidate-work"
+   ]
+  },
+  "copy_paths_not_symlinks": {
+   "ok": true,
+   "detail": null
+  },
+  "copy_forbidden_absent:objects/info/alternates": {
+   "ok": true,
+   "detail": null
+  },
+  "copy_forbidden_absent:objects/info/http-alternates": {
+   "ok": true,
+   "detail": null
+  },
+  "copy_forbidden_absent:alternates": {
+   "ok": true,
+   "detail": null
+  },
+  "copy_forbidden_absent:commondir": {
+   "ok": true,
+   "detail": null
+  },
+  "copy_forbidden_absent:packed-refs": {
+   "ok": true,
+   "detail": null
+  },
+  "copy_forbidden_absent:index.lock": {
+   "ok": true,
+   "detail": null
+  },
+  "copy_forbidden_absent:objects/info/commit-graphs": {
+   "ok": true,
+   "detail": null
+  },
+  "copy_no_worktrees_dir": {
+   "ok": true,
+   "detail": null
+  },
+  "copy_no_sharedindex": {
+   "ok": true,
+   "detail": []
+  },
+  "copy_hooks_only_samples": {
+   "ok": true,
+   "detail": [
+    "applypatch-msg.sample",
+    "commit-msg.sample",
+    "fsmonitor-watchman.sample",
+    "post-update.sample",
+    "pre-applypatch.sample",
+    "pre-commit.sample",
+    "pre-merge-commit.sample",
+    "pre-push.sample",
+    "pre-rebase.sample",
+    "pre-receive.sample",
+    "prepare-commit-msg.sample",
+    "push-to-checkout.sample",
+    "sendemail-validate.sample",
+    "update.sample"
+   ]
+  },
+  "copy_config_pin": {
+   "ok": true,
+   "detail": {
+    "sha256": "596bc2efcb8aad77e29cae72fcff2095e05bed0b857270262b5f7a5d24f12607",
+    "bytes": 348
+   }
+  },
+  "copy_origin_is_exact_local_bare_and_fetch_maps_tracking": {
+   "ok": true,
+   "detail": {
+    "origin_url": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/review-origin.git"
+   }
+  },
+  "copy_config_no_overrides_includes_pushurl": {
+   "ok": true,
+   "detail": null
+  },
+  "copy_config_worktree_pin": {
+   "ok": true,
+   "detail": {
+    "sha256": "bfefdfeb2bf56f4a5282c172fe3a69b4075e13fe3bf3cd54f6611bafa461c276",
+    "bytes": 57
+   }
+  },
+  "copy_info_exclude_pin": {
+   "ok": true,
+   "detail": {
+    "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+    "bytes": 240
+   }
+  }
+ },
+ "commands": [],
+ "pre": {},
+ "post": {},
+ "result": "FAILED_STOPPED",
+ "independent_commit": {
+  "machine_sha256": "e2eed0657fc6bf078dbcd2a92e2a6970ef2b490c1f8106415e26f81e61939441",
+  "machine_bytes": 62597,
+  "verdict": "INDEPENDENT_COMMIT_VERIFICATION_PASS_NO_FAST_FORWARD_BLOCKER",
+  "checks_total": 380,
+  "checks_passed": 380,
+  "blockers": [],
+  "independent_md_sha256": "49a4689e78723471f88d09cc77dc76b32045fdd079ef9af49dc370576b7b676d",
+  "independent_md_bytes": 14699,
+  "operation_pin_setup": {
+   "bytes": 1478,
+   "sha256": "0d3ba566554a81b0801933cd3f89ac3209896591dce114e09d58d68b57bef53a"
+  },
+  "operation_pin_machine": {
+   "bytes": 2939,
+   "sha256": "8f2adb47b201c50ed84d3f4897ad2152d36996e044fd868bc14bc5812c26cc83"
+  },
+  "operation_pin_current": {
+   "bytes": 3783,
+   "sha256": "559c84c64bc6c6a571c251f3dac2b26f589dded7505e0d9f6605c2890c00cf8f"
+  },
+  "operation_pin_note": "Current operation document includes section 4 dispatch added after the independent-commit machine pin; setup/independent prior pins preserved; only section 4 is executed; no retroactive authorization of earlier operator deviations."
+ },
+ "stage": "isolation",
+ "ended_utc": "2026-12-27T20:08:13Z",
+ "failure": {
+  "message": "check failed: copy_sparse_checkout_pin",
+  "detail": {
+   "sha256": "795e39ab7f7321593ba691bdd23475ee369dd9ca5307d42c7d8e0a60ca5280e0",
+   "bytes": 85
+  },
+  "utc": "2026-12-27T20:08:13Z"
+ }
+}

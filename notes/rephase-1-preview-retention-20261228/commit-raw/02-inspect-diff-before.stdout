@@ -1,0 +1,238 @@
+diff --git a/sources/2026-W34/production-state.json b/sources/2026-W34/production-state.json
+index 940fcd1..63bc3b0 100644
+--- a/sources/2026-W34/production-state.json
++++ b/sources/2026-W34/production-state.json
+@@ -3,7 +3,7 @@
+   "issue_id": "2026-W34",
+   "research_profile": "WEEKLY",
+   "publication_profile": "WEEKLY_MAGAZINE",
+-  "lifecycle_state": "ARCHITECTURE_ESTABLISHED",
++  "lifecycle_state": "RELEASE_CANDIDATE",
+   "profile": {
+     "path": "sources/2026-W34/production-profile.json",
+     "sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1"
+@@ -34,8 +34,8 @@
+     "publication_preview": null
+   },
+   "target_gate": "ARCHITECTURE_REVIEW",
+-  "next_action": "stage:drafting-synthesis",
+-  "terminal_reason": null,
++  "next_action": "PUBLICATION_PREVIEW",
++  "terminal_reason": "HUMAN_GATE_REACHED",
+   "exception_gate": {
+     "status": "inactive",
+     "reason": null
+@@ -48,8 +48,8 @@
+     "completeness": "passed",
+     "selection": "passed",
+     "architecture": "passed",
+-    "draft": "pending",
+-    "validation": "pending",
++    "draft": "passed",
++    "validation": "passed",
+     "publication_preview": "pending",
+     "freeze": "pending",
+     "release": "pending"
+@@ -83,8 +83,14 @@
+       "path": "sources/2026-W34/orchestration/v2/checkpoints/SELECTION_COMPLETE.json",
+       "sha256": "8e2142a7b02b0b96ec5b30321ae33797ecab403e32963b0e5d3718327b034dca"
+     },
+-    "draft": null,
+-    "validation": null,
++    "draft": {
++      "path": "sources/2026-W34/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
++      "sha256": "a7c9b63170e97226b02206e97f264f6e46c718cbdf3c37a7c9ab22f5c5d85d04"
++    },
++    "validation": {
++      "path": "sources/2026-W34/orchestration/v2/checkpoints/DRAFT_COMPLETE.json",
++      "sha256": "8d0925ddea0e9953f0f4358a4236be76bbcc21d96e1043e0ecc9609b034dbfdc"
++    },
+     "publication_preview": null,
+     "freeze": null,
+     "release": null
+@@ -131,6 +137,24 @@
+       "to": "ARCHITECTURE_ESTABLISHED",
+       "recorded_at": "2026-12-02T11:21:31Z",
+       "repository_commit_sha": "deaa75b0e10189334eb30583b5fcc3878ff3b701"
++    },
++    {
++      "from": "ARCHITECTURE_ESTABLISHED",
++      "to": "DRAFT_COMPLETE",
++      "recorded_at": "2026-12-20T16:49:03Z",
++      "repository_commit_sha": "4daf304f6e5f9682b4cb1724c3be313bc3202336"
++    },
++    {
++      "from": "DRAFT_COMPLETE",
++      "to": "VALIDATED_DRAFT",
++      "recorded_at": "2026-12-26T18:43:42Z",
++      "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8"
++    },
++    {
++      "from": "VALIDATED_DRAFT",
++      "to": "RELEASE_CANDIDATE",
++      "recorded_at": "2026-12-27T10:36:28Z",
++      "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8"
+     }
+   ]
+ }
+diff --git a/sources/SP-efficient-llm-2026/production-state.json b/sources/SP-efficient-llm-2026/production-state.json
+index 26739c1..e3b1f9e 100644
+--- a/sources/SP-efficient-llm-2026/production-state.json
++++ b/sources/SP-efficient-llm-2026/production-state.json
+@@ -3,7 +3,7 @@
+   "issue_id": "SP-efficient-llm-2026",
+   "research_profile": "THEMATIC",
+   "publication_profile": "LONGFORM_SPECIAL",
+-  "lifecycle_state": "ARCHITECTURE_ESTABLISHED",
++  "lifecycle_state": "RELEASE_CANDIDATE",
+   "profile": {
+     "path": "sources/SP-efficient-llm-2026/production-profile.json",
+     "sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+@@ -34,8 +34,8 @@
+     "publication_preview": null
+   },
+   "target_gate": "ARCHITECTURE_REVIEW",
+-  "next_action": "stage:drafting-synthesis",
+-  "terminal_reason": null,
++  "next_action": "PUBLICATION_PREVIEW",
++  "terminal_reason": "HUMAN_GATE_REACHED",
+   "exception_gate": {
+     "status": "inactive",
+     "reason": null
+@@ -48,8 +48,8 @@
+     "completeness": "passed",
+     "selection": "passed",
+     "architecture": "passed",
+-    "draft": "pending",
+-    "validation": "pending",
++    "draft": "passed",
++    "validation": "passed",
+     "publication_preview": "pending",
+     "freeze": "pending",
+     "release": "pending"
+@@ -83,8 +83,14 @@
+       "path": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/SELECTION_COMPLETE.json",
+       "sha256": "02469e639e310fbe64de2686b0d349fa8d876bc33ff39d2af92c8bfb83e79e66"
+     },
+-    "draft": null,
+-    "validation": null,
++    "draft": {
++      "path": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
++      "sha256": "90f10ffab9843d4c8f970ee2f5586282bb34cfaef96ea141c53b37ff1844961c"
++    },
++    "validation": {
++      "path": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/DRAFT_COMPLETE.json",
++      "sha256": "ca2fcb24be66ad65077356e609d8f013089ec3f3793c9f45a9c4772d5e9601ea"
++    },
+     "publication_preview": null,
+     "freeze": null,
+     "release": null
+@@ -131,6 +137,24 @@
+       "to": "ARCHITECTURE_ESTABLISHED",
+       "recorded_at": "2026-12-02T11:14:29Z",
+       "repository_commit_sha": "deaa75b0e10189334eb30583b5fcc3878ff3b701"
++    },
++    {
++      "from": "ARCHITECTURE_ESTABLISHED",
++      "to": "DRAFT_COMPLETE",
++      "recorded_at": "2026-12-20T16:59:33Z",
++      "repository_commit_sha": "4daf304f6e5f9682b4cb1724c3be313bc3202336"
++    },
++    {
++      "from": "DRAFT_COMPLETE",
++      "to": "VALIDATED_DRAFT",
++      "recorded_at": "2026-12-26T18:41:50Z",
++      "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8"
++    },
++    {
++      "from": "VALIDATED_DRAFT",
++      "to": "RELEASE_CANDIDATE",
++      "recorded_at": "2026-12-27T10:34:36Z",
++      "repository_commit_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8"
+     }
+   ]
+ }
+diff --git a/surveys/weekly/2026-W34/jgaisurvey.sty b/surveys/weekly/2026-W34/jgaisurvey.sty
+index 94cbcdc..9471c3e 100644
+--- a/surveys/weekly/2026-W34/jgaisurvey.sty
++++ b/surveys/weekly/2026-W34/jgaisurvey.sty
+@@ -14,7 +14,6 @@
+ \RequirePackage{enumitem}
+ \RequirePackage[most]{tcolorbox}
+ \RequirePackage{fancyhdr}
+-\RequirePackage{xurl}
+ \RequirePackage{hyperref}
+ \RequirePackage{bookmark}
+ \RequirePackage{etoolbox}
+@@ -25,6 +24,7 @@
+   giveninits=true,
+   maxbibnames=99
+ ]{biblatex}
++\RequirePackage{xurl}
+ 
+ \definecolor{SurveyInk}{HTML}{17202A}
+ \definecolor{SurveyAccent}{HTML}{2457A6}
+@@ -51,7 +51,9 @@
+ \setlength{\tabcolsep}{2.75pt}
+ \setlist{nosep,leftmargin=1.8em}
+ \raggedbottom
+-\Urlmuskip=0mu plus 1mu\relax
++\Urlmuskip=0mu\relax
++\biburlbigskip=0mu\relax
++\AtBeginBibliography{\raggedright}
+ 
+ % LONGFORM_SPECIAL tables contain mixed Japanese/English technical tokens.
+ % Ragged X columns avoid artificial stretching and give TeX more legal breaks.
+@@ -66,6 +68,11 @@
+ \newcommand{\SurveyCoverDeck}{}
+ \newcommand{\SurveyCoverAnchors}{}
+ \newcommand{\SurveyEditionDescriptor}{週刊Technical Survey}
++\newcommand{\SurveyCutoffLabel}{Editorial cutoff}
++\newcommand{\SurveyRepositoryLabel}{Repository}
++\newcommand{\SurveyBuildLabel}{Build}
++\newcommand{\SurveyBuildValue}{LuaLaTeX / jlreq / LuaTeX-ja}
++\newcommand{\SurveyStrapline}{一次情報・論文・OSS・X上の技術反応を分離し、検証可能なEvidence chainとして編成する}
+ 
+ \newcommand{\surveysetup}[4]{%
+   \renewcommand{\SurveyIssue}{#1}%
+@@ -85,6 +92,15 @@
+   \renewcommand{\SurveyEditionDescriptor}{#1}%
+ }
+ 
++\newcommand{\surveyrepository}[1]{\renewcommand{\SurveyRepository}{#1}}
++\newcommand{\surveybuildvalue}[1]{\renewcommand{\SurveyBuildValue}{#1}}
++\newcommand{\surveycoverlabels}[3]{%
++  \renewcommand{\SurveyCutoffLabel}{#1}%
++  \renewcommand{\SurveyRepositoryLabel}{#2}%
++  \renewcommand{\SurveyBuildLabel}{#3}%
++}
++\newcommand{\surveystrapline}[1]{\renewcommand{\SurveyStrapline}{#1}}
++
+ \pagestyle{fancy}
+ \fancyhf{}
+ \fancyhead[L]{\small\color{SurveyMuted}\SurveyTitle}
+@@ -114,12 +130,12 @@
+   }%
+   \vfill
+   \noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{0.23\linewidth}X@{}}
+-    Editorial cutoff & \SurveyCutoff \\
+-    Repository & \SurveyRepository \\
+-    Build & LuaLaTeX / jlreq / LuaTeX-ja \\
++    \SurveyCutoffLabel & \SurveyCutoff \\
++    \SurveyRepositoryLabel & \SurveyRepository \\
++    \SurveyBuildLabel & \SurveyBuildValue \\
+   \end{tabularx}
+   \vspace{8mm}
+-  {\small\color{SurveyMuted}一次情報・論文・OSS・X上の技術反応を分離し、検証可能なEvidence chainとして編成する\SurveyEditionDescriptor。\par}
++  {\small\color{SurveyMuted}\SurveyStrapline\SurveyEditionDescriptor。\par}
+   \vspace*{10mm}
+ }
+ 
+@@ -166,6 +182,7 @@
+   breakable,
+   colback=white,
+   colframe=SurveyRule,
++  coltitle=SurveyInk,
+   boxrule=0.6pt,
+   arc=1mm,
+   title={#1},

@@ -1,0 +1,335 @@
+{
+  "child_sha256": "1722771338231e8867768eaa59441bdfc12277bd1a866f3e161120a00638ba20",
+  "child_stdout_json": {
+    "call_order": [
+      "_state_context",
+      "_dm022_require_ready",
+      "_validate_gate_pending",
+      "_current_pending_gate",
+      "_load_review_index",
+      "_next_revision",
+      "_authority",
+      "_reviewed_artifacts",
+      "_require_expected_branch_head",
+      "_review_commit"
+    ],
+    "checks": {
+      "authority": {
+        "path": "sources/2026-W34/production-state.json",
+        "sha256": "ed7782721e812730531ad2f08fb0acf9401ea7abb22a27035bf8f396d360205c"
+      },
+      "current_pending_gate": "PUBLICATION_PREVIEW",
+      "dm022_require_ready": "PASS",
+      "load_review_index": {
+        "path": "sources/2026-W34/gates/review-index.json",
+        "reviews": [
+          {
+            "decision": "APPROVED",
+            "gate": "ARCHITECTURE_REVIEW",
+            "record_path": "sources/2026-W34/gates/reviews/architecture-r1.json",
+            "record_sha256": "d2c3e5e1fd23dcd5a809effa7e9928bccdf981861b1205548f74172eb744d326",
+            "revision": 1
+          }
+        ],
+        "sha256": "c33cd6a2ef0a604dba35b8db22e7839851c0400fcef03b6bc10e2b9bd16f6486"
+      },
+      "next_revision": 1,
+      "require_expected_branch_head": {
+        "expected_branch_head": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+        "result": "PASS",
+        "work_branch": "weekly/2026-W34-v2-work"
+      },
+      "review_commit": {
+        "commit_sha": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+        "expected_commit_sha": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+        "matches_expected": true,
+        "reviewed_artifact_count": 2,
+        "reviewed_state": {
+          "path": "sources/2026-W34/production-state.json",
+          "sha256": "ed7782721e812730531ad2f08fb0acf9401ea7abb22a27035bf8f396d360205c"
+        }
+      },
+      "reviewed_artifacts": [
+        {
+          "name": "publication-candidate",
+          "path": "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+          "sha256": "24dd3b1a87141be987472e7b06c193216d8c2dfd9abde1fb6e1ed60f6010da2c"
+        },
+        {
+          "name": "publication-pdf",
+          "path": "surveys/weekly/2026-W34/main.pdf",
+          "sha256": "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b"
+        }
+      ],
+      "state_context": {
+        "human_gate_provenance_publication_preview": null,
+        "human_gates": {
+          "architecture_review": "approved",
+          "publication_preview": "pending"
+        },
+        "issue_id": "2026-W34",
+        "lifecycle_state": "RELEASE_CANDIDATE",
+        "next_action": "PUBLICATION_PREVIEW",
+        "profile_path": "sources/2026-W34/production-profile.json",
+        "profile_sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1",
+        "source_root": "sources/2026-W34",
+        "state_path": "sources/2026-W34/production-state.json",
+        "state_sha256": "ed7782721e812730531ad2f08fb0acf9401ea7abb22a27035bf8f396d360205c",
+        "terminal_reason": "HUMAN_GATE_REACHED",
+        "work_branch": "weekly/2026-W34-v2-work"
+      },
+      "validate_gate_pending": {
+        "gate": "PUBLICATION_PREVIEW",
+        "result": "PASS"
+      }
+    },
+    "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+    "elapsed_sec": 175.81204935999995,
+    "env_policy": {
+      "forbidden_present": [],
+      "required": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_ASKPASS": "/bin/false",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "GIT_SSH_COMMAND": "/bin/false",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUSERBASE": "/home/eariver/.local",
+        "TZ": "UTC"
+      }
+    },
+    "module_path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work/scripts/survey_human_gate_v2.py",
+    "module_sha256": "101792ad8070607e3f735ddf6e0f6d60f0b3c77afeaab85347cc87e5bee246b6",
+    "pending_status": {
+      "human_gate_provenance": {
+        "architecture_review": {
+          "path": "sources/2026-W34/gates/architecture-approval.json",
+          "sha256": "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065"
+        },
+        "publication_preview": null
+      },
+      "human_gates": {
+        "architecture_review": "approved",
+        "publication_preview": "pending"
+      },
+      "lifecycle_state": "RELEASE_CANDIDATE",
+      "next_action": "PUBLICATION_PREVIEW",
+      "publication_preview_approval_absent_lexists": true,
+      "publication_preview_r1_review_record_absent_lexists": true,
+      "terminal_reason": "HUMAN_GATE_REACHED"
+    },
+    "repo_root": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+    "route": "2026-W34",
+    "schema": "rephase-1-preview-pending-readonly-child-v1",
+    "signatures": {
+      "_authority": "(repo_root: 'Path', path: 'Path') -> 'dict[str, str]'",
+      "_current_pending_gate": "(cfg: 'dict[str, Any]', state: 'dict[str, Any]', *, requested_gate: 'str | None' = None) -> 'str'",
+      "_dm022_require_ready": "(repo_root: 'Path', state_path: 'Path') -> 'None'",
+      "_load_review_index": "(repo_root: 'Path', cfg: 'dict[str, Any]', source_root: 'Path', issue_id: 'str') -> 'dict[str, Any]'",
+      "_next_revision": "(index: 'dict[str, Any]', gate: 'str', expected_revision: 'int | None') -> 'int'",
+      "_require_expected_branch_head": "(repo_root: 'Path', work_branch: 'str', expected_branch_head: 'str') -> 'None'",
+      "_review_commit": "(repo_root: 'Path', override: 'str | None', work_branch: 'str', reviewed_state: 'dict[str, str]', reviewed_artifacts: 'list[dict[str, str]]') -> 'str'",
+      "_reviewed_artifacts": "(repo_root: 'Path', cfg: 'dict[str, Any]', state: 'dict[str, Any]', profile: 'dict[str, Any]', gate: 'str', *, require_current_candidate_validity: 'bool' = True) -> 'list[dict[str, str]]'",
+      "_state_context": "(repo_root: 'Path', cfg: 'dict[str, Any]', state_path: 'Path') -> 'tuple[dict[str, Any], dict[str, Any], Path]'",
+      "_validate_gate_pending": "(state: 'dict[str, Any]', gate: 'str') -> 'None'"
+    },
+    "state_unchanged_after_predicates": true,
+    "status": "PASS"
+  },
+  "child_supervision": {
+    "argv": [
+      "python3",
+      "-B",
+      "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-preview-retention-20261228/pending/pending_child.py",
+      "--repo-root",
+      "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+      "--route",
+      "2026-W34",
+      "--expected-commit-sha",
+      "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b"
+    ],
+    "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+    "ended_utc": "2026-12-27T20:32:55Z",
+    "env": {
+      "GIT_ALLOW_PROTOCOL": "file",
+      "GIT_ASKPASS": "/bin/false",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_SSH_COMMAND": "/bin/false",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "/tmp/opencode/preview-pending-20261227T203200Z/iso-home",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUSERBASE": "/home/eariver/.local",
+      "TMPDIR": "/tmp/opencode/preview-pending-20261227T203200Z/iso-tmp",
+      "TZ": "UTC",
+      "XDG_CACHE_HOME": "/tmp/opencode/preview-pending-20261227T203200Z/iso-cache",
+      "XDG_CONFIG_HOME": "/tmp/opencode/preview-pending-20261227T203200Z/iso-xdg"
+    },
+    "events": [
+      {
+        "event": "starting",
+        "mono": 128582.803274012,
+        "utc": "2026-12-27T20:29:58Z"
+      },
+      {
+        "event": "spawned",
+        "mono": 128582.803943348,
+        "pgid": 997505,
+        "pid": 997505,
+        "utc": "2026-12-27T20:29:58Z"
+      },
+      {
+        "event": "leader_exit_observed",
+        "mono": 128759.217053253,
+        "si_code": 1,
+        "si_pid": 997505,
+        "si_status": 0,
+        "utc": "2026-12-27T20:32:55Z"
+      },
+      {
+        "event": "leader_reaped",
+        "mono": 128759.225547032,
+        "returncode": 0,
+        "utc": "2026-12-27T20:32:55Z",
+        "wait_status": 0
+      },
+      {
+        "event": "group_observed_gone_after_reap",
+        "mono": 128759.233732961,
+        "utc": "2026-12-27T20:32:55Z"
+      }
+    ],
+    "exception": null,
+    "exit_status": 0,
+    "group_cleanup_failed": false,
+    "group_gone_after_reap": true,
+    "kill_disappeared": false,
+    "kill_sent": false,
+    "leader_exit_info": {
+      "si_code": 1,
+      "si_pid": 997505,
+      "si_status": 0
+    },
+    "leader_exit_observed": true,
+    "leader_reaped": true,
+    "pgid": 997505,
+    "pid": 997505,
+    "returncode": 0,
+    "started_utc": "2026-12-27T20:29:58Z",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 6232,
+    "stdout_sha256": "32d217f651474ac23406b4d58de788b25ab7156018dbee1606ad5ca0af709b7f",
+    "term_disappeared": false,
+    "term_grace_sec": 5,
+    "term_sent": false,
+    "timed_out": false,
+    "timeout_sec": 1200
+  },
+  "copy_worktree_git_index_unchanged": true,
+  "data": {
+    "bytes": 5445,
+    "path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-preview-retention-20261228/pending/run-pending-preview-02/W34-DATA.json",
+    "sha256": "d1e266b86e9bc567fdb73bd0dbbac5c921b5d1fb1502a2631d0be486667e97cb"
+  },
+  "elapsed_sec": 175.81204935999995,
+  "issue_id": "2026-W34",
+  "marker": {
+    "bytes": 2791,
+    "path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-preview-retention-20261228/pending/run-pending-preview-02/raw-marker-W34-pending-preview.json",
+    "sha256": "5afc4d5d957a621c09676553be124650d679fa83b87bbdf3c10182940383a826"
+  },
+  "operation": "run-pending-preview-02",
+  "pending_status": {
+    "human_gates": {
+      "architecture_review": "approved",
+      "publication_preview": "pending"
+    },
+    "lifecycle_state": "RELEASE_CANDIDATE",
+    "publication_preview_approval_absent_lexists": true,
+    "publication_preview_r1_review_record_absent_lexists": true,
+    "terminal_reason": "HUMAN_GATE_REACHED"
+  },
+  "pending_surface_unchanged": true,
+  "plan_sha256": "9053c59c12161ed85544a7096afb72a2ca5ddfbd754f80a1eb3a21de5e33d674",
+  "post_state_hashes": {
+    "git": {
+      "bytes": 87584048,
+      "content_digest": "39d3dd02e5338517fbc79c3ad4853a5ff855ffc3595b318bc7ea0348b328990a",
+      "dirs": 279,
+      "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+      "files": 4053,
+      "inventory_sha256": "78d1965096dbdbffd0fde0b42b9e8531665fc8ec1aec887407cd55e692d48322",
+      "nodes_meta_digest": "ef76f9e0b9671343aeeaf188a4d9aeb08af0ace3e48b9d5a97e740aea1521e35"
+    },
+    "index_sha256": "74a94a0209d06de6fe399a8bf6c1242f6b60a0c082057b248faa422e4d47be4e",
+    "worktree": {
+      "bytes": 353280593,
+      "content_digest": "81d30fb71ef599ab054ec281ce679293b96afde0f3d97147a1552662d428bde0",
+      "dirs": 283,
+      "dirs_digest": "28bc5bd205295e2fe0671d3de8bf522d36e015dfbdff94ec08915a12f7f6ac35",
+      "files": 12412,
+      "inventory_sha256": "3c9a086dfd195ef074d21c05ed143b23d52c6a8e5f41018c2cf3714e3b447131",
+      "nodes_meta_digest": "0e2ad2c0395914423bf6b7632b1d919a39abf3a6a1d03b76004052b95a1c2957"
+    }
+  },
+  "pre_state_hashes": {
+    "git": {
+      "bytes": 87584048,
+      "content_digest": "39d3dd02e5338517fbc79c3ad4853a5ff855ffc3595b318bc7ea0348b328990a",
+      "dirs": 279,
+      "dirs_digest": "79eedc342b380c9aaf55a4f9b5f13ee9d596cc0ed9553b2e52f9d517cbca8933",
+      "files": 4053,
+      "inventory_sha256": "78d1965096dbdbffd0fde0b42b9e8531665fc8ec1aec887407cd55e692d48322",
+      "nodes_meta_digest": "ef76f9e0b9671343aeeaf188a4d9aeb08af0ace3e48b9d5a97e740aea1521e35"
+    },
+    "index_sha256": "74a94a0209d06de6fe399a8bf6c1242f6b60a0c082057b248faa422e4d47be4e",
+    "worktree": {
+      "bytes": 353280593,
+      "content_digest": "81d30fb71ef599ab054ec281ce679293b96afde0f3d97147a1552662d428bde0",
+      "dirs": 283,
+      "dirs_digest": "28bc5bd205295e2fe0671d3de8bf522d36e015dfbdff94ec08915a12f7f6ac35",
+      "files": 12412,
+      "inventory_sha256": "3c9a086dfd195ef074d21c05ed143b23d52c6a8e5f41018c2cf3714e3b447131",
+      "nodes_meta_digest": "0e2ad2c0395914423bf6b7632b1d919a39abf3a6a1d03b76004052b95a1c2957"
+    }
+  },
+  "real": {
+    "bytes": 4899,
+    "path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-preview-retention-20261228/pending/run-pending-preview-02/W34-REAL.json",
+    "sha256": "66934fb0fd1783301b5d3fd139bd70aa27aa0e77fc1ae49e5df3fff3a304f368"
+  },
+  "route": "2026-W34",
+  "schema": "rephase-1-preview-pending-post-v1",
+  "status": "POST_PASS",
+  "stderr": {
+    "bytes": 0,
+    "path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-preview-retention-20261228/pending/run-pending-preview-02/W34-pending.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 6232,
+    "path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-preview-retention-20261228/pending/run-pending-preview-02/W34-pending.stdout.log",
+    "sha256": "32d217f651474ac23406b4d58de788b25ab7156018dbee1606ad5ca0af709b7f"
+  },
+  "step_key": "W34_PENDING_PREVIEW",
+  "supervision": {
+    "bytes": 2967,
+    "path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-preview-retention-20261228/pending/run-pending-preview-02/W34-pending-supervision.json",
+    "sha256": "97823159b347eb4a347983a77cc39c94eefda27ef90d75d0965cf3248d054094"
+  },
+  "supervisor_sha256": "0cb0a59dccb6c101ab2005e902bd73a5ee0db6ee20bf3ec87e63eb5291ad5048",
+  "utc": "2026-12-27T20:32:57Z"
+}

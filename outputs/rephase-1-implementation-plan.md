@@ -1,5 +1,7 @@
 # Re:Phase next-session implementation plan
 
+**CURRENT 2026-12-28 — [Preview r1](publication-preview-a7ed649f/README.md) awaiting Human decision.** See [exact retained identity and stop](../notes/rephase-1-preview-retention-20261228/astra-closeout-resolution.md). No decision inferred from permission to retain. Earlier entries historical.
+
 **CURRENT 2026-12-27 / Human Commit Point.** Both editions `RELEASE_CANDIDATE`. Follow [closeout §4](../notes/rephase-1-publication-candidate-20261227/astra-closeout-resolution.md) to prepare durable isolated review of the [exact candidates](publication-candidate-20261227/README.md); Human Preview pending. Earlier entries historical.
 
 **CURRENT 2026-12-27 — Human Commit Point.** Both editions reached `VALIDATED_DRAFT`. Follow [closeout §4](../notes/rephase-1-reader-validation-20261226/astra-closeout-resolution.md): verify the terminal inventory and assemble Candidates from the [exact validated drafts](validated-draft-20261227/README.md). Human Preview pending. Earlier entries historical.

@@ -1,0 +1,142 @@
+{
+  "call_order": [
+    "_state_context",
+    "_dm022_require_ready",
+    "_validate_gate_pending",
+    "_current_pending_gate",
+    "_load_review_index",
+    "_next_revision",
+    "_authority",
+    "_reviewed_artifacts",
+    "_require_expected_branch_head",
+    "_review_commit"
+  ],
+  "checks": {
+    "authority": {
+      "path": "sources/SP-efficient-llm-2026/production-state.json",
+      "sha256": "8bde1d6a3e7b92a6ca150f988142d28996e1201d20324bf8d83a46e6c544c439"
+    },
+    "current_pending_gate": "PUBLICATION_PREVIEW",
+    "dm022_require_ready": "PASS",
+    "load_review_index": {
+      "path": "sources/SP-efficient-llm-2026/gates/review-index.json",
+      "reviews": [
+        {
+          "decision": "APPROVED",
+          "gate": "ARCHITECTURE_REVIEW",
+          "record_path": "sources/SP-efficient-llm-2026/gates/reviews/architecture-r1.json",
+          "record_sha256": "fc842409cc96bf15a473584d82db751bbdbc4a44aa26ea3193783e37951bb035",
+          "revision": 1
+        }
+      ],
+      "sha256": "03d06ca184cd944f75bea1f4bb90ba7f944ea9881512d767bf06dec7e6867938"
+    },
+    "next_revision": 1,
+    "require_expected_branch_head": {
+      "expected_branch_head": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+      "result": "PASS",
+      "work_branch": "special/efficient-llm-2026-work"
+    },
+    "review_commit": {
+      "commit_sha": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+      "expected_commit_sha": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+      "matches_expected": true,
+      "reviewed_artifact_count": 2,
+      "reviewed_state": {
+        "path": "sources/SP-efficient-llm-2026/production-state.json",
+        "sha256": "8bde1d6a3e7b92a6ca150f988142d28996e1201d20324bf8d83a46e6c544c439"
+      }
+    },
+    "reviewed_artifacts": [
+      {
+        "name": "publication-candidate",
+        "path": "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json",
+        "sha256": "040d75a3271d26484d084e1378c8158056b6c28d7736bc9d540547685408c495"
+      },
+      {
+        "name": "publication-pdf",
+        "path": "surveys/special/efficient-llm-2026/main.pdf",
+        "sha256": "347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93"
+      }
+    ],
+    "state_context": {
+      "human_gate_provenance_publication_preview": null,
+      "human_gates": {
+        "architecture_review": "approved",
+        "publication_preview": "pending"
+      },
+      "issue_id": "SP-efficient-llm-2026",
+      "lifecycle_state": "RELEASE_CANDIDATE",
+      "next_action": "PUBLICATION_PREVIEW",
+      "profile_path": "sources/SP-efficient-llm-2026/production-profile.json",
+      "profile_sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45",
+      "source_root": "sources/SP-efficient-llm-2026",
+      "state_path": "sources/SP-efficient-llm-2026/production-state.json",
+      "state_sha256": "8bde1d6a3e7b92a6ca150f988142d28996e1201d20324bf8d83a46e6c544c439",
+      "terminal_reason": "HUMAN_GATE_REACHED",
+      "work_branch": "special/efficient-llm-2026-work"
+    },
+    "validate_gate_pending": {
+      "gate": "PUBLICATION_PREVIEW",
+      "result": "PASS"
+    }
+  },
+  "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+  "elapsed_sec": 32.38499623500684,
+  "env_policy": {
+    "forbidden_present": [],
+    "required": {
+      "GIT_ALLOW_PROTOCOL": "file",
+      "GIT_ASKPASS": "/bin/false",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_SSH_COMMAND": "/bin/false",
+      "GIT_TERMINAL_PROMPT": "0",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUSERBASE": "/home/eariver/.local",
+      "TZ": "UTC"
+    }
+  },
+  "module_path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work/scripts/survey_human_gate_v2.py",
+  "module_sha256": "101792ad8070607e3f735ddf6e0f6d60f0b3c77afeaab85347cc87e5bee246b6",
+  "pending_status": {
+    "human_gate_provenance": {
+      "architecture_review": {
+        "path": "sources/SP-efficient-llm-2026/gates/architecture-approval.json",
+        "sha256": "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54"
+      },
+      "publication_preview": null
+    },
+    "human_gates": {
+      "architecture_review": "approved",
+      "publication_preview": "pending"
+    },
+    "lifecycle_state": "RELEASE_CANDIDATE",
+    "next_action": "PUBLICATION_PREVIEW",
+    "publication_preview_approval_absent_lexists": true,
+    "publication_preview_r1_review_record_absent_lexists": true,
+    "terminal_reason": "HUMAN_GATE_REACHED"
+  },
+  "repo_root": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+  "route": "SP-efficient-llm-2026",
+  "schema": "rephase-1-preview-pending-readonly-child-v1",
+  "signatures": {
+    "_authority": "(repo_root: 'Path', path: 'Path') -> 'dict[str, str]'",
+    "_current_pending_gate": "(cfg: 'dict[str, Any]', state: 'dict[str, Any]', *, requested_gate: 'str | None' = None) -> 'str'",
+    "_dm022_require_ready": "(repo_root: 'Path', state_path: 'Path') -> 'None'",
+    "_load_review_index": "(repo_root: 'Path', cfg: 'dict[str, Any]', source_root: 'Path', issue_id: 'str') -> 'dict[str, Any]'",
+    "_next_revision": "(index: 'dict[str, Any]', gate: 'str', expected_revision: 'int | None') -> 'int'",
+    "_require_expected_branch_head": "(repo_root: 'Path', work_branch: 'str', expected_branch_head: 'str') -> 'None'",
+    "_review_commit": "(repo_root: 'Path', override: 'str | None', work_branch: 'str', reviewed_state: 'dict[str, str]', reviewed_artifacts: 'list[dict[str, str]]') -> 'str'",
+    "_reviewed_artifacts": "(repo_root: 'Path', cfg: 'dict[str, Any]', state: 'dict[str, Any]', profile: 'dict[str, Any]', gate: 'str', *, require_current_candidate_validity: 'bool' = True) -> 'list[dict[str, str]]'",
+    "_state_context": "(repo_root: 'Path', cfg: 'dict[str, Any]', state_path: 'Path') -> 'tuple[dict[str, Any], dict[str, Any], Path]'",
+    "_validate_gate_pending": "(state: 'dict[str, Any]', gate: 'str') -> 'None'"
+  },
+  "state_unchanged_after_predicates": true,
+  "status": "PASS"
+}

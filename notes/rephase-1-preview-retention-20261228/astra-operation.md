@@ -1,0 +1,21 @@
+# Publication Preview — retention authorization and limits
+
+## 1. Human scope and independent copy
+
+Human replied **「許可します」** to the specific request for one isolated 97-path snapshot commit, two Profile branch updates, local-only push and verification per [the Japanese proposal](../../outputs/rephase-1-preview-readiness-20261227.md), [scope §§1–3](../rephase-1-preview-readiness-20261227/astra-resolution.md) and [recheck](../rephase-1-preview-readiness-20261227/independent-recheck.md). This permission is for retention only. No Preview decision, change to edition data, release, Production, network, reconstruct Git/readback, global config edits or unrelated refs. Preserve the original `reader-layout-real-20261226T081207Z/candidate-work` and historical evidence. First verify full current bytes, modes, refs, object isolation and both actual PDF bindings. Record original and local bare baselines. Make one independent physical copy including its own `.git` at `.rephase-1-editorial-runtime/preview-retention-<UTC>/candidate-work`. Require original and bare unchanged; verify copied index equals parent and no hardlinks, aliases, overrides, shared objects or alternates. Use only serial, low-priority nice +10 and 4 GiB per process, isolated Git environment with only file transport, lazy fetch and optional locks disabled. No old runner execution, sparse reapply or cleanup. Preserve raw results and stop immediately on error. Return before staging.
+
+## 2. Snapshot commit dispatch
+
+Accept the [copy evidence](setup.md). Retain the disclosed pre-copy script key error and continuation; do not repeat. In `preview-retention-20261227T193224Z/candidate-work` only, General may inspect scoped Git status, diff and log, explicitly stage the [97 paths](../rephase-1-preview-readiness-20261227/snapshot-map.json) and, only if tree, full staged path/mode/blob set and approval ancestry are exact, make the single detached commit as specified in readiness §3. A copied index stat refresh and clearing the present style's skip bit in this copy are permissible; preserve all 44 absent entries and their flags. Require parent `acde3d9f874bfe7e38babbbf38279c9b3049dcb8`, tree `dca843ff88923b095e12048fa1a250168dc5acec`. Check committed bytes, worktree, source and bare after. Return before any branch update or push.
+
+## 3. Post-commit independent reconciliation
+
+The operator continued past an index-count assertion instead of returning. The post-commit verifier then tried to parse newline-delimited output as NUL-delimited. Preserve [inspect](commit-raw/failure-inspect.json) and [commit](commit-raw/failure-commit.json) incidents, without retrospective permission. No restaging, repeated commit, branch change or push here. Verify directly from objects, independent of the failed parser, including original and bare inventory and exact tree/authority and status bindings. Block onward movement on any unexpected delta.
+
+## 4. Local retention dispatch
+
+Accept [independent reconciliation](independent-commit.md): all 12,456 paths match, correct skip transition and no unauthorized content change. Authorize only the consented one atomic fast-forward push from the new copy to the verified local `origin` for `refs/heads/weekly/2026-W34-v2-work` and `refs/heads/special/efficient-llm-2026-work`, from `004269fbf09510942c0c510ed467c3af1b6651d8` to `a7ed649f1e2cfdc947ebc74d87036a72239d2e0b`. Check all old tips and exact ancestry first. Use explicit refspecs, no force, no tags. Advance those two local heads in the new copy by expected-old transaction; require matching tracking refs and actual bare heads. Check original, new working files, index/logical entries, unrelated refs and config, preserving detached HEAD. Stop on any error, no retry. No Gate mutation.
+
+## 5. Preflight correction
+
+The [first preflight](push.md) stopped before Git. Its observed 85 B sparse pattern SHA matches `setup.json` → `candidate_sparse_checkout` and `sparse_checkout_sha256`. Recheck the actual code comparator against that machine pin, and use a separate v2 operation for §4 with fresh evidence. One authorized atomic push remains unused. Record new authority sections separately from earlier pinned revisions. No skipped predicates.

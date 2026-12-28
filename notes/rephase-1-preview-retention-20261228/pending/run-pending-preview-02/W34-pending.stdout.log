@@ -1,0 +1,142 @@
+{
+  "call_order": [
+    "_state_context",
+    "_dm022_require_ready",
+    "_validate_gate_pending",
+    "_current_pending_gate",
+    "_load_review_index",
+    "_next_revision",
+    "_authority",
+    "_reviewed_artifacts",
+    "_require_expected_branch_head",
+    "_review_commit"
+  ],
+  "checks": {
+    "authority": {
+      "path": "sources/2026-W34/production-state.json",
+      "sha256": "ed7782721e812730531ad2f08fb0acf9401ea7abb22a27035bf8f396d360205c"
+    },
+    "current_pending_gate": "PUBLICATION_PREVIEW",
+    "dm022_require_ready": "PASS",
+    "load_review_index": {
+      "path": "sources/2026-W34/gates/review-index.json",
+      "reviews": [
+        {
+          "decision": "APPROVED",
+          "gate": "ARCHITECTURE_REVIEW",
+          "record_path": "sources/2026-W34/gates/reviews/architecture-r1.json",
+          "record_sha256": "d2c3e5e1fd23dcd5a809effa7e9928bccdf981861b1205548f74172eb744d326",
+          "revision": 1
+        }
+      ],
+      "sha256": "c33cd6a2ef0a604dba35b8db22e7839851c0400fcef03b6bc10e2b9bd16f6486"
+    },
+    "next_revision": 1,
+    "require_expected_branch_head": {
+      "expected_branch_head": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+      "result": "PASS",
+      "work_branch": "weekly/2026-W34-v2-work"
+    },
+    "review_commit": {
+      "commit_sha": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+      "expected_commit_sha": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+      "matches_expected": true,
+      "reviewed_artifact_count": 2,
+      "reviewed_state": {
+        "path": "sources/2026-W34/production-state.json",
+        "sha256": "ed7782721e812730531ad2f08fb0acf9401ea7abb22a27035bf8f396d360205c"
+      }
+    },
+    "reviewed_artifacts": [
+      {
+        "name": "publication-candidate",
+        "path": "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+        "sha256": "24dd3b1a87141be987472e7b06c193216d8c2dfd9abde1fb6e1ed60f6010da2c"
+      },
+      {
+        "name": "publication-pdf",
+        "path": "surveys/weekly/2026-W34/main.pdf",
+        "sha256": "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b"
+      }
+    ],
+    "state_context": {
+      "human_gate_provenance_publication_preview": null,
+      "human_gates": {
+        "architecture_review": "approved",
+        "publication_preview": "pending"
+      },
+      "issue_id": "2026-W34",
+      "lifecycle_state": "RELEASE_CANDIDATE",
+      "next_action": "PUBLICATION_PREVIEW",
+      "profile_path": "sources/2026-W34/production-profile.json",
+      "profile_sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1",
+      "source_root": "sources/2026-W34",
+      "state_path": "sources/2026-W34/production-state.json",
+      "state_sha256": "ed7782721e812730531ad2f08fb0acf9401ea7abb22a27035bf8f396d360205c",
+      "terminal_reason": "HUMAN_GATE_REACHED",
+      "work_branch": "weekly/2026-W34-v2-work"
+    },
+    "validate_gate_pending": {
+      "gate": "PUBLICATION_PREVIEW",
+      "result": "PASS"
+    }
+  },
+  "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+  "elapsed_sec": 175.81204935999995,
+  "env_policy": {
+    "forbidden_present": [],
+    "required": {
+      "GIT_ALLOW_PROTOCOL": "file",
+      "GIT_ASKPASS": "/bin/false",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_SSH_COMMAND": "/bin/false",
+      "GIT_TERMINAL_PROMPT": "0",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUSERBASE": "/home/eariver/.local",
+      "TZ": "UTC"
+    }
+  },
+  "module_path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work/scripts/survey_human_gate_v2.py",
+  "module_sha256": "101792ad8070607e3f735ddf6e0f6d60f0b3c77afeaab85347cc87e5bee246b6",
+  "pending_status": {
+    "human_gate_provenance": {
+      "architecture_review": {
+        "path": "sources/2026-W34/gates/architecture-approval.json",
+        "sha256": "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065"
+      },
+      "publication_preview": null
+    },
+    "human_gates": {
+      "architecture_review": "approved",
+      "publication_preview": "pending"
+    },
+    "lifecycle_state": "RELEASE_CANDIDATE",
+    "next_action": "PUBLICATION_PREVIEW",
+    "publication_preview_approval_absent_lexists": true,
+    "publication_preview_r1_review_record_absent_lexists": true,
+    "terminal_reason": "HUMAN_GATE_REACHED"
+  },
+  "repo_root": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+  "route": "2026-W34",
+  "schema": "rephase-1-preview-pending-readonly-child-v1",
+  "signatures": {
+    "_authority": "(repo_root: 'Path', path: 'Path') -> 'dict[str, str]'",
+    "_current_pending_gate": "(cfg: 'dict[str, Any]', state: 'dict[str, Any]', *, requested_gate: 'str | None' = None) -> 'str'",
+    "_dm022_require_ready": "(repo_root: 'Path', state_path: 'Path') -> 'None'",
+    "_load_review_index": "(repo_root: 'Path', cfg: 'dict[str, Any]', source_root: 'Path', issue_id: 'str') -> 'dict[str, Any]'",
+    "_next_revision": "(index: 'dict[str, Any]', gate: 'str', expected_revision: 'int | None') -> 'int'",
+    "_require_expected_branch_head": "(repo_root: 'Path', work_branch: 'str', expected_branch_head: 'str') -> 'None'",
+    "_review_commit": "(repo_root: 'Path', override: 'str | None', work_branch: 'str', reviewed_state: 'dict[str, str]', reviewed_artifacts: 'list[dict[str, str]]') -> 'str'",
+    "_reviewed_artifacts": "(repo_root: 'Path', cfg: 'dict[str, Any]', state: 'dict[str, Any]', profile: 'dict[str, Any]', gate: 'str', *, require_current_candidate_validity: 'bool' = True) -> 'list[dict[str, str]]'",
+    "_state_context": "(repo_root: 'Path', cfg: 'dict[str, Any]', state_path: 'Path') -> 'tuple[dict[str, Any], dict[str, Any], Path]'",
+    "_validate_gate_pending": "(state: 'dict[str, Any]', gate: 'str') -> 'None'"
+  },
+  "state_unchanged_after_predicates": true,
+  "status": "PASS"
+}

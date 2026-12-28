@@ -1,0 +1,7 @@
+{
+  "error": "name-status tokens odd 1",
+  "error_type": "OpError",
+  "observed_utc": "2026-12-27T19:42:43Z",
+  "phase": "commit",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/opencode/preview-retention-commit-20261227T193224Z/run_commit.py\", line 1299, in main\n    phase_commit()\n    ~~~~~~~~~~~~^^\n  File \"/tmp/opencode/preview-retention-commit-20261227T193224Z/run_commit.py\", line 1087, in phase_commit\n    dt_ns = parse_name_status_z(cmd_results[\"diff-tree-name-status\"][0])\n  File \"/tmp/opencode/preview-retention-commit-20261227T193224Z/run_commit.py\", line 552, in parse_name_status_z\n    require(len(toks) % 2 == 0, f\"name-status tokens odd {len(toks)}\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/opencode/preview-retention-commit-20261227T193224Z/run_commit.py\", line 34, in require\n    raise OpError(msg)\nOpError: name-status tokens odd 1\n"
+}
