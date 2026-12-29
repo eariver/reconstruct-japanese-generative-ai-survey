@@ -1,0 +1,97 @@
+{
+  "schema": "rephase-1-approval-retention-commit-v1",
+  "generated_utc": "2026-12-28T12:31:00Z",
+  "status": "FAILED_STAGING_SPARSE_REFUSAL_NO_COMMIT",
+  "verdict": "BLOCKED_BEFORE_COMMIT_NO_RETRY",
+  "commit_created": false,
+  "commit_sha": null,
+  "reviewed_commit_unchanged": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+  "expected_successor_tree_oid": "541b1df45c0049b836d2df16d8ad788a3dea1718",
+  "pre_git_verification": {
+    "status": "PASS",
+    "checks_total": 37,
+    "checks_passed": 37,
+    "checks_failed": 0,
+    "readiness_sha256": "4d12d7e0353613df1130b9bcfe3a69a35cf38a377b0e3fed59eea2c71824f09f",
+    "terminal_machine_sha256": "71b75b4a773439f00b6eaaf5202a056c6e4cce6bc8764699d053227515602e6e"
+  },
+  "scoped_git_environment": {
+    "cwd": ".rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+    "git_args": "--git-dir=<candidate-work>/.git --work-tree=<candidate-work>",
+    "git_bin": "/usr/bin/git",
+    "scrubbed_inherited_git_vars": true,
+    "env": {
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_ALLOW_PROTOCOL": "file",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null"
+    },
+    "nice": 10,
+    "rlimit_as_bytes": [4294967296, 4294967296],
+    "python": "python3 -B stdlib"
+  },
+  "pre_commit_inspection": {
+    "status_exit": 0,
+    "status_summary": ["## HEAD (no branch)", "4 modified", "7 untracked"],
+    "diff_exit": 0,
+    "diff_scope": "only the 4 expected modified JSON files",
+    "log_exit": 0,
+    "log_head": "a7ed649 Retain W34 and efficient LLM publication review candidates",
+    "log_tail": "ae0dd1e Artifact-only profile-data epoch: live W34 2a8c + SP aff05 on cc1c; source773 same, no State/CP/R/raw/source"
+  },
+  "failure": {
+    "stage": "literal git add -- 11 paths",
+    "command_name": "add_literal_11_paths",
+    "argv": [
+      "/usr/bin/git",
+      "--git-dir=/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work/.git",
+      "--work-tree=/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+      "add",
+      "--",
+      "review-data-retained/human-decisions/publication-preview-approval-20261228.md",
+      "sources/2026-W34/gates/publication-preview-approval.json",
+      "sources/2026-W34/gates/review-index.json",
+      "sources/2026-W34/gates/reviews/approvals/publication-r1.json",
+      "sources/2026-W34/gates/reviews/publication-r1.json",
+      "sources/2026-W34/production-state.json",
+      "sources/SP-efficient-llm-2026/gates/publication-preview-approval.json",
+      "sources/SP-efficient-llm-2026/gates/review-index.json",
+      "sources/SP-efficient-llm-2026/gates/reviews/approvals/publication-r1.json",
+      "sources/SP-efficient-llm-2026/gates/reviews/publication-r1.json",
+      "sources/SP-efficient-llm-2026/production-state.json"
+    ],
+    "exit": 1,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "cb1f37aa622f74394f0b1a1192331363ad47d213e3432a9548987d3fa56252b6",
+    "error_class": "sparse-checkout refusal: paths matched exist outside sparse-checkout definition and were not updated in index",
+    "retry_attempted": false,
+    "commit_attempted": false,
+    "branches_or_push_attempted": false
+  },
+  "post_failure_state": {
+    "source": "commit-raw/post-failure-verification.json",
+    "index_unchanged": true,
+    "index": {"bytes": 2673186, "sha256": "74a94a0209d06de6fe399a8bf6c1242f6b60a0c082057b248faa422e4d47be4e", "version": 3, "entries": 12456},
+    "head_unchanged": true,
+    "heads": {"copy": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b", "bare": "ref: refs/heads/retained-source/deaa"},
+    "refs_unchanged": true,
+    "copy_git_inventory_unchanged": true,
+    "worktree_inventory_unchanged": true,
+    "bare_inventory_unchanged": true,
+    "locks_absent": true
+  },
+  "raw_evidence": [
+    "commit-raw/pre-git-verification.json",
+    "commit-raw/commands.json",
+    "commit-raw/post-failure-verification.json"
+  ],
+  "blockers": [
+    "Literal git add -- 11 paths was refused with exit 1 by core.sparseCheckout=true/cone definition; no index update and no commit. Explicit Human/Astra decision is required before any alternative staging method; no retry/config edit/sparse reapply/cleanup was performed."
+  ],
+  "caps_and_limits": [
+    "No reconstruct Git command, workspace Git DB readback, network, production, runner replay or subagent.",
+    "Only isolated candidate-work and local bare inspected; limited/shallow history remains.",
+    "No approval repeat, Freeze or Release; branch updates and push remain unexecuted and require separate disposition."
+  ]
+}

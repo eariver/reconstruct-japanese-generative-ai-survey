@@ -1,0 +1,742 @@
+{
+  "schema": "rephase-1-freeze-weekly-02-data-preflight-v1",
+  "generated_utc": "2026-12-28T20:28:09Z",
+  "status": "DATA_PREFLIGHT_PASS",
+  "verdict": "FREEZE_WEEKLY_02_PREFLIGHT_PASS",
+  "operation_id": "isolated-weekly-freeze-02",
+  "plan": {
+    "path": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/notes/rephase-1-freeze-20261229/weekly-02/plan.json",
+    "bytes": 35931,
+    "sha256": "c5629c95d7ead27e3c3da9cfec5e6cef4f76f7e44ada06d3fd43c68941f21d24"
+  },
+  "method": {
+    "python": "stdlib only",
+    "serial": true,
+    "nice": 10,
+    "rlimit_as_bytes": 4294967296,
+    "project_imports": 0,
+    "git_commands": 0,
+    "network": false,
+    "subagents": 0,
+    "operational_writes": 0,
+    "operator_writes": "preparation files only"
+  },
+  "checks": {
+    "total": 512,
+    "passed": 512,
+    "failed": 0,
+    "groups": {
+      "authority_pins": {
+        "passed": 12,
+        "failed": 0
+      },
+      "expectations": {
+        "passed": 22,
+        "failed": 0
+      },
+      "index": {
+        "passed": 2,
+        "failed": 0
+      },
+      "inventory:bare": {
+        "passed": 8,
+        "failed": 0
+      },
+      "inventory:bare_objects": {
+        "passed": 3,
+        "failed": 0
+      },
+      "inventory:candidate_git": {
+        "passed": 8,
+        "failed": 0
+      },
+      "inventory:candidate_worktree": {
+        "passed": 8,
+        "failed": 0
+      },
+      "inventory:copy_objects": {
+        "passed": 3,
+        "failed": 0
+      },
+      "isolation": {
+        "passed": 12,
+        "failed": 0
+      },
+      "module_pins": {
+        "passed": 43,
+        "failed": 0
+      },
+      "objects": {
+        "passed": 12,
+        "failed": 0
+      },
+      "paths": {
+        "passed": 6,
+        "failed": 0
+      },
+      "predictions": {
+        "passed": 2,
+        "failed": 0
+      },
+      "refs": {
+        "passed": 13,
+        "failed": 0
+      },
+      "route:W34:absent": {
+        "passed": 16,
+        "failed": 0
+      },
+      "route:W34:approval": {
+        "passed": 17,
+        "failed": 0
+      },
+      "route:W34:authority": {
+        "passed": 6,
+        "failed": 0
+      },
+      "route:W34:candidate": {
+        "passed": 52,
+        "failed": 0
+      },
+      "route:W34:contract": {
+        "passed": 2,
+        "failed": 0
+      },
+      "route:W34:guard": {
+        "passed": 1,
+        "failed": 0
+      },
+      "route:W34:parents": {
+        "passed": 23,
+        "failed": 0
+      },
+      "route:W34:pending_prearr": {
+        "passed": 1,
+        "failed": 0
+      },
+      "route:W34:prearch": {
+        "passed": 14,
+        "failed": 0
+      },
+      "route:W34:prior": {
+        "passed": 7,
+        "failed": 0
+      },
+      "route:W34:profile": {
+        "passed": 8,
+        "failed": 0
+      },
+      "route:W34:review": {
+        "passed": 15,
+        "failed": 0
+      },
+      "route:W34:state": {
+        "passed": 25,
+        "failed": 0
+      },
+      "scripts": {
+        "passed": 3,
+        "failed": 0
+      },
+      "signatures": {
+        "passed": 1,
+        "failed": 0
+      },
+      "source:adapter": {
+        "passed": 3,
+        "failed": 0
+      },
+      "source:agent": {
+        "passed": 31,
+        "failed": 0
+      },
+      "source:config": {
+        "passed": 10,
+        "failed": 0
+      },
+      "source:low": {
+        "passed": 3,
+        "failed": 0
+      },
+      "source:profiled": {
+        "passed": 9,
+        "failed": 0
+      },
+      "source:publication": {
+        "passed": 30,
+        "failed": 0
+      },
+      "source:schema": {
+        "passed": 1,
+        "failed": 0
+      },
+      "source:stage": {
+        "passed": 27,
+        "failed": 0
+      },
+      "sp_baseline": {
+        "passed": 23,
+        "failed": 0
+      },
+      "sp_evidence": {
+        "passed": 18,
+        "failed": 0
+      },
+      "sp_negative": {
+        "passed": 1,
+        "failed": 0
+      },
+      "sp_postcheck": {
+        "passed": 1,
+        "failed": 0
+      },
+      "sp_reconstruct": {
+        "passed": 10,
+        "failed": 0
+      }
+    }
+  },
+  "scripts": {
+    "data_preflight": {
+      "bytes": 138885,
+      "sha256": "dd4fb6ef5cad427f81fd4816bac0ba155419f8330b4d0e467e21b985aa632bf0",
+      "compiled": true
+    },
+    "adapter": {
+      "bytes": 17371,
+      "sha256": "57be64d2cee94c954a0bd9507a81aa0ada7311ce808568a12c622afefb2cdae4",
+      "compiled": true
+    },
+    "supervisor": {
+      "bytes": 47682,
+      "sha256": "1a0cf03517d0423e7295b9b2583d70b9b0d987d82d9bc6e3574f9d8c139c7e57",
+      "compiled": true
+    }
+  },
+  "helper": {
+    "source_rel": "notes/rephase-1-reader-layout-20261226/source-operation/code/source_supervisor.py",
+    "source_bytes": 53467,
+    "source_sha256": "3ec11f40b9cfeea8ff11c459ae4e083226c44a1e454e3b6a62dcabbdcdc86b17",
+    "v5_block_pins": {
+      "PrepError": "13e0635335c13d5dfc99245883c2e6146da90c920d7eccc07432dac4bf379f96",
+      "utc": "998daeed48de9ebad96104713ab9a26b62528115d94e6a9726216631473736a7",
+      "s256_file": "1ad5b51d93ca3b6e97275d987a958104a2408ddb87fe18724d5f694f968bbdd0",
+      "write_json_x": "ba63268b80eb5f5bbb9f2b8163c9fc21e2c3341dfe508e650162161398fb220d",
+      "write_json_replace": "ded3c6c66943e1ed851dc283d90272ece1f88e9c99200994bb67588dbc69bcb5",
+      "_proc_live_members": "e8ef4b35c79a5f4cbb199d836366a577c6e3fce921b75a03e704132feb53dcab",
+      "_proc_group_members": "5e2119c23a28a45b93e4b8d29d97ddf169443efa1d54c838d5d77c6618ef54e3",
+      "_observe_group_after_reap": "45d3937e9f8816b45d89fe872d625ed024d99ac11b3213a2fb1dfdabc34ff797",
+      "_observe_leader": "ccf46cce644598df0b5649253a91594d4143cf99f9b722c7b36a809d8594b27f",
+      "run_supervised": "d016c4bff4328da3a3cf06c3656d672ed573b08d1be089fa2c80bcd476bd083e"
+    },
+    "v5_blocks_verified": true,
+    "old_runner_functions_absent": true,
+    "run_supervised_signature": "(argv, cwd, env, stdout_path, stderr_path, supervision_path, timeout_sec, grace_sec)"
+  },
+  "static_source_facts": {
+    "build_freeze": {
+      "params": [
+        "repo_root",
+        "candidate_path",
+        "approval_path",
+        "frozen_at",
+        "freeze_path",
+        "release_manifest_path"
+      ],
+      "readiness_calls": 2,
+      "calls": [
+        "_build_freeze_payload",
+        "_build_manifest_payload",
+        "_dm022_require_ready",
+        "_install_freeze_pair",
+        "_preflight_freeze_pair",
+        "_prepare_freeze_inputs",
+        "get",
+        "isinstance",
+        "load_json",
+        "profile_release_identity",
+        "validate_release_manifest"
+      ]
+    },
+    "adapter_umask_window": {
+      "adapter_rel": "notes/rephase-1-freeze-20261229/weekly-02/adapter.py",
+      "window_umask": "0o113",
+      "umask_calls": 2,
+      "guarded_build_in_try": true,
+      "restored_in_finally_to_prior_umask": true,
+      "parent_dir_existence_checked": true
+    },
+    "freeze_file_mode_prediction": {
+      "os_open_default_mode": "0o777",
+      "adapter_local_window_umask": "0o113",
+      "expected_mode": "0o664",
+      "supervisor_validation_advance_umask_stays": "0o002",
+      "restored_in_finally": true
+    },
+    "publication": {
+      "payload_keys_checked": true,
+      "install_flags_nomode": true
+    },
+    "profiled_freeze": {
+      "safe_state_profile_checked": true,
+      "selected_by_plan": "survey_publication_v2.build_freeze"
+    },
+    "stage_validation": {
+      "required_release_candidate": [
+        "freeze-record",
+        "release-manifest",
+        "visual-review-record"
+      ],
+      "prior_candidate_source": "publication_preview approval provenance",
+      "optimized_branch_condition": "lifecycle in (EVIDENCE_REVIEWED, SELECTION_COMPLETE) and PREARCH",
+      "selected_branch_for_release_candidate": "generic non-PREARCH branch",
+      "generic_report_write": "core.write_json(output_path, report)",
+      "generic_report_absence_check": "if output_path.exists(): raise; plus supervisor pre-launch worktree/index target absence",
+      "generic_report_mode_expected": "0o664",
+      "report_exclusive_creation": false,
+      "optimized_helper_mode_unused": "0o644",
+      "cli_defaults_utc": true
+    },
+    "agent_control": {
+      "review_input_fields": [
+        "check_id",
+        "kind",
+        "executor",
+        "evidence",
+        "result_path"
+      ],
+      "caller_status_forbidden": true,
+      "checkpoint_mode_default": "0o664",
+      "cli_defaults_utc_and_head": true
+    },
+    "config_stage_plan": {
+      "next_state": "FROZEN",
+      "checkpoints": [
+        "freeze"
+      ],
+      "configured_artifacts": [
+        "freeze-record",
+        "release-manifest"
+      ],
+      "schema_required_artifacts": [
+        "freeze-record",
+        "release-manifest",
+        "visual-review-record"
+      ],
+      "mismatch_documented": true,
+      "frozen_next_action": "stage:release",
+      "frozen_terminal_reason": null
+    },
+    "low_readiness": {
+      "guard": "acceptance-revision.guard.json",
+      "full_completion": true
+    }
+  },
+  "baseline_sp_post": {
+    "state_rel": "sources/SP-efficient-llm-2026/production-state.json",
+    "state_sha256": "cb31e7f43683a7384bc7462939b98c97b66a21843e00b359612cd305c2a00e1b",
+    "state_bytes": 6886,
+    "files_count": 5,
+    "guard_absent": true,
+    "absent_release_paths": 3
+  },
+  "sp_postcheck_tests": {
+    "status": "SP_POSTCHECK_IN_MEMORY_PASS",
+    "reference_preparation_v2_plan": {
+      "rel": "notes/rephase-1-freeze-20261229/preparation-v2/plan.json",
+      "bytes": 43930,
+      "sha256": "65e517ec6664c533bd072ca13e20f67b676eded29b3d8332584fbbcedb0bdf8d"
+    },
+    "sp_evidence": {
+      "pre_state_blob": {
+        "tree_path": "sources/SP-efficient-llm-2026/production-state.json",
+        "oid": "f752f47d18874bed32ae61dc79005f9ac8947f5c",
+        "bytes": 6523,
+        "sha256": "ebe5703863660e015972d28633ccb0756b2cc9b7451defa74ca6a4bbda8c8325"
+      },
+      "freeze_record_sha256": "6a46bbc3a2b4db53a461b5ce8328f045a02f51d0b319ba0ad4fd92e9343097db",
+      "freeze_record_bytes": 1071,
+      "manifest_sha256": "fe9342b1f1a7d7ee8860a380a70228f8f33a20d8e00ce4c850ed321e695cf336",
+      "manifest_bytes": 655,
+      "frozen_at": "2026-12-28T20:06:54Z",
+      "report_sha256": "fe4af6979b09cf0686fe1939fde217516fdb6267820c95499a3a27b73a58cb76",
+      "report_bytes": 1928,
+      "report_recorded_at": "2026-12-28T20:07:27Z",
+      "review_input_sha256": "a89f4b820ca98016aa2b401d9c15cbc26704a25e82ff14041588a664c89f8984",
+      "review_input_bytes": 1003,
+      "checkpoint_sha256": "0ef56917bfd768acc3b0f8bf9999fe7a6b3531be0f2b2baccfcd15ff640a5189",
+      "checkpoint_bytes": 3062,
+      "checkpoint_recorded_at": "2026-12-28T20:08:28Z",
+      "state_sha256": "cb31e7f43683a7384bc7462939b98c97b66a21843e00b359612cd305c2a00e1b",
+      "state_bytes": 6886,
+      "state_controls": {
+        "lifecycle_state": "FROZEN",
+        "next_action": "stage:release",
+        "terminal_reason": null,
+        "human_gates": {
+          "architecture_review": "approved",
+          "publication_preview": "approved"
+        },
+        "machine_checkpoints": {
+          "discovery": "passed",
+          "screening": "passed",
+          "evidence": "passed",
+          "materiality": "passed",
+          "completeness": "passed",
+          "selection": "passed",
+          "architecture": "passed",
+          "draft": "passed",
+          "validation": "passed",
+          "publication_preview": "passed",
+          "freeze": "passed",
+          "release": "pending"
+        },
+        "freeze_provenance": {
+          "path": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/RELEASE_CANDIDATE.json",
+          "sha256": "0ef56917bfd768acc3b0f8bf9999fe7a6b3531be0f2b2baccfcd15ff640a5189"
+        },
+        "release_provenance": null,
+        "history_rows": 10,
+        "history_last": {
+          "from": "RELEASE_CANDIDATE",
+          "to": "FROZEN",
+          "recorded_at": "2026-12-28T20:08:28Z",
+          "repository_commit_sha": "7b58f2810d91f38cc1006a619b40a091fa1d2e4b"
+        }
+      },
+      "cli_stdout_sha256": "e5be32b3a493c2b637199ee4c50b59db3d238010b80c8e93f4c22e1bd9b528d1",
+      "cli_stdout_bytes": 262,
+      "cli_stdout_object": {
+        "state": "sources/SP-efficient-llm-2026/production-state.json",
+        "checkpoint": "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/RELEASE_CANDIDATE.json",
+        "lifecycle_state": "FROZEN",
+        "next_action": "stage:release",
+        "terminal_reason": null
+      }
+    },
+    "tree_reconstruction": {
+      "baseline_files": 12419,
+      "baseline_dirs": 283,
+      "baseline_bytes": 353288596,
+      "baseline_files_digest": "356ec0416312ed8b1519d2400f1de31315ca8c3119b84c64227b0c8639d72643",
+      "baseline_content_digest": "5afa40da0f64347db1d8a06909797ad2ed0be82ffcd90b66cd169bbd2470d688",
+      "baseline_dirs_digest": "28bc5bd205295e2fe0671d3de8bf522d36e015dfbdff94ec08915a12f7f6ac35",
+      "matches_entry_baseline_pins": true,
+      "reconstructed_advance_equals_actual_post": true,
+      "step_deltas": {
+        "FREEZE": {
+          "new": [
+            "sources/SP-efficient-llm-2026/publication/v2/freeze-record-v2.json",
+            "sources/SP-efficient-llm-2026/publication/v2/release-manifest-v2.json"
+          ],
+          "modified": []
+        },
+        "STAGE_VALIDATION": {
+          "new": [
+            "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-freeze-SP.json"
+          ],
+          "modified": []
+        },
+        "ADVANCE": {
+          "new": [
+            "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/RELEASE_CANDIDATE.json",
+            "sources/SP-efficient-llm-2026/orchestration/v2/stage-reviews/freeze-advance-stage-SP.json"
+          ],
+          "modified": [
+            "sources/SP-efficient-llm-2026/production-state.json"
+          ]
+        }
+      },
+      "final_aggregate": {
+        "status": "PASS",
+        "new": [
+          "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/RELEASE_CANDIDATE.json",
+          "sources/SP-efficient-llm-2026/orchestration/v2/stage-reviews/freeze-advance-stage-SP.json",
+          "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-freeze-SP.json",
+          "sources/SP-efficient-llm-2026/publication/v2/freeze-record-v2.json",
+          "sources/SP-efficient-llm-2026/publication/v2/release-manifest-v2.json"
+        ],
+        "modified": [
+          "sources/SP-efficient-llm-2026/production-state.json"
+        ],
+        "deleted": []
+      }
+    },
+    "negative_controls": {
+      "extra_rejected": {
+        "name": "sp-negative:extra",
+        "rejected": true,
+        "error_type": "PreflightError",
+        "detail": "sp-negative:extra: exact file path set mismatch extra=['sources/SP-efficient-llm-2026/__unexpected_extra__.json'] missing=[]"
+      },
+      "missing_state_rejected": {
+        "name": "sp-negative:missing-state",
+        "rejected": true,
+        "error_type": "PreflightError",
+        "detail": "sp-negative:missing-state: exact file path set mismatch extra=[] missing=['sources/SP-efficient-llm-2026/production-state.json']"
+      },
+      "drift_rejected": {
+        "name": "sp-negative:drift",
+        "rejected": true,
+        "error_type": "PreflightError",
+        "detail": "sp-negative:drift: unchanged file exact: sources/SP-efficient-llm-2026/production-profile.json: {'bytes': 13748, 'sha256': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'mode': '"
+      },
+      "missing_cp_rejected": {
+        "name": "sp-negative:missing-cp",
+        "rejected": true,
+        "error_type": "PreflightError",
+        "detail": "sp-negative:missing-cp: exact file path set mismatch extra=[] missing=['sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/RELEASE_CANDIDATE.json']"
+      },
+      "state_content_drift_differs_from_prediction": true
+    },
+    "checks": {
+      "total": 49808,
+      "passed": 49808,
+      "failed": 0,
+      "groups": {
+        "SP freeze frozen_at window": {
+          "passed": 1,
+          "failed": 0
+        },
+        "checkpoint recorded_at": {
+          "passed": 1,
+          "failed": 0
+        },
+        "post:checkpoint": {
+          "passed": 5,
+          "failed": 0
+        },
+        "post:freeze": {
+          "passed": 11,
+          "failed": 0
+        },
+        "post:report": {
+          "passed": 15,
+          "failed": 0
+        },
+        "post:state": {
+          "passed": 19,
+          "failed": 0
+        },
+        "report recorded_at": {
+          "passed": 1,
+          "failed": 0
+        },
+        "sp-replay:ADVANCE": {
+          "passed": 12440,
+          "failed": 0
+        },
+        "sp-replay:FREEZE": {
+          "passed": 12433,
+          "failed": 0
+        },
+        "sp-replay:STAGE_VALIDATION": {
+          "passed": 12430,
+          "failed": 0
+        },
+        "sp-replay:final-aggregate": {
+          "passed": 12452,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "predictions": {
+    "W34": {
+      "release_identity": "weekly/2026-W34",
+      "profile_identity": {
+        "survey_root": "surveys/weekly/2026-W34",
+        "slug": "2026-W34",
+        "publication_profile": "WEEKLY_MAGAZINE",
+        "release_identity": "weekly/2026-W34"
+      },
+      "freeze_static_fields": {
+        "publication_candidate_path": "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+        "publication_candidate_sha256": "24dd3b1a87141be987472e7b06c193216d8c2dfd9abde1fb6e1ed60f6010da2c",
+        "publication_preview_approval_path": "sources/2026-W34/gates/publication-preview-approval.json",
+        "publication_preview_approval_sha256": "aa0040d4692484d51872b2f5ecd6a6fa7e8880031ee64f4889a17552b0fbaa05",
+        "visual_review_path": "sources/2026-W34/publication/v2/visual-review-v2.json",
+        "visual_review_sha256": "2e8d74307a4f01625cb392d880498eddee16c07899f8e2fbffb8b0e4aa862203",
+        "source_path": "surveys/weekly/2026-W34/main.tex",
+        "source_sha256": "72002cab58fab06760848728a64ebbcd959a3ad54f78f781b3913ce7adaf1d19",
+        "pdf_path": "surveys/weekly/2026-W34/main.pdf",
+        "pdf_sha256": "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b",
+        "page_count": 15
+      },
+      "manifest_static_fields": {
+        "issue_id": "2026-W34",
+        "release_identity": "weekly/2026-W34",
+        "status": "AUTHORIZED",
+        "freeze_record_path": "sources/2026-W34/publication/v2/freeze-record-v2.json",
+        "source_path": "surveys/weekly/2026-W34/main.tex",
+        "source_sha256": "72002cab58fab06760848728a64ebbcd959a3ad54f78f781b3913ce7adaf1d19",
+        "pdf_path": "surveys/weekly/2026-W34/main.pdf",
+        "pdf_sha256": "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b",
+        "page_count": 15
+      },
+      "report_static_fields": {
+        "issue_id": "2026-W34",
+        "from_state": "RELEASE_CANDIDATE",
+        "to_state": "FROZEN",
+        "production_state": {
+          "path": "sources/2026-W34/production-state.json",
+          "sha256": "74841395f23295795e7feed2da738ed2be4a1b699e7f221aa4df23283d83a9f7"
+        },
+        "production_profile": {
+          "path": "sources/2026-W34/production-profile.json",
+          "sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1"
+        },
+        "implementation_commit_sha": "7b58f2810d91f38cc1006a619b40a091fa1d2e4b",
+        "contract": {
+          "pipeline_contract_version": "2.0-rc1",
+          "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+          "quality_contract_version": "2.0-rc1",
+          "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+          "research_profile_version": "2.0-rc1",
+          "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+          "publication_profile_version": "2.0-rc1",
+          "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+        },
+        "artifacts": [
+          {
+            "name": "freeze-record",
+            "path": "sources/2026-W34/publication/v2/freeze-record-v2.json",
+            "sha256": "<actual-freeze-sha>"
+          },
+          {
+            "name": "release-manifest",
+            "path": "sources/2026-W34/publication/v2/release-manifest-v2.json",
+            "sha256": "<actual-manifest-sha>"
+          },
+          {
+            "name": "visual-review-record",
+            "path": "sources/2026-W34/publication/v2/visual-review-v2.json",
+            "sha256": "2e8d74307a4f01625cb392d880498eddee16c07899f8e2fbffb8b0e4aa862203"
+          }
+        ]
+      },
+      "post_state_controls": {
+        "lifecycle_state": "FROZEN",
+        "next_action": "stage:release",
+        "terminal_reason": null,
+        "machine_checkpoints.freeze": "passed",
+        "machine_checkpoints.release": "pending",
+        "history_rows": 10,
+        "history_last": {
+          "from": "RELEASE_CANDIDATE",
+          "to": "FROZEN",
+          "recorded_at": "<actual-checkpoint-recorded-at>",
+          "repository_commit_sha": "7b58f2810d91f38cc1006a619b40a091fa1d2e4b"
+        },
+        "checkpoint_provenance.freeze": {
+          "path": "sources/2026-W34/orchestration/v2/checkpoints/RELEASE_CANDIDATE.json",
+          "sha256": "<actual-checkpoint-sha>"
+        },
+        "human_gates": {
+          "architecture_review": "approved",
+          "publication_preview": "approved"
+        },
+        "release_provenance": null
+      },
+      "mutable_runtime_fields": [
+        "freeze-record.frozen_at",
+        "release-manifest.freeze_record_sha256",
+        "report.recorded_at",
+        "checkpoint.recorded_at",
+        "state.history[9].recorded_at",
+        "state.checkpoint_provenance.freeze.sha256"
+      ],
+      "allowed_new_modes": {
+        "freeze": {
+          "path": "sources/2026-W34/publication/v2/freeze-record-v2.json",
+          "mode": "0o664"
+        },
+        "manifest": {
+          "path": "sources/2026-W34/publication/v2/release-manifest-v2.json",
+          "mode": "0o664"
+        },
+        "report": {
+          "path": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-freeze-W34.json",
+          "mode": "0o664"
+        },
+        "review_input": {
+          "path": "sources/2026-W34/orchestration/v2/stage-reviews/freeze-advance-stage-W34.json",
+          "mode": "0o664"
+        },
+        "checkpoint": {
+          "path": "sources/2026-W34/orchestration/v2/checkpoints/RELEASE_CANDIDATE.json",
+          "mode": "0o664"
+        },
+        "state_modified": {
+          "path": "sources/2026-W34/production-state.json",
+          "mode": "0o664"
+        }
+      },
+      "write_branch_notes": {
+        "freeze_pair": "adapter-process-local umask 0o113 only around guarded build_freeze; restored in finally; writer os.open default 0o777 -> 0o664; parents pre-existing checked",
+        "report": "generic stage validate_stage core.write_json branch; supervisor checks absence before launch; CLI output_path.exists refusal; mode 0o664; not exclusive creation",
+        "review_input": "supervisor exclusive O_EXCL/O_NOFOLLOW 0o664 only after report PASS",
+        "checkpoint_state": "normal core.write_json under supervisor 0o002 -> 0o664; State existing 0o664 preserved"
+      }
+    }
+  },
+  "route_order": [
+    "W34"
+  ],
+  "planned_operations": [
+    {
+      "order": 1,
+      "operation_id": "isolated-weekly-freeze-02",
+      "short": "W34",
+      "route": "2026-W34",
+      "step": "FREEZE",
+      "kind": "ADAPTER_BUILD_FREEZE",
+      "timeout_sec": 1200,
+      "term_grace_sec": 5,
+      "allowed_new": {
+        "sources/2026-W34/publication/v2/freeze-record-v2.json": "0o664",
+        "sources/2026-W34/publication/v2/release-manifest-v2.json": "0o664"
+      },
+      "allowed_modified": {},
+      "review_input_created_after_report_pass": false
+    },
+    {
+      "order": 2,
+      "operation_id": "isolated-weekly-freeze-02",
+      "short": "W34",
+      "route": "2026-W34",
+      "step": "STAGE_VALIDATION",
+      "kind": "NORMAL_STAGE_VALIDATION_CLI",
+      "timeout_sec": 1200,
+      "term_grace_sec": 5,
+      "allowed_new": {
+        "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-freeze-W34.json": "0o664"
+      },
+      "allowed_modified": {},
+      "review_input_created_after_report_pass": false
+    },
+    {
+      "order": 3,
+      "operation_id": "isolated-weekly-freeze-02",
+      "short": "W34",
+      "route": "2026-W34",
+      "step": "ADVANCE",
+      "kind": "EXCLUSIVE_REVIEW_INPUT_THEN_NORMAL_ADVANCE_STAGE_CLI",
+      "timeout_sec": 1200,
+      "term_grace_sec": 5,
+      "allowed_new": {
+        "sources/2026-W34/orchestration/v2/stage-reviews/freeze-advance-stage-W34.json": "0o664",
+        "sources/2026-W34/orchestration/v2/checkpoints/RELEASE_CANDIDATE.json": "0o664"
+      },
+      "allowed_modified": {
+        "sources/2026-W34/production-state.json": "0o664"
+      },
+      "review_input_created_after_report_pass": true
+    }
+  ],
+  "no_execution_performed": true,
+  "markers_created": [],
+  "children_launched": [],
+  "project_imports": [],
+  "operational_writes": []
+}

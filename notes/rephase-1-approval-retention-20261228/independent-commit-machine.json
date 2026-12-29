@@ -1,0 +1,288 @@
+{
+  "schema": "rephase-1-approval-retention-independent-commit-v1",
+  "verdict": "INDEPENDENT_COMMIT_VERIFICATION_PASS",
+  "status": "PASS",
+  "blockers": [],
+  "issues": [
+    {
+      "kind": "procedural_continuation_without_return",
+      "severity": "non_blocking",
+      "summary": "v2 continued after staged and post-commit verifier errors without returning to Astra; preserved with no retrospective authorization"
+    },
+    {
+      "kind": "staged_verifier_false_negative",
+      "severity": "non_blocking",
+      "summary": "preserved staged checker compared full name-status lines after lexicographic sorting; actual standard output is exact 7A4M0D by path; corrected read-only check PASS 16/16"
+    },
+    {
+      "kind": "post_commit_verifier_false_negative",
+      "severity": "non_blocking",
+      "summary": "preserved post-commit checker showed commit object type as blob (variable shadowing) and failed time expectation; direct object parse confirms commit/346 B/cc25b024 and timestamp 2026-12-28T12:51:36Z matches file mtimes; corrected read-only check PASS 25/25"
+    },
+    {
+      "kind": "historical_display_pack_text",
+      "severity": "non_blocking",
+      "summary": "prior public display README/manifest still describe approval results as uncommitted; not edited; all 11 public snapshots match new commit blobs byte-exact"
+    }
+  ],
+  "scope": {
+    "active_copy": ".rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+    "bare": ".rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/review-origin.git",
+    "retention_packet": "notes/rephase-1-approval-retention-20261228",
+    "no_git_commands": true,
+    "git_subprocesses": 0,
+    "project_imports": 0,
+    "old_runners_executed": 0,
+    "network": false,
+    "subagents": 0,
+    "runtime_writes": 0,
+    "saved_paths": [
+      "notes/rephase-1-approval-retention-20261228/independent-commit.md",
+      "notes/rephase-1-approval-retention-20261228/independent-commit-machine.json"
+    ]
+  },
+  "method": {
+    "python": "python3 -B stdlib only; direct filesystem/index/loose+pack object/reference/reflog reads",
+    "serial": true,
+    "nice": 10,
+    "rlimit_as_bytes": [
+      4294967296,
+      4294967296
+    ],
+    "apply_patch_available": false,
+    "write_fallback": "write tool"
+  },
+  "inputs": {
+    "notes/rephase-1-approval-retention-20261228/readiness.json": {"bytes": 23268, "sha256": "4d12d7e0353613df1130b9bcfe3a69a35cf38a377b0e3fed59eea2c71824f09f"},
+    "notes/rephase-1-approval-retention-20261228/commit-raw/commands.json": {"bytes": 13746, "sha256": "c2470a0cb022a9a4e30a6d7e05d21fff93dc408777699b24071d147dabfdf6bd"},
+    "notes/rephase-1-preview-approval-20261228/independent-terminal-machine.json": {"bytes": 18724, "sha256": "71b75b4a773439f00b6eaaf5202a056c6e4cce6bc8764699d053227515602e6e"},
+    "notes/rephase-1-preview-approval-20261228/independent-terminal.md": {"bytes": 13463, "sha256": "a8f1d10f80291d0c62ebdc5ec1af55411a101c7dd855b58f6c27e6aeab1fc53e"},
+    "notes/rephase-1-preview-approval-20261228/human-decision.md": {"bytes": 1096, "sha256": "f24539d65a05572b20556b5de05ab741a6fc70be88a080092df3c91ad474ada6"},
+    "notes/rephase-1-preview-approval-20261228/astra-resolution.md": {"bytes": 1702, "sha256": "8a1f2e965257e86d2997418604cbc0870434da6c6d0a7f1b7fbe3ec2ab1779c8"},
+    "notes/rephase-1-preview-approval-20261228/astra-dispatch.md": {"bytes": 822, "sha256": "dd8fc400f5b614f6f17bb7720be265926f4399cbf80e85c562bf059bf1c7778b"},
+    "notes/rephase-1-preview-approval-20261228/execution/run-approval-r1/run-evidence.json": {"bytes": 16342, "sha256": "e3eb736f9d57825a0403e22ba3a73b227b1caa715bb14b5d9f04e20008486da7"},
+    "outputs/preview-approval-20261228/README.md": {"bytes": 9326, "sha256": "e8dc34b9a88889d934c2e47aa1f1439b39348a7e759a3de028d607b34330a789"},
+    "outputs/preview-approval-20261228/manifest.json": {"bytes": 19348, "sha256": "d08ffcdae6f143bd8dde7a40a83c12ae0a343370ff5b7679c33c7b51e9e76ca8"},
+    "outputs/publication-preview-a7ed649f/README.md": {"bytes": 4109, "sha256": "aae8bda0cdd1eee4c7fa7ac3fc5f129d4ae3b0fd11cd2c39f1f467e8f3c6a05c"},
+    "outputs/publication-preview-a7ed649f/manifest.json": {"bytes": 44612, "sha256": "2bf656a0f6940e657d831c40591a9abb23ac40ca6d087da0ef1995b2cad2d40d"}
+  },
+  "commit": {
+    "oid": "7b58f2810d91f38cc1006a619b40a091fa1d2e4b",
+    "type": "commit",
+    "content_bytes": 346,
+    "content_sha256": "cc25b024f5c49e66086833cb7ac9c28bb938d7da91d89135d93e0029c3cb062d",
+    "raw_with_header_bytes": 357,
+    "tree": "541b1df45c0049b836d2df16d8ad788a3dea1718",
+    "parents": ["a7ed649f1e2cfdc947ebc74d87036a72239d2e0b"],
+    "author": "OpenCode Preview Retention Operator <preview-retention@example.invalid> 1798462296 +0900",
+    "committer": "OpenCode Preview Retention Operator <preview-retention@example.invalid> 1798462296 +0900",
+    "timestamp": 1798462296,
+    "timestamp_utc": "2026-12-28T12:51:36Z",
+    "message": "Retain Weekly and Special publication preview approvals\n",
+    "head_detached": true,
+    "mtime_epoch_matches": ["HEAD", "COMMIT_EDITMSG", "logs/HEAD", "index"],
+    "parent_commit": {
+      "oid": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+      "tree": "dca843ff88923b095e12048fa1a250168dc5acec",
+      "parent": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+      "message": "Retain W34 and efficient LLM publication review candidates\n"
+    }
+  },
+  "delta": {
+    "added": 7,
+    "modified": 4,
+    "deleted": 0,
+    "parent_tree_leaves": 12456,
+    "new_tree_leaves": 12463,
+    "parent_unique_tree_objects": 271,
+    "new_unique_tree_objects": 271,
+    "tree_occurrences": 312,
+    "new_tree_oids": [
+      "1f76693236a63815d65c74bf8086cde8f6341c7e",
+      "541b1df45c0049b836d2df16d8ad788a3dea1718",
+      "8bb6fa01b07a5ed2532bac109493f8e6e765ef44",
+      "9b976ab8b6f5cfc3fff8473cbce85132c745579c",
+      "9d778b40b2f31e16dd5ed6ba1f9324d933ef2c1b",
+      "a3cf735bb8588c8e1de06676b64ee25eb840a7e6",
+      "a9da232f7480a7389c3166e3970fd578f82d360e",
+      "aa8c7276bf57ba66575ead2072ae67d39dd5fb6b",
+      "b52778796cc668e66150f47dc7f51486ddf90c65",
+      "baba9c56f805afed73928c476e45cecc7e8f3ad9",
+      "e12398e0001a5b64c02164db67d4b6423300a83b",
+      "f2a3372bf3954c21d35cb99d8de55b64ebda44a9"
+    ],
+    "new_blob_oids": [
+      "7af577a998b0bbf8bd8b7a648cc00d6f3ef4d20c",
+      "7caff33f4e3472202185d7542f48ed24613b8179",
+      "801acbf901de8c40c468f1a56f66a868b9363188",
+      "91b394d350f27df2d06bc54c53f3a861fd304ef2",
+      "b1ed08aef58d1a44d690ffcf04ba0f6c16f4770c",
+      "c36fdcc79c4ff437cc9d66ee7580a40d9780e679",
+      "deaaa2ffcfcba41d85555a66dd07aa2fedbe1907",
+      "ead5926dd03230724ace0e808f8d89a957a930ac",
+      "f752f47d18874bed32ae61dc79005f9ac8947f5c"
+    ],
+    "new_objects_total_copy": 22,
+    "new_objects_absent_bare": true,
+    "changed_paths": {
+      "review-data-retained/human-decisions/publication-preview-approval-20261228.md": {"change": "new", "bytes": 1096, "sha256": "f24539d65a05572b20556b5de05ab741a6fc70be88a080092df3c91ad474ada6"},
+      "sources/2026-W34/gates/publication-preview-approval.json": {"change": "new", "bytes": 734, "sha256": "aa0040d4692484d51872b2f5ecd6a6fa7e8880031ee64f4889a17552b0fbaa05"},
+      "sources/2026-W34/gates/review-index.json": {"change": "modified", "bytes": 644, "sha256": "f3158563256ce3564a5ec51a1ac8c67173bca6cbee73eea43b7b259050f4db3c"},
+      "sources/2026-W34/gates/reviews/approvals/publication-r1.json": {"change": "new", "bytes": 734, "sha256": "aa0040d4692484d51872b2f5ecd6a6fa7e8880031ee64f4889a17552b0fbaa05"},
+      "sources/2026-W34/gates/reviews/publication-r1.json": {"change": "new", "bytes": 1299, "sha256": "92655ee58f1b10fda36ca756f338ccbd735b7423b2bf53c402862d133c122e95"},
+      "sources/2026-W34/production-state.json": {"change": "modified", "bytes": 6328, "sha256": "74841395f23295795e7feed2da738ed2be4a1b699e7f221aa4df23283d83a9f7"},
+      "sources/SP-efficient-llm-2026/gates/publication-preview-approval.json": {"change": "new", "bytes": 784, "sha256": "29ccdea704f358aae4c53ec9294f8345094fa5d19827e6b44cd93948ba9f4edc"},
+      "sources/SP-efficient-llm-2026/gates/review-index.json": {"change": "modified", "bytes": 683, "sha256": "b18e4d4d53f5d054f16d6825dd1386b41af80a7e8be339a76e94401b10e7563a"},
+      "sources/SP-efficient-llm-2026/gates/reviews/approvals/publication-r1.json": {"change": "new", "bytes": 784, "sha256": "29ccdea704f358aae4c53ec9294f8345094fa5d19827e6b44cd93948ba9f4edc"},
+      "sources/SP-efficient-llm-2026/gates/reviews/publication-r1.json": {"change": "new", "bytes": 1375, "sha256": "2b2baf286b65915e94ef9da496b7fcada76860ea9f5382fb2d7065e423cbb56a"},
+      "sources/SP-efficient-llm-2026/production-state.json": {"change": "modified", "bytes": 6523, "sha256": "ebe5703863660e015972d28633ccb0756b2cc9b7451defa74ca6a4bbda8c8325"}
+    }
+  },
+  "index": {
+    "bytes": 2674098,
+    "sha256": "03630e0ba93178e9b0f7b19e1f928258b39dd126adc912d93db780085b6dc798",
+    "version": 3,
+    "entries": 12463,
+    "trailer_sha1_valid": true,
+    "extensions": [["TREE", 12698]],
+    "tree_extension_root_oid": "541b1df45c0049b836d2df16d8ad788a3dea1718",
+    "tree_extension_entry_count": 12463,
+    "stage_nonzero": 0,
+    "assume_valid": 0,
+    "extended": 44,
+    "skip_worktree": 44,
+    "intent_to_add": 0,
+    "modes": {"100644": 12462, "100755": 1},
+    "paths_sorted": true,
+    "equals_new_commit_tree": true,
+    "absent_entries": {
+      "count": 44,
+      "paths_sha256": "c6b6aa95b32ef627c87ab4235ac76400dd7d0ea09121d68b5492f5c3d214dfbc",
+      "all_absent": true,
+      "extended_skip_flags_preserved": true,
+      "match_parent_and_new_tree_oid_mode": true,
+      "none_in_changed_11": true
+    }
+  },
+  "worktree": {
+    "files": 12419,
+    "dirs": 283,
+    "bytes": 353288596,
+    "all_files_regular": true,
+    "all_symlinks_absent": true,
+    "all_nlink_1": true,
+    "all_present_files_match_index_tree_content": true,
+    "no_extra_or_missing_present_files": true,
+    "changed_11_mode": "0o664",
+    "changed_11_nlink": 1
+  },
+  "inventories": {
+    "copy_git": {"files": 4075, "dirs": 279, "bytes": 87596585},
+    "bare_git": {"files": 3670, "dirs": 268, "bytes": 101980385},
+    "copy_git_new_loose_objects": 22,
+    "recent_git_nonobject_changes": ["COMMIT_EDITMSG", "HEAD", "index", "logs/HEAD"],
+    "v1_created_objects": 0
+  },
+  "refs": {
+    "copy_head": "7b58f2810d91f38cc1006a619b40a091fa1d2e4b",
+    "copy": {
+      "refs/heads/codex/rephase-candidate-recovery": "b40de600e9ed1f80cb278213ccf17aa5f3cd9de3",
+      "refs/heads/special/efficient-llm-2026-work": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+      "refs/heads/weekly/2026-W34-v2-work": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+      "refs/remotes/origin/special/efficient-llm-2026-work": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+      "refs/remotes/origin/weekly/2026-W34-v2-work": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b"
+    },
+    "bare_head": "ref: refs/heads/retained-source/deaa",
+    "bare": {
+      "refs/heads/codex/rephase-candidate-recovery": "b40de600e9ed1f80cb278213ccf17aa5f3cd9de3",
+      "refs/heads/retained-source/deaa": "deaa75b0e10189334eb30583b5fcc3878ff3b701",
+      "refs/heads/special/efficient-llm-2026-work": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+      "refs/heads/weekly/2026-W34-v2-work": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b"
+    },
+    "no_packed_refs_copy_or_bare": true,
+    "no_locks_copy_or_bare": true,
+    "origin_url_matches_bare": true,
+    "base_config_sparse_hooks_unchanged": true
+  },
+  "bare_before_atomic_push": {
+    "new_commit_present": false,
+    "new_trees_present": [],
+    "new_blobs_present": [],
+    "parent_tree_complete_and_matches_copy": true,
+    "profile_tips_still_a7ed649f": true,
+    "inventory_unchanged": true
+  },
+  "approved_11_records": {
+    "memo": {"path": "review-data-retained/human-decisions/publication-preview-approval-20261228.md", "bytes": 1096, "sha256": "f24539d65a05572b20556b5de05ab741a6fc70be88a080092df3c91ad474ada6", "equals_human_decision": true, "quote_present": true},
+    "public_pack": {"snapshot_files": 11, "pack_files": 13, "all_snapshots_equal_commit_tree_and_worktree": true, "manifest_exports": 11},
+    "routes": {
+      "W34": {
+        "issue": "2026-W34",
+        "approval_id": "publication-preview:2026-W34:08022e60254158e09f4a",
+        "review_id": "review:2026-W34:publication:r1:cbeb81056d9d3044",
+        "reviewed_at": "2026-12-28T07:11:44Z",
+        "approval": {"path": "sources/2026-W34/gates/publication-preview-approval.json", "bytes": 734, "sha256": "aa0040d4692484d51872b2f5ecd6a6fa7e8880031ee64f4889a17552b0fbaa05"},
+        "snapshot": {"path": "sources/2026-W34/gates/reviews/approvals/publication-r1.json", "bytes": 734, "sha256": "aa0040d4692484d51872b2f5ecd6a6fa7e8880031ee64f4889a17552b0fbaa05", "equals_approval": true},
+        "record": {"path": "sources/2026-W34/gates/reviews/publication-r1.json", "bytes": 1299, "sha256": "92655ee58f1b10fda36ca756f338ccbd735b7423b2bf53c402862d133c122e95"},
+        "review_index": {"bytes": 644, "sha256": "f3158563256ce3564a5ec51a1ac8c67173bca6cbee73eea43b7b259050f4db3c", "rows_before": 1, "rows_after": 2, "architecture_row_preserved": true, "publication_row_appended_exact": true, "next_revision": 2},
+        "pre_state_parent_blob": {"bytes": 6031, "sha256": "ed7782721e812730531ad2f08fb0acf9401ea7abb22a27035bf8f396d360205c"},
+        "post_state_commit_blob": {"bytes": 6328, "sha256": "74841395f23295795e7feed2da738ed2be4a1b699e7f221aa4df23283d83a9f7"},
+        "candidate": {"path": "sources/2026-W34/publication/v2/publication-candidate-v2.json", "bytes": 1506, "sha256": "24dd3b1a87141be987472e7b06c193216d8c2dfd9abde1fb6e1ed60f6010da2c", "unchanged_parent_to_commit": true},
+        "pdf": {"path": "surveys/weekly/2026-W34/main.pdf", "bytes": 380581, "sha256": "ac61e78020e17fd9eca51a9f33bb1cac8cda043e123148a2edd42d6dad1c0c9b", "pages": 15, "page_objects": 15, "count_values_include": 15, "unchanged_parent_to_commit": true},
+        "architecture": {"approval_sha256": "55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065", "record_sha256": "d2c3e5e1fd23dcd5a809effa7e9928bccdf981861b1205548f74172eb744d326", "preserved_byte_exact": true, "reviewed_commit": "2454e54e82d438d1398c863bfd9dd6e7bccd134a"},
+        "changed_state_keys": ["checkpoint_provenance", "human_gate_provenance", "human_gates", "machine_checkpoints", "next_action", "terminal_reason"],
+        "gate_files": 7,
+        "freeze_release_guard_absent": true
+      },
+      "SP": {
+        "issue": "SP-efficient-llm-2026",
+        "approval_id": "publication-preview:SP-efficient-llm-2026:afd35e40cdf0afe3f881",
+        "review_id": "review:SP-efficient-llm-2026:publication:r1:5747f17111bb2128",
+        "reviewed_at": "2026-12-28T07:08:49Z",
+        "approval": {"path": "sources/SP-efficient-llm-2026/gates/publication-preview-approval.json", "bytes": 784, "sha256": "29ccdea704f358aae4c53ec9294f8345094fa5d19827e6b44cd93948ba9f4edc"},
+        "snapshot": {"path": "sources/SP-efficient-llm-2026/gates/reviews/approvals/publication-r1.json", "bytes": 784, "sha256": "29ccdea704f358aae4c53ec9294f8345094fa5d19827e6b44cd93948ba9f4edc", "equals_approval": true},
+        "record": {"path": "sources/SP-efficient-llm-2026/gates/reviews/publication-r1.json", "bytes": 1375, "sha256": "2b2baf286b65915e94ef9da496b7fcada76860ea9f5382fb2d7065e423cbb56a"},
+        "review_index": {"bytes": 683, "sha256": "b18e4d4d53f5d054f16d6825dd1386b41af80a7e8be339a76e94401b10e7563a", "rows_before": 1, "rows_after": 2, "architecture_row_preserved": true, "publication_row_appended_exact": true, "next_revision": 2},
+        "pre_state_parent_blob": {"bytes": 6200, "sha256": "8bde1d6a3e7b92a6ca150f988142d28996e1201d20324bf8d83a46e6c544c439"},
+        "post_state_commit_blob": {"bytes": 6523, "sha256": "ebe5703863660e015972d28633ccb0756b2cc9b7451defa74ca6a4bbda8c8325"},
+        "candidate": {"path": "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json", "bytes": 1596, "sha256": "040d75a3271d26484d084e1378c8158056b6c28d7736bc9d540547685408c495", "unchanged_parent_to_commit": true},
+        "pdf": {"path": "surveys/special/efficient-llm-2026/main.pdf", "bytes": 748333, "sha256": "347e0dd18f35b55ac88cee053c038390eff46ca37941ff07ebaad62349203a93", "pages": 65, "page_objects": 65, "count_values_include": 65, "unchanged_parent_to_commit": true},
+        "architecture": {"approval_sha256": "472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54", "record_sha256": "fc842409cc96bf15a473584d82db751bbdbc4a44aa26ea3193783e37951bb035", "preserved_byte_exact": true, "reviewed_commit": "2454e54e82d438d1398c863bfd9dd6e7bccd134a"},
+        "changed_state_keys": ["checkpoint_provenance", "human_gate_provenance", "human_gates", "machine_checkpoints", "next_action", "terminal_reason"],
+        "gate_files": 7,
+        "freeze_release_guard_absent": true
+      }
+    },
+    "post_state_controls": {
+      "lifecycle_state": "RELEASE_CANDIDATE",
+      "next_action": "stage:freeze",
+      "terminal_reason": null,
+      "human_gates": {"architecture_review": "approved", "publication_preview": "approved"},
+      "machine_checkpoints": {"publication_preview": "passed", "freeze": "pending", "release": "pending"},
+      "checkpoint_provenance_freeze": null,
+      "checkpoint_provenance_release": null
+    }
+  },
+  "checker_reconciliation": {
+    "staged_error_preserved": {"sha256": "dda22c8522dc80d4fa2eb026d888bbbb440540c7c08a6ed2d64dd8b1f487380e", "status": "FAIL", "failed": ["staged_name_status_exact_7A4M0D"], "resolution": "line-sort comparison false negative; actual raw output exact 7A4M0D"},
+    "staged_corrected": {"sha256": "35d1b842717d205faa02618ccf207da08539e10e7fba4a9acb8f30532c73d24c", "status": "PASS", "checks": 16},
+    "post_error_preserved": {"sha256": "78d10b6835b0767646e8469ccbd0750a2f040b7e0202f1706e0e321d6cb6c7f7", "status": "FAIL", "failed": ["commit_real_time_20261228"], "recorded_commit_object_type": "blob"},
+    "post_corrected": {"sha256": "07aa12aa372ed7472e6737171159b4284c0bfe16191443f11039c819ee30b7c6", "status": "PASS", "checks": 25},
+    "v2_commands": {"sha256": "a3cd917854721b6f90f3f212b57b1b5e8f0d41a10054a93a4cb354969c8c3d17", "count": 14, "all_exit_zero": true, "add_once": true, "commit_once": true},
+    "v1_preserved": {"status": "FAILED_STAGING_SPARSE_REFUSAL_NO_COMMIT", "commands_sha256": "c2470a0cb022a9a4e30a6d7e05d21fff93dc408777699b24071d147dabfdf6bd", "post_failure_sha256": "e92860af668bd7d53b5496144437f1c6599f8ee325a2267f9d273f6390d3b23a", "no_index_or_object_change": true},
+    "continuation_without_return_preserved": true,
+    "retrospective_authorization": false
+  },
+  "verification": {
+    "assertions": 245,
+    "passed": 245,
+    "failed": 0,
+    "reviewer_check_refinement": "one overbroad review-side freeze/release filename text predicate was narrowed to exact gate/guard paths; no workspace defect",
+    "raw_failures_reviewed": ["staged-verification-checker-error.json", "post-commit-verification-checker-error.json"]
+  },
+  "caveats": [
+    "Read-only documentary/byte/object verification; not a new semantic/visual PDF review or new Human consent.",
+    "History is partial/shallow at 774dd39a951c9ac3818e83dfffd4c7666efb0a20; no full-history fsck or off-host backup claim.",
+    "No branch update or push performed or authorized by this review; bare remains pre-push."
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "schema": "rephase-1-freeze-preparation-v1",
+  "generated_utc": "2026-12-28T19:37:07Z",
+  "status": "PREPARED_ONLY_NO_FREEZE_EXECUTED",
+  "verdict": "FREEZE_PREPARATION_COMPLETE_PENDING_INDEPENDENT_CONFIRMATION_AND_DISPATCH",
+  "no_execution_performed": true,
+  "operational_writes": [],
+  "markers_created": [],
+  "children_launched": [],
+  "project_imports": [],
+  "git_commands": 0,
+  "network": false,
+  "subagents": 0,
+  "files": {
+    "adapter.py": {
+      "rel": "notes/rephase-1-freeze-20261229/preparation/adapter.py",
+      "bytes": 16624,
+      "sha256": "0445e8e45410308f404818502947d4d394e54607b3ecef5f8443d8f196ca4153",
+      "mode": "0o664"
+    },
+    "supervisor.py": {
+      "rel": "notes/rephase-1-freeze-20261229/preparation/supervisor.py",
+      "bytes": 47221,
+      "sha256": "8b8c357524f0678086c5fa4bd3aa7d6ac72ea98226b895bf373df40d7b47d8a4",
+      "mode": "0o664"
+    },
+    "data_preflight.py": {
+      "rel": "notes/rephase-1-freeze-20261229/preparation/data_preflight.py",
+      "bytes": 113343,
+      "sha256": "a0e82c7e4df0f95f1ad847d30a7240401c0ae2ecfdb9db9845e5fc47ce6d5b08",
+      "mode": "0o664"
+    },
+    "plan.json": {
+      "rel": "notes/rephase-1-freeze-20261229/preparation/plan.json",
+      "bytes": 43410,
+      "sha256": "29caa7f416bbecb57d84ac3a28c2b49840684469d4c499407e2c119649342697",
+      "mode": "0o664"
+    },
+    "plan.md": {
+      "rel": "notes/rephase-1-freeze-20261229/preparation/plan.md",
+      "bytes": 8258,
+      "sha256": "f8ab0c8dbbe933d6e35a50100e5729fe1cc64236122ea4d08eb28ec32f92eee5",
+      "mode": "0o664"
+    },
+    "data-preflight.json": {
+      "rel": "notes/rephase-1-freeze-20261229/preparation/data-preflight.json",
+      "bytes": 23625,
+      "sha256": "696057cf6e2fc2c211523007d45e819f615d6fa72bbce95a53ed1692d76e0dbe",
+      "mode": "0o644"
+    }
+  },
+  "plan": {
+    "path": "notes/rephase-1-freeze-20261229/preparation/plan.json",
+    "bytes": 43410,
+    "sha256": "29caa7f416bbecb57d84ac3a28c2b49840684469d4c499407e2c119649342697"
+  },
+  "data_preflight": {
+    "path": "notes/rephase-1-freeze-20261229/preparation/data-preflight.json",
+    "bytes": 23625,
+    "sha256": "696057cf6e2fc2c211523007d45e819f615d6fa72bbce95a53ed1692d76e0dbe",
+    "verdict": "FREEZE_PREPARATION_DATA_PREFLIGHT_PASS",
+    "checks": {
+      "total": 567,
+      "passed": 567,
+      "failed": 0,
+      "groups": {
+        "authority_pins": {
+          "passed": 6,
+          "failed": 0
+        },
+        "index": {
+          "passed": 2,
+          "failed": 0
+        },
+        "inventory:bare": {
+          "passed": 8,
+          "failed": 0
+        },
+        "inventory:bare_objects": {
+          "passed": 3,
+          "failed": 0
+        },
+        "inventory:candidate_git": {
+          "passed": 8,
+          "failed": 0
+        },
+        "inventory:candidate_worktree": {
+          "passed": 8,
+          "failed": 0
+        },
+        "inventory:copy_objects": {
+          "passed": 3,
+          "failed": 0
+        },
+        "isolation": {
+          "passed": 12,
+          "failed": 0
+        },
+        "module_pins": {
+          "passed": 43,
+          "failed": 0
+        },
+        "objects": {
+          "passed": 12,
+          "failed": 0
+        },
+        "paths": {
+          "passed": 6,
+          "failed": 0
+        },
+        "predictions": {
+          "passed": 4,
+          "failed": 0
+        },
+        "refs": {
+          "passed": 13,
+          "failed": 0
+        },
+        "route:SP:absent": {
+          "passed": 16,
+          "failed": 0
+        },
+        "route:SP:approval": {
+          "passed": 17,
+          "failed": 0
+        },
+        "route:SP:authority": {
+          "passed": 6,
+          "failed": 0
+        },
+        "route:SP:candidate": {
+          "passed": 52,
+          "failed": 0
+        },
+        "route:SP:contract": {
+          "passed": 2,
+          "failed": 0
+        },
+        "route:SP:guard": {
+          "passed": 1,
+          "failed": 0
+        },
+        "route:SP:pending_prearr": {
+          "passed": 1,
+          "failed": 0
+        },
+        "route:SP:prearch": {
+          "passed": 14,
+          "failed": 0
+        },
+        "route:SP:prior": {
+          "passed": 7,
+          "failed": 0
+        },
+        "route:SP:profile": {
+          "passed": 8,
+          "failed": 0
+        },
+        "route:SP:review": {
+          "passed": 15,
+          "failed": 0
+        },
+        "route:SP:state": {
+          "passed": 25,
+          "failed": 0
+        },
+        "route:W34:absent": {
+          "passed": 16,
+          "failed": 0
+        },
+        "route:W34:approval": {
+          "passed": 17,
+          "failed": 0
+        },
+        "route:W34:authority": {
+          "passed": 6,
+          "failed": 0
+        },
+        "route:W34:candidate": {
+          "passed": 52,
+          "failed": 0
+        },
+        "route:W34:contract": {
+          "passed": 2,
+          "failed": 0
+        },
+        "route:W34:guard": {
+          "passed": 1,
+          "failed": 0
+        },
+        "route:W34:pending_prearr": {
+          "passed": 1,
+          "failed": 0
+        },
+        "route:W34:prearch": {
+          "passed": 14,
+          "failed": 0
+        },
+        "route:W34:prior": {
+          "passed": 7,
+          "failed": 0
+        },
+        "route:W34:profile": {
+          "passed": 8,
+          "failed": 0
+        },
+        "route:W34:review": {
+          "passed": 15,
+          "failed": 0
+        },
+        "route:W34:state": {
+          "passed": 25,
+          "failed": 0
+        },
+        "scripts": {
+          "passed": 3,
+          "failed": 0
+        },
+        "signatures": {
+          "passed": 1,
+          "failed": 0
+        },
+        "source:agent": {
+          "passed": 31,
+          "failed": 0
+        },
+        "source:config": {
+          "passed": 10,
+          "failed": 0
+        },
+        "source:low": {
+          "passed": 3,
+          "failed": 0
+        },
+        "source:profiled": {
+          "passed": 9,
+          "failed": 0
+        },
+        "source:publication": {
+          "passed": 30,
+          "failed": 0
+        },
+        "source:schema": {
+          "passed": 1,
+          "failed": 0
+        },
+        "source:stage": {
+          "passed": 23,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "prepared_operation": {
+    "order": [
+      "SP_FREEZE",
+      "SP_STAGE_VALIDATION",
+      "SP_ADVANCE",
+      "W34_FREEZE",
+      "W34_STAGE_VALIDATION",
+      "W34_ADVANCE"
+    ],
+    "freeze_function": "survey_publication_v2.build_freeze (guarded; entry+prepublish readiness)",
+    "state_profile_function": "survey_profiled_freeze_v2._safe_state_profile",
+    "stage_validation_cli": "python3 -B -m scripts.survey_stage_validation_v2 (3 artifacts incl visual-review-record; no --recorded-at)",
+    "advance_cli": "python3 -B -m scripts.survey_agent_control_v2 advance-stage (review input installed exclusively only after report PASS; no --recorded-at/--implementation-sha)",
+    "release_identity": {
+      "SP": "special/efficient-llm-2026",
+      "W34": "weekly/2026-W34"
+    },
+    "prior_candidate_resolution": "applicable approval provenance (VALIDATED_DRAFT checkpoint has checkpoints:[])",
+    "config_mismatch_documented": true,
+    "actual_utc_times": true,
+    "no_override_flags": true,
+    "stop_at": "FROZEN (no Release workflow)"
+  },
+  "constraints": {
+    "serial": true,
+    "nice_increment": 10,
+    "rlimit_as_bytes": 4294967296,
+    "term_grace_sec": 5,
+    "child_umask": "0o002",
+    "timeouts_sec": {
+      "SP": 1200,
+      "W34": 1200
+    },
+    "retry_allowed": false,
+    "cleanup_allowed": false,
+    "network_allowed": false,
+    "operator_git_commands_allowed": false,
+    "project_imports_in_supervisor": false
+  },
+  "expected_writes": {
+    "per_route": {
+      "SP": {
+        "new": {
+          "sources/SP-efficient-llm-2026/publication/v2/freeze-record-v2.json": "0o775",
+          "sources/SP-efficient-llm-2026/publication/v2/release-manifest-v2.json": "0o775",
+          "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-freeze-SP.json": "0o644",
+          "sources/SP-efficient-llm-2026/orchestration/v2/stage-reviews/freeze-advance-stage-SP.json": "0o664",
+          "sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/RELEASE_CANDIDATE.json": "0o664"
+        },
+        "modified": {
+          "sources/SP-efficient-llm-2026/production-state.json": "0o664"
+        }
+      },
+      "W34": {
+        "new": {
+          "sources/2026-W34/publication/v2/freeze-record-v2.json": "0o775",
+          "sources/2026-W34/publication/v2/release-manifest-v2.json": "0o775",
+          "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-freeze-W34.json": "0o644",
+          "sources/2026-W34/orchestration/v2/stage-reviews/freeze-advance-stage-W34.json": "0o664",
+          "sources/2026-W34/orchestration/v2/checkpoints/RELEASE_CANDIDATE.json": "0o664"
+        },
+        "modified": {
+          "sources/2026-W34/production-state.json": "0o664"
+        }
+      }
+    },
+    "total_new": 10,
+    "total_modified": 2,
+    "deletions": 0,
+    "dirs_changed": 0,
+    "copy_git_changed": false,
+    "bare_changed": false
+  },
+  "invocation_boundaries": {
+    "preparation_only": true,
+    "execution_run_dir_rel": "notes/rephase-1-freeze-20261229/execution/run-freeze-01",
+    "execution_run_dir_absent": true,
+    "scratch_path": "/tmp/opencode/freeze-20261228T193000Z",
+    "scratch_absent": true,
+    "supervisor_script": "notes/rephase-1-freeze-20261229/preparation/supervisor.py",
+    "supervisor_invocation_not_authorized_yet": "python3 -B notes/rephase-1-freeze-20261229/preparation/supervisor.py"
+  },
+  "independent_plan_confirmation_required": true,
+  "explicit_root_dispatch_required": true,
+  "unresolved": [
+    "No operational execution performed; independent plan confirmation and explicit root dispatch are required before running supervisor.py.",
+    "Freeze pair/report/checkpoint/State writes are non-atomic prefixes; no rollback, no retry; failures and partials preserved and return immediately.",
+    "Per-child deadline fixed at 1200s with 5s TERM/KILL grace; timing for these routes unmeasured (W34 prior approval heavier path measured 942.86s); timeout would preserve partials and stop.",
+    "Config stage_plan.RELEASE_CANDIDATE.artifacts lists only freeze-record/release-manifest while schema/stage validator require three artifacts; plan explicitly supplies visual-review-record to both CLIs.",
+    "Unguarded profiled Freeze CLI and legacy validate_freeze path are not used; guarded build_freeze readiness entry+prepublish is used under canonical no-pointer mode.",
+    "Freeze record/manifest are created with writer default mode 0o775 under umask 0o002; plan/data preflight pin that allowed mode."
+  ],
+  "no_release_workflow": true,
+  "no_commit_push_network_production": true
+}

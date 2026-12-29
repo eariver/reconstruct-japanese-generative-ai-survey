@@ -1,0 +1,107 @@
+[
+  {
+    "name": "pre_status_short_branch",
+    "argv": [
+      "/usr/bin/git",
+      "--git-dir=/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work/.git",
+      "--work-tree=/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+      "status",
+      "--short",
+      "--branch"
+    ],
+    "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+    "git_env": {
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_ALLOW_PROTOCOL": "file",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null"
+    },
+    "exit": 0,
+    "stdout_sha256": "ce28e4a1aed54d9f05e414d15d01da402375d1e53ba82664bcf2067f88e540ae",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "## HEAD (no branch)\n M sources/2026-W34/gates/review-index.json\n M sources/2026-W34/production-state.json\n M sources/SP-efficient-llm-2026/gates/review-index.json\n M sources/SP-efficient-llm-2026/production-state.json\n?? review-data-retained/human-decisions/publication-preview-approval-20261228.md\n?? sources/2026-W34/gates/publication-preview-approval.json\n?? sources/2026-W34/gates/reviews/approvals/publication-r1.json\n?? sources/2026-W34/gates/reviews/publication-r1.json\n?? sources/SP-efficient-llm-2026/gates/publication-preview-approval.json\n?? sources/SP-efficient-llm-2026/gates/reviews/approvals/publication-r1.json\n?? sources/SP-efficient-llm-2026/gates/reviews/publication-r1.json\n",
+    "stderr": ""
+  },
+  {
+    "name": "pre_diff_no_renames",
+    "argv": [
+      "/usr/bin/git",
+      "--git-dir=/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work/.git",
+      "--work-tree=/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+      "diff",
+      "--no-renames"
+    ],
+    "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+    "git_env": {
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_ALLOW_PROTOCOL": "file",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null"
+    },
+    "exit": 0,
+    "stdout_sha256": "2db5468011ed095db9aef9145ceaffb91a55030b9655b6b6153045cf7db38620",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "diff --git a/sources/2026-W34/gates/review-index.json b/sources/2026-W34/gates/review-index.json\nindex 345d2fe..deaaa2f 100644\n--- a/sources/2026-W34/gates/review-index.json\n+++ b/sources/2026-W34/gates/review-index.json\n@@ -10,6 +10,15 @@\n         \"path\": \"sources/2026-W34/gates/reviews/architecture-r1.json\",\n         \"sha256\": \"d2c3e5e1fd23dcd5a809effa7e9928bccdf981861b1205548f74172eb744d326\"\n       }\n+    },\n+    {\n+      \"gate\": \"PUBLICATION_PREVIEW\",\n+      \"revision\": 1,\n+      \"decision\": \"APPROVED\",\n+      \"record\": {\n+        \"path\": \"sources/2026-W34/gates/reviews/publication-r1.json\",\n+        \"sha256\": \"92655ee58f1b10fda36ca756f338ccbd735b7423b2bf53c402862d133c122e95\"\n+      }\n     }\n   ]\n }\ndiff --git a/sources/2026-W34/production-state.json b/sources/2026-W34/production-state.json\nindex 63bc3b0..ead5926 100644\n--- a/sources/2026-W34/production-state.json\n+++ b/sources/2026-W34/production-state.json\n@@ -24,18 +24,21 @@\n   },\n   \"human_gates\": {\n     \"architecture_review\": \"approved\",\n-    \"publication_preview\": \"pending\"\n+    \"publication_preview\": \"approved\"\n   },\n   \"human_gate_provenance\": {\n     \"architecture_review\": {\n       \"path\": \"sources/2026-W34/gates/architecture-approval.json\",\n       \"sha256\": \"55b39bc15cb7b92336eee5ddf8a07f6a968f46975d2ea2d68c31fb8bf36b7065\"\n     },\n-    \"publication_preview\": null\n+    \"publication_preview\": {\n+      \"path\": \"sources/2026-W34/gates/publication-preview-approval.json\",\n+      \"sha256\": \"aa0040d4692484d51872b2f5ecd6a6fa7e8880031ee64f4889a17552b0fbaa05\"\n+    }\n   },\n   \"target_gate\": \"ARCHITECTURE_REVIEW\",\n-  \"next_action\": \"PUBLICATION_PREVIEW\",\n-  \"terminal_reason\": \"HUMAN_GATE_REACHED\",\n+  \"next_action\": \"stage:freeze\",\n+  \"terminal_reason\": null,\n   \"exception_gate\": {\n     \"status\": \"inactive\",\n     \"reason\": null\n@@ -50,7 +53,7 @@\n     \"architecture\": \"passed\",\n     \"draft\": \"passed\",\n     \"validation\": \"passed\",\n-    \"publication_preview\": \"pending\",\n+    \"publication_preview\": \"passed\",\n     \"freeze\": \"pending\",\n     \"release\": \"pending\"\n   },\n@@ -91,7 +94,10 @@\n       \"path\": \"sources/2026-W34/orchestration/v2/checkpoints/DRAFT_COMPLETE.json\",\n       \"sha256\": \"8d0925ddea0e9953f0f4358a4236be76bbcc21d96e1043e0ecc9609b034dbfdc\"\n     },\n-    \"publication_preview\": null,\n+    \"publication_preview\": {\n+      \"path\": \"sources/2026-W34/gates/publication-preview-approval.json\",\n+      \"sha256\": \"aa0040d4692484d51872b2f5ecd6a6fa7e8880031ee64f4889a17552b0fbaa05\"\n+    },\n     \"freeze\": null,\n     \"release\": null\n   },\ndiff --git a/sources/SP-efficient-llm-2026/gates/review-index.json b/sources/SP-efficient-llm-2026/gates/review-index.json\nindex 5332eda..7af577a 100644\n--- a/sources/SP-efficient-llm-2026/gates/review-index.json\n+++ b/sources/SP-efficient-llm-2026/gates/review-index.json\n@@ -10,6 +10,15 @@\n         \"path\": \"sources/SP-efficient-llm-2026/gates/reviews/architecture-r1.json\",\n         \"sha256\": \"fc842409cc96bf15a473584d82db751bbdbc4a44aa26ea3193783e37951bb035\"\n       }\n+    },\n+    {\n+      \"gate\": \"PUBLICATION_PREVIEW\",\n+      \"revision\": 1,\n+      \"decision\": \"APPROVED\",\n+      \"record\": {\n+        \"path\": \"sources/SP-efficient-llm-2026/gates/reviews/publication-r1.json\",\n+        \"sha256\": \"2b2baf286b65915e94ef9da496b7fcada76860ea9f5382fb2d7065e423cbb56a\"\n+      }\n     }\n   ]\n }\ndiff --git a/sources/SP-efficient-llm-2026/production-state.json b/sources/SP-efficient-llm-2026/production-state.json\nindex e3b1f9e..f752f47 100644\n--- a/sources/SP-efficient-llm-2026/production-state.json\n+++ b/sources/SP-efficient-llm-2026/production-state.json\n@@ -24,18 +24,21 @@\n   },\n   \"human_gates\": {\n     \"architecture_review\": \"approved\",\n-    \"publication_preview\": \"pending\"\n+    \"publication_preview\": \"approved\"\n   },\n   \"human_gate_provenance\": {\n     \"architecture_review\": {\n       \"path\": \"sources/SP-efficient-llm-2026/gates/architecture-approval.json\",\n       \"sha256\": \"472d89baee47c290db61df39da74f829cdc0cc682f4547bfce1585e5e36c2c54\"\n     },\n-    \"publication_preview\": null\n+    \"publication_preview\": {\n+      \"path\": \"sources/SP-efficient-llm-2026/gates/publication-preview-approval.json\",\n+      \"sha256\": \"29ccdea704f358aae4c53ec9294f8345094fa5d19827e6b44cd93948ba9f4edc\"\n+    }\n   },\n   \"target_gate\": \"ARCHITECTURE_REVIEW\",\n-  \"next_action\": \"PUBLICATION_PREVIEW\",\n-  \"terminal_reason\": \"HUMAN_GATE_REACHED\",\n+  \"next_action\": \"stage:freeze\",\n+  \"terminal_reason\": null,\n   \"exception_gate\": {\n     \"status\": \"inactive\",\n     \"reason\": null\n@@ -50,7 +53,7 @@\n     \"architecture\": \"passed\",\n     \"draft\": \"passed\",\n     \"validation\": \"passed\",\n-    \"publication_preview\": \"pending\",\n+    \"publication_preview\": \"passed\",\n     \"freeze\": \"pending\",\n     \"release\": \"pending\"\n   },\n@@ -91,7 +94,10 @@\n       \"path\": \"sources/SP-efficient-llm-2026/orchestration/v2/checkpoints/DRAFT_COMPLETE.json\",\n       \"sha256\": \"ca2fcb24be66ad65077356e609d8f013089ec3f3793c9f45a9c4772d5e9601ea\"\n     },\n-    \"publication_preview\": null,\n+    \"publication_preview\": {\n+      \"path\": \"sources/SP-efficient-llm-2026/gates/publication-preview-approval.json\",\n+      \"sha256\": \"29ccdea704f358aae4c53ec9294f8345094fa5d19827e6b44cd93948ba9f4edc\"\n+    },\n     \"freeze\": null,\n     \"release\": null\n   },\n",
+    "stderr": ""
+  },
+  {
+    "name": "pre_log_oneline_10",
+    "argv": [
+      "/usr/bin/git",
+      "--git-dir=/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work/.git",
+      "--work-tree=/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+      "log",
+      "--oneline",
+      "-10"
+    ],
+    "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+    "git_env": {
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_ALLOW_PROTOCOL": "file",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null"
+    },
+    "exit": 0,
+    "stdout_sha256": "ccfe99d26de013dae988a8805987f44e13c6cee0fb224191bf6287ca79a4d0f7",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "a7ed649 Retain W34 and efficient LLM publication review candidates\nacde3d9 Reader layout repair: frozen isolated test-tool source epoch\n0ba0018 Generated reader integration repair: frozen corrected source epoch\n4daf304 Bounded Draft basis scaling repair: frozen corrected source epoch\n004269f Architecture approval result retention: genuine Human APPROVED for 2026-W34 + SP-efficient-llm-2026 on reviewed 2454e54e82d438d1398c863bfd9dd6e7bccd134a\n2454e54 Architecture Human-review surface: scoped snapshot (deaa source + available closure + retained review, 30921 sparse-historical omissions, no approval)\ndeaa75b Stage validation scaling: fail-closed pins + CWD target compat + genuine PREARCH oracles (stage + focused test)\ne59fa9b Prior-artifact typed reader: strict PREARCH dispatch in _prior_artifacts + focused public tests (2 files)\n3231a0c Bounded Selection scaling repair: fail-closed exhaustive pins + COPY root + owned/return gates + genuine PREARCH oracles (4 modules + focused test)\nae0dd1e Artifact-only profile-data epoch: live W34 2a8c + SP aff05 on cc1c; source773 same, no State/CP/R/raw/source\n",
+    "stderr": ""
+  },
+  {
+    "name": "add_literal_11_paths",
+    "argv": [
+      "/usr/bin/git",
+      "--git-dir=/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work/.git",
+      "--work-tree=/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+      "add",
+      "--",
+      "review-data-retained/human-decisions/publication-preview-approval-20261228.md",
+      "sources/2026-W34/gates/publication-preview-approval.json",
+      "sources/2026-W34/gates/review-index.json",
+      "sources/2026-W34/gates/reviews/approvals/publication-r1.json",
+      "sources/2026-W34/gates/reviews/publication-r1.json",
+      "sources/2026-W34/production-state.json",
+      "sources/SP-efficient-llm-2026/gates/publication-preview-approval.json",
+      "sources/SP-efficient-llm-2026/gates/review-index.json",
+      "sources/SP-efficient-llm-2026/gates/reviews/approvals/publication-r1.json",
+      "sources/SP-efficient-llm-2026/gates/reviews/publication-r1.json",
+      "sources/SP-efficient-llm-2026/production-state.json"
+    ],
+    "cwd": "/home/eariver/git/reconstruct-japanese-generative-ai-survey/.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+    "git_env": {
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_ALLOW_PROTOCOL": "file",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null"
+    },
+    "exit": 1,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "cb1f37aa622f74394f0b1a1192331363ad47d213e3432a9548987d3fa56252b6",
+    "stdout": "",
+    "stderr": "The following paths and/or pathspecs matched paths that exist\noutside of your sparse-checkout definition, so will not be\nupdated in the index:\nsources/2026-W34/gates/review-index.json\nsources/2026-W34/production-state.json\nsources/SP-efficient-llm-2026/gates/review-index.json\nsources/SP-efficient-llm-2026/production-state.json\nhint: If you intend to update such entries, try one of the following:\nhint: * Use the --sparse option.\nhint: * Disable or modify the sparsity rules.\nhint: Disable this message with \"git config set advice.updateSparsePath false\"\nThe following paths and/or pathspecs matched paths that exist\noutside of your sparse-checkout definition, so will not be\nupdated in the index:\nreview-data-retained/human-decisions/publication-preview-approval-20261228.md\nsources/2026-W34/gates/publication-preview-approval.json\nsources/2026-W34/gates/reviews/approvals/publication-r1.json\nsources/2026-W34/gates/reviews/publication-r1.json\nsources/SP-efficient-llm-2026/gates/publication-preview-approval.json\nsources/SP-efficient-llm-2026/gates/reviews/approvals/publication-r1.json\nsources/SP-efficient-llm-2026/gates/reviews/publication-r1.json\nhint: If you intend to update such entries, try one of the following:\nhint: * Use the --sparse option.\nhint: * Disable or modify the sparsity rules.\nhint: Disable this message with \"git config set advice.updateSparsePath false\"\n"
+  }
+]

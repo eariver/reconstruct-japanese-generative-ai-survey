@@ -1,0 +1,249 @@
+{
+  "authority_pins": {
+    "astra_resolution": {
+      "bytes": 1702,
+      "rel": "notes/rephase-1-preview-approval-20261228/astra-resolution.md",
+      "sha256": "8a1f2e965257e86d2997418604cbc0870434da6c6d0a7f1b7fbe3ec2ab1779c8"
+    },
+    "display_manifest": {
+      "bytes": 44612,
+      "rel": "outputs/publication-preview-a7ed649f/manifest.json",
+      "sha256": "2bf656a0f6940e657d831c40591a9abb23ac40ca6d087da0ef1995b2cad2d40d"
+    },
+    "display_readme": {
+      "bytes": 4109,
+      "rel": "outputs/publication-preview-a7ed649f/README.md",
+      "sha256": "aae8bda0cdd1eee4c7fa7ac3fc5f129d4ae3b0fd11cd2c39f1f467e8f3c6a05c"
+    },
+    "human_decision": {
+      "bytes": 1096,
+      "rel": "notes/rephase-1-preview-approval-20261228/human-decision.md",
+      "sha256": "f24539d65a05572b20556b5de05ab741a6fc70be88a080092df3c91ad474ada6"
+    },
+    "pending_md": {
+      "bytes": 8177,
+      "rel": "notes/rephase-1-preview-retention-20261228/pending/pending.md",
+      "sha256": "4684bfe553de68d3cba458f8c2cbc5a5c66d0ec2f8410245938f436331bf7acc"
+    }
+  },
+  "bare_origin": ".rephase-1-editorial-runtime/architecture-human-review-20261203T134658Z/review-origin.git",
+  "candidate_work": ".rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work",
+  "config_pin": {
+    "bytes": 19097,
+    "rel": "config/survey-production-v2.json",
+    "sha256": "95fe3c283f54b356c02ebcb4964eea02282c239c93d7c7e748f28001fb4d8dc8"
+  },
+  "constraints": {
+    "child_umask": "0o002",
+    "cleanup_allowed": false,
+    "network_allowed": false,
+    "nice_increment": 10,
+    "operator_git_commands_allowed": false,
+    "retry_allowed": false,
+    "rlimit_as_bytes": 4294967296,
+    "serial": true,
+    "term_grace_sec": 5,
+    "timeouts_sec": {
+      "SP": 1200,
+      "W34": 2400
+    }
+  },
+  "estimate": {
+    "basis": "pending read-only child measured 5 adopted-graph full checks + 1 candidate validation + real read-only Git; approval repeats 25 adopted-graph full checks (5x), 8 completion-receipt checks (inside 16 of those full checks), 4 candidate validations (<5x), 10 product Git reads and 5 route writes plus one memo copy",
+    "deadline_sec": {
+      "SP": 1200,
+      "W34": 2400
+    },
+    "estimated_approval_sec": {
+      "SP": [
+        130,
+        220
+      ],
+      "W34": [
+        750,
+        1100
+      ]
+    },
+    "headroom_note": "SP deadline at least ~5x upper estimate; W34 deadline at least ~2x upper estimate; monotonic deadline per child, TERM then 5s grace then KILL/reap, serial",
+    "pending_observed_sec": {
+      "SP": 32.38499623500684,
+      "W34": 175.81204935999995
+    }
+  },
+  "expected_commit_sha": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+  "expected_parent_sha": "acde3d9f874bfe7e38babbbf38279c9b3049dcb8",
+  "expected_post": {
+    "human_gates.publication_preview": "approved",
+    "lifecycle_state": "RELEASE_CANDIDATE",
+    "machine_checkpoints.publication_preview": "passed",
+    "next_action": "stage:freeze",
+    "review_decision": "APPROVED",
+    "review_gate": "PUBLICATION_PREVIEW",
+    "review_revision": 1,
+    "terminal_reason": null
+  },
+  "expected_revision": 1,
+  "expected_signatures": {
+    "agent.approve_publication_preview": "(repo_root: 'Path', cfg: 'dict[str, Any]', state_path: 'Path', reviewed_by: 'str', reviewed_at: 'datetime', review_reference: 'str') -> 'dict[str, Any]'",
+    "agent.validate_agent_state": "(repo_root: 'Path', cfg: 'dict[str, Any]', state: 'dict[str, Any]') -> 'list[str]'",
+    "agent.verify_agent_state_basis": "(repo_root: 'Path', cfg: 'dict[str, Any]', state: 'dict[str, Any]') -> 'None'",
+    "hg.record_publication_preview_approval": "(repo_root: 'Path', cfg: 'dict[str, Any]', state_path: 'Path', reviewed_by: 'str', reviewed_at: 'datetime', review_reference: 'str', *, expected_revision: 'int | None' = None, reviewed_commit_sha: 'str | None' = None) -> 'tuple[dict[str, Any], Path, Path]'",
+    "low.require_research_operation_ready": "(repo_root: 'Path', state_path: 'Path') -> 'None'",
+    "publication.build_preview_approval": "(repo_root: 'Path', candidate_path: 'Path', output_path: 'Path', reviewed_by: 'str', reviewed_at: 'datetime', review_reference: 'str', *, state_path: 'Path | None' = None) -> 'Path'",
+    "publication.validate_candidate": "(repo_root: 'Path', path: 'Path', *, issue_id: 'str | None' = None, expected_proof_ref: 'dict[str, Any] | None' = None) -> 'dict[str, Any]'",
+    "publication.validate_preview_approval": "(repo_root: 'Path', path: 'Path', *, issue_id: 'str | None' = None) -> 'dict[str, Any]'"
+  },
+  "expected_tree_oid": "dca843ff88923b095e12048fa1a250168dc5acec",
+  "helper_source": {
+    "bytes": 53467,
+    "rel": "notes/rephase-1-reader-layout-20261226/source-operation/code/source_supervisor.py",
+    "sha256": "3ec11f40b9cfeea8ff11c459ae4e083226c44a1e454e3b6a62dcabbdcdc86b17"
+  },
+  "machine_pin": {
+    "bytes": 34503,
+    "rel": "notes/rephase-1-preview-retention-20261228/independent-retention-machine.json",
+    "sha256": "09be32e49ef5d3640c87d2dacc4472e5c9542d3034f05bda1d5313fdb6361940"
+  },
+  "memo_dest_rel": "review-data-retained/human-decisions/publication-preview-approval-20261228.md",
+  "memo_source": {
+    "bytes": 1096,
+    "rel": "notes/rephase-1-preview-approval-20261228/human-decision.md",
+    "sha256": "f24539d65a05572b20556b5de05ab741a6fc70be88a080092df3c91ad474ada6"
+  },
+  "operations": [
+    {
+      "dest_rel": "review-data-retained/human-decisions/publication-preview-approval-20261228.md",
+      "kind": "EXCLUSIVE_MEMO_COPY",
+      "order": 0,
+      "source_rel": "notes/rephase-1-preview-approval-20261228/human-decision.md"
+    },
+    {
+      "issue_id": "SP-efficient-llm-2026",
+      "kind": "RECORD_PUBLICATION_PREVIEW_APPROVAL",
+      "order": 1,
+      "short": "SP",
+      "timeout_sec": 1200
+    },
+    {
+      "issue_id": "2026-W34",
+      "kind": "RECORD_PUBLICATION_PREVIEW_APPROVAL",
+      "order": 2,
+      "short": "W34",
+      "timeout_sec": 2400
+    }
+  ],
+  "original_source": ".rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work",
+  "review_reference": "review-data-retained/human-decisions/publication-preview-approval-20261228.md",
+  "reviewed_by": "Human Owner (chat approval)",
+  "routes": [
+    {
+      "approval_rel": "sources/SP-efficient-llm-2026/gates/publication-preview-approval.json",
+      "candidate_rel": "sources/SP-efficient-llm-2026/publication/v2/publication-candidate-v2.json",
+      "index_rel": "sources/SP-efficient-llm-2026/gates/review-index.json",
+      "issue_id": "SP-efficient-llm-2026",
+      "order": 1,
+      "pdf_rel": "surveys/special/efficient-llm-2026/main.pdf",
+      "profile_rel": "sources/SP-efficient-llm-2026/production-profile.json",
+      "record_rel": "sources/SP-efficient-llm-2026/gates/reviews/publication-r1.json",
+      "short": "SP",
+      "snapshot_rel": "sources/SP-efficient-llm-2026/gates/reviews/approvals/publication-r1.json",
+      "state_rel": "sources/SP-efficient-llm-2026/production-state.json",
+      "timeout_sec": 1200,
+      "work_branch": "special/efficient-llm-2026-work"
+    },
+    {
+      "approval_rel": "sources/2026-W34/gates/publication-preview-approval.json",
+      "candidate_rel": "sources/2026-W34/publication/v2/publication-candidate-v2.json",
+      "index_rel": "sources/2026-W34/gates/review-index.json",
+      "issue_id": "2026-W34",
+      "order": 2,
+      "pdf_rel": "surveys/weekly/2026-W34/main.pdf",
+      "profile_rel": "sources/2026-W34/production-profile.json",
+      "record_rel": "sources/2026-W34/gates/reviews/publication-r1.json",
+      "short": "W34",
+      "snapshot_rel": "sources/2026-W34/gates/reviews/approvals/publication-r1.json",
+      "state_rel": "sources/2026-W34/production-state.json",
+      "timeout_sec": 2400,
+      "work_branch": "weekly/2026-W34-v2-work"
+    }
+  ],
+  "run_dir_rel": "notes/rephase-1-preview-approval-20261228/execution/run-approval-r1",
+  "schema": "rephase-1-preview-approval-preparation-plan-v1",
+  "scratch_path": "/tmp/opencode/preview-approval-20261228T064300Z",
+  "scripts": {
+    "adapter": {
+      "bytes": 12956,
+      "rel": "notes/rephase-1-preview-approval-20261228/preparation/adapter.py",
+      "sha256": "dd0a06be55cde5bfd5ec4b2791283b6b75f40e0f273e1e0b8713336f7fbb84e7"
+    },
+    "data_preflight": {
+      "bytes": 70580,
+      "rel": "notes/rephase-1-preview-approval-20261228/preparation/data_preflight.py",
+      "sha256": "16f306f2290a3c36e16ab0053921093879d74caf09a96c0dea49492227b33da1"
+    },
+    "supervisor": {
+      "bytes": 44363,
+      "rel": "notes/rephase-1-preview-approval-20261228/preparation/supervisor.py",
+      "sha256": "307bab2fbb085eda87916c91810964cf7939449aadc00daf64bfee5961a10a8a"
+    }
+  },
+  "source_module_pins": {
+    "scripts/survey_agent_control_v2.py": {
+      "bytes": 212639,
+      "sha256": "1d168549035bc232fde7732525e4d292163ce89a14fb2ac6ca6aa9fd009c5be3"
+    },
+    "scripts/survey_human_gate_v2.py": {
+      "bytes": 74902,
+      "sha256": "101792ad8070607e3f735ddf6e0f6d60f0b3c77afeaab85347cc87e5bee246b6"
+    },
+    "scripts/survey_orchestrator_v2.py": {
+      "bytes": 61147,
+      "sha256": "491888fe2d089edb1bef8a8cfa5bad942438148f9b630ac4cf18610a27a26b76"
+    },
+    "scripts/survey_prearchitecture_acceptance_v2.py": {
+      "bytes": 97844,
+      "sha256": "f312f02e2dc5c1aa5a1d6432bca134cd83f0a1edea2d127721d0206d05514a90"
+    },
+    "scripts/survey_production_v2.py": {
+      "bytes": 58572,
+      "sha256": "cdc6474b3c46e42ba51559562f925a320f2b64aeefaa866602e218d7fc9052ce"
+    },
+    "scripts/survey_publication_set_v2.py": {
+      "bytes": 143853,
+      "sha256": "08af39f2289cdf080f2db01436ba659c2b68c4e16ff49d42bbd044ec3e2a3775"
+    },
+    "scripts/survey_publication_v2.py": {
+      "bytes": 155658,
+      "sha256": "705bcee32557a634c229acbbb58c42d8b34babd90d331f442c158ed59a67482d"
+    },
+    "scripts/survey_quality_v2.py": {
+      "bytes": 14422,
+      "sha256": "9492deb010e0273a9b0c5b470b79de6f5fe2b906e4504bdcb67f7bf0add544b5"
+    },
+    "scripts/survey_reader_publication_v2.py": {
+      "bytes": 51361,
+      "sha256": "2713eec45e55e6126ef8642d0890beacc2fcf56f36831b165f5143ea0212aabc"
+    },
+    "scripts/survey_research_authority_v2.py": {
+      "bytes": 309483,
+      "sha256": "fd788b7444e5c38988d9946eec2542e35c5b9671e1bfaf9cddac5420120e5bf1"
+    },
+    "scripts/survey_schema_v2.py": {
+      "bytes": 12381,
+      "sha256": "fb246e5187436860db6c43026d7fa92cce12326b62facb5ba556f642fba30153"
+    }
+  },
+  "v5_block_pins": {
+    "PrepError": "13e0635335c13d5dfc99245883c2e6146da90c920d7eccc07432dac4bf379f96",
+    "_observe_group_after_reap": "45d3937e9f8816b45d89fe872d625ed024d99ac11b3213a2fb1dfdabc34ff797",
+    "_observe_leader": "ccf46cce644598df0b5649253a91594d4143cf99f9b722c7b36a809d8594b27f",
+    "_proc_group_members": "5e2119c23a28a45b93e4b8d29d97ddf169443efa1d54c838d5d77c6618ef54e3",
+    "_proc_live_members": "e8ef4b35c79a5f4cbb199d836366a577c6e3fce921b75a03e704132feb53dcab",
+    "run_supervised": "d016c4bff4328da3a3cf06c3656d672ed573b08d1be089fa2c80bcd476bd083e",
+    "s256_file": "1ad5b51d93ca3b6e97275d987a958104a2408ddb87fe18724d5f694f968bbdd0",
+    "utc": "998daeed48de9ebad96104713ab9a26b62528115d94e6a9726216631473736a7",
+    "write_json_replace": "ded3c6c66943e1ed851dc283d90272ece1f88e9c99200994bb67588dbc69bcb5",
+    "write_json_x": "ba63268b80eb5f5bbb9f2b8163c9fc21e2c3341dfe508e650162161398fb220d"
+  },
+  "workspace": "/home/eariver/git/reconstruct-japanese-generative-ai-survey"
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "from_state": "RELEASE_CANDIDATE",
+  "to_state": "FROZEN",
+  "checkpoints": [
+    "freeze"
+  ],
+  "recorded_at": "2026-12-28T20:08:28Z",
+  "implementation": {
+    "repository_commit_sha": "7b58f2810d91f38cc1006a619b40a091fa1d2e4b",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "0f575e6d97caec72b2bf8b7f6b78a562d97ca67b2071193417b968ba3d73e6e8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "a6859559dd1b9d42ab8fb4402b74b7bdd8611dbe65c8e02a7b022b545c20f4eb"
+  },
+  "artifacts": [
+    {
+      "name": "freeze-record",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/freeze-record-v2.json",
+      "sha256": "6a46bbc3a2b4db53a461b5ce8328f045a02f51d0b319ba0ad4fd92e9343097db"
+    },
+    {
+      "name": "release-manifest",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/release-manifest-v2.json",
+      "sha256": "fe9342b1f1a7d7ee8860a380a70228f8f33a20d8e00ce4c850ed321e695cf336"
+    },
+    {
+      "name": "visual-review-record",
+      "path": "sources/SP-efficient-llm-2026/publication/v2/visual-review-v2.json",
+      "sha256": "ceded8aef5893ad82f92fd0347c47b25fb8acedf00ce32b4dc2ab3cfe303a0d0"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "scripts.survey_stage_validation_v2@7b58f2810d91f38cc1006a619b40a091fa1d2e4b",
+      "evidence": "Actual freeze CORE_STAGE_CONTRACT report sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-freeze-SP.json 1928 B sha256 fe4af6979b09cf0686fe1939fde217516fdb6267820c95499a3a27b73a58cb76 recorded_at 2026-12-28T20:07:27Z for SP-efficient-llm-2026 RELEASE_CANDIDATE->FROZEN with three exact artifacts (freeze-record, release-manifest, visual-review-record), State sha256 ebe5703863660e015972d28633ccb0756b2cc9b7451defa74ca6a4bbda8c8325, Profile sha256 aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45, implementation 7b58f2810d91f38cc1006a619b40a091fa1d2e4b; normal advance-stage review input without caller status.",
+      "result": {
+        "path": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-freeze-SP.json",
+        "sha256": "fe4af6979b09cf0686fe1939fde217516fdb6267820c95499a3a27b73a58cb76"
+      }
+    }
+  ],
+  "summary": "SP-efficient-llm-2026 RELEASE_CANDIDATE->FROZEN: normal advance-stage from actual freeze CORE_STAGE_CONTRACT report with three exact artifacts (freeze-record, release-manifest, visual-review-record); Freeze pair retained and no release action."
+}

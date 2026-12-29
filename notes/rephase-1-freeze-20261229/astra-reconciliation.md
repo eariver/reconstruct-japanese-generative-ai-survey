@@ -1,0 +1,5 @@
+# 5. SP postcondition and Weekly-only continuation
+
+Preserve `execution/run-freeze-01` as a failed supervisor run. All three SP children returned 0. `preparation-v2/data_preflight.py:418` erroneously subtracts a modified file from the expected path set; the next block requires that same file to exist. Require an independent read-only reconstruction of all SP results from actual files, approval baseline and raw evidence. No rerun of SP or earlier stages. Proceed only upon confirmation of the exact intended SP delta (5 new files and one modified State), no changes to Weekly or Git, and all Release slots absent.
+
+On confirmation, General may prepare one W34-only plan with a new run ID against the verified SP post. Correct the observer to retain all baseline paths plus new files, validate modifications separately, and test on the actual SP transition reconstructed in memory plus negative controls. Check actual State and CP prediction, UTC, contract, report fields and CLI output with the SP evidence before relying on Weekly. Same §2–3 controls as the original, independent confirmation and a separate launch message required. No runtime action yet.

@@ -1,0 +1,205 @@
+{
+  "api": {
+    "candidate_validations": 4,
+    "completion_receipt_rechecks": 8,
+    "expected_writes_per_route": [
+      "gates/publication-preview-approval.json (new)",
+      "gates/reviews/approvals/publication-r1.json (new, byte-equal snapshot)",
+      "gates/reviews/publication-r1.json (new)",
+      "gates/review-index.json (modified append)",
+      "production-state.json (modified approved/freeze fields only)"
+    ],
+    "function": "survey_human_gate_v2.record_publication_preview_approval",
+    "memo_write": "review-data-retained/human-decisions/publication-preview-approval-20261228.md (one exclusive copy)",
+    "nested_full_prearch_count": 25,
+    "reviewed_signature_count": 8,
+    "signature": "(repo_root: 'Path', cfg: 'dict[str, Any]', state_path: 'Path', reviewed_by: 'str', reviewed_at: 'datetime', review_reference: 'str', *, expected_revision: 'int | None' = None, reviewed_commit_sha: 'str | None' = None) -> 'tuple[dict[str, Any], Path, Path]'"
+  },
+  "blockers": [],
+  "estimate": {
+    "basis": "pending read-only child measured 5 adopted-graph full checks + 1 candidate validation + real read-only Git; approval repeats 25 adopted-graph full checks (5x), 8 completion-receipt checks (inside 16 of those full checks), 4 candidate validations (<5x), 10 product Git reads and 5 route writes plus one memo copy",
+    "deadline_sec": {
+      "SP": 1200,
+      "W34": 2400
+    },
+    "estimated_approval_sec": {
+      "SP": [
+        130,
+        220
+      ],
+      "W34": [
+        750,
+        1100
+      ]
+    },
+    "headroom_note": "SP deadline at least ~5x upper estimate; W34 deadline at least ~2x upper estimate; monotonic deadline per child, TERM then 5s grace then KILL/reap, serial",
+    "pending_observed_sec": {
+      "SP": 32.38499623500684,
+      "W34": 175.81204935999995
+    }
+  },
+  "files": {
+    "adapter.py": {
+      "bytes": 12956,
+      "rel": "notes/rephase-1-preview-approval-20261228/preparation/adapter.py",
+      "sha256": "dd0a06be55cde5bfd5ec4b2791283b6b75f40e0f273e1e0b8713336f7fbb84e7"
+    },
+    "data_preflight.py": {
+      "bytes": 70580,
+      "rel": "notes/rephase-1-preview-approval-20261228/preparation/data_preflight.py",
+      "sha256": "16f306f2290a3c36e16ab0053921093879d74caf09a96c0dea49492227b33da1"
+    },
+    "plan.json": {
+      "bytes": 11465,
+      "rel": "notes/rephase-1-preview-approval-20261228/preparation/plan.json",
+      "sha256": "cc366052cecb17c304b640086cbbaf5baed80c8c510ffa1f0f8cae2e8a66c81f"
+    },
+    "plan.md": {
+      "bytes": 5635,
+      "rel": "notes/rephase-1-preview-approval-20261228/preparation/plan.md",
+      "sha256": "3bdffbebf1123e4a1b0c228a0d72ad7e92bc7b1c67f44888d88388e17389a5b5"
+    },
+    "preflight-observation.json": {
+      "bytes": 30003,
+      "rel": "notes/rephase-1-preview-approval-20261228/preparation/preflight-observation.json",
+      "sha256": "8ceb0d52d0c294ee2a2a9d128650ec5e833b994e1838042f0ab9039e9d08c1ea"
+    },
+    "supervisor.py": {
+      "bytes": 44363,
+      "rel": "notes/rephase-1-preview-approval-20261228/preparation/supervisor.py",
+      "sha256": "307bab2fbb085eda87916c91810964cf7939449aadc00daf64bfee5961a10a8a"
+    }
+  },
+  "generated_utc": "2026-12-28T06:54:18Z",
+  "independent_execution_check_required": true,
+  "no_mutating_execution": true,
+  "operation_constraints": {
+    "child_umask": "0o002",
+    "cleanup_allowed": false,
+    "network_allowed": false,
+    "nice_increment": 10,
+    "operator_git_commands_allowed": false,
+    "retry_allowed": false,
+    "rlimit_as_bytes": 4294967296,
+    "serial": true,
+    "term_grace_sec": 5,
+    "timeouts_sec": {
+      "SP": 1200,
+      "W34": 2400
+    }
+  },
+  "preflight": {
+    "checks": {
+      "failed": 0,
+      "groups": {
+        "architecture": {
+          "failed": 0,
+          "passed": 34
+        },
+        "authority_pins": {
+          "failed": 0,
+          "passed": 8
+        },
+        "display": {
+          "failed": 0,
+          "passed": 7
+        },
+        "helper_blocks": {
+          "failed": 0,
+          "passed": 11
+        },
+        "index": {
+          "failed": 0,
+          "passed": 5
+        },
+        "inventory:bare": {
+          "failed": 0,
+          "passed": 8
+        },
+        "inventory:copy_git": {
+          "failed": 0,
+          "passed": 8
+        },
+        "inventory:copy_worktree": {
+          "failed": 0,
+          "passed": 8
+        },
+        "inventory:source_git": {
+          "failed": 0,
+          "passed": 8
+        },
+        "inventory:source_worktree": {
+          "failed": 0,
+          "passed": 8
+        },
+        "isolation": {
+          "failed": 0,
+          "passed": 12
+        },
+        "machine": {
+          "failed": 0,
+          "passed": 6
+        },
+        "machine_key_files": {
+          "failed": 0,
+          "passed": 23
+        },
+        "module_pins": {
+          "failed": 0,
+          "passed": 11
+        },
+        "objects": {
+          "failed": 0,
+          "passed": 13
+        },
+        "original_state": {
+          "failed": 0,
+          "passed": 18
+        },
+        "paths": {
+          "failed": 0,
+          "passed": 6
+        },
+        "prearch": {
+          "failed": 0,
+          "passed": 28
+        },
+        "refs": {
+          "failed": 0,
+          "passed": 11
+        },
+        "refusal": {
+          "failed": 0,
+          "passed": 14
+        },
+        "route:SP:pending": {
+          "failed": 0,
+          "passed": 47
+        },
+        "route:W34:pending": {
+          "failed": 0,
+          "passed": 47
+        },
+        "route_pins": {
+          "failed": 0,
+          "passed": 22
+        },
+        "scripts": {
+          "failed": 0,
+          "passed": 3
+        },
+        "self_test_refusal": {
+          "failed": 0,
+          "passed": 5
+        }
+      },
+      "passed": 371,
+      "total": 371
+    },
+    "plan_sha256": "cc366052cecb17c304b640086cbbaf5baed80c8c510ffa1f0f8cae2e8a66c81f",
+    "verdict": "APPROVAL_PRECONDITION_PREFLIGHT_PASS"
+  },
+  "reviewed_commit": "a7ed649f1e2cfdc947ebc74d87036a72239d2e0b",
+  "schema": "rephase-1-preview-approval-preparation-v1",
+  "status": "PREPARED_ONLY_NO_MUTATING_EXECUTION"
+}

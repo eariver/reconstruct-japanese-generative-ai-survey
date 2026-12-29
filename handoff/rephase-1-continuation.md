@@ -1,5 +1,11 @@
 # J-GAS reconstruction — Re:Phase continuation
 
+**CURRENT 2026-12-29 / Human Commit Point.** [Both frozen sets](../outputs/frozen-20261229/README.md) independently confirmed after two observer failures. Preserve 12 uncommitted changes in `.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work` on `7b58f281…`. [Full closeout §4](../notes/rephase-1-freeze-20261229/astra-closeout-resolution.md) controls retention before any Release work. Earlier entries historical.
+
+**CURRENT 2026-12-28 / Human Commit Point.** Preview r1 approval result `7b58f281…` retained locally on both branches; reviewed parent `a7ed649f…`. [Full closeout §3](../notes/rephase-1-approval-retention-20261228/astra-closeout-resolution.md) controls the next isolated Freeze unit. Earlier entries historical.
+
+**CURRENT 2026-12-28 / Human Commit Point.** Both [Preview r1 approvals](../outputs/preview-approval-20261228/README.md) recorded in `preview-retention-20261227T193224Z/candidate-work`. Preserve 11 uncommitted files. [Full closeout §3](../notes/rephase-1-preview-approval-20261228/astra-closeout-resolution.md) controls retention before Freeze. Earlier entries historical.
+
 **CURRENT 2026-12-28 — [Publication Preview r1](../outputs/publication-preview-a7ed649f/README.md) awaiting Human decision.** [Full closeout](../notes/rephase-1-preview-retention-20261228/astra-closeout-resolution.md). Only `.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work` is active. Both reviewed at `a7ed649f1e2cfdc947ebc74d87036a72239d2e0b`; retention permission consumed. Earlier entries historical.
 
 **CURRENT 2026-12-27 / Human Commit Point.** Both `RELEASE_CANDIDATE` / `PUBLICATION_PREVIEW` pending. [Read full closeout](../notes/rephase-1-publication-candidate-20261227/astra-closeout-resolution.md) and [terminal verification](../notes/rephase-1-publication-candidate-20261227/independent-terminal.md). Use `.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work` (12,412 files). Next §4: [exact candidates](../outputs/publication-candidate-20261227/README.md) and isolated review retention readiness. Earlier entries historical.

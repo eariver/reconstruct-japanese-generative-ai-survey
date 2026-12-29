@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W34",
+  "from_state": "RELEASE_CANDIDATE",
+  "to_state": "FROZEN",
+  "checkpoints": [
+    "freeze"
+  ],
+  "recorded_at": "2026-12-28T20:45:13Z",
+  "implementation": {
+    "repository_commit_sha": "7b58f2810d91f38cc1006a619b40a091fa1d2e4b",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "freeze-record",
+      "path": "sources/2026-W34/publication/v2/freeze-record-v2.json",
+      "sha256": "679d76d6510050bec7b741b3c9104c23cd183ed7e6f8d0937c92823cfabd9379"
+    },
+    {
+      "name": "release-manifest",
+      "path": "sources/2026-W34/publication/v2/release-manifest-v2.json",
+      "sha256": "1ac1fd14a6c9129a37647b081b7264fc1d8097b316ed09d2ac0fb470ab613cef"
+    },
+    {
+      "name": "visual-review-record",
+      "path": "sources/2026-W34/publication/v2/visual-review-v2.json",
+      "sha256": "2e8d74307a4f01625cb392d880498eddee16c07899f8e2fbffb8b0e4aa862203"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "scripts.survey_stage_validation_v2@7b58f2810d91f38cc1006a619b40a091fa1d2e4b",
+      "evidence": "Actual freeze CORE_STAGE_CONTRACT report sources/2026-W34/orchestration/v2/stage-validation/stage-validation-freeze-W34.json 1850 B sha256 3723202dd03a939e85ed9a6d46284a9f9be2985b44fb00311d5af9564f6b8cbd recorded_at 2026-12-28T20:40:26Z for 2026-W34 RELEASE_CANDIDATE->FROZEN with three exact artifacts (freeze-record, release-manifest, visual-review-record), State sha256 74841395f23295795e7feed2da738ed2be4a1b699e7f221aa4df23283d83a9f7, Profile sha256 2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1, implementation 7b58f2810d91f38cc1006a619b40a091fa1d2e4b; normal advance-stage review input without caller status.",
+      "result": {
+        "path": "sources/2026-W34/orchestration/v2/stage-validation/stage-validation-freeze-W34.json",
+        "sha256": "3723202dd03a939e85ed9a6d46284a9f9be2985b44fb00311d5af9564f6b8cbd"
+      }
+    }
+  ],
+  "summary": "2026-W34 RELEASE_CANDIDATE->FROZEN: normal advance-stage from actual freeze CORE_STAGE_CONTRACT report with three exact artifacts (freeze-record, release-manifest, visual-review-record); Freeze pair retained and no release action."
+}

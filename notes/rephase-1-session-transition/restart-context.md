@@ -1,5 +1,11 @@
 # Restart context and recovery
 
+**CURRENT 2026-12-29 / Human Commit Point.** [Full closeout](../rephase-1-freeze-20261229/astra-closeout-resolution.md) and [terminal pins](../rephase-1-freeze-20261229/independent-terminal-machine.json). Both FROZEN on `.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work`; 12 uncommitted changes on `7b58f281…`. Preserve both failed supervisor records. Next §4 retention readiness only. Earlier entries historical.
+
+**CURRENT 2026-12-28 / Human Commit Point.** Both approvals committed at `7b58f281…` in `.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work`. Reviewed parent `a7ed649f…`. [Full closeout §3](../rephase-1-approval-retention-20261228/astra-closeout-resolution.md) controls before Freeze. Earlier entries historical.
+
+**CURRENT 2026-12-28 / Human Commit Point.** Both Preview r1 approvals recorded in `.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work`. Preserve its 11 uncommitted changes. [Full closeout §3](../rephase-1-preview-approval-20261228/astra-closeout-resolution.md) controls before Freeze. Earlier entries historical.
+
 **CURRENT 2026-12-28 — PUBLICATION_PREVIEW r1 pending.** [Full closeout](../rephase-1-preview-retention-20261228/astra-closeout-resolution.md). Only `.rephase-1-editorial-runtime/preview-retention-20261227T193224Z/candidate-work` is active; both branches at `a7ed649f1e2cfdc947ebc74d87036a72239d2e0b`. Await explicit Human decisions on [these exact PDFs](../../outputs/publication-preview-a7ed649f/README.md). Earlier entries historical.
 
 **CURRENT 2026-12-27 — Both RELEASE_CANDIDATE / Human Commit Point.** [Full closeout §4](../rephase-1-publication-candidate-20261227/astra-closeout-resolution.md) and [terminal pins](../rephase-1-publication-candidate-20261227/independent-terminal-machine.json). Active `.rephase-1-editorial-runtime/reader-layout-real-20261226T081207Z/candidate-work` (12,412 files, acde3d9f tool). Next isolated Preview retention readiness; no replay, reconstruct Git/readback or automatic approval. Serial low priority, 4 GiB. Earlier entries historical.

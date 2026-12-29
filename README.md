@@ -1,5 +1,11 @@
 # reconstruct-japanese-generative-ai-survey
 
+**2026-12-29 最新：[Weekly・Specialの凍結結果](outputs/frozen-20261229/README.md)** — 承認済みPDFを使い、隔離環境で両版とも `FROZEN` に到達しました。[次の手順](notes/rephase-1-freeze-20261229/astra-closeout-resolution.md)は凍結記録12件の保存準備です。公開は未実施です。以下は履歴。
+
+**2026-12-28 最新：[両版のプレビュー承認結果を保存](notes/rephase-1-approval-retention-20261228/astra-closeout-resolution.md)** — [承認対象](outputs/publication-preview-a7ed649f/README.md) `a7ed649f` に続く `7b58f281` を隔離環境の両ブランチに保存しました。次はFreezeです。以下は履歴。
+
+**2026-12-28 最新：[両版の公開プレビュー第1版を承認済み](outputs/preview-approval-20261228/README.md)** — [承認対象PDF](outputs/publication-preview-a7ed649f/README.md)・[次の手順](notes/rephase-1-preview-approval-20261228/astra-closeout-resolution.md)。隔離環境での承認記録が完了し、次は記録の保存とFreezeです。以下は履歴。
+
 **2026-12-28 最新：[公開プレビュー 第1版](outputs/publication-preview-a7ed649f/README.md)** — [Weekly 15ページ](outputs/publication-preview-a7ed649f/W34.pdf)・[Special 65ページ](outputs/publication-preview-a7ed649f/SP.pdf)。隔離環境の対象は `a7ed649f1e2cfdc947ebc74d87036a72239d2e0b`。両版ともHuman判断待ち。[保存記録](notes/rephase-1-preview-retention-20261228/astra-closeout-resolution.md)。以下は履歴。
 
 **2026-12-27 最新：両版 `RELEASE_CANDIDATE` / Human Commit Point** — [Weekly 15ページ](outputs/publication-candidate-20261227/W34.pdf)・[Special 65ページ](outputs/publication-candidate-20261227/SP.pdf)の[作成結果](outputs/rephase-1-publication-candidate-assessment.md)。次は[正式なプレビュー提示に向けた保存準備](notes/rephase-1-publication-candidate-20261227/astra-closeout-resolution.md)。承認は保留中。以下は履歴。

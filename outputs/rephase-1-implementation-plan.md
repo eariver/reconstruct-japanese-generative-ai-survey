@@ -1,5 +1,11 @@
 # Re:Phase next-session implementation plan
 
+**CURRENT 2026-12-29 / Human Commit Point.** Both editions [FROZEN](frozen-20261229/README.md). Follow [closeout §4](../notes/rephase-1-freeze-20261229/astra-closeout-resolution.md) for exact 12-path retention readiness. External workflow pending; no dispatch. Earlier entries historical.
+
+**CURRENT 2026-12-28 / Human Commit Point.** Both approval records retained at `7b58f281…`. Follow [closeout §3](../notes/rephase-1-approval-retention-20261228/astra-closeout-resolution.md) for the next isolated Freeze unit. Earlier entries historical.
+
+**CURRENT 2026-12-28 / Human Commit Point.** Both [Preview r1 decisions approved](preview-approval-20261228/README.md). Follow [§3](../notes/rephase-1-preview-approval-20261228/astra-closeout-resolution.md) for result retention before `stage:freeze`. Earlier entries historical.
+
 **CURRENT 2026-12-28 — [Preview r1](publication-preview-a7ed649f/README.md) awaiting Human decision.** See [exact retained identity and stop](../notes/rephase-1-preview-retention-20261228/astra-closeout-resolution.md). No decision inferred from permission to retain. Earlier entries historical.
 
 **CURRENT 2026-12-27 / Human Commit Point.** Both editions `RELEASE_CANDIDATE`. Follow [closeout §4](../notes/rephase-1-publication-candidate-20261227/astra-closeout-resolution.md) to prepare durable isolated review of the [exact candidates](publication-candidate-20261227/README.md); Human Preview pending. Earlier entries historical.
